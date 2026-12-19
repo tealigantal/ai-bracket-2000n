@@ -2,11 +2,11 @@
 const $=s=>document.getElementById(s);
 const {profiles,records}=JSON.parse($('records').textContent);
 const people={doubao:'豆包',qwen:'Qwen',deepseek:'DeepSeek',kimi:'Kimi'};
-const methods={ring:'整圈分力',surface:'三维面搜索',smooth:'三维曲面搜索',dense:'加密孔壁取样',hull:'实体间距对照',axis:'初版轴心',fixed:'固定配对'};
+const methods={hull:'实体间距对照',ring:'整圈分力',surface:'三维面搜索',smooth:'三维曲面搜索',dense:'加密孔壁取样',axis:'初版轴心',fixed:'固定配对'};
 const groups={centre160:'正踩 · 160 mm',right160:'右偏 35 · 160 mm',centre300:'正踩 · 延长到 300 mm'};
 const stops={numerical_limit:'网格畸变中止',contact_search:'接触搜索中止',patch_lost:'加载面脱离',
              face_turned:'踏面背转',crossed_fork:'越过推杆位置',shoe_free:'踏面路径断开',arm_span:'踏板臂断开'};
-const colors=['#006c60','#a44b05','#245bb5','#823e97','#7d6120','#545e77'];
+const colors=['#006c60','#a44b05','#245bb5','#823e97','#7d6120','#545e77','#6e3b24'];
 let series=[],channel='foot',span=160,pad=0,plotWidth=0,pinned=null;
 const valid=(r)=>r.stage!=='censored_numerics';
 function options(id,labels,allowed){
@@ -35,6 +35,8 @@ function apply(){
   span=series[0].limit;
   $('seek').max=span*10;
   let note=span===300?'延长行程超出原模型的 160 mm，只观察数学模型能否分离。':'正踩和偏踩都从未受损状态开始，行程包括压头弹簧压缩。';
+  if(series.some(r=>r.solver==='hull'))note+=' 实体间距对照在整圈分力基础上加入金属间短程斥力。';
+  if(series.some(r=>r.solver==='ring'))note+=' 整圈分力的部分中网格快照存在金属穿透。';
   if(series.some(r=>!valid(r)))note+=' 棕色方块处计算中止，后续状态未知。';
   if(series.some(r=>r.profile.startsWith('qt')))note+=' 仅两款方案使用了 Q 材料。';
   const hit=series.filter(r=>valid(r)&&r.span!=null).length;
@@ -56,7 +58,7 @@ function render(){
   const force=channel==='foot'?'脚下阻力':'推杆反力';
   $('title').textContent=force+'随压头行程的变化';
   for(const k of ['foot','fork'])$(k).setAttribute('aria-pressed',k===channel);
-  const titles=[$('mode').value==='design'?'设计':'算法','当前'+(channel==='foot'?'脚力':'推力'),'峰值¹','局部破坏前','撕穿前脚力','撕穿行程','结果','原表'];
+  const titles=[$('mode').value==='design'?'设计':'算法','当前'+(channel==='foot'?'脚力':'推力'),'脚力峰值¹','局部破坏前','撕穿前脚力','撕穿行程','本次结果','原表'];
   const table=$('sheet');
   table.replaceChildren();
   function div(cls,txt){
@@ -88,7 +90,7 @@ function render(){
       return data;
     }
     r.read=cell(1,'');
-    cell(2,pretty(r.peak));
+    cell(2,valid(r)?pretty(r.peak):'—');
     cell(3,valid(r)?pretty(r.pre):'—');
     cell(4,valid(r)?pretty(r.cutForce):'—');
     cell(5,valid(r)&&r.cut!=null?r.cut.toFixed(1):'—');
@@ -153,7 +155,7 @@ function paint(){
   for(const r of pinned?[...series.filter(k=>k!==pinned),pinned]:series){
     ctx.globalAlpha=!pinned||r===pinned?1:.115;
     const q=r[channel],n=q.length-1;
-    const k=r.loss==null?n:Math.min(n,Math.round(r.loss*10));
+    const k=r.loss==null||!valid(r)?n:Math.min(n,Math.round(r.loss*10));
     function path(start,end,dashed){
       ctx.beginPath();ctx.lineJoin='round';ctx.lineWidth=w>980?2.4:1.82;
       ctx.setLineDash(dashed?[6,4]:[]);ctx.strokeStyle=r.color;ctx.moveTo(X(start),Y(q[start]));

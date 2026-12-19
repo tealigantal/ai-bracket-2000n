@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>踏板断裂观察台 · 四家同程对照</title>
+<style>
+:root{color-scheme:dark;--bg:#0b141c;--surface:#111e29;--edge:#2e424e;--text:#f5faff;--gray:#aec2cf;--mint:#7ef4d6;--gold:#ffc072;
+font:clamp(14px,1vw,21px)/1.48 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--text)}
+*{box-sizing:border-box}body,button,h1,h2,h3,p,figure{margin:0}
+button,select,input{font:inherit;color:inherit;accent-color:var(--mint);cursor:pointer}
+button,select{font-weight:600;border:1px solid var(--edge);border-radius:.5rem;background:#152732;padding:.55rem .8rem;white-space:nowrap}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:#80b5c5}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:var(--mint);text-underline-offset:.22em}
+button[aria-pressed=true]{border-color:#58c7b2;color:var(--mint);background:#1a383a}
+main{max-width:1920px;width:95%;margin:1.18rem auto}
+header,nav,.strip,.line,.buttons,.playback,.caption,.legend,footer,.pick,.meta{display:flex;align-items:center;gap:.65rem}
+header,.line,.strip,.caption,footer,.pick,.meta{justify-content:space-between}
+header{margin:.8rem 0 1.3rem}
+.brand{display:flex;align-items:center;gap:1rem}
+.brand:before{content:'';display:block;width:2rem;height:1.22rem;transform:skew(-24deg);background:linear-gradient(to right,var(--mint) 42%,transparent 42% 56%,var(--mint) 56%)}
+h1{font-size:1.82rem;letter-spacing:-.04em}h2{font-size:1.19rem}
+small,.note,footer,.spec,.legend,.line>span,.meta>span{color:var(--gray);font-size:.84rem}
+.titlebar{display:flex;align-items:center;gap:1.15rem}.titlebar small{padding-left:1.1rem;border-left:1px solid var(--edge)}
+nav{flex-wrap:wrap;justify-content:flex-end}
+nav button,.buttons button,.playback button,.playback select{font-size:.91rem}
+.buttons{gap:.32rem}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,25.5rem);gap:1rem;align-items:stretch}
+.desk{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--edge);border-radius:1rem;overflow:hidden}
+.scene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3px;background:#071018;
+ min-height:clamp(434px,38vw,744px);flex:1}
+.scene.solo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.panel{position:relative;min-width:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 54%,#385469 0,#253e50 31%,#142734 68%,#0d1923)}
+.panel:before,.panel:after{position:absolute;inset:0;pointer-events:none;content:''}
+.panel:before{z-index:-1;opacity:.22;background:repeating-linear-gradient(90deg,#537687 0 1px,transparent 1px 52px),repeating-linear-gradient(#537687 0 1px,transparent 1px 52px)}
+.panel:after{background:linear-gradient(#05121deb,transparent 28%,transparent 75%,#06121dee);box-shadow:inset 0 0 0 1px #314757}
+.panel.selected:after{box-shadow:inset 0 0 0 2px var(--id)}
+.panel canvas,.panel .pick,.panel .meta{position:absolute;left:0;right:0}
+.panel canvas{width:100%;height:100%;cursor:grab;touch-action:none;top:0;outline-offset:-4px}
+.panel canvas:active{cursor:grabbing}.panel .pick,.panel .meta{z-index:2;padding:.86rem 1.08rem;pointer-events:none;text-shadow:0 1px 5px #0008}
+.pick{top:0}.meta{bottom:0}.meta>span{color:#d0deeb}
+.pick button{font-size:1.12rem;pointer-events:auto;position:relative;border:none;line-height:1.4;padding:.05rem .44rem .05rem .85rem;background:none;border-left:.33rem solid var(--id);border-radius:0}
+.pick button:hover{text-decoration:underline;text-underline-offset:.22em}
+.pick b{font:600 1.42rem Consolas,monospace}.meta strong{font-size:.96rem;color:var(--mint)}
+.meta strong.warm{color:var(--gold)}
+.solo .pick b,.solo .pick button{font-size:1.68rem}.solo .meta strong{font-size:1.06rem}
+.timeline{border-top:1px solid var(--edge);padding:1rem 1.15rem .85rem}
+.playback{justify-content:space-between;gap:.8rem}
+.playback>div,.line,.strip{min-width:0}
+.line{padding:0 0 .6rem}
+input[type=range]{width:100%;margin:0;display:block;height:1.72rem}
+#play{min-width:6rem;background:var(--mint);color:#092325;border-color:var(--mint)}
+#position{font:700 1.77rem Consolas,monospace;color:var(--mint)}
+.stamp{display:flex;align-items:center;gap:.72rem}
+.stamp label{font-size:.91rem;color:var(--gray)}
+.legend{justify-content:space-between;gap:.2rem;margin-top:.1rem;font-size:.79rem}
+aside{background:var(--surface);border-radius:1rem;border:1px solid var(--edge);display:flex;flex-direction:column;gap:.82rem;min-width:0;padding:1.14rem 1.25rem}
+aside select{font-size:1rem}
+.spec{line-height:1.65;min-height:2.9rem}
+.readings{display:grid;grid-template-columns:1fr 1fr;gap:1rem;border-top:1px solid var(--edge);padding-top:.95rem}
+.readings strong{font:700 1.88rem Consolas,monospace;display:block;line-height:1.38}
+.readings strong:after{content:' kN';font-size:.88rem;font-weight:400;color:var(--gray)}
+.chartArea{position:relative;min-height:9.8rem;flex:1}
+#plot{width:100%;height:100%;position:absolute;inset:0;cursor:crosshair;touch-action:none}
+.line>span{font-size:.8rem}
+small{display:inline-block}
+#events{display:grid;gap:.36rem}
+#events button{display:grid;grid-template-columns:1.14fr .95fr .9fr;align-items:center;text-align:left;gap:.15rem;padding:.53rem .58rem;font-size:.88rem;}
+#events button b{text-align:right;font:600 .96rem Consolas,monospace}
+#events button span:last-child{text-align:right;font:500 .9rem Consolas,monospace;color:var(--gray)}
+#events button.done{background:#1b3339;border-color:#3b5f60}
+#events button.done b{color:var(--mint)}
+#events button.on{border-color:var(--gold)}
+#key{font-size:.84rem;line-height:1.63;color:var(--gray);min-height:3.2em}
+footer{align-items:flex-start;margin:.97rem .27rem;gap:1.65rem;line-height:1.7}
+footer p{flex:1}footer strong{color:var(--text)}footer .warning{color:var(--gold)}
+#state{font-size:.9rem;color:var(--mint)}.tick{color:var(--gray)}
+@media(min-width:1700px){.scene{min-height:min(37.5vw,66vh);max-height:840px}}
+@media(max-width:1190px){.titlebar small{display:none}.work{grid-template-columns:minmax(0,1fr) 308px}
+aside{padding:1rem}.meta>span{font-size:.75rem}.playback{flex-wrap:wrap;gap:.55rem}.pick b{font-size:1.2rem}.pick button{font-size:1.04rem}
+#events button{font-size:.8rem;padding:.48rem}.buttons button,.playback select{padding:.46rem .7rem}.scene{min-height:410px}}
+@media(min-width:951px) and (max-height:780px){main{margin:.75rem auto}header{margin:.5rem 0 .65rem}.scene{min-height:min(34vw,60vh)}aside{gap:.55rem;padding:.85rem 1rem}footer{margin:.55rem .27rem;font-size:.79rem}}
+@media(max-width:950px){main{width:96%}.work{grid-template-columns:1fr}.scene{min-height:56vw}.desk{min-height:0}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:.69rem 1.3rem}.chartArea{min-height:10rem;grid-row:2/5;grid-column:2}.chartHead{grid-column:2;grid-row:1}
+#events,.eventHead,#key{grid-column:1/-1}.spec,.readings{grid-column:1}
+header{flex-wrap:wrap}nav{justify-content:flex-start}.readings{padding-top:.5rem}footer{gap:.8rem}}
+@media(max-width:630px){
+ main{margin:.72rem auto}header{margin:.7rem 0 .88rem;gap:.74rem}h1{font-size:1.4rem}nav{gap:.34rem}
+ .brand{gap:.75rem}.brand:before{width:1.35rem;height:.9rem;margin-left:.3rem}
+ nav button,.buttons button,.playback select{padding:.45rem .48rem;font-size:.8rem}
+ .playback{gap:.41rem}#play{min-width:4.4rem}.timeline{padding:.73rem .68rem}
+ .scene{min-height:clamp(323px,77vw,414px)}.scene.solo{min-height:363px}
+ .panel .pick,.panel .meta{padding:.64rem .55rem}.panel .pick button{font-size:.91rem;padding-left:.37rem;padding-right:0;border-left-width:.23rem}
+ .panel .pick b{font-size:.9rem}.panel .meta strong{font-size:.78rem}.panel .meta>span{font-size:.69rem}
+ .solo .pick b,.solo .pick button{font-size:1.18rem}.stamp{width:100%;justify-content:space-between}
+ .stamp label{font-size:.86rem}#position{font-size:1.54rem}aside{display:flex;gap:.74rem}
+ .chartArea{min-height:12rem}.work{gap:.65rem}.spec{min-height:0}.readings strong{font-size:1.64rem}
+ #events button{font-size:.91rem;padding:.58rem .65rem}.legend{font-size:.71rem}
+ footer{display:block;line-height:1.65}footer p+p{margin-top:.58rem}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="titlebar"><div class="brand"><h1>踏板断裂观察台</h1></div><small>正踩　/　中网格　/　实体间距对照</small></div>
+ <nav aria-label="三维视图">
+ <button id="solo" aria-pressed="false">单独查看</button><button id="wide" aria-pressed="false">整套总成</button>
+ <button id="hide" aria-pressed="false">隐藏推杆销</button><button id="mesh" aria-pressed="false">网格</button><button id="reset">复位视角</button>
+ </nav>
+</header>
+<div class="work">
+<section class="desk" aria-label="同步正踩">
+ <div class="scene" id="scene"></div>
+ <div class="timeline">
+  <div class="playback">
+   <div class="buttons"><button id="play">▶ 播放</button><button id="zero">回起点</button>
+   <select id="speed" aria-label="回放速度"><option value="2">慢放</option><option value="8" selected>常速</option><option value="16">快放</option></select></div>
+   <div class="buttons"><button id="prev">上一快照</button><button id="next">下一快照</button></div>
+   <div class="stamp"><label for="head">压头行程</label><output id="position" for="head">71.6 mm</output></div>
+  </div>
+  <input id="head" type="range" min="0" max="160" step="0.1" value="71.6" aria-label="压头行程，毫米">
+  <div class="legend"><span>0</span><span>40</span><span>80</span><span>120</span><span>160 mm</span></div>
+ </div>
+</section>
+<aside aria-label="当前答卷的读数">
+ <div class="strip"><h2>加载读数</h2><select id="focus" aria-label="选择答卷"></select></div>
+ <p class="spec" id="spec">正在读取本地三维记录</p>
+ <div class="readings"><div><small>脚下阻力</small><strong id="foot">—</strong></div><div><small>推杆反力</small><strong id="fork">—</strong></div></div>
+ <div class="strip chartHead"><strong>脚力曲线</strong><small>纵轴 kN　横轴 mm</small></div>
+ <div class="chartArea"><canvas id="plot" role="img" aria-label="四家脚力曲线，加亮所选答卷"></canvas></div>
+ <div class="strip eventHead"><strong>事件前脚力</strong><small>点选跳转</small></div><div id="events"></div>
+ <div id="key" role="status">打开后可离线使用。</div>
+</aside>
+</div>
+<footer>
+ <p><strong>看裂口</strong>　按住模型拖动，或聚焦模型后用方向键旋转，滚轮缩放。点名称切换答卷。橙色是推杆销，红色是新露出的材料面。“退出”指已失效的单元数。隐藏推杆销只影响画面。快照按钮按所选方案定位，其他画面同步插值。</p>
+ <p><strong>读数</strong>　每套 8424 个实体，正踩，实体间距对照组。力按行程向后平均 1 mm。<span class="warning">单侧撕穿后另一侧仍相连。虚拟材料未经实测标定，不能推断实车断裂力。</span>　<a href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/FRACTURE.md" target="_blank" rel="noopener">复算方法</a></p>
+</footer>
+<noscript>需要启用本地 JavaScript 才能解码三维记录。</noscript>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*RENDER*/</script>
+<script>/*CONTROLS*/</script>
+</body>
+</html>

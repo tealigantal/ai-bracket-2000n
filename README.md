@@ -8,6 +8,12 @@
 
 ## 多大的脚力能踩断
 
+[**四家三维观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/inspect.html) · [**45 秒录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/observe.mp4) · [快照与插值说明](FRACTURE.md#四家同步三维观察台)
+
+下载 HTML 后用浏览器打开。试试选豆包，点“单侧撕穿前”，再点“隐藏推杆销”和“网格”。压头走到 80.08 mm 时，豆包和 Kimi 的孔边已经撕穿，Qwen 尚有一小段金属相连，DeepSeek 还没有单元退出。切回整套总成可以对照变形。
+
+![四套踏板在同一压头行程下的推杆孔，红色表示失效后新露出的材料面](results/fracture/hull/inspect.png)
+
 **四套踏板都没有测出整臂断开的力。** 如果把“断”理解为推杆销孔一侧的金属撕穿，这组中网格正踩计算观察到了四次。撕穿瞬间的阻力比之前的峰值低。下表只回答这两个数值问题，不能当作实车踩断力或安全排名。
 
 |实体间距对照组|第一次局部破坏前峰值|局部破坏前脚力|单侧撕穿前脚力|单侧撕穿行程|整臂断开力|

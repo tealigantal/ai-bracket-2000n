@@ -119,6 +119,9 @@ def audit():
     if (RESULT/'hull'/'checkpoints.json').exists():
         from .hull_replay import verify as check_guard_states
         check_guard_states()
+    if (RESULT/'hull'/'inspect.html').is_file():
+        from .inspect3d import verify as check_inspector
+        check_inspector()
     from .report import verify as check_guide
     check_guide()
     if (RESULT/'film'/'timeline.csv').is_file():
