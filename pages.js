@@ -16,7 +16,7 @@ const num=x=>x==null?'—':fmt(x);
 const on=x=>x?' class="on"':'';
 const partname={arm:'踏板臂',left:'左支架',right:'右支架',pivot:'枢轴销',output:'推杆销',pad:'踏面板'};
 const grade={S:'普通钢',H:'高强钢',A:'铝合金',Q:'调质钢'};
-const tabs=['设计总览','试验依据','查看总成','成绩对照','脚力与行程','网格复核'];
+const tabs=['设计总览','试验依据','查看总成','成绩对照','脚力与行程','网格复核','材料对照','间隙对照'];
 const modes=['零件','强度','加严','间隙','过载'];
 const board=$('#main');
 function rail(title,sub,end=''){
@@ -78,6 +78,7 @@ function finals(){
  const rows=samples.filter(s=>s.verdict?.worst_mm!=null).sort((a,b)=>a.verdict.worst_mm-b.verdict.worst_mm);
  const winners=rows.filter(s=>DATA.winners.includes(s.name)).map(s=>s.title);
  const subtitle=winners.length?(winners.join('、')+(winners.length>1?' 并列刚度最优':' 刚度最优')):'无最终名次';
+ const allElastic=rows.length===4&&rows.every(s=>s.scores.overload.levels.every(r=>r.peeq<=1e-8));
  board.innerHTML=rail('2000 N 偏踩，谁的挠度最小？','中网格 · 相对 15 N 预载的加载位移，单位 mm。越小越硬。与最佳值相差 2% 以内并列。','<h2 class="accent">'+subtitle+'</h2>')+
  '<div class="final-layout"><div class="panel"><h3>所有落脚位置使用独立初始状态</h3>'+
  table(['设计','正踩','左偏','右偏','最差值','结果'],rows.map(s=>{
@@ -89,7 +90,7 @@ function finals(){
     const hot=Object.keys(fields).sort((a,b)=>fields[b].peeq-fields[a].peeq)[0];
     return [s.title,fields[hot].peeq>1e-8?partname[hot]:'未检出',fmt(s.scores.offset.levels.at(-1).at_zero_mm,5)]
  }),'bigtable')+'<p class="mini" style="margin-top:13px">中网格，零力位移相对初始位置。逐档过载继承塑性历史，结果不计名次。</p></div></div>'+
- '<div class="panel final-note grow"><h2 style="margin-bottom:11px">能说踏板被踩断了吗？</h2><p>这次能看到<b>受力变形、局部塑性和卸载残余</b>。要判断断裂，还需要材料与接头的损伤标定，以及真实样件的裂纹、损坏和承载检查。刚度名次不能用来评价实车安全。</p></div>'
+ '<div class="panel final-note grow"><h2 style="margin-bottom:11px">踏板到底断没断？</h2><p>'+(allElastic?'逐档正踩至 5000 N，四家均未检出局部塑性。右偏 35 mm 后，四家都检出了局部塑性。<br>':'')+'<b>断裂未验证。</b> 还需要标定材料和接头的损伤模型，并检查真实样件的裂纹与承载能力。刚度名次不能用来评价实车安全。</p></div>'
 }
 function displayKey(){
  if(mode===1)return release?'proof_release5':'proof_hold5';
@@ -104,7 +105,7 @@ function stage(s){
  const label=mode===0?(split?'六件分解':'承力总成'):mode===3?'轴孔配合试算':mode===1?(release?'第五次卸载':'第五次保载'):mode===4?(overType==='offset'?'右偏 35 mm · 补测':'正踩 · 过载'):(off===0?'中心踩踏':off===35?'右偏 35 mm':'左偏 35 mm');
  const f=mode===4?peak:mode===1?1500:2000;
  const warp=mode===2&&s.displacements[displayKey().split('_')[0]];
- const desc=partFocus?'单件放大 · '+partname[partFocus]:warp&&mag?'弹性位移 × '+mag+(mag>1?' · 白线为原形':' · 从零力起算'):split?'分解查看 · 原形':'未变形 · 8,424 单元';
+ const desc=partFocus?'单件放大 · '+partname[partFocus]:warp&&mag?'弹性位移 × '+mag+(mag>1?' · 白线为原形':' · 从零力起算'):split?'分解查看 · 原形':'显示原形 · 8,424 单元';
  return '<div class="stage"><canvas id="main3d" width="1632" height="1250"></canvas>'+
  '<div class="hud"><b>'+label+'</b><span>'+(use?desc:'六件实体 · 中行程')+'</span></div>'+
  (use?'<div class="legend">'+(plastic?'等效塑性应变':'等效应力 / 初始屈服')+'<div class="range"></div><div class="line"><span>0</span><span>'+(plastic?'0.1%':'50%')+'</span><span>'+(plastic?'≥0.2%':'≥100%')+'</span></div></div>':'')+
@@ -180,12 +181,38 @@ function drawDetail(){
  paint()
 }
 function orient(a){angle=a;$('#view').value=a;paint()}
+function armInset(canvas,C,s,proj){
+ const p=s.geom.parts.find(g=>g.name==='arm');
+ const values=s.frames[displayKey()].plastic;
+ let index=p.start;
+ for(let j=p.start+1;j<p.start+p.count;j++)if(values[j]>values[index])index=j;
+ if(!values[index])return;
+ const face=s.geom.faces[index].map(i=>s.geom.xyz[i]);
+ const mid=[0,1,2].map(d=>face.reduce((v,q)=>v+q[d]/4,0));
+ const [x,y]=proj(mid,'arm');
+ const cx=365,cy=772,r=212,scale=4;
+ // An enlarged crop of the same rendered surface. No interpolation of the field.
+ const crop=document.createElement('canvas');
+ crop.width=crop.height=2*r/scale;
+ crop.getContext('2d').drawImage(canvas,Math.round(x-r/scale),Math.round(y-r/scale),
+    crop.width,crop.height,0,0,crop.width,crop.height);
+ C.save();C.strokeStyle='#78deca';C.lineWidth=2.4;
+ C.beginPath();C.moveTo(cx,cy);C.lineTo(x-27,y);C.stroke();
+ C.beginPath();C.arc(x,y,26,0,Math.PI*2);C.stroke();
+ C.beginPath();C.arc(cx,cy,r,0,Math.PI*2);C.fillStyle='#152c39';C.fill();C.stroke();C.clip();
+ C.imageSmoothingEnabled=false;
+ C.drawImage(crop,cx-r,cy-r,2*r,2*r);
+ C.restore();
+ C.font='600 31px "Microsoft YaHei"';C.fillStyle='#ddecf3';C.textAlign='center';
+ C.fillText('局部图像放大 4 倍',cx,cy+r+54)
+}
 function paint(){
  const s=samples[current],c=$('#main3d');
  if(!c)return;
  const translations=mode===2?s.displacements[displayKey().split('_')[0]]:null;
  const proj=solid(c,s,{angle,grid,field:s.frames[displayKey()],explode:split,plastic,roll:partFocus==='output'?12:37,fit:partFocus ? .69 : .79,translations,mag,focus:partFocus});
  const C=c.getContext('2d');
+ if(mode===4&&partFocus==='arm'&&plastic&&angle===-52)armInset(c,C,s,proj);
  if((mode===2||mode===4)&&(!partFocus||partFocus==='pad')){
    const force=s.frames[displayKey()].state;
    const p=proj([300,force.offset,-30],'pad',force.patch_mm);
@@ -208,15 +235,17 @@ function paint(){
 let clock=0,tourStep=-1;
 function render(s){
  screen=s;
- $('#nav').innerHTML=[0,1,4,2,5,3].map(i=>'<button'+on(i===screen)+' onclick="manual('+i+')">'+tabs[i]+'</button>').join('');
- [overview,controls,drawDetail,finals,travelScreen,gridScreen][s]();
+ $('#nav').innerHTML=[0,1,4,2,7,6,5,3].filter(i=>i!==7||DATA.clearance).map(i=>'<button'+on(i===screen)+' onclick="manual('+i+')">'+tabs[i]+'</button>').join('');
+ [overview,controls,drawDetail,finals,travelScreen,gridScreen,materialScreen,clearanceScreen][s]();
 }
 function manual(s){stopTour();render(s)}
 const tour=[{s:0,t:6800},{s:1,t:8000},{s:4,t:7600},{s:2,i:0,m:1,t:4200},{s:2,i:0,m:1,release:true,t:4200}];
 samples.forEach((s,i)=>tour.push({s:2,i,m:0,t:3700},{s:2,i,m:2,off:0,t:3400},{s:2,i,m:2,off:35,t:4100}));
-tour.push({s:2,i:0,m:2,off:35,mag:30,t:4600},{s:2,i:0,m:3,t:6100},{s:2,i:0,m:4,t:5500});
+tour.push({s:2,i:0,m:2,off:35,mag:30,t:4600},{s:2,i:0,m:3,t:6100});
+if(DATA.clearance)tour.push({s:7,t:7200});
+tour.push({s:2,i:0,m:4,t:5500});
 samples.forEach((s,i)=>tour.push({s:2,i,m:4,offset:true,t:3200},{s:2,i,m:4,offset:true,zoom:true,t:3700}));
-tour.push({s:5,t:8900},{s:3,t:10500});
+tour.push({s:6,t:8600},{s:5,t:8900},{s:3,t:10500});
 window.tourDurationMs=tour.reduce((a,b)=>a+b.t,0);
 window.finished=false;
 function stopTour(){
@@ -237,6 +266,8 @@ function next(){
     split=false
   }
  }
+ if(f.s===7){gapLevel=2;gapPercent=false}
+ if(f.s===4)forceIndex=2;
  render(f.s);$('#tour').innerHTML='<span>Ⅱ</span>停止回放';
  const bar=$('#timer');bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;
  bar.style.transition='width '+f.t+'ms linear';bar.style.width='100%';

@@ -9,9 +9,29 @@ from bench import OFFICIAL, ROOT, entry, read, Assembly
 from design import STOCK
 from geometry import boundary
 from deformation import crosscheck
+from clearance import comparison
 
 TITLES = dict(doubao='豆包',qwen='Qwen',deepseek='DeepSeek',kimi='Kimi',reference='参考件')
 NAMES = dict(arm='踏板臂',left='左支架',right='右支架',pivot='枢轴销',output='推杆销',pad='踏面板')
+
+
+def material_study(preview):
+    p = ROOT/'results/checks/all_sizes'
+    names = ['ordinary','output_only','premium']
+    g = 1 if preview and any(not (p/n/'offset-2.json').exists() for n in names) else 2
+    controls = []
+    for n in names:
+        info = read(p/n/'design.json')
+        z = read(p/n/f'offset-{g}.json')
+        if z['review'] or info['fit']['interference'] or info['bill']['within_budget']:
+            raise ValueError('unverified material comparison')
+        levels = z['summary']['levels']
+        fields = z['states'][-2]['fields']
+        hot = max(fields,key=lambda k:fields[k]['peeq'])
+        controls.append(dict(name=n,points=info['bill']['points'],u=levels[0]['peak_mm'],
+            peak=levels[-1]['peeq'],loc=NAMES[hot] if fields[hot]['peeq']>1.e-8 else None,
+            zero=z['states'][-1]['patch_mm'][2]))
+    return dict(level=g,rows=controls)
 
 
 def sample(root,name,verdict,preview=False):
@@ -100,7 +120,14 @@ def report(root,names,dst,preview=False):
     if not preview and (list(names)==list(OFFICIAL) and set(index)!=set(OFFICIAL)):
         raise ValueError('run scoring.py before packing the four-entry report')
     rows = [sample(root,name,index.get(name),preview) for name in names]
-    doc = dict(samples=rows,winners=q['winners'],controls=read(ROOT/'results/checks/verified.json'))
+    gap_file = root/'supplement/clearance.json'
+    clearance = None
+    if list(names)==list(OFFICIAL) and (gap_file.exists() or not preview):
+        clearance = {str(g):comparison(root,g) for g in (1,2)}
+        if read(gap_file)!=clearance:
+            raise ValueError('review the local preload comparison')
+    doc = dict(samples=rows,winners=q['winners'],controls=read(ROOT/'results/checks/verified.json'),
+               materials=material_study(preview),clearance=clearance)
     js = json.dumps(doc,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('<','\\u003c')
     code = (ROOT/'viewer.html').read_text(encoding='utf8')
     code = code.replace('/*SURFACE*/',(ROOT/'surface.js').read_text(encoding='utf8'))

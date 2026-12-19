@@ -7,6 +7,7 @@ import numpy as np
 from audit import check_record, check_surface, overload_rows
 from bench import ROOT, OFFICIAL, Assembly, entry, read, schemes, staircase, summarize
 from material_checks import designs
+from clearance import comparison, summarize as local_preloads
 from design import quote
 from geometry import boundary
 from offset import series
@@ -120,3 +121,17 @@ class EvidenceTests(unittest.TestCase):
                 first_peak[level].append(z['summary']['levels'][0]['peak_mm'])
         for row in first_peak.values():
             self.assertLess(max(row)-min(row),1.e-6)
+
+    def test_contact_uses_a_local_preload(self):
+        root = ROOT/'results'
+        full = read(root/'supplement/clearance.json')
+        for level in (1,2):
+            self.assertEqual(comparison(root,level),full[str(level)])
+        x = read(root/'supplement/kimi/clearance-2.json')['rows'][2]
+        self.assertEqual(x['gap_mm'],.05)
+        q = x['probes']
+        net = q['right2000']['patch_mm'][2]-q['right15']['patch_mm'][2]
+        self.assertEqual(x['summary']['delta_mm']['right'],net)
+        q['right15']['patch_mm'][2] += .001
+        with self.assertRaisesRegex(ValueError,'mirror'):
+            local_preloads(q)

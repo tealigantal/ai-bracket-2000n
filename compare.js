@@ -1,5 +1,42 @@
 // Common kinematics and mesh evidence. Both charts use recorded solver quantities.
 let forceIndex=2;
+let gapLevel=2,gapPercent=false;
+function clearanceScreen(){
+ const cases=DATA.clearance[gapLevel];
+ const same=cases.filter(c=>c.within_2_percent&&c.within_2_percent.length===DATA.winners.length&&
+   DATA.winners.every(n=>c.within_2_percent.includes(n))).length;
+ const eligible=cases.filter(c=>c.within_2_percent).length;
+ const rows=cases.map(c=>[fmt(c.gap_mm,2),c.kn_N_mm3.toLocaleString('en-US'),...samples.map(s=>{
+   const d=c.entries[s.name];
+   const val=gapPercent?fmt(d.percent_from_min,2)+'%':fmt(d.worst_mm,4);
+   return c.within_2_percent?.includes(s.name)?'<span class="match">'+val+'</span>':val
+ })]);
+ const stress=Math.max(...cases.flatMap(c=>samples.map(s=>c.entries[s.name].max_stress_over_yield)));
+ board.innerHTML=rail('销孔有间隙，并列结果会变吗？','同一行内，四家使用相同的径向间隙和接触刚度。绿色表示与该行最小值相差不超过 2%。','<span class="badge">独立弹性复核 · 不计名次</span>')+
+ '<div class="panel"><div class="line"><h2>2000 N · 三个踩点的最大挠度</h2><div class="clear-controls"><div class="seg">'+
+ [1,2].map(g=>'<button'+on(gapLevel===g)+' onclick="gapLevel='+g+';clearanceScreen()">'+(g===1?'粗':'中')+'网格</button>').join('')+
+ '</div><div class="seg">'+[false,true].map(v=>'<button'+on(gapPercent===v)+' onclick="gapPercent='+v+';clearanceScreen()">'+(v?'距最小值 %':'挠度 mm')+'</button>').join('')+'</div></div></div>'+
+ '<div style="margin-top:12px">'+table(['间隙 mm','接触刚度 N/mm³',...samples.map(s=>s.title)],rows,'clearance')+
+ '</div><p class="mini" style="margin-top:15px">两处臂孔只压不拉。中心和左右偏踩分别减去各自 15 N 的位移，再取最大值。每个载荷点单独求平衡。</p></div>'+
+ '<div class="panel final-note grow"><h2 style="margin:5px 0 12px"><b>'+same+' / '+cases.length+' 组</b>与原试验的并列名单一致</h2>'+
+ '<p>所测各点的最高等效应力为初始屈服强度的 '+fmt(stress*100,1)+'%。'+(eligible<cases.length?'超出弹性范围的组合不作比较。':'')+
+ '间隙和接触刚度都是试算值。<br>六组假设只考察结果对销孔接触条件的敏感程度，未模拟磨损、摩擦和卸载残余。</p></div>'
+}
+function materialScreen(){
+ const rows=DATA.materials.rows,delta=rows[1].points-rows[0].points;
+ const names=['全普通钢','只升级推杆销','高强钢板与调质销'];
+ const reduction=(1-rows[1].zero/rows[0].zero)*100;
+ const max=Math.max(...rows.map(v=>Math.abs(v.zero)),1e-8);
+ const out=rows.map((v,i)=>[names[i],fmt(v.points,2),fmt(v.u,5),v.loc||'未检出',fmt(v.peak*100,4)+'%',fmt(Math.abs(v.zero),5)]);
+ board.innerHTML=rail('只换一根销，多花 '+fmt(delta,2)+' 点，值不值？','三套对照件都取目录最大尺寸，几何、载荷、约束一致。三套都超预算，不参加排名。','<span class="badge">非参赛对照 · '+(DATA.materials.level===1?'粗':'中')+'网格</span>')+
+ '<div class="panel"><div class="line"><h2>右偏 35 mm · 同一逐档过载时程</h2><span class="data-label">位移从原始零力位置算起，单位 mm</span></div>'+
+ '<div style="margin-top:26px">'+table(['材料配置','单套点数','2000 N 位移','5000 N 塑性峰值位置','峰值应变','卸载后位移'],out,'comparison')+'</div></div>'+
+ '<div class="mesh-box grow"><div class="panel"><h3>5000 N 卸载后 · 零力位移 mm</h3><div class="compare-bars">'+
+ rows.map((v,i)=>strip(names[i],fmt(Math.abs(v.zero),5),Math.abs(v.zero)/max,i===0?'#d86939':'#088677')).join('')+
+ '</div><p class="mini">对照件采用最大尺寸，不能用于反推某个参赛方案换销后的结果。</p></div>'+
+ '<div class="panel final-note"><h2 style="margin:5px 0 15px">少了 <b>'+fmt(rows[0].zero-rows[1].zero,5)+' mm</b>，约 '+fmt(reduction,0)+'%</h2>'+
+ '<p>两种销的弹性模量相同，2000 N 下的位移相同。到了右偏过载，高屈服强度的调质销改变了局部塑性的分布。<br><br>这个百分比取决于工装、网格和材料假设，不能作为实车选材依据。</p></div></div>'
+}
 function travelScreen(){
  const s=samples[0],pt=s.operating[forceIndex];
  const X=x=>90+8.2*x,Y=y=>408-y*.47;

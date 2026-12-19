@@ -1,0 +1,714 @@
+{
+  "1": [
+    {
+      "gap_mm": 0.0,
+      "kn_N_mm3": 100000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7195919973763452,
+            "left": 1.1291086425782713,
+            "right": 1.129108642580851
+          },
+          "worst_mm": 1.129108642580851,
+          "max_error": 1.747581177124679e-11,
+          "max_stress_over_yield": 0.6255088981069861,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.7230045202896935,
+            "left": 1.1325376432541705,
+            "right": 1.1325376432557388
+          },
+          "worst_mm": 1.1325376432557388,
+          "max_error": 1.7052804474372438e-11,
+          "max_stress_over_yield": 0.6252612956061482,
+          "within_elastic_range": true,
+          "percent_from_min": 0.30369094217983506
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.7796440506693516,
+            "left": 1.1895982784628487,
+            "right": 1.1895982784655792
+          },
+          "worst_mm": 1.1895982784655792,
+          "max_error": 1.9168966669197447e-11,
+          "max_stress_over_yield": 0.46444417389818543,
+          "within_elastic_range": true,
+          "percent_from_min": 5.357291017316501
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.7342976001364472,
+            "left": 1.1439041471045928,
+            "right": 1.143904147108044
+          },
+          "worst_mm": 1.143904147108044,
+          "max_error": 1.748389584907762e-11,
+          "max_stress_over_yield": 0.46444417379130615,
+          "within_elastic_range": true,
+          "percent_from_min": 1.3103703194915273
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    },
+    {
+      "gap_mm": 0.02,
+      "kn_N_mm3": 100000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7425779414819939,
+            "left": 1.153622544839734,
+            "right": 1.1536225448423876
+          },
+          "worst_mm": 1.1536225448423876,
+          "max_error": 4.729744644441445e-10,
+          "max_stress_over_yield": 0.6306732543166342,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.7481972154809798,
+            "left": 1.159246413689147,
+            "right": 1.159246413690771
+          },
+          "worst_mm": 1.159246413690771,
+          "max_error": 5.482418056833086e-10,
+          "max_stress_over_yield": 0.6303991416483632,
+          "within_elastic_range": true,
+          "percent_from_min": 0.4874964409742555
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.8032997638510169,
+            "left": 1.2148134109656499,
+            "right": 1.214813410968459
+          },
+          "worst_mm": 1.214813410968459,
+          "max_error": 4.783827014998946e-10,
+          "max_stress_over_yield": 0.464444175317208,
+          "within_elastic_range": true,
+          "percent_from_min": 5.30423632926067
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.757959874117396,
+            "left": 1.169093686089837,
+            "right": 1.1690936860933867
+          },
+          "worst_mm": 1.1690936860933867,
+          "max_error": 4.770110371348294e-10,
+          "max_stress_over_yield": 0.4644441751450501,
+          "within_elastic_range": true,
+          "percent_from_min": 1.3410921379932716
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    },
+    {
+      "gap_mm": 0.05,
+      "kn_N_mm3": 100000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7540061696245326,
+            "left": 1.1679630344560892,
+            "right": 1.1679630344587704
+          },
+          "worst_mm": 1.1679630344587704,
+          "max_error": 1.1409040449485136e-09,
+          "max_stress_over_yield": 0.6381773596184265,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.7597412281598509,
+            "left": 1.1736878105741408,
+            "right": 1.1736878105757969
+          },
+          "worst_mm": 1.1736878105757969,
+          "max_error": 1.3325953267123274e-09,
+          "max_stress_over_yield": 0.6378529728510359,
+          "within_elastic_range": true,
+          "percent_from_min": 0.49015045409201985
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.8147735167143926,
+            "left": 1.2292979356209264,
+            "right": 1.2292979356237659
+          },
+          "worst_mm": 1.2292979356237659,
+          "max_error": 1.1390371677992294e-09,
+          "max_stress_over_yield": 0.4644441746894637,
+          "within_elastic_range": true,
+          "percent_from_min": 5.251441985355121
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.7694335682757298,
+            "left": 1.183497642091779,
+            "right": 1.183497642095388
+          },
+          "worst_mm": 1.183497642095388,
+          "max_error": 1.1969579576155385e-09,
+          "max_stress_over_yield": 0.4644441745076191,
+          "within_elastic_range": true,
+          "percent_from_min": 1.3300598716136758
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    },
+    {
+      "gap_mm": 0.1,
+      "kn_N_mm3": 100000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7722705491896681,
+            "left": 1.1852258509104505,
+            "right": 1.1852258509131177
+          },
+          "worst_mm": 1.1852258509131177,
+          "max_error": 2.36336982632027e-09,
+          "max_stress_over_yield": 0.6424557104284045,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.7784572176759519,
+            "left": 1.191343434065319,
+            "right": 1.1913434340669673
+          },
+          "worst_mm": 1.1913434340669673,
+          "max_error": 2.7004283443153735e-09,
+          "max_stress_over_yield": 0.6421969500226982,
+          "within_elastic_range": true,
+          "percent_from_min": 0.5161533685024144
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.8333019850404498,
+            "left": 1.2467748140722295,
+            "right": 1.246774814075097
+          },
+          "worst_mm": 1.246774814075097,
+          "max_error": 2.310872977686419e-09,
+          "max_stress_over_yield": 0.5121127593788355,
+          "within_elastic_range": true,
+          "percent_from_min": 5.193015585557892
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.787949196464206,
+            "left": 1.2009248976583096,
+            "right": 1.2009248976619236
+          },
+          "worst_mm": 1.2009248976619236,
+          "max_error": 2.2936095601801037e-09,
+          "max_stress_over_yield": 0.5105036031476102,
+          "within_elastic_range": true,
+          "percent_from_min": 1.324561621458975
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    },
+    {
+      "gap_mm": 0.05,
+      "kn_N_mm3": 50000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7597128421262891,
+            "left": 1.175166987019073,
+            "right": 1.1751669870217774
+          },
+          "worst_mm": 1.1751669870217774,
+          "max_error": 1.1689746250687267e-09,
+          "max_stress_over_yield": 0.6457505498607362,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.765126381990084,
+            "left": 1.180556170177101,
+            "right": 1.1805561701787477
+          },
+          "worst_mm": 1.1805561701787477,
+          "max_error": 1.1550381771365904e-09,
+          "max_stress_over_yield": 0.6452943675125224,
+          "within_elastic_range": true,
+          "percent_from_min": 0.45858871262443035
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.8201723637264795,
+            "left": 1.2362308197315095,
+            "right": 1.2362308197343648
+          },
+          "worst_mm": 1.2362308197343648,
+          "max_error": 1.1860428730781232e-09,
+          "max_stress_over_yield": 0.4644441739120897,
+          "within_elastic_range": true,
+          "percent_from_min": 5.196183468984383
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.7748344404652088,
+            "left": 1.1903948024855708,
+            "right": 1.1903948024891897
+          },
+          "worst_mm": 1.1903948024891897,
+          "max_error": 1.1862835082453356e-09,
+          "max_stress_over_yield": 0.464444173741736,
+          "within_elastic_range": true,
+          "percent_from_min": 1.2958001403701846
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    },
+    {
+      "gap_mm": 0.05,
+      "kn_N_mm3": 200000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7511423300252629,
+            "left": 1.164263163072261,
+            "right": 1.1642631630749454
+          },
+          "worst_mm": 1.1642631630749454,
+          "max_error": 1.1507637442553415e-09,
+          "max_stress_over_yield": 0.633774185094574,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.7570456082315649,
+            "left": 1.170163586506536,
+            "right": 1.170163586508178
+          },
+          "worst_mm": 1.170163586508178,
+          "max_error": 1.13726691302887e-09,
+          "max_stress_over_yield": 0.6335206028722188,
+          "within_elastic_range": true,
+          "percent_from_min": 0.5067946509317522
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.8120687371276429,
+            "left": 1.2257358925063082,
+            "right": 1.2257358925091217
+          },
+          "worst_mm": 1.2257358925091217,
+          "max_error": 1.1384440810306133e-09,
+          "max_stress_over_yield": 0.46444417513116726,
+          "within_elastic_range": true,
+          "percent_from_min": 5.279968600210649
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.7667275705713485,
+            "left": 1.1799556258585198,
+            "right": 1.1799556258620902
+          },
+          "worst_mm": 1.1799556258620902,
+          "max_error": 1.1506940537263464e-09,
+          "max_stress_over_yield": 0.46444417494328005,
+          "within_elastic_range": true,
+          "percent_from_min": 1.3478449962892824
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    }
+  ],
+  "2": [
+    {
+      "gap_mm": 0.0,
+      "kn_N_mm3": 100000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7259036447953995,
+            "left": 1.1529876531445071,
+            "right": 1.152987653151039
+          },
+          "worst_mm": 1.152987653151039,
+          "max_error": 5.139910191238989e-11,
+          "max_stress_over_yield": 0.7638083332094365,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.728897041465992,
+            "left": 1.1559908795323095,
+            "right": 1.1559908795390348
+          },
+          "worst_mm": 1.1559908795390348,
+          "max_error": 4.9987658564888004e-11,
+          "max_stress_over_yield": 0.7635452387389999,
+          "within_elastic_range": true,
+          "percent_from_min": 0.2604734213578208
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.7856868982027042,
+            "left": 1.2132560102997443,
+            "right": 1.2132560103035575
+          },
+          "worst_mm": 1.2132560103035575,
+          "max_error": 5.533070482905201e-11,
+          "max_stress_over_yield": 0.5865491707125571,
+          "within_elastic_range": true,
+          "percent_from_min": 5.2271467944872585
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.7402205698827573,
+            "left": 1.1673964505524663,
+            "right": 1.1673964505576329
+          },
+          "worst_mm": 1.1673964505576329,
+          "max_error": 5.2534536931854167e-11,
+          "max_stress_over_yield": 0.586549170614757,
+          "within_elastic_range": true,
+          "percent_from_min": 1.2496922553520529
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    },
+    {
+      "gap_mm": 0.02,
+      "kn_N_mm3": 100000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7480850445952896,
+            "left": 1.1775120413694304,
+            "right": 1.1775120413761238
+          },
+          "worst_mm": 1.1775120413761238,
+          "max_error": 1.3723414965047571e-09,
+          "max_stress_over_yield": 0.7792980872254293,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.7536245422728945,
+            "left": 1.1830452199461736,
+            "right": 1.1830452199530783
+          },
+          "worst_mm": 1.1830452199530783,
+          "max_error": 1.369262088998202e-09,
+          "max_stress_over_yield": 0.7789180938156062,
+          "within_elastic_range": true,
+          "percent_from_min": 0.46990420331396443
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.8086950812156879,
+            "left": 1.2386668102428218,
+            "right": 1.2386668102467373
+          },
+          "worst_mm": 1.2386668102467373,
+          "max_error": 1.3861253325917266e-09,
+          "max_stress_over_yield": 0.5865491719920287,
+          "within_elastic_range": true,
+          "percent_from_min": 5.193557833951634
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.7632346013638373,
+            "left": 1.192757495816635,
+            "right": 1.1927574958219307
+          },
+          "worst_mm": 1.1927574958219307,
+          "max_error": 1.3672927056674745e-09,
+          "max_stress_over_yield": 0.5865491718281324,
+          "within_elastic_range": true,
+          "percent_from_min": 1.2947174984291543
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    },
+    {
+      "gap_mm": 0.05,
+      "kn_N_mm3": 100000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7602415768818129,
+            "left": 1.1916189793761767,
+            "right": 1.1916189793829697
+          },
+          "worst_mm": 1.1916189793829697,
+          "max_error": 3.432865986106626e-09,
+          "max_stress_over_yield": 0.7970719154116047,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.7662245505100721,
+            "left": 1.1975799231346185,
+            "right": 1.1975799231416302
+          },
+          "worst_mm": 1.1975799231416302,
+          "max_error": 3.323790438903461e-09,
+          "max_stress_over_yield": 0.7964642943003615,
+          "within_elastic_range": true,
+          "percent_from_min": 0.5002390748884533
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.8208515816243629,
+            "left": 1.2528030922156366,
+            "right": 1.2528030922196063
+          },
+          "worst_mm": 1.2528030922196063,
+          "max_error": 3.461151890351282e-09,
+          "max_stress_over_yield": 0.5865491710883578,
+          "within_elastic_range": true,
+          "percent_from_min": 5.134536617427687
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.7753946398722478,
+            "left": 1.2068593713827729,
+            "right": 1.206859371388154
+          },
+          "worst_mm": 1.206859371388154,
+          "max_error": 3.4224709072082813e-09,
+          "max_stress_over_yield": 0.5865491709156577,
+          "within_elastic_range": true,
+          "percent_from_min": 1.2789651951562453
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    },
+    {
+      "gap_mm": 0.1,
+      "kn_N_mm3": 100000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7689374208096454,
+            "left": 1.2037452067863899,
+            "right": 1.2037452067932652
+          },
+          "worst_mm": 1.2037452067932652,
+          "max_error": 6.683338049948275e-09,
+          "max_stress_over_yield": 0.8122611346550346,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.7749690841784032,
+            "left": 1.2097412056395056,
+            "right": 1.209741205646599
+          },
+          "worst_mm": 1.209741205646599,
+          "max_error": 6.694661904402713e-09,
+          "max_stress_over_yield": 0.8115539853522796,
+          "within_elastic_range": true,
+          "percent_from_min": 0.49811196086146925
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.8295711731482913,
+            "left": 1.2650563161293307,
+            "right": 1.265056316133349
+          },
+          "worst_mm": 1.265056316133349,
+          "max_error": 6.633388230884939e-09,
+          "max_stress_over_yield": 0.6473285189390819,
+          "within_elastic_range": true,
+          "percent_from_min": 5.093362697859827
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.7841141979010087,
+            "left": 1.219024568369596,
+            "right": 1.219024568375032
+          },
+          "worst_mm": 1.219024568375032,
+          "max_error": 6.688136492955206e-09,
+          "max_stress_over_yield": 0.6437877360905315,
+          "within_elastic_range": true,
+          "percent_from_min": 1.2693185813358765
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    },
+    {
+      "gap_mm": 0.05,
+      "kn_N_mm3": 50000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7675029761413561,
+            "left": 1.1998331855545894,
+            "right": 1.1998331855614655
+          },
+          "worst_mm": 1.1998331855614655,
+          "max_error": 3.276040255451873e-09,
+          "max_stress_over_yield": 0.8092379089228456,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.773082914173594,
+            "left": 1.205460021819611,
+            "right": 1.205460021826702
+          },
+          "worst_mm": 1.205460021826702,
+          "max_error": 3.3242900214151873e-09,
+          "max_stress_over_yield": 0.8085643322835888,
+          "within_elastic_range": true,
+          "percent_from_min": 0.46896821432751423
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.8277140076078413,
+            "left": 1.2608665346533927,
+            "right": 1.2608665346574008
+          },
+          "worst_mm": 1.2608665346574008,
+          "max_error": 3.364902111051915e-09,
+          "max_stress_over_yield": 0.5865491701624285,
+          "within_elastic_range": true,
+          "percent_from_min": 5.08681955378445
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.782259362599264,
+            "left": 1.214846794307782,
+            "right": 1.2148467943132237
+          },
+          "worst_mm": 1.2148467943132237,
+          "max_error": 3.4623626698427357e-09,
+          "max_stress_over_yield": 0.5865491699853024,
+          "within_elastic_range": true,
+          "percent_from_min": 1.251308009515717
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    },
+    {
+      "gap_mm": 0.05,
+      "kn_N_mm3": 200000.0,
+      "entries": {
+        "doubao": {
+          "delta_mm": {
+            "centre": 0.7563975597461408,
+            "left": 1.1870074056276851,
+            "right": 1.1870074056344557
+          },
+          "worst_mm": 1.1870074056344557,
+          "max_error": 3.3932780067802186e-09,
+          "max_stress_over_yield": 0.7892503865564415,
+          "within_elastic_range": true,
+          "percent_from_min": 0.0
+        },
+        "qwen": {
+          "delta_mm": {
+            "centre": 0.7626007567363866,
+            "left": 1.1931988739611539,
+            "right": 1.1931988739681398
+          },
+          "worst_mm": 1.1931988739681398,
+          "max_error": 3.3999663845823376e-09,
+          "max_stress_over_yield": 0.7887891116136095,
+          "within_elastic_range": true,
+          "percent_from_min": 0.5216031765509221
+        },
+        "deepseek": {
+          "delta_mm": {
+            "centre": 0.817228356800114,
+            "left": 1.2484071693556178,
+            "right": 1.2484071693595746
+          },
+          "worst_mm": 1.2484071693595746,
+          "max_error": 3.4254695315389674e-09,
+          "max_stress_over_yield": 0.6180202044921297,
+          "within_elastic_range": true,
+          "percent_from_min": 5.172652119411225
+        },
+        "kimi": {
+          "delta_mm": {
+            "centre": 0.7717698356400028,
+            "left": 1.2024726654725428,
+            "right": 1.2024726654779119
+          },
+          "worst_mm": 1.2024726654779119,
+          "max_error": 3.415721913335855e-09,
+          "max_stress_over_yield": 0.6146336301232378,
+          "within_elastic_range": true,
+          "percent_from_min": 1.3028781261217093
+        }
+      },
+      "within_2_percent": [
+        "doubao",
+        "qwen",
+        "kimi"
+      ]
+    }
+  ]
+}

@@ -28,7 +28,8 @@ const { mkdirSync } = require('node:fs');
       const fixture = process.argv.includes('--fixture');
       const partial = process.argv.includes('--in-progress');
       const views = fixture ? [1,2,4,5,8,9] : partial ? [0,1,2,4,5,8,9,10,11,12,16] :
-        [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17];
+        [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+      if(!fixture&&!partial&&await page.evaluate(()=>!!DATA.clearance))views.push(19,20);
       for (const v of views) {
         const result = await page.evaluate(v=>{
           current=v===17?2:0;split=(v===8||v===12);grid=v===15;plastic=v===12||v>=16;off=35;peak=5000;
@@ -36,7 +37,8 @@ const { mkdirSync } = require('node:fs');
           mode=({8:0,11:2,12:4,13:1,14:2,15:2,16:4,17:4})[v]??Math.max(0,v-2);
           partFocus=v>=16?plasticPart(samples[current]):'';
           if(v===14){off=-35;angle=86}else angle=partFocus==='output'?-144:partFocus==='arm'?-52:59;
-          render(v===7 ? 3 : v===9 ? 4 : v===10 ? 5 : v<2 ? v : 2);
+          if(v===20){gapPercent=true;gapLevel=1}
+          render(v===7 ? 3 : v===9 ? 4 : v===10 ? 5 : v===18 ? 6 : v>=19 ? 7 : v<2 ? v : 2);
           const overflow = [...document.querySelectorAll('main,.side,.panel,.card,.stage,.rail,.tools,header')].filter(
             el=>el.scrollHeight>el.clientHeight+3||el.scrollWidth>el.clientWidth+3
           ).map(el=>[el.className,el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
