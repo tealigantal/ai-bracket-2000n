@@ -126,9 +126,26 @@
 
 ### 换网格会改变最先坏的零件吗
 
-[**下载承载曲线对比页**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/forces.html) 后在浏览器打开。比较对象选「同一设计看网格」，再选 DeepSeek 和「实体间距对照」。把压头行程拖到 94 mm，切换脚下阻力和推杆反力。表格显示每条曲线是哪个部件先坏，点击撕穿行程可以跳到对应位置。
+[**下载销孔网格图，逐层查看**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/columns.html) · [**18 秒录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/columns.mp4) · [图例和复算](FRACTURE.md#沿厚度看退出的单元)
 
-把实体从 8424 个改为 1848 个，在同一套实体间距约束下重新压至 160 mm。豆包、Qwen 和 Kimi 仍然是踏板臂先坏，孔边单侧撕穿的压头行程分别为 68.25、68.21 和 63.26 mm。[DeepSeek 的粗网格](results/fracture/hull/cases/deepseek-centre-coarse.json)最先坏的是推杆销，16 个退出单元全部位于销内，未见臂孔撕穿。换到中网格，最先坏的是踏板臂，压到 93.80 mm 时孔边撕穿。这个差别足以改变破坏模式，不能只按峰值给四家排强度名次。
+**会。以 DeepSeek 为例，粗网格先坏在推杆销，中网格先坏在踏板臂，细网格到 160 mm 仍没有单元退出。** 这三次正踩用同一份答卷和材料。网格决定把同一块金属拆成多少个小体积来计算。例如，12 mm 厚的踏板臂，粗、中、细网格分别沿厚度分 2、4、6 层。
+
+![DeepSeek 在 94 mm 时，粗网格有 8 个退出单元，中网格有 12 个，细网格为 0](results/fracture/hull/columns.png)
+
+在图里选 DeepSeek，将压头行程放到 **94 mm**。左边的斜纹在推杆销内，中间的红色单元从孔边连到外缘，右边还没有单元退出。点选四边形可逐层看原始单元编号和退出时刻。图上只标失效位置，撕穿另按三维连通性判断。
+
+下表比较**销孔单侧撕穿时的压头行程**。每次都推进至 160 mm，均未见踏板臂断成两段。
+
+|同一套装配|粗网格，1848 个实体|中网格，8424 个实体|细网格，22608 个实体|
+|---|---:|---:|---:|
+|豆包|68.25 mm|79.82 mm|87.91 mm|
+|Qwen|68.21 mm|80.37 mm|88.18 mm|
+|DeepSeek|销内局部破坏|93.80 mm|未见单元退出|
+|Kimi|63.26 mm|67.45 mm|72.91 mm|
+
+[DeepSeek 粗网格](results/fracture/hull/cases/deepseek-centre-coarse.json)到终点有 16 个单元退出，都位于销内。三种网格在局部破坏前或未破坏时观测到的最大阻力分别为 14.28、15.26、15.01 kN。**载荷峰值接近，破坏位置和发生行程仍会变，不能用这组结果排安全名次。**
+
+还可以下载[承载曲线对比页](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/forces.html)，选「同一设计看网格」、DeepSeek 和「实体间距对照」。切换脚下阻力和推杆反力，查看[同一行程下的三条曲线](results/fracture/mesh.png)。
 
 ### 继续压，销会不会从裂口里跑出来
 
@@ -259,6 +276,12 @@
 Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模型标识，未收到可见正文或终止原因。为此在收稿时新增了[通信恢复脚本](reconnect.py)，只处理已关闭、无任何正文、缺失正常终止的连接。先排他保存原记录，再调用冻结的收稿程序，同题同参数重连一次。重连收到唯一完整方案。没有增加长度额度。正常交卷、部分正文、拒答、超支或强度问题均不触发重连。
 
 ## 原稿、成本与强度对照
+
+![相同相机比例下的四套总成、预算和正踩位移](results/fracture/film/designs.png)
+
+[查看 4K 原图](results/fracture/film/designs.png) · [几何和读数来源](FRACTURE.md#四份原稿的同视角对照)
+
+图中 500、1500 和 2000 N 的踏面位移取自直接加力试验。原始刚度赛的成绩按独立的静力筛查计算。
 
 四家均已锁稿并通过装配，无返修。全部选择 12 mm 普通钢臂、8 mm 普通钢面板和直径 14 mm 的推杆销。S 指 355 级普通钢，Q 指 750 级调质钢。两种钢的弹性模量在模型中都取 210 GPa，换用 Q 主要提高屈服门槛。计价时同直径 14 mm 的 Q 推杆销比 S 多 1.41 点。
 

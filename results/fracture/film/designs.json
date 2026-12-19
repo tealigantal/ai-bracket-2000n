@@ -1,0 +1,246 @@
+{
+  "designs": [
+    {
+      "name": "doubao",
+      "entry": "e95293293b808f1923326547ee958de8e085f085154e8d0768ee99f3e11e304b",
+      "design": {
+        "arm": [
+          "S",
+          12,
+          44,
+          52,
+          46,
+          42
+        ],
+        "cheeks": [
+          "S",
+          6,
+          68,
+          58,
+          38
+        ],
+        "pad": [
+          "S",
+          8
+        ],
+        "pivot": [
+          "S",
+          14
+        ],
+        "output": [
+          "S",
+          14
+        ]
+      },
+      "grams": 2373.415553938234,
+      "points": 99.74,
+      "readings": [
+        {
+          "force_N": 500,
+          "time_ms": 8.202256,
+          "shoe_mm": 0.180614,
+          "stage": "before_damage"
+        },
+        {
+          "force_N": 1500,
+          "time_ms": 13.5,
+          "shoe_mm": 0.550044,
+          "stage": "before_damage"
+        },
+        {
+          "force_N": 2000,
+          "time_ms": 16.0,
+          "shoe_mm": 0.733936,
+          "stage": "before_damage"
+        }
+      ]
+    },
+    {
+      "name": "qwen",
+      "entry": "37263ef631bbcb9baadffb04500e19c420c0bc5d20102a0fb43aadaee0429deb",
+      "design": {
+        "arm": [
+          "S",
+          12,
+          38,
+          52,
+          46,
+          42
+        ],
+        "cheeks": [
+          "S",
+          6,
+          68,
+          58,
+          38
+        ],
+        "pad": [
+          "S",
+          8
+        ],
+        "pivot": [
+          "S",
+          16
+        ],
+        "output": [
+          "S",
+          14
+        ]
+      },
+      "grams": 2350.8067195660915,
+      "points": 99.29,
+      "readings": [
+        {
+          "force_N": 500,
+          "time_ms": 8.202256,
+          "shoe_mm": 0.181393,
+          "stage": "before_damage"
+        },
+        {
+          "force_N": 1500,
+          "time_ms": 13.5,
+          "shoe_mm": 0.552439,
+          "stage": "before_damage"
+        },
+        {
+          "force_N": 2000,
+          "time_ms": 16.0,
+          "shoe_mm": 0.737114,
+          "stage": "before_damage"
+        }
+      ]
+    },
+    {
+      "name": "deepseek",
+      "entry": "6f8455390341a704f5527cc62fb681e5e08e29504ab67e180c7f4d30857a76a7",
+      "design": {
+        "arm": [
+          "S",
+          12,
+          44,
+          52,
+          46,
+          42
+        ],
+        "cheeks": [
+          "S",
+          4,
+          68,
+          58,
+          44
+        ],
+        "pad": [
+          "S",
+          8
+        ],
+        "pivot": [
+          "Q",
+          16
+        ],
+        "output": [
+          "Q",
+          14
+        ]
+      },
+      "grams": 2220.7290285461245,
+      "points": 99.18,
+      "readings": [
+        {
+          "force_N": 500,
+          "time_ms": 8.202256,
+          "shoe_mm": 0.195543,
+          "stage": "before_damage"
+        },
+        {
+          "force_N": 1500,
+          "time_ms": 13.5,
+          "shoe_mm": 0.59573,
+          "stage": "before_damage"
+        },
+        {
+          "force_N": 2000,
+          "time_ms": 16.0,
+          "shoe_mm": 0.794653,
+          "stage": "before_damage"
+        }
+      ]
+    },
+    {
+      "name": "kimi",
+      "entry": "e14c8be2838c0b2c3c042372ee2cb0191f7d1e02028b542aa75826fb3e3a836d",
+      "design": {
+        "arm": [
+          "S",
+          12,
+          44,
+          52,
+          46,
+          42
+        ],
+        "cheeks": [
+          "S",
+          5,
+          68,
+          58,
+          44
+        ],
+        "pad": [
+          "S",
+          8
+        ],
+        "pivot": [
+          "S",
+          16
+        ],
+        "output": [
+          "Q",
+          14
+        ]
+      },
+      "grams": 2316.9796948418843,
+      "points": 99.49,
+      "readings": [
+        {
+          "force_N": 500,
+          "time_ms": 8.202256,
+          "shoe_mm": 0.184227,
+          "stage": "before_damage"
+        },
+        {
+          "force_N": 1500,
+          "time_ms": 13.5,
+          "shoe_mm": 0.561148,
+          "stage": "before_damage"
+        },
+        {
+          "force_N": 2000,
+          "time_ms": 16.0,
+          "shoe_mm": 0.748667,
+          "stage": "before_damage"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "script": "22568546004c92d2376e90ef8b0031bd5964c880ff0dd674fdc1439a9181b6eb",
+    "image": {
+      "doubao": "3e5cb43887fca7aab8f26d13832dcc4bc03aac775b50d87fa608cf4b72c560e4",
+      "qwen": "566f9c841bda8d156d023283df8ea59fff3f992772fe5671e865bfa598ff1f45",
+      "deepseek": "e2f39b492f92436f59eedb2a830d12550d12971f18bb49d188ce9bc382e0b5d3",
+      "kimi": "7312fe912aa843a3f97a16049a66d970881500f6a7556a5e0ac70339b3af647a"
+    },
+    "renderer": [
+      4,
+      5,
+      17
+    ],
+    "span_mm": 483.0,
+    "projection": "orthographic",
+    "pixels": 1920,
+    "spp": 26,
+    "pose": "initial"
+  },
+  "asset": "designs.png",
+  "bytes": 693425,
+  "sha256": "12611e73f05bcabcd9cd309738189e30452046d27cf03f22f5896f006833ed16"
+}

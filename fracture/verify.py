@@ -122,6 +122,8 @@ def audit():
     if (RESULT/'hull'/'checkpoints.json').exists():
         from .hull_replay import verify as check_guard_states
         check_guard_states()
+    from . import columns
+    if columns.ready() or columns.PAGE.exists():columns.verify()
     if (RESULT/'hull'/'inspect.html').is_file():
         from .inspect3d import verify as check_inspector
         check_inspector()
@@ -153,6 +155,14 @@ def audit():
     if (RESULT/'film'/'prescribed.csv').is_file():
         from .force_film import verify as check_direct
         check_direct()
+    if (RESULT/'film'/'transfer.csv').is_file():
+        from .transfer import verify as check_gauges_film
+        from .transfer_titles import verify as check_gauges_cues
+        check_gauges_film()
+        check_gauges_cues()
+    if (RESULT/'film'/'designs.json').is_file():
+        from .catalogue import verify as check_catalogue
+        check_catalogue()
     if (RESULT/'film'/'same-force.json').is_file():
         from .force_plate import verify as check_plate
         check_plate()

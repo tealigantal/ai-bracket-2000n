@@ -540,3 +540,62 @@ python -B -m fracture.ramp_evidence --write
 ~~~
 
 重算需要原 14 kN 保持组的四份工作文件及公开参考数据。第一条只检查解析程序。第二条使用 GPU，最后一条负责发布和复核。若触发停止条件，不将残缺记录外推到 332 ms。所有回弹和剩余位移都相对于同一受力斑的初始位置，方向沿全局 +z。有限观察窗中的残余位移不保证已经达到静态平衡。
+
+
+## 踏板臂仍连着，力能传过去吗
+
+[双表长镜头逐帧表](results/fracture/film/transfer.csv)跟随 DeepSeek 的中网格正踩。四个工位按相同压头行程回放。把三维坐标、失效单元和支座反力读自[实体间距组的延长段](results/fracture/hull/extended)。制作前逐一核对前 160 mm 的共有节点、积分步、单元退出记录和每 0.1 mm 一项的两路读数，确保和四分屏的短程计算一致。后续破坏新露出的内部节点单独保留。
+
+左侧橙针显示脚下阻力，刻度从 0 到 20 kN。右侧绿针显示推杆支座沿加载方向的反力，刻度从 −10 到 70 kN，短时反向仍会显示。两根指针的转角不能直接比较。两路都按压头行程向前回看 1 mm，起步不足 1 mm 按现有记录平均，取整到 1 N 后按行程插值。字幕中的 kN 保留两位小数，显示 0.00 kN 时仍可能有小于 5 N 的反力。最后 10 mm 还用 100 个原始区间均值的绝对值求平均，读数为 21.6 N。这两种读数的取样时间和平均方式不同。
+
+|画面时间|帧号，从零开始|压头行程|此时能确认的现象|
+|---|---:|---:|---|
+|10.000 秒|240|85.50 mm|破坏前脚下阻力达 15.26 kN，推杆反力为 59.87 kN|
+|12.750 秒|306|88.86 mm|孔边已有单元退出|
+|15.250 秒|366|93.80 mm|孔边一侧撕穿，推杆仍在受力|
+|18.000 秒|432|160.00 mm|到原行程上限，推杆仍有约 6.40 kN 反力|
+|20.625 秒|495|247.93 mm|已越过[首次确认整根销与踏板分离的快照](results/fracture/hull/extended/separation.json)|
+|22.750 秒|546|300.00 mm|停止推进，镜头拉远，踏板臂仍连接|
+
+画面变速并保留定格。这些时间不能当成实物加载用时。帧表中的 `simulation_ms` 是仿真时间插值，`certificate_step` 与 `gap_lower_mm_at_certificate` 只引用已到达的最近一张分离快照。字幕从首次可证分离的时刻才显示“已脱开”。最后一张仿真快照略过 300 mm，影片停在 300 mm，没有借用以后的间距。前侧部分夹具和加载器已隐藏。仪表、灯光、相机和合成声都不参与求解。
+
+~~~powershell
+python -B -m fracture.transfer --prepare
+blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P fracture/transfer_render.py -- --output master --width 3840 --samples 20 --device OPTIX --duty .47
+python -B -m fracture.transfer_audio
+python -B -m fracture.transfer_finish
+python -B -m fracture.transfer_finish --clean
+~~~
+
+前四行生成带读数的 28 秒回放。最后一行另存无字幕、无音轨版本。仅复核帧表时运行 `python -B -m fracture.transfer`。核对发布视频时追加 `--video` 和本地文件路径。
+
+
+## 沿厚度看退出的单元
+
+下载[销孔网格对照页](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/columns.html)后离线打开。三列从相同的 52 × 52 mm 窗口沿销轴看推杆孔。横向为模型 x 轴，画面上方为正 z，推杆销中心的原始坐标为 x = 75 mm、z = 0。各家的网格都由各自原稿重建，图内保留孔外过渡段形状的差别。单元总数包含整个总成。
+
+- 每个四边形代表一列拥有同一 x、z 投影的八节点实体。按 y 坐标排列，核对每层首尾相接和厚度总和。踏板臂的 12 mm 厚度依次划分为 2、4、6 层，推杆销的 30 mm 长度依次分为 8、16、24 层，销内各层不等长。
+- 点选四边形，或用 Tab 选中图后按方向键。下方条带显示负 y 到正 y 的全列，宽度按初始厚度绘制。选中一层可见原始单元编号、坐标范围和退出步。事件列表中编号从 1 起算。第 j 步退出时的加载值按该步开始时刻 (j−1) × Δt 计算。
+- 部分层退出用斜纹，整列退出用红色。没有变形放大，也没有按色块面积外推强度。最先退出的零件、孔边撕穿、整臂路径中断、推杆销自身断开由原始三维记录分别查验。颜色不反映应力，也不标出尚在软化的单元。
+- 切换试验时，只有四家三种网格均有记录的组才可选。按压头行程、施加脚力或保压时间对齐。各组停止后显示其末态。数值中止会单独标示。若有退出的单元在窗口之外，计数仍包含它们。
+
+[生成脚本](fracture/columns.py)从原始坐标、单元编号和[行程计算记录](results/fracture/hull/cases)重建数据。复查时从头重建并比对整个离线页面。录屏使用相同页面的演示排版，按进度逐帧读取，不操作桌面。
+
+~~~powershell
+python -B -m fracture.columns --write
+node fracture/columns.cjs --poster
+node fracture/columns_capture.cjs
+~~~
+
+
+## 四份原稿的同视角对照
+
+[四套总成图](results/fracture/film/designs.png)使用实体间距组中网格的初始坐标。每次只渲染一套原始设计，使用相同的正投影、灯光和比例，移除试验台。灰色和青色分别标识 S、Q 两档销轴。借助橙色区域可以定位踏面正中 30 × 20 mm 的加载斑。长镜头中的橙色销轴用来识别零件，影片没有用色彩预测应力或断裂。
+
+图中的质量只计金属，计价资料由四份答卷各自的 design.json 读取。图下方的位移来自正踩中网格、每毫秒增加 200 N 的过载记录。核验时重建[材料、形状、报价和三个加载读数](results/fracture/film/designs.json)，比对整张图的校验值。
+
+~~~powershell
+python -B -m fracture.guarded
+blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P fracture/catalogue_render.py --
+python -B -m fracture.catalogue --write
+~~~

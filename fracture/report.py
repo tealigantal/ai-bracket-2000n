@@ -316,6 +316,9 @@ def supplements(out,table):
 
 def save():
     TARGET.write_text(markdown(),encoding='utf8',newline='\n')
+    from . import columns
+    if columns.ready():
+        columns.PAGE.write_text(columns.page(),encoding='utf8',newline='\n')
 
 
 def verify():
