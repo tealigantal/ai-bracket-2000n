@@ -1,5 +1,8 @@
 """Standalone, force-aligned comparison of the actual plateau histories."""
 import argparse
+from bisect import bisect_right
+import csv
+import io
 import json
 from pathlib import Path
 
@@ -12,6 +15,8 @@ from .force_levels import HOLDS
 from .ramp_guide import LABEL,NAMES,STOPS,tear,split
 
 TARGET=ROOT/'hold.html'
+MATRIX=ROOT/'hold_windows.csv'
+WINDOWS=(0.,5.,7.1,10.,20.,60.)
 HERE=Path(__file__).parent
 
 
@@ -65,14 +70,64 @@ def build():
     return dict(names=LABEL,levels=groups)
 
 
-def page():
-    data=json.dumps(build(),separators=(',',':'),allow_nan=False,ensure_ascii=False)
+def slot(trace,t):
+    """Censor incomplete intervals. A tear once observed remains in the history."""
+    blank=dict(elapsed_ms='',shoe_mm='',reaction_at_ms='',fork_kN='',state_at_last='',
+               earlier_stop='',tear_by_time='unknown',split_by_time='unknown')
+    if not trace or trace['cut'] or trace['stop']<0:return blank
+    h=min(t,trace['stop'])
+    X,Z=zip(*trace['samples'])
+    pos=float(np.interp(h,X,Z))
+    i=bisect_right(trace['fork'],[h,float('inf')])-1
+    assert i>=0
+    stamp,q=trace['fork'][i]
+    assert stamp<=h and (i+1==len(trace['fork']) or trace['fork'][i+1][0]>h)
+    def seen(k):return trace[k] is not None and trace[k]<=h
+    last='no_onset'
+    for event in ('damage','loss','tear','split'):
+        if seen(event):last=event
+    def obs(k):
+        return 'yes' if seen(k) else ('unknown' if h<t else 'no')
+    return dict(elapsed_ms=h,shoe_mm=round(pos,6),reaction_at_ms=stamp,fork_kN=q,
+                state_at_last=last,earlier_stop=int(h<t),tear_by_time=obs('tear'),split_by_time=obs('split'))
+
+
+def windows(records):
+    rows=[]
+    for t in WINDOWS:
+        for n,group in records['levels'].items():
+            for k in NAMES:
+                trace=group.get(k)
+                rows.append(dict(window_ms=t,cap_N=n,name=k,case=trace['key'] if trace else '',
+                                 **slot(trace,t)))
+    return rows
+
+
+def matrix(records):
+    rows=windows(records)
+    out=io.StringIO()
+    f=csv.DictWriter(out,fieldnames=rows[0].keys(),lineterminator='\n')
+    f.writeheader()
+    f.writerows(rows)
+    return out.getvalue()
+
+
+def page(records=None):
+    data=json.dumps(records or build(),separators=(',',':'),allow_nan=False,ensure_ascii=False)
     assert '<' not in data
     return (HERE/'plateau.html').read_text(encoding='utf8').replace('/*DATA*/',data)
 
 
+def save():
+    records=build()
+    TARGET.write_text(page(records),encoding='utf8',newline='\n')
+    MATRIX.write_text(matrix(records),encoding='ascii',newline='\n')
+
+
 def verify():
-    assert TARGET.read_text(encoding='utf8')==page()
+    records=build()
+    assert TARGET.read_text(encoding='utf8')==page(records)
+    assert MATRIX.read_text(encoding='ascii')==matrix(records)
     print('Verified all plateau plot positions and event markers')
 
 
@@ -80,5 +135,5 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--write',action='store_true')
     args=cli.parse_args()
-    if args.write:TARGET.write_text(page(),encoding='utf8',newline='\n')
+    if args.write:save()
     verify()

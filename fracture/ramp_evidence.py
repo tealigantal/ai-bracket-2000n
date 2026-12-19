@@ -371,8 +371,8 @@ def publish():
         dump(ROOT/'unload-check.json',doc)
     basic={r['case'] for r in rows}
     if all(n+'-'+p in basic for n in OFFICIAL for p in ('hold14','hold15')):
-        from .plateau import TARGET,page
-        TARGET.write_text(page(),encoding='utf8',newline='\n')
+        from .plateau import save as save_holds
+        save_holds()
     print('Published',len(rows),'prescribed-force cases')
 
 

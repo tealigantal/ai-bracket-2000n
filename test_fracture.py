@@ -10,6 +10,21 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_early_stop_does_not_create_a_pass_at_sixty_ms(self):
+        from fracture.plateau import slot
+        row=dict(samples=[(0.,70.),(10.,160.)],fork=[[-.1,58.],[4.,52.],[9.,7.]],
+                 cut=False,stop=10.,damage=-.3,loss=5.,tear=None,split=None)
+        self.assertEqual(slot(row,5.)['tear_by_time'],'no')
+        self.assertEqual(slot(row,60.)['tear_by_time'],'unknown')
+        self.assertEqual(slot(row,60.)['split_by_time'],'unknown')
+        row['tear']=5.6
+        self.assertEqual(slot(row,5.6)['tear_by_time'],'yes')
+        self.assertEqual(slot(row,5.6)['fork_kN'],52.)
+        self.assertEqual(slot(row,60.)['tear_by_time'],'yes')
+        self.assertEqual(slot(row,60.)['reaction_at_ms'],9.)
+        self.assertEqual(slot(row,60.)['earlier_stop'],1)
+        self.assertEqual(slot(dict(row,cut=True),5.)['tear_by_time'],'unknown')
+
     def test_projection_keeps_distinct_tapers_and_depth_ids(self):
         from fracture.columns import projection
         for grade in (1,2,3):

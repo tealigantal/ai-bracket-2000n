@@ -53,6 +53,24 @@ footer p{flex:1}footer strong{color:var(--white)}a{color:var(--teal);text-underl
 @media(max-width:810px){:root{font-size:15px}main{padding:.92rem .85rem}#boards{grid-template-columns:1fr}.sub{font-size:.94rem}.part label{font-size:.9rem}footer{flex-direction:column}.key{gap:.4rem .75rem}.key span.last{white-space:normal;width:100%}#tools{margin:.95rem 0}.time{gap:.5rem}.time input{margin:0}.message{min-height:2.6em}article{padding:.81rem}svg{height:181px}.summary{justify-content:flex-start;gap:.22rem 1.2rem}}
 @media(max-width:540px){nav{order:2}.part.run{order:1}.part{flex:0 1 auto}#tools{justify-content:flex-start;column-gap:1.1rem}#metric,#load{padding-inline:.4rem;max-width:100%}.time{order:3}.key{font-size:.83rem}button,select{padding:.43rem .73rem}.row>div:last-child{flex-basis:100%;justify-content:space-between}.number{font-size:1.24rem}.summary{gap:.3rem .78rem}.summary .value{margin-left:.27rem}.sub{line-height:1.62}.status{font-size:.9rem}}
 @media(max-width:365px){button,select{padding:.4rem .56rem;font-size:.93rem}#go{min-width:3.8rem}#tools{gap:.57rem}}
+.matrix{border-top:1px solid var(--line);padding-top:1.3rem;margin-top:1.45rem}
+.matrix .line{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1.1rem;flex-wrap:wrap}
+.matrix h2{font-size:1.25rem;white-space:normal}.matrix h2 span{font:600 1.3rem Consolas,monospace;color:var(--gold);margin-left:.7rem;white-space:nowrap}
+.matrix nav{flex-wrap:wrap}.matrix button{padding:.36rem .8rem;min-height:2.1rem}
+.matrix table{width:100%;table-layout:fixed;border-spacing:.38rem;margin:.41rem 0 .23rem}
+.matrix th,.matrix td{padding:0;text-align:center;font-size:.92rem}
+.matrix th:first-child{width:12%;text-align:left}
+.matrix thead th{padding:.4rem 0;color:var(--muted)}.matrix th button{width:100%;text-align:left}
+.matrix td{background:#172e3f;border-radius:.45rem;padding:.49rem .12rem;line-height:1.32;color:#c8dce8}
+.matrix td small{display:inline-block;margin-left:.7rem;color:var(--white);font:500 .91rem Consolas,monospace;white-space:nowrap}
+.matrix td[data-mark="1"]{background:#133d40;color:#93ebd7}
+.matrix td[data-mark="2"]{background:#453726;color:#ffca88}
+.matrix td[data-mark="3"],.matrix td[data-mark="4"]{background:#552e2a;color:#ffb29d}
+.matrix tr[data-focus="true"] td{box-shadow:inset 0 0 0 1px #80ecd5}
+.matrix .muted{margin-top:.38rem}.matrix .mini{display:none}
+@media(max-width:904px){.matrix th:first-child{width:16%}.matrix td small{display:block;font-size:.86rem;margin:.2rem auto 0}.matrix th button{padding:.3rem .18rem;text-align:center}}
+@media(max-width:560px){.matrix th,.matrix td{font-size:.78rem}.matrix th button{font-size:.83rem;min-height:2.75rem}.matrix td{line-height:1.25}.matrix td small{font-size:.75rem}.matrix .mini{display:inline}.matrix th .unit{display:none}.matrix button{padding:.28rem .32rem;font-size:.87rem}.matrix th button{padding:.15rem}.matrix table{border-spacing:.18rem;width:100%;margin:.42rem 0}.matrix h2{font-size:1rem}.matrix h2 span{font-size:1.05rem;margin-left:.42rem}}
+@media(max-width:368px){.matrix th,.matrix td{font-size:.71rem}.matrix th button{font-size:.77rem}.matrix td small{font-size:.69rem;white-space:normal}}
 </style></head>
 <body><main>
 <header><div><h1>脚力不再增加，踏板还在动吗？</h1>
@@ -69,6 +87,12 @@ footer p{flex:1}footer strong{color:var(--white)}a{color:var(--teal);text-underl
 <span><i class="ring"></i>首次局部破坏</span><span><i class="diamond"></i>孔边单侧撕穿</span>
 <span class="last" id="vertical">纵轴为踏面位移 mm，横轴为保持时间 ms</span></div>
 <div id="boards"></div>
+<section class="matrix" aria-labelledby="gridtitle">
+<div class="line"><h2 id="gridtitle">比较各档脚力下的状态<span id="moment"></span></h2>
+<nav aria-label="按保持时间查看"><button data-at="0">刚到设定力</button><button data-at="5">5 ms</button><button data-at="7.1">7.10 ms</button><button data-at="10">10 ms</button><button data-at="20">20 ms</button><button data-at="60">60 ms</button></nav></div>
+<table aria-label="各档脚力及其材料状态"><thead><tr id="columns"><th scope="col">脚力<span class="mini"> kN</span></th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="muted">点左侧脚力可切换上方曲线。格内为当前状态和读数，星号表示该工位已提前结束，保留末次数据。每一行都是从零加载的新试样。只比较已计算的档位。</p>
+</section>
 <footer><p><strong>如何读图</strong>　点曲线区域可同步定位，方向键每次移动 0.1 ms。下方统计整个力档，点击时间可定位破坏瞬间。到 160 mm 即停止，提前结束的工位保留末态，曲线不向后延伸。位移在批次间线性插值，破坏标记使用发生步的时间。<span id="how">位移标记对齐破坏时的踏面位置。</span></p>
 <p><strong>模型边界</strong>　保压时仍有惯性。软化表示触发了材料损伤条件。局部破坏、孔边撕穿和整臂断开分别判定。断裂参数没有实测标定，不能由此推断实车断裂力。<a href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/results/fracture/ramp/TRIALS.md" target="_blank" rel="noopener">原始数据与方法</a></p></footer>
 <noscript>请启用 JavaScript 以查看本地试验数据。</noscript>
@@ -183,7 +207,52 @@ function redraw(k){
    else svg(g,'rect',{x:xx-5,y:yy-5,width:10,height:10,fill:'#fff',stroke:'#16202b',transform:'rotate(45 '+xx+' '+yy+')','data-event':ev});
  }
 }
+const matrixRows=new Map();
+function initMatrix(){
+ for(const k of names){
+   const b=document.createElement('th'); b.scope='col';b.textContent=records.names[k];by('columns').append(b);
+ }
+ for(const n of levels){
+   const tr=document.createElement('tr'),hdr=document.createElement('th'),button=document.createElement('button');
+   tr.dataset.n=n;hdr.scope='row';
+   button.textContent=number(n/1000,2);
+   const unit=document.createElement('span');unit.className='unit';unit.textContent=' kN';button.append(unit);
+   button.setAttribute('aria-label','查看 '+cap(n)+' 的曲线');
+   button.onclick=()=>{pause();by('load').value=n;by('load').onchange()};
+   hdr.append(button);tr.append(hdr);
+   const cells=names.map(()=>{
+     const td=document.createElement('td'),tag=document.createElement('span'),read=document.createElement('small');
+     td.append(tag,read);tr.append(td);
+     return {td,tag,read};
+   });
+   by('matrix').append(tr);matrixRows.set(n,{tr,cells,button});
+ }
+ for(const b of document.querySelectorAll('[data-at]'))b.onclick=()=>{
+   const t=+b.dataset.at;if(t>ui.limit)change(60);setTime(t);
+ };
+}
+function paintMatrix(){
+ const put=(node,value)=>{if(node.textContent!==value)node.textContent=value};
+ put(by('moment'),number(ui.t)+' ms');
+ for(const b of document.querySelectorAll('[data-at]'))b.setAttribute('aria-pressed',Math.abs(ui.t-Number(b.dataset.at))<1e-6);
+ for(const [n,{tr,cells,button}] of matrixRows){
+   tr.dataset.focus=n===ui.n;button.setAttribute('aria-pressed',n===ui.n);
+   for(let j=0;j<names.length;j++){
+     const k=names[j],q=records.levels[n][k],v=measure(q,ui.t),{td,tag,read}=cells[j];
+     if(!v){
+       td.dataset.mark='-1';put(tag,!q?'未计算':q.cut?'数值中止':'未保压');put(read,'—');continue;
+     }
+     const s=reach(v.elapsed,q.split)?4:reach(v.elapsed,q.tear)?3:reach(v.elapsed,q.loss)?2:reach(v.elapsed,q.damage)?1:0;
+     td.dataset.mark=s;
+     const suffix=ui.t>q.stop+1.e-7?'*':'';
+     put(tag,['未触发','软化','局部破坏','单侧撕穿','路径中断'][s]+suffix);
+     put(read,number(v.value)+(ui.fork?' kN':' mm'));
+     td.title=records.names[k]+'　'+cap(n)+'　'+v.state+'　截至 '+number(v.elapsed,3)+' ms';
+   }
+ }
+}
 function refresh(full=false){
+ paintMatrix();
  by('clock').value=ui.t;by('read').textContent=number(ui.t)+' ms';
  by('clock').setAttribute('aria-valuetext',by('read').textContent);
  for(const k of names){
@@ -211,6 +280,7 @@ function tick(t){
  ui.t=Math.min(ui.limit,ui.t+Math.min(80,t-stamp)*ui.limit/14000);stamp=t;refresh();
  if(ui.t>=ui.limit)pause();else animation=requestAnimationFrame(tick);
 }
+initMatrix();
 for(const k of names)pane(k);
 for(const n of levels)by('load').add(new Option(cap(n),String(n)));
 by('metric').onchange=()=>{

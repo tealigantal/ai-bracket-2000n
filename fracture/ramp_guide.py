@@ -143,6 +143,28 @@ def render():
         line('同一列只给出已计算的离散工况。没有在两个目标力之间插值，也没有假设破坏随保压力单调。'
              '能保持 60 ms 不撕穿的方案仍可能有损伤或明显变形。')
         line()
+        if all(k+'-'+p in index for k in NAMES for p in ('hold14','hold15')):
+            from .plateau import WINDOWS,build,windows
+            series=windows(build())
+            line('### 同样的脚力保持多久会影响结果吗')
+            line()
+            line('每格列出在给定观察时间内，已经看见孔边撕穿的最低已测目标脚力。'
+                 '“未见”要求每档都观察到该时刻且均未撕穿。较小档位有观测缺口时另标星号。'
+                 '不能当作起裂力、连续门槛或安全限值。')
+            line()
+            def smallest(t,k):
+                cells=[r for r in series if r['window_ms']==t and r['name']==k]
+                yes=[r['cap_N'] for r in cells if r['tear_by_time']=='yes']
+                missing=[r['cap_N'] for r in cells if r['tear_by_time']=='unknown']
+                if not yes:return '记录不足' if missing else '未见'
+                val=min(yes)
+                return f'{val/1000:.2f} kN'+('＊' if any(n<val for n in missing) else '')
+            table(['保持到',*LABEL.values()],
+                  [[f'{t:g} ms',*[smallest(t,k) for k in NAMES]] for t in WINDOWS])
+            line('[各档位移、反力和孔边状态 CSV](hold_windows.csv)每行只对应一套踏板的一个保持时间。'
+                 '推杆反力使用不晚于该时间的最后四个完整批次。'
+                 '提前结束时保留末态，没观察到的后续事件标为 unknown。')
+            line()
         if any(r['profile'] in CROSS for r in rows):
             line('### 15 kN 保压对网格的敏感性')
             line()

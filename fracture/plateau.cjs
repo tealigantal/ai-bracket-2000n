@@ -116,6 +116,64 @@ async function main(){
    if(poster)await p.screenshot({path:path.join(folder,'fork.png'),fullPage:true});
    await p.selectOption('#metric','shoe');
    assert(await p.evaluate(()=>!ui.fork&&ui.t===7.1));
+   for(const w of [320,360,390,810,1024,1366,1920,1600]){
+     await p.setViewportSize({width:w,height:960});await p.waitForTimeout(75);
+     for(const metric of ['fork','shoe']){
+       await p.selectOption('#metric',metric);
+       const result=await p.evaluate(()=>{
+         for(const b of document.querySelectorAll('[data-at]')){
+           b.click();
+           const t=+b.dataset.at;
+           if(ui.t!==t||t>ui.limit||by('moment').textContent!==number(t)+' ms')return 'alignment';
+           const cells=[...document.querySelectorAll('#matrix td')];
+           if(cells.length!==levels.length*names.length)return 'rows';
+           for(const [n,row] of matrixRows){
+             for(const [i,k] of names.entries()){
+               const q=records.levels[n][k],v=measure(q,t),c=row.cells[i];
+               if(!v){if(c.td.dataset.mark!=='-1')return 'incomplete';continue}
+               const label={'尚未触发损伤':'未触发','已触发软化':'软化','局部破坏':'局部破坏','孔边单侧撕穿':'单侧撕穿','材料路径中断':'路径中断'}[v.state];
+               if(c.tag.textContent!==label+(q.stop+1.e-7<t?'*':''))return 'state '+n+' '+k;
+               if(c.read.textContent!==number(v.value)+(ui.fork?' kN':' mm'))return 'reading '+n+' '+k;
+             }
+             if(innerWidth===1600){
+               row.button.click();if(ui.n!==n||+by('load').value!==n||ui.t!==t)return 'toggle';
+             }
+           }
+           if(document.documentElement.scrollWidth>innerWidth+1)return 'viewport';
+           for(const v of document.querySelectorAll('.matrix,.matrix td,.matrix th,.matrix button,.matrix table')){
+             if(v.scrollWidth>v.clientWidth+2)return 'overflow '+v.tagName+' '+v.textContent.slice(0,30);
+           }
+         }
+         return '';
+       });
+       assert.equal(result,'',w+' '+metric+' '+result);
+     }
+     if(w===320||w===390)await p.screenshot({path:path.join(work,'map-'+w+'.png'),fullPage:true});
+   }
+   const [header,...lines]=fs.readFileSync(path.join(folder,'hold_windows.csv'),'ascii').trim().split(/\r?\n/);
+   const fields=header.split(',');
+   const csv=lines.map(line=>Object.fromEntries(line.split(',').map((v,i)=>[fields[i],v])));
+   const pairs=await p.evaluate(rows=>{
+     if(rows.length!==document.querySelectorAll('[data-at]').length*names.length*levels.length)throw Error('Windows');
+     for(const row of rows){
+       const q=records.levels[row.cap_N][row.name],t=Number(row.window_ms),m=measure(q,t);
+       if(!m){
+         if(row.tear_by_time!=='unknown'||row.state_at_last!=='')throw Error('Missing '+row.case);
+         continue;
+       }
+       const state={'尚未触发损伤':'no_onset','已触发软化':'damage','局部破坏':'loss','孔边单侧撕穿':'tear','材料路径中断':'split'}[m.state];
+       if(state!==row.state_at_last||Math.abs(m.z-Number(row.shoe_mm))>1.e-6||
+           Number(row.reaction_at_ms)!==m.asof||Number(row.fork_kN)!==m.force||
+           Number(row.elapsed_ms)!==m.elapsed||Number(row.earlier_stop)!==Number(t>m.elapsed))
+         throw Error('Disagreement '+row.case+' '+t);
+       for(const k of ['tear','split']){
+         const observed=q[k]!=null&&q[k]<=m.elapsed?'yes':t>m.elapsed?'unknown':'no';
+         if(observed!==row[k+'_by_time'])throw Error('Status '+row.case);
+       }
+     }
+     return rows.length;
+   },csv);
+   console.log('Compared',pairs,'CSV windows with the viewer');
    console.log('Confirmed',batches,'force windows and eight force layouts');
    assert.deepEqual(errors,[]);
    console.log('Plateau playback passed at eight widths');
