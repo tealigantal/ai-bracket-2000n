@@ -5,7 +5,7 @@ from pathlib import Path
 from .comparison import table
 from .evidence import RESULT,FOLDER,export,dump,load
 from .ring import WORK,RELEASE,revision
-from . import surface
+from . import surface,smooth,dense
 
 
 def pack(folder,out):
@@ -21,8 +21,9 @@ def pack(folder,out):
     proof=folder/'proof.json'
     if proof.is_file():
         check=load(proof)
-        if folder==surface.WORK:
-            assert check['surface_revision']==surface.revision()
+        if folder in (surface.WORK,smooth.WORK,dense.WORK):
+            kind={s.WORK:s for s in (surface,smooth,dense)}[folder]
+            assert check['surface_revision']==kind.revision()
         else:
             assert check['ring_revision']==revision()
         dump(out/'proof.json',check)
@@ -47,15 +48,17 @@ def publish(branches):
     for branch in branches:
         folder,out={'axis':(FOLDER,RESULT),'ring':(WORK,RELEASE),
                     'extended':(Path('work/extended'),RESULT/'extended'),
-                    'surface':(surface.WORK,surface.RELEASE)}[branch]
+                    'surface':(surface.WORK,surface.RELEASE),
+                    'smooth':(smooth.WORK,smooth.RELEASE),
+                    'dense':(dense.WORK,dense.RELEASE)}[branch]
         pack(folder,out)
-        if branch=='surface' and (out/'summary.json').is_file():
+        if branch in ('surface','smooth','dense') and (out/'summary.json').is_file():
             from .terminal import collect
             from .surface_screen import build
             pack(folder/'extended',out/'extended')
             if (out/'extended'/'summary.json').is_file():
                 collect(out/'extended',folder/'extended')
-            build()
+            build({'surface':surface,'smooth':smooth,'dense':dense}[branch])
     if 'extended' in branches and (RESULT/'extended'/'summary.json').is_file():
         from .terminal import collect
         collect()
@@ -63,12 +66,14 @@ def publish(branches):
     (RESULT/'comparison.csv').write_text(table(),encoding='utf8',newline='\n')
     from .forces import page,FILE
     FILE.write_text(page(),encoding='utf8',newline='\n')
+    from .inclusion import save as check_overlap
+    check_overlap()
     from .report import save
     save()
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    choices=['axis','ring','extended','surface']
+    choices=['axis','ring','extended','surface','smooth','dense']
     parser.add_argument('--branches',nargs='+',choices=choices,default=choices)
     publish(parser.parse_args().branches)

@@ -567,6 +567,92 @@
     }
   },
   {
+    "case": "kimi-centre-fine",
+    "name": "kimi",
+    "grid": 3,
+    "offset": 0,
+    "peak": {
+      "head_mm": 48.6,
+      "shoe_mm": 47.064,
+      "foot_N": 14869.6
+    },
+    "onset": {
+      "step": 581223,
+      "trigger_head_mm": 28.6008,
+      "last_intact_sample": {
+        "head_mm": 28.5,
+        "shoe_mm": 27.042,
+        "foot_N": 13920.0
+      },
+      "max_to_event_N": 14210.9,
+      "element": 4765,
+      "part": "arm",
+      "xyz_mm": [
+        74.113,
+        -3.0,
+        -9.403
+      ]
+    },
+    "first_loss": {
+      "step": 1161663,
+      "trigger_head_mm": 69.1469,
+      "last_intact_sample": {
+        "head_mm": 69.1,
+        "shoe_mm": 67.622,
+        "foot_N": 14290.8
+      },
+      "max_to_event_N": 14869.6,
+      "element": 3645,
+      "part": "arm",
+      "xyz_mm": [
+        74.113,
+        -1.0,
+        -9.403
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 1204173,
+        "trigger_head_mm": 72.1164,
+        "last_intact_sample": {
+          "head_mm": 72.1,
+          "shoe_mm": 71.712,
+          "foot_N": 3315.7
+        },
+        "max_to_event_N": 14869.6
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 79.1,
+      "mean_foot_N": 4513.7,
+      "mean_output_N": 17832.6,
+      "fraction": 0.3035
+    },
+    "lowest_10mm": {
+      "head_end_mm": 158.8,
+      "mean_foot_N": 2133.9,
+      "mean_output_N": 7234.1,
+      "fraction": 0.1435
+    },
+    "cut_count": 30,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.002327,
+      "work_error_max_after_5mm": 1.35e-05,
+      "support_imbalance_peak": 0.0105,
+      "max_gap_to_first_mm": 0.00865,
+      "max_axial_to_first_mm": 0.4929,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.95397
+    }
+  },
+  {
     "case": "kimi-centre-main",
     "name": "kimi",
     "grid": 2,

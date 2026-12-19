@@ -33,7 +33,7 @@ def experiment_hash(cfg,upper_mm):
     if upper_mm==LIMIT:
         return source_digest(cfg)
     from .overtravel import EXTRA_LIMIT,extended_digest
-    if upper_mm!=EXTRA_LIMIT or cfg.sliding not in (2,3):
+    if upper_mm!=EXTRA_LIMIT or cfg.sliding not in (2,3,4,5):
         raise ValueError('unknown test stroke')
     return extended_digest(cfg)
 
@@ -76,11 +76,12 @@ def export(file,out=RESULT):
                            for i,s in zip(eroded,deleted,strict=True)],
                   diagnostic_columns=DIAG,diagnostics=np.round(z['diagnostics'],7).tolist())
         if upper!=LIMIT:data['upper_mm']=upper
-        if cfg.sliding==3:
-            from .surface import revision
-            if (file.parent/'variant.txt').read_text().strip()!=revision():
+        if cfg.sliding in (3,4,5):
+            from . import surface,smooth,dense
+            model={3:surface,4:smooth,5:dense}[cfg.sliding]
+            if (file.parent/'variant.txt').read_text().strip()!=model.revision():
                 raise ValueError('surface version mismatch')
-            data['surface_revision']=revision()
+            data['surface_revision']=model.revision()
         if cfg.sliding==2:
             from .ring import revision
             if upper==LIMIT and (file.parent/'variant.txt').read_text().strip()!=revision():
@@ -121,9 +122,10 @@ def review(file):
     assert file.stem==key and doc['cells']==len(part)
     upper=doc.get('upper_mm',LIMIT)
     assert experiment_hash(cfg,upper)==doc['inputs'], key
-    if cfg.sliding==3:
-        from .surface import revision
-        assert doc['surface_revision']==revision()
+    if cfg.sliding in (3,4,5):
+        from . import surface,smooth,dense
+        model={3:surface,4:smooth,5:dense}[cfg.sliding]
+        assert doc['surface_revision']==model.revision()
     if cfg.sliding==2:
         from .ring import revision
         assert doc['ring_revision']==revision()

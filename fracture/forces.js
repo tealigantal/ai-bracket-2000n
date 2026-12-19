@@ -2,11 +2,11 @@
 const $=s=>document.getElementById(s);
 const {profiles,records}=JSON.parse($('records').textContent);
 const people={doubao:'豆包',qwen:'Qwen',deepseek:'DeepSeek',kimi:'Kimi'};
-const methods={ring:'整圈分力',surface:'三维面搜索',axis:'初版轴心',fixed:'固定配对'};
+const methods={ring:'整圈分力',surface:'三维面搜索',smooth:'三维曲面搜索',dense:'加密孔壁取样',axis:'初版轴心',fixed:'固定配对'};
 const groups={centre160:'正踩 · 160 mm',right160:'右偏 35 · 160 mm',centre300:'正踩 · 延长到 300 mm'};
 const stops={numerical_limit:'网格畸变中止',contact_search:'接触搜索中止',patch_lost:'加载面脱离',
              face_turned:'踏面背转',crossed_fork:'越过推杆位置',shoe_free:'踏面路径断开',arm_span:'踏板臂断开'};
-const colors=['#006c60','#a44b05','#245bb5','#823e97'];
+const colors=['#006c60','#a44b05','#245bb5','#823e97','#7d6120','#545e77'];
 let series=[],channel='foot',span=160,pad=0,plotWidth=0,pinned=null;
 const valid=(r)=>r.stage!=='censored_numerics';
 function options(id,labels,allowed){

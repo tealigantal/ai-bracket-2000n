@@ -161,7 +161,7 @@ class Titles:
                 self.bar(px,1648,785,4,WHITE,.44*f)
                 self.text(px,1743,LABELS[j],58,'bold',WHITE,f)
                 self.text(px,1874,f"{self.rows[key]['peak']['foot_N']*UNITS:.2f} kN",102,'digits',WHITE,f)
-        note='接触和材料为模拟假设，不能据此推断实车断裂力。'
+        note='本组接触计算存在局部穿透，不能据此推断实车断裂力。'
         if t>=30.77:
             note='换用细网格后，DeepSeek 到 160 mm 未见局部破坏。以上峰值均不能当作实车断裂力。'
         self.text(151,2062,note,43 if t>=30.77 else 38,'body',GREY,.98)

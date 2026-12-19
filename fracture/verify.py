@@ -40,13 +40,13 @@ def audit():
     keys={q['case'] for q in rows}
     assert {p.stem for p in directory.glob('*.csv')}==keys
     assert {key for key,cfg in cases(['main','coarse'],[0,35])}<=keys
-    for branch in ('ring','extended','surface','surface/extended'):
+    for branch in ('ring','extended','surface','surface/extended','smooth','smooth/extended','dense','dense/extended'):
         root=RESULT/branch
         if not (root/'summary.json').is_file():continue
         records=[review(f) for f in sorted((root/'cases').glob('*.json'))]
         assert records==load(root/'summary.json')
         assert {r['case'] for r in records}=={f.stem for f in (root/'cases').glob('*.csv')}
-        if branch in ('ring','surface') and (root/'proof.json').exists():
+        if branch in ('ring','surface','smooth','dense') and (root/'proof.json').exists():
             proof2=load(root/'proof.json')
             if branch=='ring':
                 from .ring import revision
@@ -56,11 +56,15 @@ def audit():
                 assert proof2['contact']['moment_imbalance']<1.e-6
                 assert proof2['contact']['open_force_N']==0
             else:
-                from .surface import revision
+                from . import surface,smooth,dense
+                variant={'surface':surface,'smooth':smooth,'dense':dense}[branch]
                 from .surface_test import check_record
-                assert proof2['surface_revision']==revision()
-                assert [q['grid'] for q in proof2['contact']]==[1,2,3]
-                for item in proof2['contact']:check_record(item)
+                assert proof2['surface_revision']==variant.revision()
+                expect=[2,3] if variant is dense else [1,2,3]
+                assert [q['grid'] for q in proof2['contact']]==expect
+                from .dense_test import review as check_dense
+                for item in proof2['contact']:
+                    (check_dense if variant is dense else check_record)(item)
             assert {(r['name'],r['offset']) for r in proof2['low']}=={
                 (name,side) for name in OFFICIAL for side in (0,35)}
             for case in proof2['low']:
@@ -72,14 +76,15 @@ def audit():
                 if branch=='ring':
                     assert abs(case['relative_displacement'])<.02
                     assert abs(case['relative_fork'])<.02
-        if branch=='surface':
+        if branch in ('surface','smooth','dense'):
             from .surface_screen import verify as verify_screen
-            verify_screen()
-        if branch=='surface/extended':
+            from . import surface,smooth,dense
+            verify_screen({'surface':surface,'smooth':smooth,'dense':dense}[branch])
+        if branch in ('surface/extended','smooth/extended','dense/extended'):
             from .terminal import verify as check_end
             check_end(root)
         if branch.endswith('extended'):
-            primary=RESULT/('ring' if branch=='extended' else 'surface')
+            primary=RESULT/'ring' if branch=='extended' else root.parent
             for r in records:
                 name=r['case']+'.csv'
                 a=np.loadtxt(primary/'cases'/name,delimiter=',',skiprows=1)
@@ -95,6 +100,8 @@ def audit():
     assert table()==(RESULT/'comparison.csv').read_text(encoding='utf8')
     from .forces import verify as check_forces
     check_forces()
+    from .inclusion import verify as check_overlap
+    check_overlap()
     from .report import verify as check_guide
     check_guide()
     if (RESULT/'film'/'timeline.csv').is_file():

@@ -8,24 +8,21 @@ from .evidence import load,dump
 from .interference import examine,TOL
 from .payload import pack
 from .series import Config, travel
-from .surface import WORK,RELEASE
+from . import surface,smooth,dense
 from .topology import geometry
 
-TARGET=RELEASE/'snapshots'
-
-
-def parts_of_run(key):
+def parts_of_run(key,kind):
     for path in (Path('.'),Path('extended')):
-        file=RELEASE/path/'cases'/(key+'.json')
+        file=kind.RELEASE/path/'cases'/(key+'.json')
         if file.is_file():yield path,load(file)
 
 
-def compact(key):
+def compact(key,kind):
     steps=[]
     samples=[]
     source=None
-    for branch,d in parts_of_run(key):
-        with np.load(WORK/branch/(key+'-frames.npz'),allow_pickle=False) as z:
+    for branch,d in parts_of_run(key,kind):
+        with np.load(kind.WORK/branch/(key+'-frames.npz'),allow_pickle=False) as z:
             assert z['digest'].item()==d['inputs']
             it=z['steps']
             u=z['u']
@@ -46,12 +43,12 @@ def compact(key):
                 tolerance_mm=TOL,unit_mm=.01,dtype=code,delta_xyz_gzip=pack(diff.astype(code)))
 
 
-def analyse(data):
+def analyse(data,kind):
     key=data['case']
-    branch,d=list(parts_of_run(key))[-1]
+    branch,d=list(parts_of_run(key,kind))[-1]
     assert data['extension']==(branch==Path('extended'))
     cfg=Config(**d['config'])
-    assert cfg.grid==2 and cfg.sliding==3 and cfg.offset==0
+    assert cfg.grid==2 and cfg.sliding=={surface:3,smooth:4,dense:5}[kind] and cfg.offset==0
     m,p,_=geometry(cfg.name,cfg.grid)
     steps=data['steps']
     assert data['tolerance_mm']==TOL and data['unit_mm']==.01 and data['dtype'] in ('<i2','<i4')
@@ -84,24 +81,26 @@ def analyse(data):
                 above_tolerance_count=sum(r[4]>0 for r in rows),samples=rows)
 
 
-def keys():
-    return [r['case'] for r in load(RELEASE/'summary.json') if r['case'].endswith('-centre-main')]
+def keys(kind):
+    return [r['case'] for r in load(kind.RELEASE/'summary.json') if r['case'].endswith('-centre-main')]
 
 
-def build():
+def build(kind=surface):
+    TARGET=kind.RELEASE/'snapshots'
     TARGET.mkdir(parents=True,exist_ok=True)
     records=[]
-    for key in keys():
-        packet=compact(key)
-        records.append(analyse(packet))
+    for key in keys(kind):
+        packet=compact(key,kind)
+        records.append(analyse(packet,kind))
         dump(TARGET/(key+'.json'),packet)
-    dump(RELEASE/'interference.json',records)
+    dump(kind.RELEASE/'interference.json',records)
 
 
-def verify():
-    assert sorted(p.stem for p in TARGET.glob('*.json'))==sorted(keys())
-    rows=[analyse(load(TARGET/(key+'.json'))) for key in keys()]
-    assert rows==load(RELEASE/'interference.json')
+def verify(kind=surface):
+    TARGET=kind.RELEASE/'snapshots'
+    assert sorted(p.stem for p in TARGET.glob('*.json'))==sorted(keys(kind))
+    rows=[analyse(load(TARGET/(key+'.json')),kind) for key in keys(kind)]
+    assert rows==load(kind.RELEASE/'interference.json')
     print('Verified axial rematching coordinates and overlaps on',
           sum(len(r['samples']) for r in rows),'states')
 

@@ -23,7 +23,7 @@
 |[DeepSeek](results/fracture/extended/cases/deepseek-centre-main.csv)|15.18 kN|15.03 kN|89.9 mm|245.5 mm|21.42 mm|
 |[Kimi](results/fracture/extended/cases/kimi-centre-main.csv)|14.88 kN|14.67 kN|66.0 mm|229.2 mm|24.86 mm|
 
-脚力读数按压头行程向后平均 1 mm。第一次删除单元、单侧撕穿、销轴脱开是三个不同事件。表中的快照行程仅能证明当时已经脱开。延长计算保留相同的前 160 mm，未建模座舱止挡、真实鞋底及裂面再接触。[全厚度几何复核](results/fracture/extended/interference.json)发现豆包和 Qwen 的局部单元凸包重叠指标最大约 0.49 mm。另测的[三维面搜索](results/fracture/surface/proof.json)在 2000 N 下相对参照计算的位移偏差为 +2.51% 到 +4.17%，超出原来的 2% 对照范围。接触方式会影响结果，不同网格也未必都会开裂。不能根据表中小数判断安全名次。[方法及局限](FRACTURE.md) · [所有工况对照](results/fracture/comparison.csv)
+脚力读数按压头行程向后平均 1 mm。第一次删除单元、单侧撕穿、销轴脱开是三个不同事件。表中的快照行程仅能证明当时已经脱开。延长计算保留相同的前 160 mm，未建模座舱止挡、真实鞋底及裂面再接触。[全厚度几何复核](results/fracture/extended/interference.json)发现豆包和 Qwen 的局部单元凸包重叠指标最大约 0.49 mm。[单元内部检查](results/fracture/inclusion.json)还确认了部分帧存在局部穿透。末帧分离不能抵消此前的接触误差。另测的[三维面搜索](results/fracture/surface/proof.json)在 2000 N 下相对参照计算的位移偏差为 +2.51% 到 +4.17%，超出原来的 2% 对照范围。接触方式会影响结果，不同网格也未必都会开裂。不能根据表中小数判断安全名次。[方法及局限](FRACTURE.md) · [所有工况对照](results/fracture/comparison.csv)
 
 ### 初版接触模型与偏踩
 
@@ -42,7 +42,7 @@
 
 表内为与录屏对应的初版算法，保留两位小数便于复核，不能据此评出安全名次。压头行程含弹簧压缩量，踏面实际变形另记。真实断裂力未知，零件材料、工艺及接头没有实测标定。
 
-**细化网格后，开裂结果并不一致。** 初版正踩，Kimi 仍出现单侧撕穿，DeepSeek 在 160 mm 内没有单元退出，豆包和 Qwen 因轴心附近网格畸变在约 59 mm 中止。改用[整圈分力模型](results/fracture/ring/summary.json)复核，中网格正踩四家的破坏前峰值依次为 14.83、14.83、15.18、14.88 kN。整圈分力细网格下，DeepSeek 到 160 mm 仍未出现单元退出，观测到的最大脚力为 15.01 kN。两种模型的峰值接近，不足以证明裂口稳定复现。
+**细化网格后，开裂结果并不一致。** 初版正踩，Kimi 仍出现单侧撕穿，DeepSeek 在 160 mm 内没有单元退出，豆包和 Qwen 因轴心附近网格畸变在约 59 mm 中止。改用[整圈分力模型](results/fracture/ring/summary.json)复核，中网格正踩四家的破坏前峰值依次为 14.83、14.83、15.18、14.88 kN。整圈分力细网格下，豆包、Qwen、Kimi 分别在压头行程 84.8、84.6、72.1 mm 时单侧撕穿。DeepSeek 到 160 mm 仍未出现单元退出，观测到的最大脚力为 15.01 kN。两种模型的峰值接近，不足以证明裂口稳定复现。
 
 **右偏 35 mm 时，四家都没有可靠的断裂力。** 豆包和 Qwen 推杆销局部网格发生严重畸变，计算中止，失效标记不能视为销轴断裂。DeepSeek 和 Kimi 走完 160 mm 压头行程，出现软化但没有单元退出承载，末段踏面已近乎侧转。网格、速度、材料与接触模型的进一步核对仍在进行。
 

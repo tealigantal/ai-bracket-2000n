@@ -9,45 +9,51 @@ from . import reference, overtravel, surface_test
 from .evidence import dump, load
 from .series import OFFICIAL,cases,run,source_digest
 from .shared import Paced
-from .surface import SurfaceDevice, WORK, revision
+from . import surface, smooth, dense
 
 
-def folder(path):
+def folder(path,variant):
     path.mkdir(parents=True,exist_ok=True)
     sig=path/'variant.txt'
-    if sig.exists() and sig.read_text().strip()!=revision():
+    if sig.exists() and sig.read_text().strip()!=variant.revision():
         raise ValueError('Incompatible surface implementation at '+str(path))
-    sig.write_text(revision()+'\n',encoding='ascii',newline='\n')
+    sig.write_text(variant.revision()+'\n',encoding='ascii',newline='\n')
 
 
-def proofs(g,path):
+def proofs(g,path,variant):
+    from . import smooth_test, dense_test
+    test={surface:surface_test,smooth:smooth_test,dense:dense_test}[variant]
     dest=path/'proof.json'
     if dest.is_file():
-        assert load(dest)['surface_revision']==revision()
+        assert load(dest)['surface_revision']==variant.revision()
         return
-    tests=[surface_test.check(g,i) for i in (1,2,3)]
+    levels=(2,3) if variant is dense else (1,2,3)
+    tests=[test.check(g,i) for i in levels]
     print(tests,flush=True)
     low=reference.reference(g)
-    dump(dest,dict(surface_revision=revision(),contact=tests,low=low))
+    dump(dest,dict(surface_revision=variant.revision(),contact=tests,low=low))
 
 
 OPTIONS=('checks','main','coarse','extended','half_speed','small_step','offset','fine',
          'beyond_coarse','beyond_fine','beyond_half_speed')
 
 
-def batch(g,label,names,root=WORK):
-    folder(root)
+def batch(g,label,names,variant):
+    root=variant.WORK
+    folder(root,variant)
     if label=='checks':
-        proofs(g,root)
+        proofs(g,root,variant)
         return
     extra=label.startswith('beyond_') or label=='extended'
     profile='main' if label in ('extended','offset') else label.removeprefix('beyond_')
     lateral=35 if label=='offset' else 0
     for key,setting in cases([profile],[lateral],names):
-        cfg=replace(setting,sliding=3)
+        cfg=replace(setting,sliding={surface:3,smooth:4,dense:5}[variant])
+        if variant is dense and cfg.grid==1:
+            raise ValueError('G1 incompatible with the dense integration offset, per FRACTURE.md')
         path=root/(key+'.npz')
         if extra:
-            folder(root/'extended')
+            folder(root/'extended',variant)
             overtravel.run(g,cfg,path,root/'extended')
             continue
         capture=profile=='main'
@@ -61,19 +67,24 @@ def batch(g,label,names,root=WORK):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--stages',nargs='+',choices=OPTIONS,default=OPTIONS[:8])
+    ap.add_argument('--stages',nargs='+',choices=OPTIONS,default=None)
     ap.add_argument('--names',nargs='+',choices=list(OFFICIAL),default=list(OFFICIAL))
     ap.add_argument('--duty',type=float,default=.45)
+    ap.add_argument('--kind',choices=['surface','smooth','dense'],default='surface')
     a=ap.parse_args()
     if not 0<a.duty<=1:raise ValueError('duty')
-    device=SurfaceDevice()
+    kind={'surface':surface,'smooth':smooth,'dense':dense}[a.kind]
+    if a.stages is None:
+        a.stages=[l for l in OPTIONS[:8] if kind is not dense or l!='coarse']
+    ctor={surface:surface.SurfaceDevice,smooth:smooth.SmoothDevice,dense:dense.DenseDevice}
+    device=ctor[kind]()
     try:
         with device.setup():
             gpu=Paced(device,a.duty)
             for label in a.stages:
                 start=perf_counter()
                 print('stage',label,flush=True)
-                batch(gpu,label,a.names)
+                batch(gpu,label,a.names,kind)
                 print('done',label,round(perf_counter()-start,1),'seconds',flush=True)
     finally:
         device.close()

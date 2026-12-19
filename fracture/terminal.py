@@ -30,7 +30,7 @@ def snapshot(key,d,folder=SOURCE):
 def inspect(record,d):
     """Validate the last saved frame, which may precede a numerical stop."""
     cfg=Config(**d['config'])
-    assert cfg.offset==0 and cfg.sliding in (2,3) and d['upper_mm']==300
+    assert cfg.offset==0 and cfg.sliding in (2,3,4,5) and d['upper_mm']==300
     m,parts,_=geometry(cfg.name,cfg.grid)
     step=record['step']
     diag={int(row[0]):row for row in d['diagnostics']}
