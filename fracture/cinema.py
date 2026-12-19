@@ -52,6 +52,8 @@ def export():
     cases=json.loads(code)
     assert set(cases)==set(OFFICIAL)
     OUT.mkdir(parents=True,exist_ok=True)
+    from .markings import generate
+    generate(OUT)
     for name in OFFICIAL:
         payload=unpack(name,cases[name])
         dest=OUT/(name+'.npz')

@@ -59,11 +59,13 @@ def surface(key,col,metal=0.,rough=.35,glow=0.,grain=0.,stretch=(1,1,1)):
         # A self-lit indicator is not a lighting rig.
         if hasattr(m,'cycles'):m.cycles.emission_sampling='NONE'
     if grain:
-        source=n.new('ShaderNodeTexCoord')
+        specimen=key in ('Arm satin steel','Fracture surface','Pedal','Patch','Cheeks','Hinge','Output')
+        source=n.new('ShaderNodeAttribute' if specimen else 'ShaderNodeTexCoord')
+        if specimen:source.attribute_name='reference'
         mul=n.new('ShaderNodeVectorMath')
         mul.operation='MULTIPLY'
         mul.inputs[1].default_value=stretch
-        wire(source.outputs['Object'],mul.inputs[0])
+        wire(source.outputs['Vector' if specimen else 'Object'],mul.inputs[0])
         noise=n.new('ShaderNodeTexNoise')
         noise.inputs['Scale'].default_value=grain
         noise.inputs['Detail'].default_value=2.
@@ -75,7 +77,7 @@ def surface(key,col,metal=0.,rough=.35,glow=0.,grain=0.,stretch=(1,1,1)):
         wire(noise.outputs['Fac'],r.inputs[0])
         wire(r.outputs[0],b.inputs['Roughness'])
         bump=n.new('ShaderNodeBump')
-        bump.inputs['Strength'].default_value=.23
+        bump.inputs['Strength'].default_value=.074 if specimen else .107
         bump.inputs['Distance'].default_value=.00052
         wire(noise.outputs['Fac'],bump.inputs['Height'])
         wire(bump.outputs[0],b.inputs['Normal'])
@@ -83,14 +85,14 @@ def surface(key,col,metal=0.,rough=.35,glow=0.,grain=0.,stretch=(1,1,1)):
 
 
 def materials():
-    surface('Arm satin steel',(.34,.415,.48),.8,.28,grain=125,stretch=(2.6,2.6,.25))
+    surface('Arm satin steel',(.34,.415,.48),.79,.30,grain=135,stretch=(2.6,2.6,.38))
     surface('Fracture surface',(.59,.46,.31),.64,.53,grain=36)
     surface('Pedal',(.225,.305,.39),.75,.31,grain=140,stretch=(.16,1.7,1.7))
     surface('Patch',(.97,.36,.062),.38,.31,.16,grain=97)
     surface('Cheeks',(.158,.23,.29),.73,.28,grain=80)
     surface('Hinge',(.48,.57,.62),.91,.18,grain=125)
     surface('Output',(.92,.345,.057),.72,.24,.075,grain=100,stretch=(.25,2,2))
-    surface('Output end',(.99,.512,.105),.71,.255,.115,grain=143,stretch=(1,.12,1.3))
+    surface('Output end',(.96,.329,.034),.78,.25,.095)
     surface('Obsidian',(.011,.018,.024),.5,.295)
     surface('Gasket',(.007,.010,.011),.12,.61)
     surface('Shell',(.094,.145,.19),.73,.30,grain=52)
@@ -103,7 +105,7 @@ def materials():
     surface('Wire',(.54,.078,.01),.24,.38)
     surface('Ice',(.48,.855,1.),.1,.2,5.)
     surface('White',(.84,.93,1.),.1,.24,4.)
-    surface('Text',(.74,.91,1),.26,.28,.47)
+    surface('Text',(.74,.91,1),.26,.28,1.55)
     surface('Gold', (1.,.276,.022),.16,.28,3.5)
     surface('Cyan',(.06,.94,.69),.2,.15,3.5)
     surface('Amber',(.96,.401,.05),.12,.3,.5)
@@ -115,6 +117,7 @@ class Set:
         self.pool=defaultdict(lambda:([],[]))
         self.curves={}
         self.font=None
+        self.objects=[]
         for path in ['C:/Windows/Fonts/bahnschrift.ttf','C:/Windows/Fonts/arialbd.ttf']:
             if Path(path).is_file():
                 self.font=bpy.data.fonts.load(path)
@@ -198,6 +201,7 @@ class Set:
             block=mesh(key,verts,faces)
             block.materials.append(M[key])
             ob=place(block,key+' set')
+            self.objects.append(ob)
             if r:bevel(ob,r)
         self.pool.clear()
 
@@ -292,6 +296,10 @@ def chamber(d):
     q=d.box
     random.seed(127)
     q('Pavement',(870,12,-562),(8500,9000,72),5)
+    q('Obsidian',(-772,20,13),(60,5400,1780))
+    for j in range(19):
+        q('Shell',(-722,-1420+j*120,13),(51,95,1260),3)
+        if j%4==0:q('Ice',(-694,-1420+j*120,-86),(3,9,362))
     q('Cobalt',(870,274,-514),(2760,1580,40),3)
     for i in range(4):station(d,i)
     for x in range(-1330,3200,375):
@@ -324,7 +332,7 @@ def chamber(d):
         for z in (-341,6,174,407):
             q('Ice',(x,-196,z),(104,94,5))
     # Partial protective rails at the near end of the tracking shot.
-    for x in (1903,2025,2209):
+    for x in (1910,2060,2220):
         q('Cobalt',(x,-490,15),(24,33,1190),1.5)
         q('Zinc',(x-12,-498,15),(3,7,960))
         for z in (-386,68,318):q('Caution',(x,-492,z),(29,38,24),1)
@@ -365,3 +373,32 @@ def lighting():
         lamp((x,177,-372),(x,95,-40),326,62,120,(.66,.79,1))
     lamp((-340,495,189),(660,600,-16),250,109,2100,(.95,.53,.28))
     lamp((2010,205,512),(1100,210,220),217,79,2200,(.9,.91,1))
+
+def fixture():
+    """Display the support behind the rear end. The near side is omitted for sight."""
+    d=Set()
+    d.shaft('Obsidian',(-4.45,0,0),11,8.8,'X',48,.45)
+    d.shaft('Rail',(-1.85,0,0),10.95,3.5,'X',48,.18)
+    d.shaft('Zinc',(-.6,0,0),9.0,.8,'X',40,.1)
+    d.shaft('Caution',(-.3,0,0),7.45,.42,'X',40,.08)
+    for a in (45,135,225,315):
+        j=math.radians(a)
+        d.shaft('Gasket',(0,9.9*math.cos(j),9.9*math.sin(j)),.47,.2,'X',10)
+    d.box('Shell',(-5.7,11.7,0),(8.4,18,14.4),1.45)
+    d.shaft('Zinc',(-5.7,106,0),4.35,176,'Y',28,.14)
+    d.shaft('Shell',(-5.7,24,0),6.55,12,'Y',24,.28)
+    d.shaft('Obsidian',(-5.7,28,0),6.7,1.7,'Y',24)
+    d.shaft('Caution',(-5.7,31,0),5.2,2.9,'Y',24)
+    for j in (66,68,70,72,76,83):
+        d.shaft('Gasket',(-5.7,j,0),4.48,.6,'Y',24)
+    d.shaft('Rail',(-5.7,273,0),7.25,192,'Y',24,.21)
+    d.shaft('Cobalt',(-5.7,183,0),9.1,19,'Y',28,.4)
+    d.shaft('Zinc',(-5.7,190,0),9.25,3,'Y',28)
+    for j in range(12):
+        d.shaft('Gasket',(-5.7,329+j*3.5,0),10.3,2.1,'Y',24,.4)
+    d.box('Cobalt',(-5.7,389,0),(33,44,38),2)
+    d.shaft('Zinc',(-5.7,367,0),10.5,5,'Y',28)
+    d.finish()
+    parent=place(None,'Output boundary   /   far half only')
+    for obj in d.objects:obj.parent=parent
+    return parent

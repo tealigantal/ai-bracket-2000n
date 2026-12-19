@@ -44,6 +44,9 @@ def publish(branches):
         folder,out={'axis':(FOLDER,RESULT),'ring':(WORK,RELEASE),
                     'extended':(Path('work/extended'),RESULT/'extended')}[branch]
         pack(folder,out)
+    if 'extended' in branches and (RESULT/'extended'/'summary.json').is_file():
+        from .terminal import collect
+        collect()
     coupons()
     (RESULT/'comparison.csv').write_text(table(),encoding='utf8',newline='\n')
 

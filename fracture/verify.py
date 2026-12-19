@@ -82,6 +82,12 @@ def audit():
     if (RESULT/'extended'/'clearance.json').is_file():
         from .clearance import verify as check_clearance
         check_clearance()
+        if (RESULT/'extended'/'terminal.json').is_file():
+            from .terminal import verify as check_final
+            check_final()
+        if (RESULT/'extended'/'interference.json').is_file():
+            from .interference import verify as check_envelopes
+            check_envelopes()
     from .payload import verify_replay
     verify_replay()
     print('Fracture evidence checked:',len(rows),'overload histories,',len(notch),'notch meshes,',

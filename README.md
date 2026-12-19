@@ -21,7 +21,7 @@
 |[DeepSeek](results/fracture/extended/cases/deepseek-centre-main.csv)|15.18 kN|15.03 kN|89.9 mm|245.5 mm|21.42 mm|
 |[Kimi](results/fracture/extended/cases/kimi-centre-main.csv)|14.88 kN|14.67 kN|66.0 mm|229.2 mm|24.86 mm|
 
-脚力读数按压头行程向后平均 1 mm。第一次删除单元、单侧撕穿、销轴脱开是三个不同事件。表中的快照行程仅能证明当时已经脱开。延长计算保留相同的前 160 mm，未建模座舱止挡、真实鞋底及裂面再接触。不同网格未必都会开裂，不能根据表中小数判断安全名次。[方法及局限](FRACTURE.md) · [所有工况对照](results/fracture/comparison.csv)
+脚力读数按压头行程向后平均 1 mm。第一次删除单元、单侧撕穿、销轴脱开是三个不同事件。表中的快照行程仅能证明当时已经脱开。延长计算保留相同的前 160 mm，未建模座舱止挡、真实鞋底及裂面再接触。[全厚度几何复核](results/fracture/extended/interference.json)发现豆包和 Qwen 的局部单元凸包重叠指标最大约 0.49 mm。接触方式可能影响结果，不同网格也未必都会开裂。不能根据表中小数判断安全名次。[方法及局限](FRACTURE.md) · [所有工况对照](results/fracture/comparison.csv)
 
 ### 初版接触模型与偏踩
 
