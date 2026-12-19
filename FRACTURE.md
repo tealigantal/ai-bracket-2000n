@@ -293,3 +293,23 @@ python -B -m fracture.finish --folder director --threads 5 --clean
 ~~~
 
 合成命令需要 FFmpeg 与 ffprobe。带字幕版和剪辑用的无声无字版分别在 work/cinema 下生成。两者均要求 864 张 3840 × 2160 原始渲染帧，并在编码后完整解码检查。画面中的刻度、变色、旋转和裂口仅用于展示，测量请以公开曲线和位移为准。
+
+### 四家同程对比
+
+[四分屏的逐帧记录](results/fracture/film/synchronized.csv)沿用长镜头的四套计算数据。每一帧用同一个压头行程检索四套位置与反力。四台相机在各自工位使用[同一条轨迹](fracture/matched.py)，CSV 的相机和注视点坐标以第一个工位为准，后续工位沿 x 轴依次平移 580 mm。画面首次达到事件对应行程时才切换状态，夹具与压头的显示规则不变。横线上的白色短刻度标出原行程 160 mm。脚力条的满格为 16 kN，仅作显示刻度。
+
+~~~powershell
+python -B -m fracture.quad --timeline
+blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P fracture/quad_render.py -- --output synchronized --width 1920 --device OPTIX --samples 16 --duty .47
+python -B -m fracture.quad_finish
+~~~
+
+每组 384 张 1920 × 1080 图像，四组按原尺寸排入一张 3840 × 2160 画面。总时长 16 秒，24 帧每秒，无声。视频时长与原始求解时间不同。命令按顺序使用同一套渲染输入，只有四组原始帧都齐全且渲染摘要相同时才合成。
+
+## 如何读推杆反力
+
+[推杆反力表](results/fracture/transmission.csv)按与[总表](results/fracture/comparison.csv)相同的次序刊出。[复算程序](fracture/transmission.py)对每个 0.1 mm 压头区间内的推杆轴向平均反力取绝对值，再用 100 个区间滑动平均，避免正反波动直接相消。已经在 0.1 mm 区间内抵消的波动无法还原。参照值为首个实体单元退出之前完整窗口中的最大值，未出现退出时用整个行程的观测最大值。末段取最后一个完整窗口。
+
+表中的 stays_below 表示某个窗口终点。从这里直到本次计算结束，每个完整窗口的均值均严格小于参照值的相应百分比。为避免末尾短促下降也被计入，要求终点之后还有至少 10 mm 记录。曾降到零又重新受力时，记录最后一次降下去的位置。因数值问题中止、没有足够数据或没有满足指定条件时留空。此项为事后描述，20%、10%、5%、1% 均不是安全门槛。它不能判明推杆销首次脱开时刻、制动减速度或车辆能否刹住。
+
+用 `python -B -m fracture.transmission` 从已发布的时程重建。校验用独立的窗口均值与从末段向前的最大值搜索复核，还包含反向振动、暂时卸载后重新受力、等于阈值和末尾记录不足的合成例。

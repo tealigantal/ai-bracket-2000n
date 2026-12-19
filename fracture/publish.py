@@ -64,6 +64,8 @@ def publish(branches):
         collect()
     coupons()
     (RESULT/'comparison.csv').write_text(table(),encoding='utf8',newline='\n')
+    from .transmission import save as publish_transmission
+    publish_transmission()
     from .forces import page,FILE
     FILE.write_text(page(),encoding='utf8',newline='\n')
     from .inclusion import save as check_overlap

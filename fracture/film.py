@@ -29,7 +29,7 @@ def stream(path):
     return h.hexdigest()
 
 
-def timeline():
+def timeline(count=COUNT,travel=stroke,point_of_view=camera):
     page=(TARGET/'extension.html').read_text(encoding='utf8')
     table=json.loads(re.search(r'<script id="payload" type="application/json">(.*?)</script>',page).group(1))
     evidence={q['case']:q for q in load(TARGET/'clearance.json')}
@@ -53,12 +53,12 @@ def timeline():
     out=csv.writer(text,lineterminator='\n')
     out.writerow(keys)
     prev=0
-    for i in range(COUNT):
+    for i in range(count):
         t=i/FPS
-        head=stroke(t)
+        head=travel(t)
         assert head>=prev-1.e-8
         prev=head
-        loc,aim,lens,roll,ap=camera(t)
+        loc,aim,lens,roll,ap=point_of_view(t)
         fields=[i,round(t,6),round(head,5),*[round(x,5) for x in (*loc,*aim,lens,roll,ap)]]
         for name in NAMES:
             height,steps,dead,f,threshold=phases[name]

@@ -98,6 +98,8 @@ def audit():
         for design in OFFICIAL:check_faces(design,grid)
     from .comparison import table
     assert table()==(RESULT/'comparison.csv').read_text(encoding='utf8')
+    from .transmission import verify as check_transmission
+    check_transmission()
     from .forces import verify as check_forces
     check_forces()
     from .inclusion import verify as check_overlap
@@ -107,6 +109,9 @@ def audit():
     if (RESULT/'film'/'timeline.csv').is_file():
         from .film import verify as check_film
         check_film()
+    if (RESULT/'film'/'synchronized.csv').is_file():
+        from .quad import verify as check_quad
+        check_quad()
     from .check_gauge import review as gauge_review
     gauge_review(RESULT/'gauges.json')
     for path in (RESULT/'gauges').glob('*.json'):gauge_review(path)

@@ -134,6 +134,29 @@ def markdown():
             line('### '+name)
             line()
             table(['模型','条件',*NAMES.values()],record)
+    line('## 撕穿以后，推杆还受到多少力')
+    line()
+    line('下表只看整圈分力模型。推杆反力取轴向每 0.1 mm 行程平均值的绝对值，再向后平均 10 mm。参照值为首次单元失效以前的最大 10 mm 均值，无失效就取观测最大值。末段为正踩行程的最后 10 mm。推杆反力和脚力分别在不同位置测量，不能混用。')
+    line()
+    with (RESULT/'transmission.csv').open(encoding='utf8',newline='') as f:
+        transmission={r['source']:r for r in csv.DictReader(f)}
+    rec=[]
+    for profile in ['main','fine']:
+        for i,name in enumerate(NAMES.values()):
+            row=grid('ring',profile=profile)[i]
+            if not row:continue
+            assert row['stop']=='travel_limit' and float(row['end_head_mm'])==160
+            a=transmission[str(Path(row['evidence']).with_suffix('.csv').as_posix())]
+            ext=grid('ring',profile=profile,limit=300)[i]
+            b={}
+            if ext and ext['stop']=='travel_limit' and float(ext['end_head_mm'])==300:
+                b=transmission[Path(ext['evidence']).with_suffix('.csv').as_posix()]
+            rec.append([LABELS[profile],rowlink(row,name),kn(a['reference_10mm_N']),
+                        kn(a['end_10mm_N']),num(a['end_percent'],1)+'%',num(b.get('end_10mm_N'),1),
+                        num(b.get('stays_below_1pct_mm'),1)])
+    table(['条件','答卷','参照 kN','150–160 mm 平均 kN','占参照','290–300 mm 平均 N','持续低于 1% 的行程 mm'],rec)
+    line('最后一列取延长段中从此到终点所有 10 mm 窗口都低于参照值 1% 的首个窗口终点，并要求后面至少还有 10 mm 数据。暂时降到零、随后再次受力时，前一次降到零不计入。这是事后描述，不能据此确定接触已消失，更不能当作制动失效标准。[全部推杆数据](transmission.csv)还给出 20%、10%、5% 三种读数。中止和未满足条件的记录留空。')
+    line()
     line('## 延长段的几何检查')
     line()
     line('只延长前 160 mm 已完整走完的工况。只有找到可以隔开全部剩余踏板与推杆销节点的平面，才给间距下界。留空可能因为凸包仍重叠。即使证实几何脱开，也不能反推脱开的瞬间或真实踏板断裂力。')
@@ -201,9 +224,10 @@ def markdown():
             valid=[r for r in items if r['certificate']]
             before=[r for r in valid if not r['removed']]
             size=max((r['certificate']['cube_edge_mm'] for r in valid),default=None)
-            common.append([title,label,len(items),len(valid),len(before),num(size,4)])
-    table(['方法','答卷','候选帧','确认相交帧','其中首次删除前','最大边长下界 mm'],common)
-    line('这类相交违反理想不可穿透条件。结果只能说明相应数值假设下的响应。即使低载对照、功差和末帧分离证据通过，也不能消除中途的接触误差。')
+            earliest=min((r['head_mm'] for r in valid),default=None)
+            common.append([title,label,len(items),len(valid),len(before),num(earliest,1),num(size,4)])
+    table(['方法','答卷','候选帧','确认相交帧','其中首次删除前','最早确认帧行程 mm','最大边长下界 mm'],common)
+    line('最早确认帧只反映离散快照，不代表相交起点。相交违反理想不可穿透条件。结果只能说明相应数值假设下的响应。即使低载对照、功差和末帧分离证据通过，也不能消除中途的接触误差。')
     line()
     supplements(out,table)
     return '\n'.join(out).rstrip()+'\n'
