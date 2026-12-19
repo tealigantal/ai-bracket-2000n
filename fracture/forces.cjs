@@ -30,6 +30,22 @@ async function main(){
     let visited=new Set(),problems=new Set();
     function check(){
      const note=series.map(r=>r.label).join(',');
+     const mode=$('mode').value,variant=variants[mode];
+     if(variant){
+       if(series.length<2||!series.some(r=>r.profile==='main')||
+          new Set(series.map(r=>r.profile)).size!==series.length)problems.add('Missing pair '+note);
+       if(new Set(series.map(r=>[r.solver,r.name,r.where,r.limit].join('/'))).size!==1)problems.add('Mixed conditions');
+       if(series.some(r=>variant.list[r.profile]!==r.label))problems.add('Bad label');
+     }
+     const marks=[...document.querySelectorAll('.linkSeek')];
+     const wanted=series.filter(r=>valid(r)&&r.cut!=null);
+     if(marks.length!==wanted.length)problems.add('Jump count');
+     if(full&&marks.length){
+       const pos=$('seek').value;
+       marks[0].click();
+       if(+$('seek').value!==Math.round(wanted[0].cut*10))problems.add('Cut reading');
+       $('seek').value=pos;paint();
+     }
      if(document.documentElement.scrollWidth>innerWidth+2)problems.add('Viewport '+note);
      for(let node of document.querySelectorAll('.row,.cell,.state,.flex,.controls,.name,.graph,.table')){
       if(node.scrollWidth>node.clientWidth+2)problems.add('Overflow '+node.className);
@@ -69,6 +85,18 @@ async function main(){
    if(result.length!==1)errors.push(result);
    if([1520,390].includes(width))await page.screenshot({path:path.join(root,width+'.png'),fullPage:true});
   }
+  await page.setViewportSize({width:1520,height:970});
+  await page.selectOption('#mode','mesh');
+  await page.selectOption('#solver','deepseek');
+  await page.selectOption('#condition','centre160');
+  await page.selectOption('#profile','hull');
+  await page.evaluate(()=>{$('seek').value=940;paint();document.activeElement.blur()});
+  const mesh=await page.evaluate(()=>series.map(r=>[r.profile,r.part,event(r)]));
+  if(!mesh.some(([p,part])=>p==='coarse'&&part==='output')||
+     !mesh.some(([p,part])=>p==='main'&&part==='arm'))throw Error('Incorrect first failure');
+  console.log('DeepSeek mesh comparison',mesh);
+  const snapshot=process.argv.includes('--mesh')?'results/fracture/mesh.png':'work/forces/mesh.png';
+  await page.screenshot({path:snapshot,fullPage:true});
   if(errors.length)throw Error(JSON.stringify(errors));
  }finally{await browser.close()}
 }

@@ -17,24 +17,45 @@ function options(id,labels,allowed){
   target.value=keys.includes(was)?was:keys[0];
 }
 function pretty(value,digits=2){return value==null?'—':(value/1000).toFixed(digits)}
+const variants={
+  mesh:{title:'同一设计看网格',heading:'网格',list:{coarse:'粗 · 1848',main:'中 · 8424',fine:'细 · 22608'}},
+  metal:{title:'同一设计看材料',heading:'材料假设',list:{main:'参考参数',short:'较早破坏',long:'较晚破坏',soft:'低硬化',hard:'高硬化'}},
+  speed:{title:'同一设计看速度',heading:'压头速度',list:{main:'2 mm/ms',half_speed:'1 mm/ms',quarter_speed:'0.5 mm/ms'}}
+};
+const modes={design:'同一工况看各家',algorithm:'同一设计看算法'};
+for(const [key,v] of Object.entries(variants)){
+  const allowed=records.filter(r=>Object.hasOwn(v.list,r.profile));
+  const groups={};
+  for(const r of allowed){
+    const k=[r.solver,r.name,r.where,r.limit].join('/');
+    (groups[k]??=[]).push(r);
+  }
+  v.pool=Object.values(groups).filter(a=>a.length>=2&&a.some(r=>r.profile==='main')).flat();
+  if(v.pool.length)modes[key]=v.title;
+}
 function apply(){
   pinned=null;
-  const all=$('mode').value==='design',keys=all?methods:people;
+  const mode=$('mode').value,variant=variants[mode],all=mode==='design',keys=all?methods:people;
   $('axis').firstChild.nodeValue=all?'接触算法':'踏板方案';
-  const sel=all?'solver':'name',compare=all?'name':'solver';
-  options('solver',keys,k=>records.some(r=>r[sel]===k));
-  let set=records.filter(r=>r[sel]===$('solver').value);
+  $('variant').firstChild.nodeValue=variant?'接触算法':'网格和材料假设';
+  const sel=all?'solver':'name',compare=variant?'profile':all?'name':'solver';
+  const data=variant?variant.pool:records;
+  options('solver',keys,k=>data.some(r=>r[sel]===k));
+  let set=data.filter(r=>r[sel]===$('solver').value);
   options('condition',groups,k=>set.some(r=>r.where+r.limit===k));
   set=set.filter(r=>r.where+r.limit===$('condition').value);
-  options('profile',profiles,k=>set.some(r=>r.profile===k));
-  set=set.filter(r=>r.profile===$('profile').value);
-  const order=all?people:methods;
+  const filter=variant?'solver':'profile';
+  options('profile',variant?methods:profiles,k=>set.some(r=>r[filter]===k));
+  set=set.filter(r=>r[filter]===$('profile').value);
+  const order=variant?variant.list:all?people:methods;
   series=Object.keys(order).flatMap((key,i)=>set.filter(r=>r[compare]===key)
                                        .map(r=>({...r,color:colors[i],label:order[key]})));
   if(set.length!==series.length||!series.length)throw Error('Case lookup failed');
   span=series[0].limit;
   $('seek').max=span*10;
   let note=span===300?'延长行程超出原模型的 160 mm，只观察数学模型能否分离。':'正踩和偏踩都从未受损状态开始，行程包括压头弹簧压缩。';
+  if(mode==='mesh')note+=' 网格名称后的数字为整套实体单元数。';
+  if(mode==='metal')note+=' 材料选型保持交卷原样，只改变失效或硬化参数。';
   if(series.some(r=>r.solver==='hull'))note+=' 实体间距对照在整圈分力基础上加入金属间短程斥力。';
   if(series.some(r=>r.solver==='ring'))note+=' 整圈分力的部分中网格快照存在金属穿透。';
   if(series.some(r=>!valid(r)))note+=' 棕色方块处计算中止，后续状态未知。';
@@ -46,19 +67,20 @@ function apply(){
   $('context').replaceChildren(first,' '+note+' 只显示已有记录，线条在最后一个完整区间结束。');
   render();
 }
+const pieces={arm:'踏板臂',output:'推杆销',pivot:'主轴',pad:'踏面',left:'左吊耳',right:'右吊耳'};
 function event(r){
   if(!valid(r))return stops[r.stop]||'数值中止';
   if(r.span!=null)return '整段路径中断';
   if(r.pin!=null)return '销轴路径中断';
-  if(r.cut!=null)return '销孔单侧撕穿';
-  if(r.loss!=null)return '仅见局部破坏';
+  if(r.cut!=null)return r.both?'孔边两侧撕穿':'孔边单侧撕穿';
+  if(r.loss!=null)return (pieces[r.part]||'')+'局部破坏';
   return stops[r.stop]||'未见局部破坏';
 }
 function render(){
   const force=channel==='foot'?'脚下阻力':'推杆反力';
   $('title').textContent=force+'随压头行程的变化';
   for(const k of ['foot','fork'])$(k).setAttribute('aria-pressed',k===channel);
-  const titles=[$('mode').value==='design'?'设计':'算法','当前'+(channel==='foot'?'脚力':'推力'),'脚力峰值¹','局部破坏前','撕穿前脚力','撕穿行程','本次结果','原表'];
+  const titles=[variants[$('mode').value]?.heading||($('mode').value==='design'?'设计':'算法'),'当前'+(channel==='foot'?'脚力':'推力'),'脚力峰值¹','局部破坏前','撕穿前脚力','撕穿行程','本次结果','原表'];
   const table=$('sheet');
   table.replaceChildren();
   function div(cls,txt){
@@ -79,7 +101,7 @@ function render(){
     btn.onclick=()=>{
       pinned=pinned===r?null:r;
       render();
-      table.querySelectorAll('button')[series.indexOf(r)].focus({preventScroll:true});
+      table.querySelectorAll('.name button')[series.indexOf(r)].focus({preventScroll:true});
     };
     if(pinned&&pinned!==r)row.classList.add('fade');
     function cell(i,v){
@@ -91,9 +113,21 @@ function render(){
     }
     r.read=cell(1,'');
     cell(2,valid(r)?pretty(r.peak):'—');
-    cell(3,valid(r)?pretty(r.pre):'—');
+    const loss=cell(3,valid(r)?pretty(r.pre):'—');
+    if(valid(r)&&pieces[r.part]){
+      const part=document.createElement('span');
+      part.className='part';part.textContent=pieces[r.part]+'先坏';
+      loss.append(part);
+    }
     cell(4,valid(r)?pretty(r.cutForce):'—');
-    cell(5,valid(r)&&r.cut!=null?r.cut.toFixed(1):'—');
+    const mark=cell(5,'—');
+    if(valid(r)&&r.cut!=null){
+      const jump=document.createElement('button');
+      jump.type='button';jump.className='linkSeek';jump.textContent=r.cut.toFixed(1);
+      jump.setAttribute('aria-label',r.label+'，定位到撕穿行程 '+jump.textContent+' 毫米');
+      jump.onclick=()=>{$('seek').value=Math.round(r.cut*10);paint()};
+      mark.replaceChildren(jump);
+    }
     row.append(div('state'+(valid(r)?'':' warn'),event(r)));
     const a=document.createElement('a');
     a.className='link';a.target='_blank';a.rel='noopener';
@@ -164,6 +198,12 @@ function paint(){
     }
     path(0,k,false);if(k<n)path(k,n,true);
     if(r.loss!=null&&valid(r))circle(X(k),Y(q[k]),4,r.color,'white');
+    if(r.cut!=null&&valid(r)){
+      const idx=Math.min(n,Math.round(r.cut*10));
+      ctx.save();ctx.translate(X(idx),Y(q[idx]));ctx.rotate(Math.PI/4);
+      ctx.fillStyle=r.color;ctx.fillRect(-4,-4,8,8);ctx.lineWidth=1;ctx.strokeStyle='white';
+      ctx.strokeRect(-4,-4,8,8);ctx.restore();
+    }
     if(!valid(r)){ctx.fillStyle='#a24d0f';ctx.fillRect(X(n)-4,Y(q[n])-4,8,8)}
   }
   ctx.globalAlpha=1;
@@ -175,7 +215,7 @@ function position(e){
   $('seek').value=Math.round((x-pad)/plotWidth*span*10);
   paint();
 }
-options('mode',{design:'同一工况看各家',algorithm:'同一设计看算法'},()=>true);
+options('mode',modes,()=>true);
 for(const id of ['mode','solver','condition','profile'])$(id).onchange=apply;
 for(const k of ['foot','fork'])$(k).onclick=()=>{channel=k;render()};
 $('seek').oninput=paint;

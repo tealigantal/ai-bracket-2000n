@@ -2,6 +2,8 @@
 
 [**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
+[脚力与破坏](#多大的脚力能踩断) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#换网格会改变最先坏的零件吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)
+
 [920 行时程 CSV](results/history.csv) · [主试验和逐档补测核验](results/audit.json) · [原始题面](brief.txt) · [建模和计价方法](METHOD.md) · [完整复算步骤](REPRODUCE.md)
 
 **2000 N 刚度赛，豆包、Qwen、Kimi 并列第一。** 四家都在 100 点预算内一次装配成功，均通过预先锁定的数值筛查。DeepSeek 最轻，比豆包少约 153 g，但最差踩点的加载位移比豆包多 5.34%。[完整判定](results/ranking.json)按三个踩点的最大挠度比较，距最小值 2% 以内并列。
@@ -124,6 +126,8 @@
 
 ### 换网格会改变最先坏的零件吗
 
+[**下载承载曲线对比页**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/forces.html) 后在浏览器打开。比较对象选「同一设计看网格」，再选 DeepSeek 和「实体间距对照」。把压头行程拖到 94 mm，切换脚下阻力和推杆反力。表格显示每条曲线是哪个部件先坏，点击撕穿行程可以跳到对应位置。
+
 把实体从 8424 个改为 1848 个，在同一套实体间距约束下重新压至 160 mm。豆包、Qwen 和 Kimi 仍然是踏板臂先坏，孔边单侧撕穿的压头行程分别为 68.25、68.21 和 63.26 mm。[DeepSeek 的粗网格](results/fracture/hull/cases/deepseek-centre-coarse.json)最先坏的是推杆销，16 个退出单元全部位于销内，未见臂孔撕穿。换到中网格，最先坏的是踏板臂，压到 93.80 mm 时孔边撕穿。这个差别足以改变破坏模式，不能只按峰值给四家排强度名次。
 
 ### 继续压，销会不会从裂口里跑出来
@@ -141,7 +145,7 @@
 
 ## 早期整圈分力对照及接触误差
 
-[**读完整工况表**](results/fracture/RESULTS.md) · [**下载承载曲线对比页**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/forces.html)　保存后用浏览器打开。拖动压头行程看同一时刻的脚力和推杆反力。选中名称可以单独突出一条曲线。切换比较对象，可查看同一设计在不同接触算法下的结果。
+[**读完整工况表**](results/fracture/RESULTS.md) · [**下载承载曲线对比页**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/forces.html)　保存后用浏览器打开。拖动压头行程查看同一位置的脚力和推杆反力。选中名称可以单独突出一条曲线。切换比较对象，可查看同一设计在不同接触算法下的结果。
 
 [**查看 63 秒延长试验录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/extended/extended.mp4) · [**下载交互回放**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/extended/extension.html) · [空间间隔核验](results/fracture/extended/clearance.json)
 
