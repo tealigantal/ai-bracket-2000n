@@ -8,7 +8,7 @@ import json
 import numpy as np
 
 from bench import OFFICIAL
-from . import hull
+from . import hull,unload
 from .cinema import array
 from .evidence import DIAG,load,dump
 from .faces import separate
@@ -105,26 +105,37 @@ def accepted_forces(prg,dt,rows):
         np.testing.assert_allclose(q[:,20],mean,rtol=0,atol=.00111)
     assert np.all(rows[:,23]<=rows[:,1]+1.e-6) and np.all(rows[:,24]>=rows[:,1]-1.e-6)
     # Bound the true work from integration by parts, enclosing u in each
-    # batch's measured min/max. Command force is monotone even on a hold.
+    # batch's measured min/max. Increasing and decreasing segments are
+    # separated by a plateau much longer than a batch. Reverse bounds
+    # on the falling branch, where the force increments have negative sign.
     end=rows[:,19]
     change=np.diff(end,prepend=0)
     a=rows[:,1]*end-rows[:,5]
-    assert np.min(change)>=-1.e-8
-    assert np.all(a>=np.cumsum(rows[:,23]*change)-2.)
-    assert np.all(a<=np.cumsum(rows[:,24]*change)+2.)
+    if isinstance(prg,unload.Release):
+        rising=rows[:,25]<=prg.turn()
+        assert np.all(change[rising]>=-1.e-8) and np.all(change[~rising]<=1.e-8)
+        assert n*dt<prg.hold and np.all(end[rows[:,25]>=prg.zero()]==0.)
+    else:assert np.min(change)>=-1.e-8
+    low=rows[:,23]*change
+    high=rows[:,24]*change
+    assert np.all(a>=np.cumsum(np.minimum(low,high))-2.)
+    assert np.all(a<=np.cumsum(np.maximum(low,high))+2.)
 
 
 def same_ramp(path,d,rows,prg):
     """Check the *recorded* common history up to, but not beyond, the plateau."""
     if prg.hold!=60:return None
-    base=path.with_name(d['name']+'-rise.json')
-    if not base.is_file():return None
+    releasing=isinstance(prg,unload.Release)
+    origin=unload.REFERENCE if releasing else 'rise'
+    base=path.with_name(d['name']+'-'+origin+'.json')
+    if not base.is_file() and not releasing:return None
     before=load(base)
-    assert before['name']==d['name'] and before['profile']=='rise'
-    assert prg.rate==PROFILES['rise'].rate and prg.config(d['name'])==PROFILES['rise'].config(d['name'])
+    assert before['name']==d['name'] and before['profile']==origin
+    assert prg.rate==PROFILES[origin].rate and prg.config(d['name'])==PROFILES[origin].config(d['name'])
     assert before['dt_ms']==d['dt_ms']
     curve=np.loadtxt(base.with_suffix('.csv'),delimiter=',',skiprows=1,ndmin=2)
-    n=min(len(curve),int(np.sum(rows[:,25]<=prg.end()-prg.hold)))
+    through=prg.turn() if releasing else prg.end()-prg.hold
+    n=min(len(curve),int(np.sum(rows[:,25]<=through)))
     assert n>0
     common=rows[:n]
     reference=curve[:n]
@@ -141,6 +152,64 @@ def same_ramp(path,d,rows,prg):
                 through_step=end,matched_columns=len(deterministic),
                 max_body_difference_N=round(float(maximum[0]),9),
                 max_fork_difference_N=round(float(maximum[1]),9))
+
+
+def recovery(rows,prg,status):
+    """Finite-time set and motion, without identifying a static equilibrium."""
+    if not isinstance(prg,unload.Release) or status!='time':return None
+    t=rows[:,25]
+    assert t[-1]>=prg.end() and prg.end()-prg.zero()>=20.
+    left,right=prg.end()-20.,prg.end()
+    tail=(t>=left)&(t<=right)
+    free=(t>=prg.zero())&(t<=right)
+    assert np.any(tail) and np.all(rows[free,19]==0.) and np.all(rows[tail,20]==0.)
+    # Include non-grid-aligned observation times by linear interpolation.
+    tt=np.r_[left,t[(t>left)&(t<right)],right]
+    x=np.interp(tt,t,rows[:,1])
+    def sample(when,col):return float(np.interp(when,t,rows[:,col]))
+    avg=np.sum(np.diff(tt)*.5*(x[1:]+x[:-1]))/(right-left)
+    zmax=max(float(np.max(rows[t<=right,1])),float(x[-1]))
+    kinetic=np.interp(tt,t,rows[:,2])
+    return dict(unload_ms=prg.turn(),zero_ms=prg.zero(),rest_ms=prg.rest,
+                before_unload_mm=round(sample(prg.turn(),1),6),
+                at_zero_mm=round(sample(prg.zero(),1),6),peak_batch_mm=round(zmax,6),
+                work_returned_J=round((sample(prg.turn(),5)-sample(prg.zero(),5))*.001,6),
+                tail_interval_ms=[left,right],tail_mean_mm=round(float(avg),6),
+                tail_range_mm=round(float(np.ptp(x)),6),tail_peak_kinetic_mJ=round(float(kinetic.max()),7),
+                end_mm=round(float(x[-1]),6),recovered_mm=round(sample(prg.turn(),1)-float(avg),6),
+                force_free_steps=int(tail.sum()*rows[0,0]))
+
+
+def elastic_reference():
+    """Check signed work and tail extraction on an exactly reversible test spring."""
+    p=unload.LAW
+    dt=1./256
+    n=64
+    t=np.arange(0,p.end()+dt/2,dt)
+    f=p.target(t)
+    end=np.arange(n,len(t),n)
+    # k = 1000 N/mm. At 14 kN the exact energy is 98 J.
+    x=f/1000
+    u=np.zeros((len(end),len(HEAD)))
+    u[:,0]=end
+    u[:,1]=x[end]
+    u[:,5]=.5*f[end]*x[end]
+    u[:,19]=f[end]
+    u[:,20]=f[:-1].reshape(-1,n).mean(1)
+    u[:,23]=np.minimum(x[end-n],x[end])
+    u[:,24]=np.maximum(x[end-n],x[end])
+    u[:,25]=t[end]
+    accepted_forces(p,dt,u)
+    a=recovery(u,p,'time')
+    assert a['before_unload_mm']==14. and a['work_returned_J']==98.
+    assert not a['at_zero_mm'] and not a['tail_mean_mm'] and not a['tail_range_mm']
+    assert a['recovered_mm']==14. and recovery(u,p,'stroke') is None
+    # A known 2 mm offset and four cycles of unit sinusoidal motion must
+    # give the right mean and range without assuming the last sample is static.
+    ts=u[:,25]
+    u[:,1]+=np.where(ts>=p.zero(),2.+np.sin(2.*np.pi*(ts-p.zero())/5.),0.)
+    b=recovery(u,p,'time')
+    assert b['tail_mean_mm']==2. and b['tail_range_mm']==2. and b['recovered_mm']==12.
 
 
 def review(path):
@@ -172,7 +241,7 @@ def review(path):
         assert last-rows[0,0]<=limit<=last and rows[-1,24]>=LIMIT
     else:assert limit==-1 and rows[-1,24]<LIMIT
     if status=='stroke':assert limit>0
-    if status=='time':assert rows[-1,25]>=prg.end()-1.e-8 and rows[-1,19]==prg.cap
+    if status=='time':assert rows[-1,25]>=prg.end()-1.e-8 and rows[-1,19]==float(prg.target(prg.end()))
     if status=='face_turned':assert rows[-1,15]<=0
     if status=='crossed_fork':assert 300+rows[-1,17]<=0
     if status=='patch_lost':assert rows[-1,13]>0
@@ -221,7 +290,8 @@ def review(path):
     first=int(valid[valid>0].min()) if valid.any() else None
     j=completed[rows[completed,0]<first][-1] if first else completed[-1]
     ratio=lambda a,b:round(float(a/max(abs(b),.001)),7)
-    threshold=min(prg.cap,prg.target((cutoff-1)*dt))
+    rising_end=min(tstop,prg.turn()) if isinstance(prg,unload.Release) else tstop
+    threshold=min(prg.cap,prg.target(min((cutoff-1)*dt,rising_end)))
     loss_part=sorted({PARTS[part[i]] for i in np.where(valid==first)[0]}) if first else []
     damage=None
     starts=init[(init>0)&(init<=cutoff)]
@@ -238,7 +308,7 @@ def review(path):
     ordered=sorted(set(LEVELS)|({prg.cap} if prg.hold==60 else set()))
     for value in ordered:
         if value>threshold+1.e-6:continue
-        lo,hi=0.,tstop
+        lo,hi=0.,rising_end
         for _ in range(50):
             mid=.5*(lo+hi)
             if prg.target(mid)<value:lo=mid
@@ -266,7 +336,8 @@ def review(path):
        max_batch_speed_m_s=round(float(np.max(speed[completed])),5),
        raw_last_batch_shoe_mm=round(float(rows[-1,1]),4),raw_last_batch_ms=round(last*dt,6),
        spacing_columns=['step','pivot_lower_mm','output_lower_mm'],spacing_mm=proof,momentum=mechanics,
-       common_ramp=same_ramp(path,d,rows,prg))
+       common_ramp=same_ramp(path,d,rows,prg),
+       **({'unload':recovery(rows,prg,status)} if isinstance(prg,unload.Release) else {}))
 
 
 def summary(records):
@@ -294,6 +365,10 @@ def publish():
     (ROOT/'events.csv').write_text(summary(rows),encoding='ascii',newline='\n')
     from .ramp_guide import save
     save()
+    if any(r['profile']==unload.KEY for r in rows):
+        doc=load(WORK/'unload-check.json')
+        unload.verify_actuator(doc)
+        dump(ROOT/'unload-check.json',doc)
     basic={r['case'] for r in rows}
     if all(n+'-'+p in basic for n in OFFICIAL for p in ('hold14','hold15')):
         from .plateau import TARGET,page
@@ -303,9 +378,12 @@ def publish():
 
 def verify():
     validate_centroid()
+    elastic_reference()
     files=sorted(FOLDER.glob('*.json'))
     assert files and {p.stem for p in files}=={p.stem for p in FOLDER.glob('*.csv')}
     rows=[review(p) for p in files]
+    if (ROOT/'unload-check.json').exists() or any(r['profile']==unload.KEY for r in rows):
+        unload.verify_actuator(load(ROOT/'unload-check.json'))
     assert rows==load(ROOT/'summary.json')
     assert summary(rows)==(ROOT/'events.csv').read_text(encoding='ascii')
     from .ramp_guide import verify as check_guide

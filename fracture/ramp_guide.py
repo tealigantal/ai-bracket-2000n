@@ -1,6 +1,7 @@
 """A separate reading guide for externally imposed pedal force, in solver time."""
 from .force_ramp import ROOT
 from .force_levels import PROFILES,HOLDS,ORDER
+from . import unload
 from .evidence import load
 from .tracking import NAMES
 
@@ -9,6 +10,7 @@ LABEL=dict(zip(NAMES,['豆包','Qwen','DeepSeek','Kimi'],strict=True))
 MODE={'rise':'基准速率','slow':'速率减半','slower':'四分之一速率','coarse':'粗网格','fine':'细网格',
       'step':'时间步缩短','right':'右偏 35 mm','hold14':'14 kN 保压','hold15':'15 kN 保压'}
 MODE.update({k:f'{n/1000:g} kN 保压' for n,k in HOLDS.items()})
+MODE[unload.KEY]='14 kN 后卸载'
 STOPS={'time':'程序到时','stroke':'踏面到行程','arm_span':'整臂路径中断','shoe_free':'踏面路径中断',
        'face_turned':'踏面背转','patch_lost':'加载面脱离','crossed_fork':'越过推杆',
        'numerical_limit':'数值中止','contact_search':'接触中止'}
@@ -149,6 +151,10 @@ def render():
         line(f'{origin}，G{prg.grid}，{prg.rate} N/ms，上限 {prg.cap/1000:g} kN，达到上限后最多保压 {prg.hold} ms。'
              '前 12 ms 平滑起步。受力斑先到 160 mm 或触发保护时提前结束。')
         line()
+        if profile==unload.KEY:
+            line('此组 136 ms 开始减力，212 ms 完全卸载，随后保留 120 ms 自由响应。'
+                 '复算首段和既有 14 kN 保压组对齐到开始卸载之前。下表“记录到”列表示最高加载力。')
+            line()
         records=[]
         for r in current:
             x=tear(r)
@@ -176,6 +182,23 @@ def render():
             if details:
                 table(['答卷','保压记录约 ms','达到设定力时位移 mm','保压后多久首次局部破坏',
                        '保压后多久撕穿','停止前末个完整批次位移 mm'],details)
+        if profile==unload.KEY:
+            line('同一测点沿加载方向的位移。尾段指撤力后第 100 至 120 ms。'
+                 '回弹量按卸载前的位移减尾段时间平均位移计算。尾段极差和峰值动能用于观察残余运动。'
+                 '有限时间内仍有振动，尾段平均不能当作已经达到完全静态平衡的永久变形。')
+            line()
+            details=[]
+            for r in current:
+                u=r.get('unload')
+                if not u:continue
+                details.append([link(r),*[f"{u[k]:.3f}" for k in
+                         ['before_unload_mm','at_zero_mm','tail_mean_mm','recovered_mm','tail_range_mm']],
+                          f"{u['tail_peak_kinetic_mJ']:.4f}",f"{u['work_returned_J']:.3f}"])
+            if details:
+                table(['答卷','卸载前 mm','刚回零 mm','尾段平均 mm','回弹量 mm','尾段极差 mm',
+                       '尾段动能峰值 mJ','退回的功 J'],details)
+            line('[独立卸载指令校验](unload-check.json) · [测量时窗](../../../FRACTURE.md#从-14-kn-撤掉脚力)')
+            line()
     assert seen==set(index)
     line('## 这些力对网格和加力速度有多敏感')
     line()
@@ -232,7 +255,7 @@ def render():
                           '—' if disp is None else f'{disp:.4f}',f"{100*r['kinetic_over_internal']:.3f}%",
                           f"{100*r['end_energy_error_over_work']:+.4f}%",str(ok)+' / '+str(len(q)),r['deleted']])
     table(['工况','答卷','2000 N 时位移 mm','动能 / 内力功','末批功差','快照复核','退出单元数'],items)
-    pairs=[(r,r.get('common_ramp')) for r in rows if r.get('common_ramp')]
+    pairs=[(r,r.get('common_ramp')) for r in rows if r.get('common_ramp') and r['profile']!=unload.KEY]
     if pairs:
         line('## 保压前和持续加力组能否重合')
         line()

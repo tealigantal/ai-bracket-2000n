@@ -3,13 +3,14 @@ import argparse
 from contextlib import contextmanager
 from dataclasses import replace
 from . import force_ramp as rig
+from . import unload
 
 BASE=dict(rig.PROFILES)
 HOLDS={p.cap:k for k,p in BASE.items() if k.startswith('hold')}
 EXTRA={f'hold{n}N':replace(BASE['hold14'],cap=n)
        for n in range(12000,16001,250) if n not in HOLDS}
 HOLDS.update({p.cap:k for k,p in EXTRA.items()})
-PROFILES={**BASE,**EXTRA}
+PROFILES={**BASE,**EXTRA,unload.KEY:unload.LAW}
 ORDER=sorted(HOLDS)
 assert all(PROFILES[HOLDS[n]]==replace(BASE['hold15'],cap=n) for n in ORDER)
 
@@ -31,6 +32,7 @@ def registered(forces):
 
 
 def check():
+    unload.check()
     old={(k,n):rig.signature(p,n) for k,p in BASE.items() for n in rig.OFFICIAL}
     with registered(ORDER) as keys:
         for key,n in zip(keys,ORDER,strict=True):

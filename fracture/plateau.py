@@ -53,7 +53,7 @@ def trace(row):
 
 
 def build():
-    rows=[q for q in load(ROOT/'summary.json') if q['hold_ms']==60]
+    rows=[q for q in load(ROOT/'summary.json') if q['profile'].startswith('hold') and q['hold_ms']==60]
     groups={}
     for row in sorted(rows,key=lambda a:(a['cap_N'],NAMES.index(a['name']))):
         group=groups.setdefault(row['cap_N'],{})
