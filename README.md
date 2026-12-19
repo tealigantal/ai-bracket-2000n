@@ -4,6 +4,12 @@
 
 这一轮从踏面一直测到车身安装处。此前的单片支架试验、视频、成绩及算例已从当前版本移出，保留 Git 历史供查证。旧榜不能用来推断总成表现。正式发题前将公布完整题面、计价公式和对照试验。
 
+## 当前进度
+
+已公开[结构和计价方案](METHOD.md)、[预算分布](results/budget.json)及[参考总成三档网格数据](results/checks/reference)。在中行程锁住输出端，踏面中心施力 2000 N。粗、中、细网格位移依次为 1.318061、1.324335、1.326355 mm。中细差约 0.15%。三档推杆反力幅值均为 8000 N 左右。这里只核验了静力参考件，未评定参赛作品。
+
+在 Python 3.12、NumPy、SciPy 环境运行 `python -m unittest -v` 和 `python budget.py` 可复核基础测试与计价。将环境变量 `CCX` 指向 CalculiX 2.24 可执行程序后，运行 `python bench.py reference --cases reference --levels 1 2 3`，记录写入 `work/replay`。离线复算不会调用任何模型。
+
 ## 试验依据及边界
 
 - [GB 21670—2025](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5CC330073FDA2E395D2554FEFC1256DF) 的[公开条文](https://www.huaxiajianyan.com/ueditor/php/upload/file/20250904/1756946195992205.pdf)中，5.2.2 j）与 7.4.2.2 涉及制动踏板和支架强度及检查。表 3 的 65–500 N 属于整车 O 型制动性能试验，本项目不测制动距离或整车减速度。

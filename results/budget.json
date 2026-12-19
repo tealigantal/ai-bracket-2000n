@@ -1,0 +1,589 @@
+{
+  "count": 1791590400,
+  "feasible": 1167779726,
+  "by_arm": {
+    "S": 520470227,
+    "H": 277274984,
+    "A": 370034515
+  },
+  "minimum": 46.63,
+  "maximum": 177.92,
+  "thresholds": {
+    "80": 368115331,
+    "90": 769647394,
+    "95": 975341359,
+    "100": 1167779726,
+    "105": 1338264395,
+    "110": 1479937882,
+    "120": 1667883736
+  },
+  "examples": {
+    "reference": {
+      "design": {
+        "arm": [
+          "S",
+          10,
+          38,
+          48,
+          38,
+          26
+        ],
+        "cheeks": [
+          "S",
+          5,
+          56,
+          48,
+          38
+        ],
+        "pad": [
+          "S",
+          5
+        ],
+        "pivot": [
+          "Q",
+          16
+        ],
+        "output": [
+          "Q",
+          12
+        ]
+      },
+      "bill": {
+        "items": {
+          "arm": {
+            "material": "S",
+            "gross_cm3": 122.34,
+            "net_g": 935.012043303595,
+            "stock": 31.66,
+            "processing": 4,
+            "points": 35.66
+          },
+          "cheeks": {
+            "material": "S",
+            "gross_cm3": 52.99,
+            "net_g": 399.7910883208409,
+            "stock": 13.72,
+            "processing": 4,
+            "points": 17.72
+          },
+          "pad": {
+            "material": "S",
+            "gross_cm3": 33.0,
+            "net_g": 259.05,
+            "stock": 8.54,
+            "processing": 2,
+            "points": 10.54
+          },
+          "pivot": {
+            "material": "Q",
+            "gross_cm3": 9.650972631827845,
+            "net_g": 75.27758652825719,
+            "stock": 5.45,
+            "processing": 2,
+            "points": 7.45
+          },
+          "output": {
+            "material": "Q",
+            "gross_cm3": 3.3929200658769765,
+            "net_g": 26.464776513840416,
+            "stock": 1.92,
+            "processing": 2,
+            "points": 3.92
+          }
+        },
+        "common": 6,
+        "points": 81.29,
+        "limit": 100,
+        "margin": 18.71,
+        "within_budget": true,
+        "metal_g": 1695.5954946665336
+      }
+    },
+    "reinforced": {
+      "design": {
+        "arm": [
+          "H",
+          8,
+          38,
+          48,
+          38,
+          26
+        ],
+        "cheeks": [
+          "S",
+          5,
+          56,
+          48,
+          38
+        ],
+        "pad": [
+          "S",
+          5
+        ],
+        "pivot": [
+          "Q",
+          16
+        ],
+        "output": [
+          "Q",
+          12
+        ]
+      },
+      "bill": {
+        "items": {
+          "arm": {
+            "material": "H",
+            "gross_cm3": 97.872,
+            "net_g": 748.0096346428759,
+            "stock": 41.45,
+            "processing": 4,
+            "points": 45.45
+          },
+          "cheeks": {
+            "material": "S",
+            "gross_cm3": 52.99,
+            "net_g": 399.7910883208409,
+            "stock": 13.72,
+            "processing": 4,
+            "points": 17.72
+          },
+          "pad": {
+            "material": "S",
+            "gross_cm3": 33.0,
+            "net_g": 259.05,
+            "stock": 8.54,
+            "processing": 2,
+            "points": 10.54
+          },
+          "pivot": {
+            "material": "Q",
+            "gross_cm3": 9.650972631827845,
+            "net_g": 75.27758652825719,
+            "stock": 5.45,
+            "processing": 2,
+            "points": 7.45
+          },
+          "output": {
+            "material": "Q",
+            "gross_cm3": 3.3929200658769765,
+            "net_g": 26.464776513840416,
+            "stock": 1.92,
+            "processing": 2,
+            "points": 3.92
+          }
+        },
+        "common": 6,
+        "points": 91.08,
+        "limit": 100,
+        "margin": 8.92,
+        "within_budget": true,
+        "metal_g": 1508.5930860058145
+      }
+    },
+    "pliant": {
+      "design": {
+        "arm": [
+          "S",
+          10,
+          38,
+          48,
+          38,
+          26
+        ],
+        "cheeks": [
+          "A",
+          3,
+          32,
+          38,
+          32
+        ],
+        "pad": [
+          "S",
+          5
+        ],
+        "pivot": [
+          "Q",
+          16
+        ],
+        "output": [
+          "Q",
+          12
+        ]
+      },
+      "bill": {
+        "items": {
+          "arm": {
+            "material": "S",
+            "gross_cm3": 122.34,
+            "net_g": 935.012043303595,
+            "stock": 31.66,
+            "processing": 4,
+            "points": 35.66
+          },
+          "cheeks": {
+            "material": "A",
+            "gross_cm3": 24.132,
+            "net_g": 62.04621052352705,
+            "stock": 8.8,
+            "processing": 4,
+            "points": 12.8
+          },
+          "pad": {
+            "material": "S",
+            "gross_cm3": 33.0,
+            "net_g": 259.05,
+            "stock": 8.54,
+            "processing": 2,
+            "points": 10.54
+          },
+          "pivot": {
+            "material": "Q",
+            "gross_cm3": 9.650972631827845,
+            "net_g": 75.27758652825719,
+            "stock": 5.45,
+            "processing": 2,
+            "points": 7.45
+          },
+          "output": {
+            "material": "Q",
+            "gross_cm3": 3.3929200658769765,
+            "net_g": 26.464776513840416,
+            "stock": 1.92,
+            "processing": 2,
+            "points": 3.92
+          }
+        },
+        "common": 6,
+        "points": 76.37,
+        "limit": 100,
+        "margin": 23.63,
+        "within_budget": true,
+        "metal_g": 1357.8506168692197
+      }
+    },
+    "weak": {
+      "design": {
+        "arm": [
+          "S",
+          10,
+          38,
+          48,
+          38,
+          26
+        ],
+        "cheeks": [
+          "A",
+          3,
+          32,
+          34,
+          32
+        ],
+        "pad": [
+          "S",
+          5
+        ],
+        "pivot": [
+          "Q",
+          16
+        ],
+        "output": [
+          "Q",
+          12
+        ]
+      },
+      "bill": {
+        "items": {
+          "arm": {
+            "material": "S",
+            "gross_cm3": 122.34,
+            "net_g": 935.012043303595,
+            "stock": 31.66,
+            "processing": 4,
+            "points": 35.66
+          },
+          "cheeks": {
+            "material": "A",
+            "gross_cm3": 23.148,
+            "net_g": 59.37957052352704,
+            "stock": 8.44,
+            "processing": 4,
+            "points": 12.44
+          },
+          "pad": {
+            "material": "S",
+            "gross_cm3": 33.0,
+            "net_g": 259.05,
+            "stock": 8.54,
+            "processing": 2,
+            "points": 10.54
+          },
+          "pivot": {
+            "material": "Q",
+            "gross_cm3": 9.650972631827845,
+            "net_g": 75.27758652825719,
+            "stock": 5.45,
+            "processing": 2,
+            "points": 7.45
+          },
+          "output": {
+            "material": "Q",
+            "gross_cm3": 3.3929200658769765,
+            "net_g": 26.464776513840416,
+            "stock": 1.92,
+            "processing": 2,
+            "points": 3.92
+          }
+        },
+        "common": 6,
+        "points": 76.01,
+        "limit": 100,
+        "margin": 23.99,
+        "within_budget": true,
+        "metal_g": 1355.1839768692196
+      }
+    },
+    "light": {
+      "design": {
+        "arm": [
+          "A",
+          6,
+          32,
+          32,
+          22,
+          18
+        ],
+        "cheeks": [
+          "A",
+          3,
+          32,
+          28,
+          32
+        ],
+        "pad": [
+          "A",
+          3
+        ],
+        "pivot": [
+          "S",
+          12
+        ],
+        "output": [
+          "S",
+          10
+        ]
+      },
+      "bill": {
+        "items": {
+          "arm": {
+            "material": "A",
+            "gross_cm3": 53.646,
+            "net_g": 142.15123721227528,
+            "stock": 19.57,
+            "processing": 4,
+            "points": 23.57
+          },
+          "cheeks": {
+            "material": "A",
+            "gross_cm3": 21.672,
+            "net_g": 56.830347745472366,
+            "stock": 7.9,
+            "processing": 4,
+            "points": 11.9
+          },
+          "pad": {
+            "material": "A",
+            "gross_cm3": 19.8,
+            "net_g": 53.658,
+            "stock": 7.22,
+            "processing": 2,
+            "points": 9.22
+          },
+          "pivot": {
+            "material": "S",
+            "gross_cm3": 5.428672105403162,
+            "net_g": 42.61507602741482,
+            "stock": 1.41,
+            "processing": 2,
+            "points": 3.41
+          },
+          "output": {
+            "material": "S",
+            "gross_cm3": 2.356194490192345,
+            "net_g": 18.496126748009907,
+            "stock": 0.61,
+            "processing": 2,
+            "points": 2.61
+          }
+        },
+        "common": 6,
+        "points": 56.71,
+        "limit": 100,
+        "margin": 43.29,
+        "within_budget": true,
+        "metal_g": 313.7507877331724
+      }
+    },
+    "max_steel": {
+      "design": {
+        "arm": [
+          "S",
+          12,
+          44,
+          52,
+          46,
+          42
+        ],
+        "cheeks": [
+          "S",
+          10,
+          68,
+          58,
+          44
+        ],
+        "pad": [
+          "S",
+          8
+        ],
+        "pivot": [
+          "S",
+          18
+        ],
+        "output": [
+          "S",
+          14
+        ]
+      },
+      "bill": {
+        "items": {
+          "arm": {
+            "material": "S",
+            "gross_cm3": 171.492,
+            "net_g": 1306.787335914082,
+            "stock": 44.39,
+            "processing": 4,
+            "points": 48.39
+          },
+          "cheeks": {
+            "material": "S",
+            "gross_cm3": 126.12,
+            "net_g": 949.1976198399279,
+            "stock": 32.64,
+            "processing": 4,
+            "points": 36.64
+          },
+          "pad": {
+            "material": "S",
+            "gross_cm3": 52.8,
+            "net_g": 414.47999999999996,
+            "stock": 13.67,
+            "processing": 2,
+            "points": 15.67
+          },
+          "pivot": {
+            "material": "S",
+            "gross_cm3": 12.214512237157116,
+            "net_g": 95.88392106168335,
+            "stock": 3.16,
+            "processing": 2,
+            "points": 5.16
+          },
+          "output": {
+            "material": "S",
+            "gross_cm3": 4.6181412007769955,
+            "net_g": 36.252408426099414,
+            "stock": 1.2,
+            "processing": 2,
+            "points": 3.2
+          }
+        },
+        "common": 6,
+        "points": 115.06,
+        "limit": 100,
+        "margin": -15.06,
+        "within_budget": false,
+        "metal_g": 2802.601285241793
+      }
+    },
+    "max_premium": {
+      "design": {
+        "arm": [
+          "H",
+          12,
+          44,
+          52,
+          46,
+          42
+        ],
+        "cheeks": [
+          "H",
+          10,
+          68,
+          58,
+          44
+        ],
+        "pad": [
+          "H",
+          8
+        ],
+        "pivot": [
+          "Q",
+          18
+        ],
+        "output": [
+          "Q",
+          14
+        ]
+      },
+      "bill": {
+        "items": {
+          "arm": {
+            "material": "H",
+            "gross_cm3": 171.492,
+            "net_g": 1306.787335914082,
+            "stock": 72.63,
+            "processing": 4,
+            "points": 76.63
+          },
+          "cheeks": {
+            "material": "H",
+            "gross_cm3": 126.12,
+            "net_g": 949.1976198399279,
+            "stock": 53.42,
+            "processing": 4,
+            "points": 57.42
+          },
+          "pad": {
+            "material": "H",
+            "gross_cm3": 52.8,
+            "net_g": 414.47999999999996,
+            "stock": 22.36,
+            "processing": 2,
+            "points": 24.36
+          },
+          "pivot": {
+            "material": "Q",
+            "gross_cm3": 12.214512237157116,
+            "net_g": 95.27319544982551,
+            "stock": 6.9,
+            "processing": 2,
+            "points": 8.9
+          },
+          "output": {
+            "material": "Q",
+            "gross_cm3": 4.6181412007769955,
+            "net_g": 36.02150136606056,
+            "stock": 2.61,
+            "processing": 2,
+            "points": 4.61
+          }
+        },
+        "common": 6,
+        "points": 177.92,
+        "limit": 100,
+        "margin": -77.92,
+        "within_budget": false,
+        "metal_g": 2801.759652569896
+      }
+    }
+  }
+}
