@@ -1,0 +1,1320 @@
+{
+  "winners": [
+    "doubao",
+    "qwen",
+    "kimi"
+  ],
+  "includes_offset": true,
+  "checks": {
+    "doubao": {
+      "records": 20,
+      "steps": 170,
+      "frames": 27,
+      "max_balance": 2.5999999809313656e-07,
+      "main_review": [],
+      "centre_overload": {
+        "1": [
+          {
+            "N": 2000,
+            "peak_mm": 0.703132,
+            "zero_force_mm": 1.269165e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 0.878915,
+            "zero_force_mm": 1.586587e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.054698,
+            "zero_force_mm": 1.903743e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.230481,
+            "zero_force_mm": 2.221125e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 1.406264,
+            "zero_force_mm": 2.538362e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4500,
+            "peak_mm": 1.582047,
+            "zero_force_mm": 2.855873e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 5000,
+            "peak_mm": 1.75783,
+            "zero_force_mm": 3.172819e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          }
+        ],
+        "2": [
+          {
+            "N": 2000,
+            "peak_mm": 0.7083667,
+            "zero_force_mm": 3.166615e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 0.8854583,
+            "zero_force_mm": 3.958124e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.06255,
+            "zero_force_mm": 4.749535e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.239642,
+            "zero_force_mm": 5.540882e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 1.416733,
+            "zero_force_mm": 6.333069e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4500,
+            "peak_mm": 1.593825,
+            "zero_force_mm": 7.124416e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 5000,
+            "peak_mm": 1.770917,
+            "zero_force_mm": 7.91586e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          }
+        ]
+      },
+      "bearing": {
+        "1": {
+          "centre": {
+            "elastic_mm": 0.7250297202784334,
+            "ccx_mm": 0.7250297,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          },
+          "right": {
+            "elastic_mm": 1.1376409497036282,
+            "ccx_mm": 1.137641,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          }
+        },
+        "2": {
+          "centre": {
+            "elastic_mm": 0.7313890627661456,
+            "ccx_mm": 0.7313891,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          },
+          "right": {
+            "elastic_mm": 1.1617004061975205,
+            "ccx_mm": 1.1617,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          }
+        }
+      },
+      "offset_overload": {
+        "1": [
+          {
+            "N": 2000,
+            "peak_mm": 1.104025,
+            "zero_force_mm": 2.097556e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.380031,
+            "zero_force_mm": 2.622027e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.656038,
+            "zero_force_mm": 3.146178e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.932044,
+            "zero_force_mm": 3.670995e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.208238,
+            "zero_force_mm": 0.0001874331,
+            "max_peeq": 0.0001104261,
+            "plastic_parts": {
+              "output": 0.0001104261
+            }
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.485363,
+            "zero_force_mm": 0.001306355,
+            "max_peeq": 0.0003918273,
+            "plastic_parts": {
+              "arm": 0.0001000978,
+              "output": 0.0003918273
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.76394,
+            "zero_force_mm": 0.003877219,
+            "max_peeq": 0.0006789292,
+            "plastic_parts": {
+              "arm": 0.0003901701,
+              "output": 0.0006789292
+            }
+          }
+        ],
+        "2": [
+          {
+            "N": 2000,
+            "peak_mm": 1.125624,
+            "zero_force_mm": 6.646577e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.40703,
+            "zero_force_mm": 8.309537e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.688436,
+            "zero_force_mm": 9.971624e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.969953,
+            "zero_force_mm": 0.0001113569,
+            "max_peeq": 7.452894e-05,
+            "plastic_parts": {
+              "arm": 5.480282e-05,
+              "output": 7.452894e-05
+            }
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.252548,
+            "zero_force_mm": 0.001299946,
+            "max_peeq": 0.0004286274,
+            "plastic_parts": {
+              "arm": 0.0003605681,
+              "output": 0.0004286274
+            }
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.536265,
+            "zero_force_mm": 0.003610888,
+            "max_peeq": 0.0008367411,
+            "plastic_parts": {
+              "arm": 0.000735522,
+              "output": 0.0008367411
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.822803,
+            "zero_force_mm": 0.008742874,
+            "max_peeq": 0.001812312,
+            "plastic_parts": {
+              "arm": 0.001225382,
+              "output": 0.001812312
+            }
+          }
+        ],
+        "3": [
+          {
+            "N": 2000,
+            "peak_mm": 1.134466,
+            "zero_force_mm": 9.768349e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.418082,
+            "zero_force_mm": 1.22107e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.701712,
+            "zero_force_mm": 1.286803e-05,
+            "max_peeq": 3.569258e-05,
+            "plastic_parts": {
+              "arm": 1.928254e-05,
+              "output": 3.569258e-05
+            }
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.985948,
+            "zero_force_mm": 0.0006328916,
+            "max_peeq": 0.0004413401,
+            "plastic_parts": {
+              "arm": 0.0003653801,
+              "output": 0.0004413401
+            }
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.270874,
+            "zero_force_mm": 0.001942645,
+            "max_peeq": 0.0008996158,
+            "plastic_parts": {
+              "arm": 0.0007706639,
+              "output": 0.0008996158
+            }
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.557527,
+            "zero_force_mm": 0.004979114,
+            "max_peeq": 0.001480676,
+            "plastic_parts": {
+              "arm": 0.001346359,
+              "output": 0.001480676
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.847755,
+            "zero_force_mm": 0.01159007,
+            "max_peeq": 0.002734534,
+            "plastic_parts": {
+              "arm": 0.002110031,
+              "output": 0.002734534
+            }
+          }
+        ]
+      },
+      "supplement_review": [],
+      "view_displacement_max_error_mm": 7.6175851534e-12,
+      "reverse_max_change_mm": 0.0
+    },
+    "qwen": {
+      "records": 20,
+      "steps": 170,
+      "frames": 27,
+      "max_balance": 2.6000000093525693e-07,
+      "main_review": [],
+      "centre_overload": {
+        "1": [
+          {
+            "N": 2000,
+            "peak_mm": 0.7049849,
+            "zero_force_mm": 1.288738e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 0.8812312,
+            "zero_force_mm": 1.611031e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.057477,
+            "zero_force_mm": 1.933325e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.233724,
+            "zero_force_mm": 2.255327e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 1.40997,
+            "zero_force_mm": 2.577734e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4500,
+            "peak_mm": 1.586216,
+            "zero_force_mm": 2.899979e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 5000,
+            "peak_mm": 1.762462,
+            "zero_force_mm": 3.221901e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          }
+        ],
+        "2": [
+          {
+            "N": 2000,
+            "peak_mm": 0.7097046,
+            "zero_force_mm": 3.310273e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 0.8871308,
+            "zero_force_mm": 4.137874e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.064557,
+            "zero_force_mm": 4.965701e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.241983,
+            "zero_force_mm": 5.793011e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 1.419409,
+            "zero_force_mm": 6.620741e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4500,
+            "peak_mm": 1.596835,
+            "zero_force_mm": 7.447921e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 5000,
+            "peak_mm": 1.774262,
+            "zero_force_mm": 8.276071e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          }
+        ]
+      },
+      "bearing": {
+        "1": {
+          "centre": {
+            "elastic_mm": 0.7284680305185829,
+            "ccx_mm": 0.728468,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          },
+          "right": {
+            "elastic_mm": 1.1410958622224068,
+            "ccx_mm": 1.141096,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          }
+        },
+        "2": {
+          "centre": {
+            "elastic_mm": 0.7344050795627123,
+            "ccx_mm": 0.7344051,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          },
+          "right": {
+            "elastic_mm": 1.1647263269914707,
+            "ccx_mm": 1.164726,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          }
+        }
+      },
+      "offset_overload": {
+        "1": [
+          {
+            "N": 2000,
+            "peak_mm": 1.105886,
+            "zero_force_mm": 2.122287e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.382358,
+            "zero_force_mm": 2.653036e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.65883,
+            "zero_force_mm": 3.183663e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.935301,
+            "zero_force_mm": 3.714064e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.211958,
+            "zero_force_mm": 0.0001854458,
+            "max_peeq": 0.0001092604,
+            "plastic_parts": {
+              "output": 0.0001092604
+            }
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.489548,
+            "zero_force_mm": 0.001303047,
+            "max_peeq": 0.0003904255,
+            "plastic_parts": {
+              "arm": 0.0001000978,
+              "output": 0.0003904255
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.768588,
+            "zero_force_mm": 0.003871676,
+            "max_peeq": 0.0006772977,
+            "plastic_parts": {
+              "arm": 0.0003901701,
+              "output": 0.0006772977
+            }
+          }
+        ],
+        "2": [
+          {
+            "N": 2000,
+            "peak_mm": 1.126967,
+            "zero_force_mm": 6.708987e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.408709,
+            "zero_force_mm": 8.38608e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.690451,
+            "zero_force_mm": 1.006357e-20,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.972303,
+            "zero_force_mm": 0.0001099401,
+            "max_peeq": 7.364912e-05,
+            "plastic_parts": {
+              "arm": 5.480282e-05,
+              "output": 7.364912e-05
+            }
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.255231,
+            "zero_force_mm": 0.001296359,
+            "max_peeq": 0.0004272277,
+            "plastic_parts": {
+              "arm": 0.0003605681,
+              "output": 0.0004272277
+            }
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.539282,
+            "zero_force_mm": 0.003605473,
+            "max_peeq": 0.0008395799,
+            "plastic_parts": {
+              "arm": 0.000735522,
+              "output": 0.0008395799
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.82615,
+            "zero_force_mm": 0.008731301,
+            "max_peeq": 0.001817954,
+            "plastic_parts": {
+              "arm": 0.001225382,
+              "output": 0.001817954
+            }
+          }
+        ],
+        "3": [
+          {
+            "N": 2000,
+            "peak_mm": 1.135629,
+            "zero_force_mm": 9.760703e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.419536,
+            "zero_force_mm": 1.22001e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.703456,
+            "zero_force_mm": 1.25493e-05,
+            "max_peeq": 3.482344e-05,
+            "plastic_parts": {
+              "arm": 1.928254e-05,
+              "output": 3.482344e-05
+            }
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.987981,
+            "zero_force_mm": 0.0006305348,
+            "max_peeq": 0.000439901,
+            "plastic_parts": {
+              "arm": 0.0003653801,
+              "output": 0.000439901
+            }
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.273196,
+            "zero_force_mm": 0.001937925,
+            "max_peeq": 0.0008975913,
+            "plastic_parts": {
+              "arm": 0.0007706639,
+              "output": 0.0008975913
+            }
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.560137,
+            "zero_force_mm": 0.004971564,
+            "max_peeq": 0.001477771,
+            "plastic_parts": {
+              "arm": 0.001346359,
+              "output": 0.001477771
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.850661,
+            "zero_force_mm": 0.01158819,
+            "max_peeq": 0.00273645,
+            "plastic_parts": {
+              "arm": 0.002110031,
+              "output": 0.00273645
+            }
+          }
+        ]
+      },
+      "supplement_review": [],
+      "view_displacement_max_error_mm": 7.588551292e-12,
+      "reverse_max_change_mm": 0.0
+    },
+    "deepseek": {
+      "records": 20,
+      "steps": 170,
+      "frames": 27,
+      "max_balance": 2.0800000027130244e-07,
+      "main_review": [],
+      "centre_overload": {
+        "1": [
+          {
+            "N": 2000,
+            "peak_mm": 0.7633089,
+            "zero_force_mm": 1.582419e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 0.9541361,
+            "zero_force_mm": 1.977915e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.144963,
+            "zero_force_mm": 2.373378e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.335791,
+            "zero_force_mm": 2.769116e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 1.526618,
+            "zero_force_mm": 3.164709e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4500,
+            "peak_mm": 1.717445,
+            "zero_force_mm": 3.559946e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 5000,
+            "peak_mm": 1.908272,
+            "zero_force_mm": 3.955797e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          }
+        ],
+        "2": [
+          {
+            "N": 2000,
+            "peak_mm": 0.7682915,
+            "zero_force_mm": 4.123269e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 0.9603644,
+            "zero_force_mm": 5.154402e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.152437,
+            "zero_force_mm": 6.184823e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.34451,
+            "zero_force_mm": 7.215535e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 1.536583,
+            "zero_force_mm": 8.246603e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4500,
+            "peak_mm": 1.728656,
+            "zero_force_mm": 9.277477e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 5000,
+            "peak_mm": 1.920729,
+            "zero_force_mm": 1.030822e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          }
+        ]
+      },
+      "bearing": {
+        "1": {
+          "centre": {
+            "elastic_mm": 0.7855355674250394,
+            "ccx_mm": 0.7855356,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          },
+          "right": {
+            "elastic_mm": 1.1985876861114149,
+            "ccx_mm": 1.198588,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          }
+        },
+        "2": {
+          "centre": {
+            "elastic_mm": 0.7916240787936566,
+            "ccx_mm": 0.7916241,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          },
+          "right": {
+            "elastic_mm": 1.2224241917416196,
+            "ccx_mm": 1.222424,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          }
+        }
+      },
+      "offset_overload": {
+        "1": [
+          {
+            "N": 2000,
+            "peak_mm": 1.164368,
+            "zero_force_mm": 2.272617e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.45546,
+            "zero_force_mm": 2.840571e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.746552,
+            "zero_force_mm": 3.408689e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 2.037644,
+            "zero_force_mm": 3.976887e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.328736,
+            "zero_force_mm": 4.545021e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.620002,
+            "zero_force_mm": 0.0001741681,
+            "max_peeq": 0.0001000734,
+            "plastic_parts": {
+              "arm": 0.0001000734
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.912119,
+            "zero_force_mm": 0.001199356,
+            "max_peeq": 0.0003901698,
+            "plastic_parts": {
+              "arm": 0.0003901698
+            }
+          }
+        ],
+        "2": [
+          {
+            "N": 2000,
+            "peak_mm": 1.18573,
+            "zero_force_mm": 7.166748e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.482163,
+            "zero_force_mm": 8.959083e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.778596,
+            "zero_force_mm": 1.074955e-20,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 2.075055,
+            "zero_force_mm": 2.655139e-05,
+            "max_peeq": 5.480282e-05,
+            "plastic_parts": {
+              "arm": 5.480282e-05
+            }
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.371697,
+            "zero_force_mm": 0.0002355736,
+            "max_peeq": 0.0003605681,
+            "plastic_parts": {
+              "arm": 0.0003605681
+            }
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.668802,
+            "zero_force_mm": 0.0009083854,
+            "max_peeq": 0.0007355215,
+            "plastic_parts": {
+              "arm": 0.0007355215
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.967016,
+            "zero_force_mm": 0.002690086,
+            "max_peeq": 0.001225358,
+            "plastic_parts": {
+              "arm": 0.001225358
+            }
+          }
+        ],
+        "3": [
+          {
+            "N": 2000,
+            "peak_mm": 1.194522,
+            "zero_force_mm": 1.13451e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.493153,
+            "zero_force_mm": 1.417646e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.791787,
+            "zero_force_mm": 4.003577e-06,
+            "max_peeq": 1.928254e-05,
+            "plastic_parts": {
+              "arm": 1.928254e-05
+            }
+          },
+          {
+            "N": 3500,
+            "peak_mm": 2.090527,
+            "zero_force_mm": 0.000113427,
+            "max_peeq": 0.0003653801,
+            "plastic_parts": {
+              "arm": 0.0003653801
+            }
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.38949,
+            "zero_force_mm": 0.0004460778,
+            "max_peeq": 0.0007706639,
+            "plastic_parts": {
+              "arm": 0.0007706639
+            }
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.689156,
+            "zero_force_mm": 0.001480843,
+            "max_peeq": 0.001346359,
+            "plastic_parts": {
+              "arm": 0.001346359
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.990797,
+            "zero_force_mm": 0.004492178,
+            "max_peeq": 0.002109839,
+            "plastic_parts": {
+              "arm": 0.002109839
+            }
+          }
+        ]
+      },
+      "supplement_review": [],
+      "view_displacement_max_error_mm": 8.991556903e-12,
+      "reverse_max_change_mm": 0.0
+    },
+    "kimi": {
+      "records": 20,
+      "steps": 170,
+      "frames": 27,
+      "max_balance": 3.8400000191055973e-07,
+      "main_review": [],
+      "centre_overload": {
+        "1": [
+          {
+            "N": 2000,
+            "peak_mm": 0.7175989,
+            "zero_force_mm": 1.311275e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 0.8969986,
+            "zero_force_mm": 1.639159e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.076398,
+            "zero_force_mm": 1.96688e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.255798,
+            "zero_force_mm": 2.29478e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 1.435198,
+            "zero_force_mm": 2.622583e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4500,
+            "peak_mm": 1.614598,
+            "zero_force_mm": 2.950288e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 5000,
+            "peak_mm": 1.793997,
+            "zero_force_mm": 3.278285e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          }
+        ],
+        "2": [
+          {
+            "N": 2000,
+            "peak_mm": 0.7224574,
+            "zero_force_mm": 3.427177e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 0.9030717,
+            "zero_force_mm": 4.284052e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.083686,
+            "zero_force_mm": 5.141154e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.2643,
+            "zero_force_mm": 5.997544e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 1.444915,
+            "zero_force_mm": 6.854548e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4500,
+            "peak_mm": 1.625529,
+            "zero_force_mm": 7.711456e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 5000,
+            "peak_mm": 1.806143,
+            "zero_force_mm": 8.567717e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          }
+        ]
+      },
+      "bearing": {
+        "1": {
+          "centre": {
+            "elastic_mm": 0.7398464485001987,
+            "ccx_mm": 0.7398464,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          },
+          "right": {
+            "elastic_mm": 1.152548259050926,
+            "ccx_mm": 1.152548,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          }
+        },
+        "2": {
+          "centre": {
+            "elastic_mm": 0.7458141762042895,
+            "ccx_mm": 0.7458142,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          },
+          "right": {
+            "elastic_mm": 1.176218086204164,
+            "ccx_mm": 1.176218,
+            "max_peeq": 0.0,
+            "max_violation_mm": 0.0
+          }
+        }
+      },
+      "offset_overload": {
+        "1": [
+          {
+            "N": 2000,
+            "peak_mm": 1.118533,
+            "zero_force_mm": 2.108322e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.398166,
+            "zero_force_mm": 2.635081e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.677799,
+            "zero_force_mm": 3.162079e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.957433,
+            "zero_force_mm": 3.689439e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.237066,
+            "zero_force_mm": 4.216479e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.516873,
+            "zero_force_mm": 0.0001741681,
+            "max_peeq": 0.0001000734,
+            "plastic_parts": {
+              "arm": 0.0001000734
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.797532,
+            "zero_force_mm": 0.001199356,
+            "max_peeq": 0.0003901698,
+            "plastic_parts": {
+              "arm": 0.0003901698
+            }
+          }
+        ],
+        "2": [
+          {
+            "N": 2000,
+            "peak_mm": 1.139757,
+            "zero_force_mm": 6.675286e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.424697,
+            "zero_force_mm": 8.343823e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.709636,
+            "zero_force_mm": 1.001223e-20,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3500,
+            "peak_mm": 1.994602,
+            "zero_force_mm": 2.655139e-05,
+            "max_peeq": 5.480282e-05,
+            "plastic_parts": {
+              "arm": 5.480282e-05
+            }
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.27975,
+            "zero_force_mm": 0.0002355736,
+            "max_peeq": 0.0003605681,
+            "plastic_parts": {
+              "arm": 0.0003605681
+            }
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.565362,
+            "zero_force_mm": 0.0009083854,
+            "max_peeq": 0.0007355215,
+            "plastic_parts": {
+              "arm": 0.0007355215
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.852083,
+            "zero_force_mm": 0.002690086,
+            "max_peeq": 0.001225358,
+            "plastic_parts": {
+              "arm": 0.001225358
+            }
+          }
+        ],
+        "3": [
+          {
+            "N": 2000,
+            "peak_mm": 1.148478,
+            "zero_force_mm": 9.926442e-22,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 2500,
+            "peak_mm": 1.435597,
+            "zero_force_mm": 1.240766e-21,
+            "max_peeq": 0.0,
+            "plastic_parts": {}
+          },
+          {
+            "N": 3000,
+            "peak_mm": 1.722721,
+            "zero_force_mm": 4.003577e-06,
+            "max_peeq": 1.928254e-05,
+            "plastic_parts": {
+              "arm": 1.928254e-05
+            }
+          },
+          {
+            "N": 3500,
+            "peak_mm": 2.00995,
+            "zero_force_mm": 0.000113427,
+            "max_peeq": 0.0003653801,
+            "plastic_parts": {
+              "arm": 0.0003653801
+            }
+          },
+          {
+            "N": 4000,
+            "peak_mm": 2.297402,
+            "zero_force_mm": 0.0004460778,
+            "max_peeq": 0.0007706639,
+            "plastic_parts": {
+              "arm": 0.0007706639
+            }
+          },
+          {
+            "N": 4500,
+            "peak_mm": 2.585556,
+            "zero_force_mm": 0.001480843,
+            "max_peeq": 0.001346359,
+            "plastic_parts": {
+              "arm": 0.001346359
+            }
+          },
+          {
+            "N": 5000,
+            "peak_mm": 2.875672,
+            "zero_force_mm": 0.004477484,
+            "max_peeq": 0.002109839,
+            "plastic_parts": {
+              "arm": 0.002109839
+            }
+          }
+        ]
+      },
+      "supplement_review": [],
+      "view_displacement_max_error_mm": 7.706386726e-12,
+      "reverse_max_change_mm": 0.0
+    }
+  }
+}
