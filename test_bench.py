@@ -13,6 +13,23 @@ from solve import simulate
 
 
 class Rules(unittest.TestCase):
+    def test_empty_only(self):
+        from retry_empty import allowance
+        from hashlib import sha256
+        with TemporaryDirectory() as temp:
+            folder=Path(temp)
+            for key,(_,host,model) in PROVIDERS.items():
+                doc=dict(finish='length',end='done',requested=model,
+                         endpoint=f'https://{host}/chat/completions',content='',
+                         prompt_sha256=sha256(BRIEF.encode()).hexdigest())
+                path=folder/f'{key}.json'
+                path.write_text(json.dumps(doc))
+                self.assertTrue(allowance(key,folder))
+                for changes in ({'content':'{}'},{'finish':'stop'},{'end':None}):
+                    path.write_text(json.dumps(doc|changes))
+                    with self.assertRaises(ValueError):
+                        allowance(key,folder)
+
     def test_only_required_parameters(self):
         for key,host,model in PROVIDERS.values():
             self.assertEqual(payload(model,BRIEF),dict(model=model,stream=True,

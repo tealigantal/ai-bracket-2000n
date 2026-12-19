@@ -1,0 +1,18 @@
+{
+  "requested": "deepseek-v4-pro",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "start": "2026-12-19T10:34:56.810196+00:00",
+  "prompt_sha256": "e99f5e90d38b15e7c4b85d179658dfe2956909b6d807f4ea1c37b0042cc0fe58",
+  "finish": "stop",
+  "retry_parameters": {
+    "max_tokens": 393216
+  },
+  "returned": "deepseek-v4-pro",
+  "tokens": {
+    "prompt_tokens": 677,
+    "completion_tokens": 78323,
+    "total_tokens": 79000
+  },
+  "end": "2026-12-19T10:46:41.933431+00:00",
+  "content": "{\n  \"material\": \"T\",\n  \"t\": 4,\n  \"heights\": [64, 50, 42, 32, 30],\n  \"title\": \"Ti t4 tapered design\",\n  \"note\": \"Titanium t=4 mm; heights at x=30,60,90,120,140 mm are 64,50,42,32,30 mm. Tip height 30 mm gives 6.8 mm hole ligament. Beam estimate: max nominal bending stress about 288 MPa <= 520 MPa allowable, and load-point deflection about 0.91 mm <= 1.00 mm.\"\n}"
+}

@@ -25,6 +25,13 @@ def load(path):
 
 def submission(key,folder):
     doc=load(folder/f'{key}.json')
+    retry=folder/f'{key}.retry.json'
+    if retry.exists():
+        from retry_empty import allowance
+        expected=allowance(key,folder)
+        doc=load(retry)
+        if doc.get('retry_parameters')!=expected:
+            raise ValueError('空答卷重取参数不匹配')
     _,host,model=PROVIDERS[key]
     if not doc.get('end'):
         raise ValueError('请求未完成')

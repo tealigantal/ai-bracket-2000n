@@ -1,0 +1,15 @@
+{
+  "requested": "deepseek-v4-pro",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "start": "2026-12-19T10:22:31.769000+00:00",
+  "prompt_sha256": "e99f5e90d38b15e7c4b85d179658dfe2956909b6d807f4ea1c37b0042cc0fe58",
+  "finish": "length",
+  "returned": "deepseek-v4-pro",
+  "tokens": {
+    "prompt_tokens": 677,
+    "completion_tokens": 65536,
+    "total_tokens": 66213
+  },
+  "end": "2026-12-19T10:32:44.358329+00:00",
+  "content": ""
+}

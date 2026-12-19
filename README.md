@@ -4,13 +4,29 @@
 
 > 通用大型豪华 MPV 情境下的虚构数值教学实验。所有尺寸、材料、杠杆比、载荷工况和门槛均为题设。没有使用量产车图纸或材料标定数据。结果不能用于判断某一车型是否会断裂，也不能用于制造、装车、安全评估或合规认证。
 
-## 当前进度
+## 实验结果
 
-已完成新版工装和基准核验。参赛结果以实际收到的答卷及复核后的求解记录为准。
+**Qwen 获胜。** 四家一次装配通过，全部选择 4 mm 厚的 T 类材料。2000 N 下四个模型的承载路径均保持连通。豆包与 DeepSeek 的失分原因是销孔位移超过 1.00 mm。Kimi 位移最小，Qwen 在合格方案中轻了 14.22 g。
+
+[观看 1080p 录屏](results/MPV-2000N.mp4) · [下载单文件交互报告](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [四家原始答卷](entries) · [下载静态几何](results/geometry) · [汇总 JSON](results/summary.json)
+
+![四个支架在同一载荷下的实测汇总](results/scoreboard.png)
+
+|设计与原稿|五站全高（mm）|净质量（g）|孔位移（mm）|局部等效应力峰值（MPa）|中细网格位移差|主试验与记录|
+|---|---|---:|---:|---:|---:|---|
+|[Qwen](entries/qwen.json)|64 / 55 / 47 / 36 / 26|274.85|0.9284|373.4|0.205%|[第 1 名](results/qwen.json)|
+|[Kimi](entries/kimi.json)|64 / 58 / 48 / 35 / 32|289.07|0.8685|373.3|0.185%|[第 2 名](results/kimi.json)|
+|[豆包](entries/doubao.json)|64 / 50 / 44 / 34 / 24|260.81|1.0420|375.4|0.214%|[位移超限](results/doubao.json)|
+|[DeepSeek](entries/deepseek.retry.json)|64 / 50 / 42 / 32 / 30|267.65|1.0279|373.6|0.168%|[位移超限](results/deepseek.json)|
+
+**能判定什么？** 四个设计的主工况最大名义应力均为 288 MPa，发生在相同的固定端，占虚构屈服参数的 44.31%。卸载残余位移在数值精度内为零，最大 PEEQ 为零。四家都没有触发装配返修。DeepSeek 的[首次记录](entries/deepseek.json)为服务端长度终止且无正文，按同一题面重取后收到一份有效稿。没有重抽任何已交方案。
+
+**能否给出断裂力？** 不能。四个设计的二维模型均在固定端附近先出现局部删元。细网格为 4250 N，中网格为 4750 N。随后刚度矩阵病态，求解停止。两档相差 500 N，且起始位置受理想固支影响，无法确认贯穿断裂或给出实际极限载荷。表中的通过与失败只针对 2000 N 的虚拟挑战。
 
 ## 怎样收稿
 
-- [统一题面](brief.txt)由官方 API 单独发送。使用豆包 Seed 2.1 Pro、Qwen4 Max、DeepSeek V4 Pro 和 Kimi K3.1 Pro。请求仅包含模型、消息和流式开关。客户端不指定输出长度、推理强度、温度或金额上限，服务商仍有自己的默认值。保留可见答卷、模型名、结束原因、UTC 时间和题面哈希。不收集密钥或隐藏推理。
+- [统一题面](brief.txt)由官方 API 单独发送。使用豆包 Seed 2.1 Pro、Qwen4 Max、DeepSeek V4 Pro 和 Kimi K3.1 Pro。首次请求仅包含模型、消息和流式开关。客户端不指定推理强度、温度或金额上限，服务商仍有自己的默认值。保留可见答卷、模型名、结束原因、UTC 时间和题面哈希。仓库不保存密钥或隐藏推理。
+- 仅当服务商以 `length` 结束而可见正文完全为空，才允许[按原题重取一次](retry_empty.py)，使用该模型规定的最高输出参数。原始空响应与新记录分别保留，非空答卷一概不能重取。参数依据为[火山方舟](https://docs.volcengine.com/docs/ark/model-list?lang=zh)、[阿里云百炼](https://help.aliyun.com/zh/model-studio/qwen4-max)、[DeepSeek](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/) 和 [Kimi](https://platform.kimi.com/docs/api/chat)。
 - 每家独立提交一款。只有实体干涉才可向原模型发起装配修正，锁住材料和无关尺寸。**装得上就锁稿**。没有力学反馈、试算返修或择优重抽。未完成、无唯一设计、格式不合格和求解不确定分别记录。
 - 安装通过后，任何一项设计指标超标都记失败。网格或平衡未通过、二维承载路径在主工况结论不一致或无法确定的，单列待核，不进榜。
 
@@ -53,7 +69,7 @@
 
 ## 离线复现
 
-Python、NumPy、SciPy 和 [CalculiX](https://www.dhondt.de/) 即可。Windows 测试使用[官方免安装包](https://www.dhondt.de/calculix_2.24_4win.zip)中的 ccx_i4_static.exe。Python 直接生成输入，未使用 FreeCAD。仓库不分发求解器。
+实测环境为 Python 3.12.11、NumPy 2.2.6、SciPy 1.16.0 和 [CalculiX](https://www.dhondt.de/) 2.24。Windows 测试使用[官方免安装包](https://www.dhondt.de/calculix_2.24_4win.zip)中的 ccx_i4_static.exe。Python 直接生成输入，未使用 FreeCAD。仓库不分发求解器。
 
 ```powershell
 $env:CCX = 'C:\tools\ccx_i4_static.exe'
@@ -64,3 +80,10 @@ blender -b --factory-startup --python-exit-code 1 -P blender_check.py -- work/re
 ```
 
 `make.py` 默认导出基准件。指定 JSON 路径可生成自定义双片几何、工装和求解输入。答卷归档齐备后，`contest.py` 从本地重算到 `work/replay`，不调用模型。只有单独运行 `invite.py --collect` 才会发起新一场四家付费请求，已有收稿目录时拒绝重复发送。装配干涉的专用入口 `repair.py --fit-only` 会先验证几何证据。
+
+下载 `results/report.html` 后在浏览器本地打开，无需联网。选择「依次演示」自动播放，或单独切换应力、卸载、销孔放大和过载步。云图展示求解输出，位移放大倍数见画面。录屏来自 Chromium 页面，使用 Playwright 采集，不含声音。已有 Node.js、Playwright、Chrome 和 FFmpeg 时可复录。
+
+```powershell
+node capture.cjs results/report.html
+ffmpeg -i work/capture/take.webm -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags +faststart -an work/replay.mp4
+```

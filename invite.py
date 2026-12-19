@@ -28,7 +28,7 @@ def payload(model,prompt):
     return {'model':model, 'messages':[{'role':'user','content':prompt}], 'stream':True}
 
 
-def request_one(name, *, fit_request=False):
+def request_one(name, *, fit_request=False, empty_retry=False):
     key,host,model = PROVIDERS[name]
     url = f'https://{host}/chat/completions'
     prompt=BRIEF
@@ -37,12 +37,21 @@ def request_one(name, *, fit_request=False):
         from contest import submission
         original,_=submission(name,SOURCE)
         prompt=correction_prompt(original)
-    req = urllib.request.Request(url,data=json.dumps(payload(model,prompt),ensure_ascii=False).encode(),
+    body=payload(model,prompt)
+    if empty_retry:
+        if fit_request:
+            raise ValueError('conflicting routes')
+        from retry_empty import allowance
+        body.update(allowance(name,SOURCE))
+    req = urllib.request.Request(url,data=json.dumps(body,ensure_ascii=False).encode(),
         headers={'Authorization':'Bearer '+os.environ[key],'Content-Type':'application/json'})
     SOURCE.mkdir(exist_ok=True)
-    file = SOURCE/(name+('.fit' if fit_request else '')+'.json')
+    suffix='.fit' if fit_request else '.retry' if empty_retry else ''
+    file = SOURCE/(name+suffix+'.json')
     record = dict(requested=model,endpoint=url,start=now(),prompt_sha256=sha256(prompt.encode()).hexdigest(),
                   finish='interrupted')
+    if empty_retry:
+        record['retry_parameters']={k:v for k,v in body.items() if k not in ('model','messages','stream')}
     with file.open('x',encoding='utf-8') as f:
         json.dump(record,f)
     parts = []
