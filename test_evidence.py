@@ -5,7 +5,8 @@ import unittest
 import numpy as np
 
 from audit import check_record, check_surface, overload_rows
-from bench import ROOT, OFFICIAL, Assembly, entry, read, schemes, staircase
+from bench import ROOT, OFFICIAL, Assembly, entry, read, schemes, staircase, summarize
+from material_checks import designs
 from design import quote
 from geometry import boundary
 from offset import series
@@ -98,3 +99,24 @@ class EvidenceTests(unittest.TestCase):
                 self.assertEqual(first['summary']['peak_mm'],second['summary']['peak_mm'])
                 self.assertEqual(first['states'][0]['fields'],second['states'][0]['fields'])
                 self.assertFalse(check_job(first)+check_job(second))
+
+    def test_only_the_material_changes(self):
+        controls = designs()
+        base = controls['ordinary']
+        self.assertEqual([k for k in base if base[k]!=controls['output_only'][k]],['output'])
+        first_peak = {1:[],2:[]}
+        for key,d in controls.items():
+            path = ROOT/'results/checks/all_sizes'/key
+            record = read(path/'design.json')
+            self.assertEqual(d,record['design'])
+            self.assertTrue(all(d[k][1:]==base[k][1:] for k in base))
+            self.assertEqual(quote(d),record['bill'])
+            self.assertGreater(record['bill']['points'],100)
+            self.assertFalse(record['fit']['interference'])
+            for level in (1,2):
+                z = read(path/f'offset-{level}.json')
+                self.assertFalse(check_record(Assembly(d,level),z,series(),True))
+                self.assertEqual(z['summary'],summarize(z))
+                first_peak[level].append(z['summary']['levels'][0]['peak_mm'])
+        for row in first_peak.values():
+            self.assertLess(max(row)-min(row),1.e-6)

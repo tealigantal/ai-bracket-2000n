@@ -1,0 +1,101 @@
+{
+  "design": {
+    "arm": [
+      "H",
+      12,
+      44,
+      52,
+      46,
+      42
+    ],
+    "cheeks": [
+      "H",
+      10,
+      68,
+      58,
+      44
+    ],
+    "pad": [
+      "H",
+      8
+    ],
+    "pivot": [
+      "Q",
+      18
+    ],
+    "output": [
+      "Q",
+      14
+    ]
+  },
+  "bill": {
+    "items": {
+      "arm": {
+        "material": "H",
+        "gross_cm3": 171.492,
+        "net_g": 1306.787335914082,
+        "stock": 72.63,
+        "processing": 4,
+        "points": 76.63
+      },
+      "cheeks": {
+        "material": "H",
+        "gross_cm3": 126.12,
+        "net_g": 949.1976198399279,
+        "stock": 53.42,
+        "processing": 4,
+        "points": 57.42
+      },
+      "pad": {
+        "material": "H",
+        "gross_cm3": 52.8,
+        "net_g": 414.47999999999996,
+        "stock": 22.36,
+        "processing": 2,
+        "points": 24.36
+      },
+      "pivot": {
+        "material": "Q",
+        "gross_cm3": 12.214512237157116,
+        "net_g": 95.27319544982551,
+        "stock": 6.9,
+        "processing": 2,
+        "points": 8.9
+      },
+      "output": {
+        "material": "Q",
+        "gross_cm3": 4.6181412007769955,
+        "net_g": 36.02150136606056,
+        "stock": 2.61,
+        "processing": 2,
+        "points": 4.61
+      }
+    },
+    "common": 6,
+    "points": 177.92,
+    "limit": 100,
+    "margin": -77.92,
+    "within_budget": false,
+    "metal_g": 2801.759652569896
+  },
+  "fit": {
+    "clearance_mm": {
+      "arm_side": 6.0,
+      "fork_side": 4.0,
+      "shaft_retainer": 2,
+      "crossmember": 78.78005163840244,
+      "floor": 6.639169484382137,
+      "face": 12.74597631886968,
+      "firewall": 16.714273237846697,
+      "pad_side": 10,
+      "arm_pivot": 8.9,
+      "arm_output": 10.9,
+      "cheek_eye": 8.9,
+      "output_eye": 49.076625544635334,
+      "shoe_eye": 243.9828180094803,
+      "pin_radial": 0.1,
+      "roof_socket": 2.0
+    },
+    "interference": []
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "design": {
+    "arm": [
+      "S",
+      12,
+      44,
+      52,
+      46,
+      42
+    ],
+    "cheeks": [
+      "S",
+      10,
+      68,
+      58,
+      44
+    ],
+    "pad": [
+      "S",
+      8
+    ],
+    "pivot": [
+      "S",
+      18
+    ],
+    "output": [
+      "S",
+      14
+    ]
+  },
+  "bill": {
+    "items": {
+      "arm": {
+        "material": "S",
+        "gross_cm3": 171.492,
+        "net_g": 1306.787335914082,
+        "stock": 44.39,
+        "processing": 4,
+        "points": 48.39
+      },
+      "cheeks": {
+        "material": "S",
+        "gross_cm3": 126.12,
+        "net_g": 949.1976198399279,
+        "stock": 32.64,
+        "processing": 4,
+        "points": 36.64
+      },
+      "pad": {
+        "material": "S",
+        "gross_cm3": 52.8,
+        "net_g": 414.47999999999996,
+        "stock": 13.67,
+        "processing": 2,
+        "points": 15.67
+      },
+      "pivot": {
+        "material": "S",
+        "gross_cm3": 12.214512237157116,
+        "net_g": 95.88392106168335,
+        "stock": 3.16,
+        "processing": 2,
+        "points": 5.16
+      },
+      "output": {
+        "material": "S",
+        "gross_cm3": 4.6181412007769955,
+        "net_g": 36.252408426099414,
+        "stock": 1.2,
+        "processing": 2,
+        "points": 3.2
+      }
+    },
+    "common": 6,
+    "points": 115.06,
+    "limit": 100,
+    "margin": -15.06,
+    "within_budget": false,
+    "metal_g": 2802.601285241793
+  },
+  "fit": {
+    "clearance_mm": {
+      "arm_side": 6.0,
+      "fork_side": 4.0,
+      "shaft_retainer": 2,
+      "crossmember": 78.78005163840244,
+      "floor": 6.639169484382137,
+      "face": 12.74597631886968,
+      "firewall": 16.714273237846697,
+      "pad_side": 10,
+      "arm_pivot": 8.9,
+      "arm_output": 10.9,
+      "cheek_eye": 8.9,
+      "output_eye": 49.076625544635334,
+      "shoe_eye": 243.9828180094803,
+      "pin_radial": 0.1,
+      "roof_socket": 2.0
+    },
+    "interference": []
+  }
+}
