@@ -1,5 +1,6 @@
 """Generate the Chinese reading guide from the published records. No case selection by outcome."""
 import csv
+import math
 from pathlib import Path
 
 from .evidence import RESULT, load
@@ -17,6 +18,13 @@ STOPS={'contact_search':'接触搜索中止','numerical_limit':'网格畸变中�
 
 def num(x,d=2,scale=1):
     return f'{float(x)*scale:.{d}f}' if x not in ('',None) else '—'
+
+
+def span(q):
+    if not q:
+        return '—'
+    assert len(q)==2 and 0<=q[0]<=q[1]
+    return f'{math.floor(1000*q[0])/1000:.3f}–{math.ceil(1000*q[1])/1000:.3f}'
 
 
 def kn(n):
@@ -297,10 +305,10 @@ def supplements(out,table):
         r=f['result']
         holes.append([f"[R{f['radius']}]({path.relative_to(RESULT).as_posix()})",f['grid'],
                       num(f['rate_mm_ms'],1),f['reference_net_UTS_MPa'],num(r['net_peak_MPa'],1),
-                      num(r['relative_to_experiment'],2,100)+'%',num(r['first_extension_mm']),
-                      num(r['split_extension_mm']),f['stop']])
+                      num(r['relative_to_experiment'],2,100)+'%',span(r['first_extension_mm']),
+                      span(r['split_extension_mm']),f['stop']])
     if holes:
-        line('第二组为独立论文中的 S355MC 带方孔试样，直接沿用踏板 S 参数。下表用净截面名义应力比较，行程是整个试样的延长量。即使峰值接近，也不能把该误差套用到踏板。')
+        line('第二组为独立论文中的 S355MC 带方孔试样，直接沿用踏板 S 参数。下表用净截面名义应力比较，行程是整个试样的延长量。首损和完全分开分别用事件前后两次记录的行程夹住，读数向外取整到 0.001 mm。即使峰值接近，也不能把该误差套用到踏板。')
         line('')
         table(['圆角 mm','网格','速度 mm/ms','来源峰值 MPa','计算峰值 MPa','相对偏差','首损 mm','分开 mm','结束'],holes)
     line('[来源、方法、材料差异与限制](../../FRACTURE.md)应连同结果阅读。工装和答案都是虚拟的，任何表格都不能替代零件台架验证。')

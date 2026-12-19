@@ -61,6 +61,23 @@
 
 [逐批对照](results/fracture/ramp/TRIALS.md#保压前和持续加力组能否重合)核对了四套各自保压前的 337 个完整批次。与持续升力组相比，脚力、位移、能量等 24 列完全一致，支座反力的最大差小于 0.001 N。四套都因达到 160 mm 行程提前结束，整臂仍相连。保压期间仍有动能，不能从这些毫秒数推断材料的长期寿命。
 
+### 加力快慢会改变答案吗
+
+**会。** 保持中网格正踩，持续加力速度从每毫秒 200 N 降到 100 N，四套的单侧撕穿力都降低了。豆包与 Qwen 读数的先后也发生了交换。差值用未取整的力计算。
+
+|[速率减半](results/fracture/ramp/TRIALS.md#速率减半)|首个单元失效|孔边单侧撕穿|比基准降低|撕穿时踏面位移|
+|---|---:|---:|---:|---:|
+|[豆包](results/fracture/ramp/cases/doubao-slow.csv)|15.38 kN|15.52 kN|337 N|77.93 mm|
+|[Qwen](results/fracture/ramp/cases/qwen-slow.csv)|15.37 kN|15.51 kN|348 N|77.97 mm|
+|[DeepSeek](results/fracture/ramp/cases/deepseek-slow.csv)|15.75 kN|15.84 kN|288 N|92.86 mm|
+|[Kimi](results/fracture/ramp/cases/kimi-slow.csv)|15.43 kN|15.53 kN|494 N|66.62 mm|
+
+较慢的一组仍属动态加载。撕穿前最后一个完整批次的踏面平均速度约 6.14 至 10.48 m/s。模型没有实测的材料应变率曲线，读数变化包含惯性和载荷历程的影响。
+
+### 模拟机能算出彻底断开吗
+
+[六次带孔钢板拉伸](results/fracture/RESULTS.md#用公开拉伸试验检验材料假设)都算到了完全分离。用相同的材料假设与[公开的 S355MC 试验](https://doi.org/10.3390/ma13163460)比较，计算的净截面峰值高约 2.3% 至 3.3%，两种孔角的强弱顺序却相反。加密网格后，计算到完全断开所需的伸长量增加约 48% 至 50%。**算出断开过程和能预测实际断裂力是两件事。** 这组试样的误差不能作为踏板的精度。
+
 ### 改用压头控制行程
 
 [**四家三维观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/inspect.html) · [**45 秒录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/observe.mp4) · [快照与插值说明](FRACTURE.md#四家同步三维观察台)
