@@ -87,12 +87,12 @@ def history(curve):
     return foot,fork
 
 
-def summarize(name,it,u):
+def summarize(name,it,u,target=TARGET):
     key=name+'-centre-main'
     m,parts,_=geometry(name,2)
-    trace=TARGET/'cases'/key
+    trace=target/'cases'/key
     d=load(trace.with_suffix('.json'))
-    r=next(row for row in load(TARGET/'summary.json') if row['case']==key)
+    r=next(row for row in load(target/'summary.json') if row['case']==key)
     t=d['dt_ms']
     cfg=Config(**d['config'])
     dead=np.zeros(len(m.cells),int)

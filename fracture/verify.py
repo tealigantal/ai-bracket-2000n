@@ -116,6 +116,9 @@ def audit():
     if (RESULT/'hull'/'summary.json').exists():
         from .spacing import verify as check_clearances
         check_clearances()
+        if (RESULT/'hull'/'extended'/'summary.json').exists():
+            from .hull_clearance import verify as check_whole_pins
+            check_whole_pins()
     if (RESULT/'hull'/'checkpoints.json').exists():
         from .hull_replay import verify as check_guard_states
         check_guard_states()
@@ -125,6 +128,12 @@ def audit():
     if (RESULT/'ramp'/'masses.json').is_file():
         from .force_check import verify as check_force_device
         check_force_device()
+    if (RESULT/'ramp'/'summary.json').is_file():
+        from .ramp_evidence import verify as check_applied
+        check_applied()
+    if (RESULT/'ramp'/'motion').is_dir():
+        from .ramp_motion import verify as check_ramp_motion
+        check_ramp_motion()
     from .report import verify as check_guide
     check_guide()
     if (RESULT/'film'/'timeline.csv').is_file():

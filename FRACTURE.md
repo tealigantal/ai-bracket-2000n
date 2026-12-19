@@ -372,3 +372,12 @@ python -B -m fracture.force_ramp --check
 python -B -m fracture.force_check --run
 python -B -m fracture.force_ramp --profiles rise slow hold14 hold15
 ~~~
+
+重建加力组需要相同的四份输入和 GPU 环境。程序只把已完成的算例写入结果，检查器从批次时程独立计算指令均值、外力功上下界、删除步与两种连通性判据。首批记录 0 至 Δt 等积分间隔，批次列 end_ms 对应最后一次更新后的位置。CSV 的 spring_mJ 恒为零。直接加力的 rise 组另存每个被接受批次的表面位置，用于三维展示。保留画面不改变积分、接触或材料参数。
+
+~~~powershell
+python -B -m fracture.ramp_evidence --write
+python -B -m fracture.ramp_motion --write
+python -B -m fracture.report
+python -B -m fracture.verify
+~~~

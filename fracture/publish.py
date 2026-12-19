@@ -63,6 +63,9 @@ def publish(branches):
     if 'hull' in branches and (hull.RELEASE/'summary.json').is_file():
         from .spacing import save as publish_spacing
         publish_spacing()
+        if (hull.RELEASE/'extended'/'summary.json').exists():
+            from .hull_clearance import save as check_pins
+            check_pins()
     if 'extended' in branches and (RESULT/'extended'/'summary.json').is_file():
         from .terminal import collect
         collect()

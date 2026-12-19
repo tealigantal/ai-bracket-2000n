@@ -125,6 +125,7 @@ def simulate(g,name,profile,path):
     changes=[]
     readback=[]
     shots=[]
+    movie=[]
     last=0
     maxerr=0.
     first_limit=None
@@ -156,6 +157,9 @@ def simulate(g,name,profile,path):
         p.rows[-1]=tuple(r)
         readback.append([float(f[-1]),*np.mean(a[:,[2,4,5]],axis=0),
                          float(np.min(z)),float(np.max(z))])
+        # Keep all accepted states in the scratch file for the primary
+        # four-way visualization. This read-only copy does not drive motion.
+        if profile=='rise':movie.append(p.latest[0].copy())
         first=p.count-p.steps
         if f[0]<2000<=f[-1] or (p.onset and (len(p.rows)==1 or not p.rows[-2][6])):
             keep()
@@ -188,7 +192,7 @@ def simulate(g,name,profile,path):
         diagnostics=np.array(p.rows),changes=np.array(changes).reshape(-1,3),
         measured=np.array(readback),max_error=maxerr,guard=json.dumps(guard),
         first_limit=first_limit or -1,
-        steps=[i for i,_ in shots],u=np.array([u for _,u in shots]))
+        steps=[i for i,_ in shots],u=np.array([u for _,u in shots]),movie=np.asarray(movie,F))
     tmp.replace(path)
     print('end',name,profile,p.stop,'ms',round(p.time_ms,3),'z',round(previous,3),
           'N',round(float(readback[-1][0]),2),'lost',p.cut,paths(cfg,ev[:,1]),

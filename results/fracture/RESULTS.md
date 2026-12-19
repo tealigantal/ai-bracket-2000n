@@ -2,13 +2,22 @@
 
 [回到项目](../../README.md) · [下载离线曲线](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/forces.html) · [逐案数据](comparison.csv) · [求解与判定方法](../../FRACTURE.md)
 
-合计 52 条过载时程，其中 11 条因数值问题中止。在其余 41 条中，8 条未见实体单元退出，0 条检测到踏板臂整体跨度或踏面到两孔的金属路径中断。延长段包含与基础行程相同的前段。不同设置的结果相关，不能用这些数字估计故障率。
+合计 52 条按行程驱动的过载时程，其中 11 条因数值问题中止。在其余 41 条中，8 条未见实体单元退出，0 条检测到踏板臂整体跨度或踏面到两孔的金属路径中断。延长段包含与基础行程相同的前段。不同设置的结果相关，不能用这些数字估计故障率。
 
 **没有得到四家踏板臂断成两截的力。** 下表的脚力峰值指首次局部破坏前跨过的最大阻力。一个销孔撕穿一侧，或推杆销整体从孔中脱开，踏板臂都可能仍然相连。
 
 ## 同一脚踩下去，阻力如何变化
 
 中网格正踩，参考材料，压头目标 160 mm。力取 1 mm 后向平均，破坏前力避开跨越事件的采样区间。撕穿前一刻往往已经过了峰值。若无单元退出，峰值只表示本次观测最大值。中止的时程不判破坏，短横线表示没有相应记录。
+
+### 实体间距对照
+
+| 答卷 | 峰值 kN | 峰值行程 mm | 局部破坏前 kN | 局部破坏 mm | 撕穿前 kN | 撕穿 mm | 降至半载 mm | 材料状态 |
+|---|---|---|---|---|---|---|---|---|
+| [豆包](hull/cases/doubao-centre-main.json) | 14.81 | 70.1 | 14.81 | 70.2 | 10.67 | 79.8 | 83.3 | 单侧撕穿 |
+| [Qwen](hull/cases/qwen-centre-main.json) | 14.81 | 70.3 | 14.81 | 70.4 | 11.22 | 80.4 | 83.8 | 单侧撕穿 |
+| [DeepSeek](hull/cases/deepseek-centre-main.json) | 15.26 | 85.5 | 15.23 | 88.9 | 8.81 | 93.8 | 98.8 | 单侧撕穿 |
+| [Kimi](hull/cases/kimi-centre-main.json) | 14.93 | 54.3 | 14.83 | 61.6 | 4.25 | 67.5 | 71.8 | 单侧撕穿 |
 
 ### 整圈分力
 
@@ -37,15 +46,6 @@
 | [DeepSeek](smooth/cases/deepseek-centre-main.json) | 15.17 | 78.8 | 15.03 | 84.7 | 7.56 | 89.9 | 94.7 | 单侧撕穿 |
 | [Kimi](smooth/cases/kimi-centre-main.json) | 14.88 | 48.4 | 14.67 | 58.1 | 10.54 | 66.1 | 69.5 | 单侧撕穿 |
 
-### 实体间距对照
-
-| 答卷 | 峰值 kN | 峰值行程 mm | 局部破坏前 kN | 局部破坏 mm | 撕穿前 kN | 撕穿 mm | 降至半载 mm | 材料状态 |
-|---|---|---|---|---|---|---|---|---|
-| [豆包](hull/cases/doubao-centre-main.json) | 14.81 | 70.1 | 14.81 | 70.2 | 10.67 | 79.8 | 83.3 | 单侧撕穿 |
-| [Qwen](hull/cases/qwen-centre-main.json) | 14.81 | 70.3 | 14.81 | 70.4 | 11.22 | 80.4 | 83.8 | 单侧撕穿 |
-| [DeepSeek](hull/cases/deepseek-centre-main.json) | 15.26 | 85.5 | 15.23 | 88.9 | 8.81 | 93.8 | 98.8 | 单侧撕穿 |
-| [Kimi](hull/cases/kimi-centre-main.json) | 14.93 | 54.3 | 14.83 | 61.6 | 4.25 | 67.5 | 71.8 | 单侧撕穿 |
-
 ### 初版轴心
 
 | 答卷 | 峰值 kN | 峰值行程 mm | 局部破坏前 kN | 局部破坏 mm | 撕穿前 kN | 撕穿 mm | 降至半载 mm | 材料状态 |
@@ -65,12 +65,12 @@
 
 | 模型 | 条件 | 豆包 | Qwen | DeepSeek | Kimi |
 |---|---|---|---|---|---|
+| 实体间距对照 | 中网格 | [14.81 / 79.8](hull/cases/doubao-centre-main.json) | [14.81 / 80.4](hull/cases/qwen-centre-main.json) | [15.26 / 93.8](hull/cases/deepseek-centre-main.json) | [14.93 / 67.5](hull/cases/kimi-centre-main.json) |
 | 整圈分力 | 粗网格 | [14.84 / 64.5](ring/cases/doubao-centre-coarse.json) | [14.83 / 64.4](ring/cases/qwen-centre-coarse.json) | [15.14 / 79.7](ring/cases/deepseek-centre-coarse.json) | [14.91 / 54.2](ring/cases/kimi-centre-coarse.json) |
 | 整圈分力 | 中网格 | [14.83 / 77.2](ring/cases/doubao-centre-main.json) | [14.83 / 77.2](ring/cases/qwen-centre-main.json) | [15.18 / 89.9](ring/cases/deepseek-centre-main.json) | [14.88 / 66.0](ring/cases/kimi-centre-main.json) |
 | 整圈分力 | 细网格 | [14.84 / 84.8](ring/cases/doubao-centre-fine.json) | [14.83 / 84.6](ring/cases/qwen-centre-fine.json) | [15.01 / 未见局部破坏](ring/cases/deepseek-centre-fine.json) | [14.87 / 72.1](ring/cases/kimi-centre-fine.json) |
 | 三维面搜索 | 中网格 | [中止 @ 55.6](surface/cases/doubao-centre-main.json) | [中止 @ 56.0](surface/cases/qwen-centre-main.json) | [15.21 / 84.8](surface/cases/deepseek-centre-main.json) | [14.93 / 67.6](surface/cases/kimi-centre-main.json) |
 | 三维曲面搜索 | 中网格 | [中止 @ 58.4](smooth/cases/doubao-centre-main.json) | [中止 @ 58.4](smooth/cases/qwen-centre-main.json) | [15.17 / 89.9](smooth/cases/deepseek-centre-main.json) | [14.88 / 66.1](smooth/cases/kimi-centre-main.json) |
-| 实体间距对照 | 中网格 | [14.81 / 79.8](hull/cases/doubao-centre-main.json) | [14.81 / 80.4](hull/cases/qwen-centre-main.json) | [15.26 / 93.8](hull/cases/deepseek-centre-main.json) | [14.93 / 67.5](hull/cases/kimi-centre-main.json) |
 | 初版轴心 | 粗网格 | [14.85 / 64.7](cases/doubao-centre-coarse.json) | [14.85 / 64.6](cases/qwen-centre-coarse.json) | [15.14 / 79.7](cases/deepseek-centre-coarse.json) | [14.91 / 54.2](cases/kimi-centre-coarse.json) |
 | 初版轴心 | 中网格 | [14.86 / 78.3](cases/doubao-centre-main.json) | [14.86 / 77.5](cases/qwen-centre-main.json) | [15.18 / 89.9](cases/deepseek-centre-main.json) | [14.88 / 66.0](cases/kimi-centre-main.json) |
 | 初版轴心 | 细网格 | [中止 @ 59.2](cases/doubao-centre-fine.json) | [中止 @ 59.2](cases/qwen-centre-fine.json) | [15.01 / 未见局部破坏](cases/deepseek-centre-fine.json) | [14.87 / 72.1](cases/kimi-centre-fine.json) |
@@ -85,10 +85,25 @@
 
 ## 撕穿以后，推杆还受到多少力
 
-下表只看整圈分力模型。推杆反力取轴向每 0.1 mm 行程平均值的绝对值，再向后平均 10 mm。参照值为首次单元失效以前的最大 10 mm 均值，无失效就取观测最大值。末段为正踩行程的最后 10 mm。推杆反力和脚力分别在不同位置测量，不能混用。
+对照实体间距和整圈分力两种算法。推杆反力取轴向每 0.1 mm 行程平均值的绝对值，再向后平均 10 mm。参照值为首次单元失效以前的最大 10 mm 均值，无失效就取观测最大值。末段为正踩行程的最后 10 mm。推杆反力和脚力分别在不同位置测量，不能混用。
+
+### 实体间距对照
 
 | 条件 | 答卷 | 参照 kN | 150–160 mm 平均 kN | 占参照 | 290–300 mm 平均 N | 持续低于 1% 的行程 mm |
 |---|---|---|---|---|---|---|
+| 中网格 | [豆包](hull/cases/doubao-centre-main.json) | 58.54 | 6.00 | 10.3% | — | — |
+| 中网格 | [Qwen](hull/cases/qwen-centre-main.json) | 58.42 | 5.89 | 10.1% | — | — |
+| 中网格 | [DeepSeek](hull/cases/deepseek-centre-main.json) | 60.00 | 6.47 | 10.8% | — | — |
+| 中网格 | [Kimi](hull/cases/kimi-centre-main.json) | 59.20 | 4.29 | 7.3% | — | — |
+
+### 整圈分力
+
+| 条件 | 答卷 | 参照 kN | 150–160 mm 平均 kN | 占参照 | 290–300 mm 平均 N | 持续低于 1% 的行程 mm |
+|---|---|---|---|---|---|---|
+| 粗网格 | [豆包](ring/cases/doubao-centre-coarse.json) | 58.84 | 0.70 | 1.2% | — | — |
+| 粗网格 | [Qwen](ring/cases/qwen-centre-coarse.json) | 58.82 | 0.63 | 1.1% | — | — |
+| 粗网格 | [DeepSeek](ring/cases/deepseek-centre-coarse.json) | 59.87 | 2.01 | 3.4% | — | — |
+| 粗网格 | [Kimi](ring/cases/kimi-centre-coarse.json) | 58.91 | 0.03 | 0.1% | — | — |
 | 中网格 | [豆包](ring/cases/doubao-centre-main.json) | 58.75 | 5.63 | 9.6% | 20.4 | 181.4 |
 | 中网格 | [Qwen](ring/cases/qwen-centre-main.json) | 58.73 | 5.51 | 9.4% | 7.4 | 180.3 |
 | 中网格 | [DeepSeek](ring/cases/deepseek-centre-main.json) | 59.91 | 6.42 | 10.7% | 13.8 | 193.0 |
@@ -127,10 +142,10 @@
 
 | 中网格正踩最大值 | 有效条数 | 峰值动能占内力功 | 峰值力不平衡 | 5 mm 后最大功差占比 |
 |---|---|---|---|---|
+| 实体间距对照 | 4 | 0.256% | 0.960% | 0.014% |
 | 整圈分力 | 4 | 0.233% | 1.038% | 0.002% |
 | 三维面搜索 | 2 | 0.215% | 2.064% | 0.002% |
 | 三维曲面搜索 | 2 | 0.233% | 1.042% | 0.002% |
-| 实体间距对照 | 4 | 0.256% | 0.960% | 0.014% |
 | 初版轴心 | 4 | 0.233% | 1.038% | 0.002% |
 
 显式动力计算会有惯性和振动。360° 孔壁一圈上的接触力平衡、整体支承反力平衡、功差和实体间是否重叠是不同的检查。凸包重叠指标取离散快照的最大值，不能当作实际穿透深度。对应重叠也可能发生在首次删除以前。

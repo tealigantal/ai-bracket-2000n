@@ -7,7 +7,7 @@ from .forces import LABELS
 
 TARGET=RESULT/'RESULTS.md'
 NAMES={'doubao':'豆包','qwen':'Qwen','deepseek':'DeepSeek','kimi':'Kimi'}
-SOLVER={'ring':'整圈分力','surface':'三维面搜索','smooth':'三维曲面搜索','dense':'加密孔壁取样','hull':'实体间距对照','axis':'初版轴心'}
+SOLVER={'hull':'实体间距对照','ring':'整圈分力','surface':'三维面搜索','smooth':'三维曲面搜索','dense':'加密孔壁取样','axis':'初版轴心'}
 PROFILES=['coarse','main','fine','half_speed','small_step','volume','short','long','soft','hard',
           'qt1000','qt1100','qt1200']
 STOPS={'contact_search':'接触搜索中止','numerical_limit':'网格畸变中止',
@@ -84,7 +84,10 @@ def markdown():
     sub=[r for r in rows if not censored(r)]
     split=[r for r in sub if lost(r)]
     without=sum(not r['loss_part'] for r in sub)
-    line(f'合计 {len(rows)} 条过载时程，其中 {invalid} 条因数值问题中止。在其余 {len(sub)} 条中，'
+    if (RESULT/'ramp'/'TRIALS.md').is_file():
+        line('直接规定脚力的另一套试验见 [逐步加力与保压](ramp/TRIALS.md)。两种加载程序分别统计。')
+        line()
+    line(f'合计 {len(rows)} 条按行程驱动的过载时程，其中 {invalid} 条因数值问题中止。在其余 {len(sub)} 条中，'
          f'{without} 条未见实体单元退出，{len(split)} 条检测到踏板臂整体跨度或踏面到两孔的金属路径中断。'
          '延长段包含与基础行程相同的前段。不同设置的结果相关，不能用这些数字估计故障率。')
     line()
@@ -136,25 +139,28 @@ def markdown():
             table(['模型','条件',*NAMES.values()],record)
     line('## 撕穿以后，推杆还受到多少力')
     line()
-    line('下表只看整圈分力模型。推杆反力取轴向每 0.1 mm 行程平均值的绝对值，再向后平均 10 mm。参照值为首次单元失效以前的最大 10 mm 均值，无失效就取观测最大值。末段为正踩行程的最后 10 mm。推杆反力和脚力分别在不同位置测量，不能混用。')
+    line('对照实体间距和整圈分力两种算法。推杆反力取轴向每 0.1 mm 行程平均值的绝对值，再向后平均 10 mm。参照值为首次单元失效以前的最大 10 mm 均值，无失效就取观测最大值。末段为正踩行程的最后 10 mm。推杆反力和脚力分别在不同位置测量，不能混用。')
     line()
     with (RESULT/'transmission.csv').open(encoding='utf8',newline='') as f:
         transmission={r['source']:r for r in csv.DictReader(f)}
-    rec=[]
-    for profile in ['main','fine']:
-        for i,name in enumerate(NAMES.values()):
-            row=grid('ring',profile=profile)[i]
-            if not row:continue
-            assert row['stop']=='travel_limit' and float(row['end_head_mm'])==160
-            a=transmission[str(Path(row['evidence']).with_suffix('.csv').as_posix())]
-            ext=grid('ring',profile=profile,limit=300)[i]
-            b={}
-            if ext and ext['stop']=='travel_limit' and float(ext['end_head_mm'])==300:
-                b=transmission[Path(ext['evidence']).with_suffix('.csv').as_posix()]
-            rec.append([LABELS[profile],rowlink(row,name),kn(a['reference_10mm_N']),
-                        kn(a['end_10mm_N']),num(a['end_percent'],1)+'%',num(b.get('end_10mm_N'),1),
-                        num(b.get('stays_below_1pct_mm'),1)])
-    table(['条件','答卷','参照 kN','150–160 mm 平均 kN','占参照','290–300 mm 平均 N','持续低于 1% 的行程 mm'],rec)
+    for solver in ['hull','ring']:
+        rec=[]
+        for profile in ['coarse','main','fine','half_speed']:
+            for i,name in enumerate(NAMES.values()):
+                row=grid(solver,profile=profile)[i]
+                if not row or row['stop']!='travel_limit' or float(row['end_head_mm'])!=160:continue
+                a=transmission[str(Path(row['evidence']).with_suffix('.csv').as_posix())]
+                ext=grid(solver,profile=profile,limit=300)[i]
+                b={}
+                if ext and ext['stop']=='travel_limit' and float(ext['end_head_mm'])==300:
+                    b=transmission[Path(ext['evidence']).with_suffix('.csv').as_posix()]
+                rec.append([LABELS[profile],rowlink(row,name),kn(a['reference_10mm_N']),
+                            kn(a['end_10mm_N']),num(a['end_percent'],1)+'%',num(b.get('end_10mm_N'),1),
+                            num(b.get('stays_below_1pct_mm'),1)])
+        if rec:
+            line('### '+SOLVER[solver])
+            line()
+            table(['条件','答卷','参照 kN','150–160 mm 平均 kN','占参照','290–300 mm 平均 N','持续低于 1% 的行程 mm'],rec)
     line('最后一列取延长段中从此到终点所有 10 mm 窗口都低于参照值 1% 的首个窗口终点，并要求后面至少还有 10 mm 数据。暂时降到零、随后再次受力时，前一次降到零不计入。这是事后描述，不能据此确定接触已消失，更不能当作制动失效标准。[全部推杆数据](transmission.csv)还给出 20%、10%、5% 三种读数。中止和未满足条件的记录留空。')
     line()
     line('## 延长段的几何检查')
@@ -177,6 +183,19 @@ def markdown():
         line('### '+SOLVER[solver])
         line()
         table(['条件','答卷','材料状态','停止原因','末快照 mm','末快照间距下界 mm'],rec)
+    if (RESULT/'hull'/'extended'/'separation.json').exists():
+        rec=[]
+        for r in load(RESULT/'hull'/'extended'/'separation.json'):
+            proof=r['certificates']
+            if r['stop']!='travel_limit':continue
+            rec.append([NAMES[r['case'].split('-')[0]],num(proof[0]['head_mm'],1) if proof else '—',
+                        len(proof),'是' if r['certified_to_end'] else '未确认',
+                        num(proof[-1]['lower_mm']) if r['certified_to_end'] else '—',
+                        num(r['final_10mm_abs_fork_N'],1)])
+        if rec:
+            line('中网格正踩的[逐帧推杆销脱开证据](hull/extended/separation.json)分开计算整根销与全部仍承载的踏板金属。只有首次找到分离平面后每张快照都能证明分开，才记为持续到末帧。间隔未采样的运动仍有不确定性。')
+            line()
+            table(['实体间距对照','首张确认行程 mm','已确认快照数','持续到末帧','末帧间距下界 mm','末 10 mm 推杆反力 N'],rec)
     assert shown=={r['evidence'] for r in rows}
     line('## 数值检查')
     line()
