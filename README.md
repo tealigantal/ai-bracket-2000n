@@ -41,6 +41,21 @@ Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模
 
 豆包原稿估算 99.73 点，按分项四舍五入得 99.74 点，采用统一计算器的数值。
 
+四套几何已用 [Blender 4.5.17 后台重新导入](results/geometry/blender.json)。每套均检出六个闭合、有正体积的独立网格。Blender 只检查导出及展示数据，受力由 CalculiX 计算。
+
+### 销孔装配状态会影响多少
+
+下表均为 2000 N 从初始位置算起的中网格线弹性位移，单位 mm。右偏量为 35 mm。只压不拉分支在两处臂孔同时改变径向间隙，未扣预载，未计算残余，也不计入排名。
+
+|数据|理想轴套正踩|理想轴套右偏|单侧接触正踩，零间隙|单侧接触正踩，0.05 mm 间隙|单侧接触右偏，0.05 mm 间隙|
+|---|---:|---:|---:|---:|---:|
+|[豆包](results/doubao/contact-2.json)|0.7084|1.1256|0.7314|1.1163|1.5511|
+|[Qwen](results/qwen/contact-2.json)|0.7097|1.1270|0.7344|1.1224|1.5571|
+|[DeepSeek](results/deepseek/contact-2.json)|0.7683|1.1857|0.7916|1.1774|1.6127|
+|[Kimi](results/kimi/contact-2.json)|0.7225|1.1398|0.7458|1.1316|1.5664|
+
+在这组假设下，正踩从零间隙到 0.05 mm 间隙增加约 0.39 mm，超过四家理想轴套正踩读数的全距约 0.06 mm。前者包含销孔贴合前的运动，不能全部解释为材料变软。间隙值是敏感性假设，未从某款车上测得。
+
 已公开[结构和计价方案](METHOD.md)、[预算分布](results/budget.json)及[参考总成三档网格数据](results/checks/reference)。在中行程锁住输出端，踏面中心施力 2000 N。粗、中、细网格位移依次为 1.318061、1.324335、1.326355 mm。中细差约 0.15%。三档推杆反力幅值均为 8000 N 左右。这里只核验了静力参考件，未评定参赛作品。
 
 在 Python 3.12、NumPy、SciPy 环境运行 `python -m unittest -v` 和 `python budget.py` 可复核基础测试与计价。将环境变量 `CCX` 指向 CalculiX 2.24 可执行程序后，运行 `python bench.py reference --cases reference --levels 1 2 3`，记录写入 `work/replay`。离线复算不会调用任何模型。

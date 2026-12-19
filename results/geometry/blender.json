@@ -1,0 +1,133 @@
+{
+  "version": "4.5.17 LTS",
+  "objects": {
+    "deepseek": {
+      "arm": {
+        "vertices": 2242,
+        "faces": 2244,
+        "volume_mm3": 167167.9408413564
+      },
+      "left": {
+        "vertices": 672,
+        "faces": 672,
+        "volume_mm3": 24408.906338894325
+      },
+      "output": {
+        "vertices": 602,
+        "faces": 600,
+        "volume_mm3": 4565.569608701809
+      },
+      "pad": {
+        "vertices": 1274,
+        "faces": 1272,
+        "volume_mm3": 52800.00000000002
+      },
+      "pivot": {
+        "vertices": 698,
+        "faces": 696,
+        "volume_mm3": 9541.102414565166
+      },
+      "right": {
+        "vertices": 672,
+        "faces": 672,
+        "volume_mm3": 24408.90633889425
+      }
+    },
+    "doubao": {
+      "arm": {
+        "vertices": 2242,
+        "faces": 2244,
+        "volume_mm3": 167734.44421032863
+      },
+      "left": {
+        "vertices": 672,
+        "faces": 672,
+        "volume_mm3": 34934.611187105795
+      },
+      "output": {
+        "vertices": 602,
+        "faces": 600,
+        "volume_mm3": 4565.569608701809
+      },
+      "pad": {
+        "vertices": 1274,
+        "faces": 1272,
+        "volume_mm3": 52800.00000000002
+      },
+      "pivot": {
+        "vertices": 698,
+        "faces": 696,
+        "volume_mm3": 7304.910066422333
+      },
+      "right": {
+        "vertices": 672,
+        "faces": 672,
+        "volume_mm3": 34934.611187105766
+      }
+    },
+    "kimi": {
+      "arm": {
+        "vertices": 2242,
+        "faces": 2244,
+        "volume_mm3": 167167.9408413564
+      },
+      "left": {
+        "vertices": 672,
+        "faces": 672,
+        "volume_mm3": 30511.132923617923
+      },
+      "output": {
+        "vertices": 602,
+        "faces": 600,
+        "volume_mm3": 4565.569608701809
+      },
+      "pad": {
+        "vertices": 1274,
+        "faces": 1272,
+        "volume_mm3": 52800.00000000002
+      },
+      "pivot": {
+        "vertices": 698,
+        "faces": 696,
+        "volume_mm3": 9541.102414565143
+      },
+      "right": {
+        "vertices": 672,
+        "faces": 672,
+        "volume_mm3": 30511.13292361799
+      }
+    },
+    "qwen": {
+      "arm": {
+        "vertices": 2242,
+        "faces": 2244,
+        "volume_mm3": 163171.94084135635
+      },
+      "left": {
+        "vertices": 672,
+        "faces": 672,
+        "volume_mm3": 34651.359502619416
+      },
+      "output": {
+        "vertices": 602,
+        "faces": 600,
+        "volume_mm3": 4565.569608701809
+      },
+      "pad": {
+        "vertices": 1274,
+        "faces": 1272,
+        "volume_mm3": 52800.00000000002
+      },
+      "pivot": {
+        "vertices": 698,
+        "faces": 696,
+        "volume_mm3": 9541.102414565154
+      },
+      "right": {
+        "vertices": 672,
+        "faces": 672,
+        "volume_mm3": 34651.35950261957
+      }
+    }
+  }
+}
