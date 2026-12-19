@@ -11,6 +11,10 @@
 
 表中读数取踩点相对同位置 15 N 预载的法向位移。四家左、右偏踩相同，偏踩比正踩多约 0.41 mm。12 组中网格计算的推杆反力幅值均约为 8000 N，卸载再回到同一预载位置的差值均为 0 mm，未检出塑性。计算没有裂纹扩展模型，无法据此声称不会断。
 
+![四套踏板与各自的支架厚度、销轴材料、净金属质量和核价](results/overview.png)
+
+[查看 2000 N 右偏的节点位移，放大 30 倍](results/deflection.png) · [查看 5000 N 右偏的推杆销塑性应变](results/offset.png) · [下载四套三维数据](results/geometry)
+
 这一轮从踏面一直测到车身安装处。此前的单片支架试验、视频、成绩及算例已从当前版本移出，保留 Git 历史供查证。旧榜不能用来推断总成表现。
 
 ## 发题前锁定的比赛规则
@@ -64,6 +68,8 @@ Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模
 |[Kimi](results/kimi/proof-2.json)|0.53642|−0.00542|0.00000|
 
 四套几何已用 [Blender 4.5.17 后台重新导入](results/geometry/blender.json)。每套均检出六个闭合、有正体积的独立网格。Blender 只检查导出及展示数据，受力由 CalculiX 计算。
+
+[节点位移展示脚本](blender_display.py)另给每套模型的 6160 个显示顶点写入三个 2000 N 静态形态键。[保存、重新打开并核对](results/geometry/nodal-check.json)的最大坐标误差小于 0.000016 mm，反映数字文件转换精度。屏幕上的白色细线标示未变形轮廓，放大位移不参与计算。
 
 ### 如果尺寸和材料都拉满
 
@@ -129,6 +135,15 @@ Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模
 
 弹性参考的微小负值来自卸去 15 N 预载。两个塑性算例的结果随网格明显变化，只验证能区分阈值两侧。细网格单次 1500 N 加卸载另得到 [3.323 mm](results/checks/pliant/refine-3.json) 和 [7.020 mm](results/checks/weak/refine-3.json)，相对原始位置测量，无预载或五次历史。独立复核参考件 2000 N，理想轴套得到 1.3243 mm，换成只压不拉接触并留 0.05 mm 径向间隙后得到 1.7479 mm。变化包含了消除空隙所需的运动。具体记录见[接触敏感性](results/checks/reference/contact-2.json)。
 
-换向项的原始 basic 输入使用 5 s 斜坡端点。另用[复核脚本](reverse_hold.py)分开 1 s 加载和 5 s 保载，参考件[换向读数](results/checks/reference/hold20-1.json)一致。评分沿用冻结流程。500 N、1500 N 和 2000 N 各次峰值均已包含独立 5 s 平台。
+换向项的原始 basic 输入使用 5 s 斜坡端点。另用[复核脚本](reverse_hold.py)分开 1 s 加载和 5 s 保载，参考件[换向读数](results/checks/reference/hold20-1.json)和四份答卷各自的换向读数都与对应原计算一致。评分沿用冻结流程。500 N、1500 N 和 2000 N 各次主试验峰值均已包含独立 5 s 平台。
+
+|中网格复核|纵向换向 mm|侧向换向 mm|正向 15 N·m 下左右测点法向差 mm|
+|---|---:|---:|---:|
+|[豆包](results/doubao/hold20-2.json)|0.01417|0.29698|[0.16912](results/doubao/basic-2.json)|
+|[Qwen](results/qwen/hold20-2.json)|0.01419|0.29952|[0.16912](results/qwen/basic-2.json)|
+|[DeepSeek](results/deepseek/hold20-2.json)|0.01537|0.31447|[0.16920](results/deepseek/basic-2.json)|
+|[Kimi](results/kimi/hold20-2.json)|0.01445|0.29645|[0.16914](results/kimi/basic-2.json)|
+
+反向扭矩的测点差大小相等、方向相反。此处采用完好连接，没有焊缝损伤判据。
 
 仅用于虚拟教学。没有真实车型图纸或样件，也不涉及供应商报价、实车、制造、采购、认证及安全建议。

@@ -6,7 +6,8 @@ const { mkdirSync } = require('node:fs');
 
 (async () => {
   const preview = process.argv.includes('--preview');
-  const size = preview ? {width:1280, height:720} : {width:1920,height:1080};
+  const small = process.argv.includes('--small');
+  const size = small ? {width:1280, height:720} : {width:1920,height:1080};
   const folder = path.resolve('work/capture');
   mkdirSync(folder,{recursive:true});
   const browser = await chromium.launch({channel:'chrome',headless:true});
@@ -18,29 +19,83 @@ const { mkdirSync } = require('node:fs');
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', e=>errors.push(e.message));
+    page.on('console',x=>{if(x.type()==='error')errors.push(x.text())});
     const file = process.argv[2] || 'results/report.html';
     await page.goto(pathToFileURL(path.resolve(file)).href);
     await page.evaluate(()=>document.fonts.ready);
     if (preview) {
-      for (const mode of [-1,0,1,2,3,4]) {
-        await page.evaluate(m=>{
-          if (m===-1) show(-1);
-          else if (m===4) show(window.SAMPLES.length);
-          else show(window.SAMPLES.findIndex(s=>!s.missing),m,6);
-        },mode);
-        await page.waitForTimeout(350);
-        await page.screenshot({path:path.join(folder,'check'+mode+'.png')});
+      const fixture = process.argv.includes('--fixture');
+      const partial = process.argv.includes('--in-progress');
+      const views = fixture ? [1,2,4,5,8,9] : partial ? [0,1,2,4,5,8,9,10,11,12,16] :
+        [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17];
+      for (const v of views) {
+        const result = await page.evaluate(v=>{
+          current=v===17?2:0;split=(v===8||v===12);grid=v===15;plastic=v===12||v>=16;off=35;peak=5000;
+          release=v===13;mag=v===11?30:0;overType=plastic?'offset':'overload';
+          mode=({8:0,11:2,12:4,13:1,14:2,15:2,16:4,17:4})[v]??Math.max(0,v-2);
+          partFocus=v>=16?plasticPart(samples[current]):'';
+          if(v===14){off=-35;angle=86}else angle=partFocus==='output'?-144:partFocus==='arm'?-52:59;
+          render(v===7 ? 3 : v===9 ? 4 : v===10 ? 5 : v<2 ? v : 2);
+          const overflow = [...document.querySelectorAll('main,.side,.panel,.card,.stage,.rail,.tools,header')].filter(
+            el=>el.scrollHeight>el.clientHeight+3||el.scrollWidth>el.clientWidth+3
+          ).map(el=>[el.className,el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
+          return {overflow,view:document.querySelector('h1').textContent}
+        },v);
+        console.log(v,JSON.stringify(result));
+        if(result.overflow.length)errors.push('overflow '+v);
+        await page.screenshot({path:path.join(folder,'check'+v+'.png')});
+      }
+      if(!fixture&&!partial){
+        const count=await page.evaluate(()=>samples.length);
+        for(let i=0;i<count;i++){
+          const stats=await page.evaluate(i=>{
+            const issues=[];
+            for(let m=0;m<=4;m++){
+              current=i; mode=m; split=false;off=i%2?-35:35;peak=3000;mag=0;
+              overType='offset';partFocus='';grid=false;plastic=false;render(2);
+              if(mode!==m||!document.getElementById('main3d'))issues.push('missing '+m);
+              if(document.querySelector('.side').scrollHeight>document.querySelector('.side').clientHeight+3)
+                issues.push('overrun '+m)
+            }
+            for (const f of tour.filter(v=>v.s===2&&v.i===i)){
+              mode=f.m;release=!!f.release;mag=f.mag||0;off=f.off??35;split=mode===0||!!f.offset;
+              overType=f.offset?'offset':'overload';plastic=!!f.offset;peak=5000;
+              partFocus=f.zoom?plasticPart(samples[i]):'';if(partFocus)split=false;render(2);
+              const side=document.querySelector('.side');
+              if(mode!==f.m||side.scrollHeight>side.clientHeight+3)issues.push('tour '+i+' '+f.m)
+            }
+            partFocus='';mode=2;grid=false;angle=59;render(2);
+            const click=sel=>document.querySelector(sel).click();
+            click('.strip button');if(partFocus!=='arm')issues.push('missing focus');
+            click('.focus-part');if(partFocus!=='')issues.push('close focus');
+            selectMode(4);click('.overbuttons button:last-child');click('.seg button:last-child');
+            if(overType!=='offset'||peak!==5000)issues.push('offset toggle');
+            click('.overbuttons button:first-child');
+            if(overType!=='overload')issues.push('central toggle');
+            return issues
+          },i);
+          errors.push(...stats);
+        }
       }
     } else {
       const duration=await page.evaluate(()=>{window.startTour();return window.tourDurationMs});
-      await page.waitForFunction(()=>window.finished,undefined,{timeout:duration+20000});
+      console.log('Recorded sequence target',duration,'ms');
+      await page.waitForFunction(()=>window.finished,undefined,{timeout:duration+90000});
       await page.waitForTimeout(600);
     }
-    const video=page.video();
+    const video=preview?null:page.video();
+    console.log('Closing the offline report');
     await context.close();
-    if (video) await video.saveAs(path.join(folder,'take.webm'));
+    console.log('Viewport closed');
+    if (video) {
+      await video.saveAs(path.join(folder,'take.webm'));
+      await video.delete();
+    }
     if (errors.length) throw Error(errors.join('; '));
     console.log('OK', file);
+  } catch(e){
+    console.error(e);
+    process.exitCode=1;
   } finally {
     await browser.close();
   }

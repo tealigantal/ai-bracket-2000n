@@ -1,0 +1,29 @@
+{
+  "version": "4.5.17 LTS",
+  "shapes": {
+    "deepseek": {
+      "objects": 6,
+      "vertices": 6160,
+      "load_cases": 3,
+      "max_coordinate_roundtrip_mm": 1.5010772438625177e-05
+    },
+    "doubao": {
+      "objects": 6,
+      "vertices": 6160,
+      "load_cases": 3,
+      "max_coordinate_roundtrip_mm": 1.4930162890967405e-05
+    },
+    "kimi": {
+      "objects": 6,
+      "vertices": 6160,
+      "load_cases": 3,
+      "max_coordinate_roundtrip_mm": 1.493902067799418e-05
+    },
+    "qwen": {
+      "objects": 6,
+      "vertices": 6160,
+      "load_cases": 3,
+      "max_coordinate_roundtrip_mm": 1.4961530351940774e-05
+    }
+  }
+}
