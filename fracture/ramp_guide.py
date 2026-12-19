@@ -217,6 +217,35 @@ def render():
             return fmt(r['first_loss'])+' / '+fmt(tear(r))
         data.append([MODE[profile],*[cell(k) for k in NAMES]])
     if data:table(['正踩',*LABEL.values()],data)
+    if plateau:
+        from .reaction import display,CHECKPOINTS
+        line('## 同样保持脚力，推杆还有多少反力')
+        line()
+        line('表中反力单位为 kN，沿制动方向压缩为正。时钟从脚力达到各自的目标值开始。'
+             '在所选时刻读取此前最后四个完整批次的推杆支承反力均值，约覆盖 0.96 ms。'
+             '未到时已停止的试验留空。每行的末次反力对应不同时间，不能拿它作同时比较。')
+        line()
+        table(['答卷','脚力 kN',*[f'保持 {t:.2f} ms' for t in CHECKPOINTS],
+               '末次完整批次 ms','末次反力'],
+              [[link(r),f'{n/1000:g}',*display(r)] for n in plateau for k in NAMES
+               if (r:=index.get(k+'-'+HOLDS[n]))])
+        from .reaction import read as reactions
+        windows=[]
+        for n in plateau:
+            for k in NAMES:
+                r=index.get(k+'-'+HOLDS[n])
+                if not r:continue
+                def latest(count):
+                    samples=reactions(r,count=count)
+                    if not samples or r['accepted_until_ms']-n/r['rate_N_ms']-6<7.1:return '—'
+                    return f'{next(z for t,z in reversed(samples) if t<=7.1):.2f}'
+                windows.append([link(r),f'{n/1000:g}',*[latest(c) for c in (2,4,6)]])
+        line('同在保持 7.10 ms 时，改变计算均值的窗口长短。下列三栏均为推杆反力 kN。')
+        line()
+        table(['答卷','脚力 kN','约 0.48 ms','约 0.96 ms','约 1.44 ms'],windows)
+        line('推杆反力受杠杆、惯性和接触影响。数值模型把推杆销两端的 z 向锁定，'
+             '不含主缸、液压和车轮，反力不能换算成制动距离。')
+        line()
     line('## 何时开始有明显的动力效应')
     line()
     line('直接加力相当于一个能追着踏面运动的理想加载器。撕穿以后它仍在做功，踏板可能迅速加速。'

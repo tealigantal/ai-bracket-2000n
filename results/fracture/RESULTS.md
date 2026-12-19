@@ -4,7 +4,7 @@
 
 直接规定脚力的另一套试验见 [逐步加力与保压](ramp/TRIALS.md)。两种加载程序分别统计。
 
-合计 56 条按行程驱动的过载时程，其中 11 条因数值问题中止。在其余 45 条中，8 条未见实体单元退出，0 条检测到踏板臂整体跨度或踏面到两孔的金属路径中断。延长段包含与基础行程相同的前段。不同设置的结果相关，不能用这些数字估计故障率。
+合计 60 条按行程驱动的过载时程，其中 11 条因数值问题中止。在其余 49 条中，8 条未见实体单元退出，0 条检测到踏板臂整体跨度或踏面到两孔的金属路径中断。延长段包含与基础行程相同的前段。不同设置的结果相关，不能用这些数字估计故障率。
 
 **没有得到四家踏板臂断成两截的力。** 下表的脚力峰值指首次局部破坏前跨过的最大阻力。一个销孔撕穿一侧，或推杆销整体从孔中脱开，踏板臂都可能仍然相连。
 
@@ -67,6 +67,7 @@
 
 | 模型 | 条件 | 豆包 | Qwen | DeepSeek | Kimi |
 |---|---|---|---|---|---|
+| 实体间距对照 | 粗网格 | [15.02 / 68.2](hull/cases/doubao-centre-coarse.json) | [15.00 / 68.2](hull/cases/qwen-centre-coarse.json) | [14.28 / 推杆销局部破坏](hull/cases/deepseek-centre-coarse.json) | [15.19 / 63.3](hull/cases/kimi-centre-coarse.json) |
 | 实体间距对照 | 中网格 | [14.81 / 79.8](hull/cases/doubao-centre-main.json) | [14.81 / 80.4](hull/cases/qwen-centre-main.json) | [15.26 / 93.8](hull/cases/deepseek-centre-main.json) | [14.93 / 67.5](hull/cases/kimi-centre-main.json) |
 | 整圈分力 | 粗网格 | [14.84 / 64.5](ring/cases/doubao-centre-coarse.json) | [14.83 / 64.4](ring/cases/qwen-centre-coarse.json) | [15.14 / 79.7](ring/cases/deepseek-centre-coarse.json) | [14.91 / 54.2](ring/cases/kimi-centre-coarse.json) |
 | 整圈分力 | 中网格 | [14.83 / 77.2](ring/cases/doubao-centre-main.json) | [14.83 / 77.2](ring/cases/qwen-centre-main.json) | [15.18 / 89.9](ring/cases/deepseek-centre-main.json) | [14.88 / 66.0](ring/cases/kimi-centre-main.json) |
@@ -93,6 +94,10 @@
 
 | 条件 | 答卷 | 参照 kN | 150–160 mm 平均 kN | 占参照 | 290–300 mm 平均 N | 持续低于 1% 的行程 mm |
 |---|---|---|---|---|---|---|
+| 粗网格 | [豆包](hull/cases/doubao-centre-coarse.json) | 58.57 | 1.16 | 2.0% | — | — |
+| 粗网格 | [Qwen](hull/cases/qwen-centre-coarse.json) | 58.27 | 0.93 | 1.6% | — | — |
+| 粗网格 | [DeepSeek](hull/cases/deepseek-centre-coarse.json) | 56.71 | 30.22 | 53.3% | — | — |
+| 粗网格 | [Kimi](hull/cases/kimi-centre-coarse.json) | 58.81 | 0.46 | 0.8% | — | — |
 | 中网格 | [豆包](hull/cases/doubao-centre-main.json) | 58.54 | 6.00 | 10.3% | 3.2 | 183.0 |
 | 中网格 | [Qwen](hull/cases/qwen-centre-main.json) | 58.42 | 5.89 | 10.1% | 7.3 | 183.4 |
 | 中网格 | [DeepSeek](hull/cases/deepseek-centre-main.json) | 60.00 | 6.47 | 10.8% | 21.6 | 196.3 |
@@ -214,9 +219,13 @@
 
 | 算例 | 行程上限 mm | 异常码 | 首个激活步 | 最小间距下界 mm | 单对附加力最大值向上取整 N | 结果 |
 |---|---|---|---|---|---|---|
+| [deepseek-centre-coarse](hull/cases/deepseek-centre-coarse.json) | 160 | 0 | 145292 | 0.025598 | 9237 | 推杆销局部破坏 |
 | [deepseek-centre-main](hull/cases/deepseek-centre-main.json) | 160 | 0 | 318425 | 0.031286 | 2923 | 单侧撕穿 |
+| [doubao-centre-coarse](hull/cases/doubao-centre-coarse.json) | 160 | 0 | 133812 | 0.028815 | 6923 | 单侧撕穿 |
 | [doubao-centre-main](hull/cases/doubao-centre-main.json) | 160 | 0 | 211155 | 0.026105 | 2031 | 单侧撕穿 |
+| [kimi-centre-coarse](hull/cases/kimi-centre-coarse.json) | 160 | 0 | 143301 | 0.026837 | 12072 | 单侧撕穿 |
 | [kimi-centre-main](hull/cases/kimi-centre-main.json) | 160 | 0 | 313869 | 0.031579 | 2789 | 单侧撕穿 |
+| [qwen-centre-coarse](hull/cases/qwen-centre-coarse.json) | 160 | 0 | 133817 | 0.028192 | 7038 | 单侧撕穿 |
 | [qwen-centre-main](hull/cases/qwen-centre-main.json) | 160 | 0 | 211201 | 0.025910 | 2024 | 单侧撕穿 |
 | [deepseek-centre-main](hull/extended/cases/deepseek-centre-main.json) | 300 | 0 | 318425 | 0.031286 | 2923 | 单侧撕穿 |
 | [doubao-centre-main](hull/extended/cases/doubao-centre-main.json) | 300 | 0 | 211155 | 0.026105 | 2031 | 单侧撕穿 |

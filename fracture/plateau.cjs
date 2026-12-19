@@ -81,6 +81,42 @@ async function main(){
       assert.deepEqual(bad,[],String(width)+' '+bad);
       if([1600,390].includes(width))await p.screenshot({path:path.join(width===1600&&poster?folder:work,width===1600?'hold.png':'hold-mobile.png'),fullPage:true});
    }
+   await p.selectOption('#metric','fork');
+   const batches=await p.evaluate(()=>{
+    let count=0;
+    for(const n of levels)for(const k of names){
+      const r=records.levels[n][k];
+      if(!valid(r))continue;
+      if(!(r.fork[0][0]<=0&&r.fork[1][0]>0))throw Error('alignment');
+      for(let i=1;i<r.fork.length;i++){
+        const [t,v]=r.fork[i];
+        if(measure(r,t).value!==v||measure(r,t-1.e-7).value!==r.fork[i-1][1])throw Error('future data');
+        count++;
+      }
+      if(measure(r,60).force!==r.fork[r.fork.length-1][1])throw Error('full duration');
+    }
+    setTime(7.1);
+    document.activeElement.blur();
+    return count;
+   });
+   for(const width of [320,360,390,810,1024,1366,1920,1600]){
+      await p.setViewportSize({width,height:960});await p.waitForTimeout(110);
+      assert(await p.evaluate(()=>{
+        if(document.documentElement.scrollWidth>innerWidth)return false;
+        for(const el of document.querySelectorAll('header,#tools,.time,article,.row,.summary,.key,.message')){
+           if(el.scrollWidth>el.clientWidth+2)return false;
+        }
+        return names.every(k=>{
+          const c=chart[k],r=records.levels[15000][k],v=measure(r,ui.t);
+          return c.val.textContent===number(v.force)+' kN'&&c.legend.textContent==='推杆反力'&&
+             Math.abs(c.point.cy.baseVal.value-c.y(v.force))<.001;
+        });
+      }),String(width)+' force layout');
+   }
+   if(poster)await p.screenshot({path:path.join(folder,'fork.png'),fullPage:true});
+   await p.selectOption('#metric','shoe');
+   assert(await p.evaluate(()=>!ui.fork&&ui.t===7.1));
+   console.log('Confirmed',batches,'force windows and eight force layouts');
    assert.deepEqual(errors,[]);
    console.log('Plateau playback passed at eight widths');
  }finally{await browser.close()}

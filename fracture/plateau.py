@@ -7,6 +7,7 @@ import numpy as np
 
 from .evidence import load
 from .force_ramp import RAMP,ROOT
+from .reaction import read as response
 from .ramp_guide import LABEL,NAMES,STOPS,tear,split
 
 TARGET=ROOT/'hold.html'
@@ -49,7 +50,7 @@ def trace(row):
     s=sorted(dict(samples).items())
     assert s[0][0]==0 and s[-1][0]==info['stop']
     assert all(np.isfinite(v) and x>=0 and v<=160.001 for x,v in s)
-    return dict(**info,samples=s)
+    return dict(**info,samples=s,fork=response(row,data))
 
 
 def build():

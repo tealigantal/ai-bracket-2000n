@@ -49,9 +49,9 @@ svg{width:100%;display:block;height:clamp(163px,21.2vh,265px);overflow:visible;c
 footer{display:flex;gap:1rem 2.2rem;justify-content:space-between;margin-top:1.15rem;font-size:.91rem}
 footer p{flex:1}footer strong{color:var(--white)}a{color:var(--teal);text-underline-offset:3px}
 @media(max-width:1240px){main{padding-top:1.1rem}header .meta{display:none}#tools{gap:.8rem}article{padding:.84rem}.summary{gap:.35rem .6rem}.key .last{margin-left:0}.key{gap:.42rem 1rem}.row{gap:.29rem .68rem}.number{font-size:1.4rem}.status{font-size:.93rem}}
-@media(max-width:1020px){#tools{justify-content:space-between}.time{flex-basis:100%}.row>div{gap:.5rem}.summary{font-size:.85rem}.value{font-size:1rem}.message{font-size:.875rem}h2{font-size:1.24rem}}
+@media(max-width:1170px){#tools{justify-content:space-between}.time{flex-basis:100%}.row>div{gap:.5rem}.summary{font-size:.85rem}.value{font-size:1rem}.message{font-size:.875rem}h2{font-size:1.24rem}}
 @media(max-width:810px){:root{font-size:15px}main{padding:.92rem .85rem}#boards{grid-template-columns:1fr}.sub{font-size:.94rem}.part label{font-size:.9rem}footer{flex-direction:column}.key{gap:.4rem .75rem}.key span.last{white-space:normal;width:100%}#tools{margin:.95rem 0}.time{gap:.5rem}.time input{margin:0}.message{min-height:2.6em}article{padding:.81rem}svg{height:181px}.summary{justify-content:flex-start;gap:.22rem 1.2rem}}
-@media(max-width:540px){nav{order:2}.part.run{order:1}.part:first-child{flex-basis:100%}.time{order:3}.key{font-size:.83rem}button,select{padding:.43rem .73rem}.row>div:last-child{flex-basis:100%;justify-content:space-between}.number{font-size:1.24rem}.summary{gap:.3rem .78rem}.summary .value{margin-left:.27rem}.sub{line-height:1.62}.status{font-size:.9rem}}
+@media(max-width:540px){nav{order:2}.part.run{order:1}.part{flex:0 1 auto}#tools{justify-content:flex-start;column-gap:1.1rem}#metric,#load{padding-inline:.4rem;max-width:100%}.time{order:3}.key{font-size:.83rem}button,select{padding:.43rem .73rem}.row>div:last-child{flex-basis:100%;justify-content:space-between}.number{font-size:1.24rem}.summary{gap:.3rem .78rem}.summary .value{margin-left:.27rem}.sub{line-height:1.62}.status{font-size:.9rem}}
 @media(max-width:365px){button,select{padding:.4rem .56rem;font-size:.93rem}#go{min-width:3.8rem}#tools{gap:.57rem}}
 </style></head>
 <body><main>
@@ -60,15 +60,16 @@ footer p{flex:1}footer strong{color:var(--white)}a{color:var(--teal);text-underl
 <div class="meta">正踩　 / 　中网格　 / 　200 N/ms</div></header>
 <div id="tools">
 <div class="part"><label for="load">目标脚力</label><select id="load"></select></div>
+<div class="part"><label for="metric">读数</label><select id="metric"><option value="shoe">踏面位移</option><option value="fork">推杆反力</option></select></div>
 <nav aria-label="观察时段"><button id="short" aria-pressed="true">前 12 ms</button><button id="all" aria-pressed="false">全 60 ms</button></nav>
 <div class="part run"><button id="go">播放</button><button id="zero">归零</button></div>
 <div class="time"><input type="range" min="0" max="12" value="5.5" step="any" id="clock" aria-label="保持时间，毫秒"><output for="clock" id="read">5.50 ms</output></div>
 </div>
 <div class="key"><span id="active"><i class="dash"></i><b>选中力档</b></span><span><i class="dash"></i><span id="others">其他力档</span></span>
 <span><i class="ring"></i>首次局部破坏</span><span><i class="diamond"></i>孔边单侧撕穿</span>
-<span class="last">纵轴为踏面位移 mm，横轴为保持时间 ms</span></div>
+<span class="last" id="vertical">纵轴为踏面位移 mm，横轴为保持时间 ms</span></div>
 <div id="boards"></div>
-<footer><p><strong>如何读图</strong>　点曲线区域可同步定位，方向键每次移动 0.1 ms。下方统计整个力档，点击时间可定位破坏瞬间。到 160 mm 即停止，提前结束的工位保留末态，曲线不向后延伸。批次间线性插值，破坏标记使用实际发生步的时间和位移。</p>
+<footer><p><strong>如何读图</strong>　点曲线区域可同步定位，方向键每次移动 0.1 ms。下方统计整个力档，点击时间可定位破坏瞬间。到 160 mm 即停止，提前结束的工位保留末态，曲线不向后延伸。位移在批次间线性插值，破坏标记使用发生步的时间。<span id="how">位移标记对齐破坏时的踏面位置。</span></p>
 <p><strong>模型边界</strong>　保压时仍有惯性。软化表示触发了材料损伤条件。局部破坏、孔边撕穿和整臂断开分别判定。断裂参数没有实测标定，不能由此推断实车断裂力。<a href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/results/fracture/ramp/TRIALS.md" target="_blank" rel="noopener">原始数据与方法</a></p></footer>
 <noscript>请启用 JavaScript 以查看本地试验数据。</noscript>
 </main>
@@ -77,10 +78,16 @@ footer p{flex:1}footer strong{color:var(--white)}a{color:var(--teal);text-underl
 'use strict';
 const by=x=>document.getElementById(x), records=JSON.parse(by('trial').textContent);
 const names=Object.keys(records.names),levels=Object.keys(records.levels).map(Number).sort((a,b)=>a-b);
-const chart={},prefix='http://www.w3.org/2000/svg', ui={n:15000,t:5.5,limit:12};
+const chart={},prefix='http://www.w3.org/2000/svg', ui={n:15000,t:5.5,limit:12,fork:false};
 let animation=0,stamp=null,queued=false;
 const number=(x,d=2)=>x.toFixed(d),mm=z=>number(z)+' mm',cap=n=>Number((n/1000).toFixed(2))+' kN';
 const reach=(t,x)=>x!=null&&x<=t+1.e-7,valid=q=>q&&!q.cut&&q.stop>=0&&q.samples;
+function latest(q,s){
+ const v=q.fork;
+ let i=0,j=v.length;
+ while(j-i>1){const m=(i+j)>>1;if(v[m][0]>s)j=m;else i=m}
+ return v[i];
+}
 function measure(q,t){
  if(!valid(q))return null;
  const a=q.samples,s=Math.min(t,q.stop);
@@ -89,7 +96,8 @@ function measure(q,t){
  const [x,y]=a[lo],[e,f]=a[hi], z=y+(f-y)*(s-x)/(e-x||1);
  const warm=reach(s,q.loss);
  const state=reach(s,q.split)?'材料路径中断':reach(s,q.tear)?'孔边单侧撕穿':warm?'局部破坏':reach(s,q.damage)?'已触发软化':'尚未触发损伤';
- return {z,elapsed:s,done:t>=q.stop-1.e-7,state,warm};
+ const [asof,force]=latest(q,s);
+ return {z,asof,force,value:ui.fork?force:z,elapsed:s,done:t>=q.stop-1.e-7,state,warm};
 }
 function at(t){return t==null?'未见':t<0?'升力中':number(t)+' ms'}
 function svg(root,tag,attrs,text){
@@ -110,14 +118,18 @@ function pane(k){
  root.onpointerdown=e=>{if(e.button===0){root.setPointerCapture(e.pointerId);seek(e)}};
  root.onpointermove=e=>{if(root.hasPointerCapture(e.pointerId))seek(e)};
  root.onkeydown=keys;
- chart[k]={root,state:get('.status'),val:get('.number'),info:get('.message'),summary:get('.summary')};
+ chart[k]={root,legend:get('.muted'),state:get('.status'),val:get('.number'),info:get('.message'),summary:get('.summary')};
 }
 function redraw(k){
  const a=chart[k],g=a.root,r=g.getBoundingClientRect(),w=r.width,h=r.height;
- const x=t=>39+(w-59)*t/ui.limit,y=z=>10+(h-36)*(1-z/160);
+ const values=levels.flatMap(n=>records.levels[n][k]?.fork?.map(v=>v[1])||[]);
+ const min=ui.fork?Math.min(0,20*Math.floor(Math.min(...values)/20)):0;
+ const max=ui.fork?Math.max(80,20*Math.ceil(Math.max(...values)/20)):160;
+ const x=t=>39+(w-59)*t/ui.limit,y=z=>10+(h-36)*(max-z)/(max-min);
+ a.legend.textContent=ui.fork?'推杆反力':'踏面位移';
  a.x=x;a.y=y;
  g.replaceChildren();g.setAttribute('viewBox','0 0 '+w+' '+h);
- for(const z of [0,40,80,120,160]){
+ for(let z=min;z<=max;z+=ui.fork?20:40){
    svg(g,'line',{x1:39,x2:w-20,y1:y(z),y2:y(z),class:'grid'});
    svg(g,'text',{x:30,y:y(z)+4,class:'axis','text-anchor':'end'},z);
  }
@@ -135,9 +147,13 @@ function redraw(k){
     const q=records.levels[n][k];
     if(!valid(q))continue;
     const sel=n===ui.n;
-    const points=q.samples.filter(v=>v[0]<ui.limit);
     const end=measure(q,ui.limit);
-    points.push([end.elapsed,end.z]);
+    const points=ui.fork?[[0,q.fork[0][1]]]:q.samples.filter(v=>v[0]<ui.limit);
+    if(ui.fork)for(const [t,v] of q.fork.slice(1)){
+       if(t>end.elapsed)break;
+       points.push([t,points[points.length-1][1]],[t,v]);
+    }
+    points.push([end.elapsed,end.value]);
     const d=points.map(([t,z],i)=>(i?'L':'M')+x(t)+' '+y(z)).join(' ');
     svg(g,'path',{d,fill:'none',stroke:sel?col:'#7c9bad','stroke-width':sel?3:1.4,opacity:sel?1:.72,'data-n':n});
  }
@@ -162,7 +178,7 @@ function redraw(k){
  a.point=svg(g,'circle',{r:5,stroke:'#0b1620',fill:col,'stroke-width':2});
  for(const ev of ['loss','tear']){
    if(q[ev]==null||q[ev]<0||q[ev]>ui.limit)continue;
-   const xx=x(q[ev]),yy=y(measure(q,q[ev]).z);
+   const xx=x(q[ev]),yy=y(measure(q,q[ev]).value);
    if(ev==='loss')svg(g,'circle',{cx:xx,cy:yy,r:5.3,stroke:'#f2f7fb',fill:'#192533','stroke-width':2.5,'data-event':ev});
    else svg(g,'rect',{x:xx-5,y:yy-5,width:10,height:10,fill:'#fff',stroke:'#16202b',transform:'rotate(45 '+xx+' '+yy+')','data-event':ev});
  }
@@ -176,10 +192,11 @@ function refresh(full=false){
    if(!p)continue;
    const label=p.done?(q.status==='程序到时'?'已保持 60 ms':q.status+'，停在 '+number(p.elapsed)+' ms'):'保持中，脚力 '+cap(ui.n);
    a.state.textContent=p.state;a.state.classList.toggle('warm',p.warm);
-   a.val.textContent=mm(p.z);a.info.textContent=label;
-   a.root.setAttribute('aria-label',records.names[k]+'，'+label+'，'+p.state+'，位移 '+a.val.textContent);
+   a.val.textContent=ui.fork?number(p.force)+' kN':mm(p.z);
+   a.info.textContent=label+(ui.fork?'　·　读数截至 '+number(p.asof,3)+' ms':'');
+   a.root.setAttribute('aria-label',records.names[k]+'，'+label+'，'+p.state+'，'+a.legend.textContent+' '+a.val.textContent);
    for(const axis of ['x1','x2'])a.guide.setAttribute(axis,a.x(ui.t));
-   a.point.setAttribute('cx',a.x(p.elapsed));a.point.setAttribute('cy',a.y(p.z));
+   a.point.setAttribute('cx',a.x(p.elapsed));a.point.setAttribute('cy',a.y(p.value));
  }
 }
 function pause(){if(animation)cancelAnimationFrame(animation);animation=0;stamp=null;by('go').textContent='播放'}
@@ -196,6 +213,13 @@ function tick(t){
 }
 for(const k of names)pane(k);
 for(const n of levels)by('load').add(new Option(cap(n),String(n)));
+by('metric').onchange=()=>{
+ pause();ui.fork=by('metric').value==='fork';
+ document.querySelector('h1').textContent=ui.fork?'脚力没有减小，推杆反力会下降吗？':'脚力不再增加，踏板还在动吗？';
+ by('vertical').textContent='纵轴为'+(ui.fork?'推杆反力 kN':'踏面位移 mm')+'，横轴为保持时间 ms';
+ by('how').textContent=ui.fork?'阶梯线取最近四个完整批次的平均反力，约 0.96 ms，压缩取正。初段可能含升力记录，负时刻表示还未达目标力。':'位移标记对齐破坏时的踏面位置。';
+ refresh(true);
+};
 by('load').value=ui.n;
 by('load').onchange=()=>{pause();ui.n=+by('load').value;refresh(true)};
 by('clock').oninput=()=>setTime(+by('clock').value);by('clock').onkeydown=keys;

@@ -8,7 +8,7 @@
 
 ## 多大的脚力能踩断
 
-**先分清哪一处断了。** 四套虚拟踏板都出现了推杆销孔到一侧外缘的贯穿裂口。另一侧仍有金属连接。到受力斑位移 160 mm，四套都没有测到整条踏板臂断成两段的力。也不能据此认定踏板还能正常制动。
+**先分清哪一处断了。** 正踩、中网格、持续升力时，四套虚拟踏板都出现了推杆销孔到一侧外缘的贯穿裂口。另一侧仍有金属连接。到受力斑位移 160 mm，四套都没有测到整条踏板臂断成两段的力。也不能据此认定踏板还能正常制动。
 
 ### 直接加大脚力
 
@@ -35,7 +35,7 @@
 
 ### 脚力停在 14 kN 和 15 kN，结果一样吗
 
-[**下载保压位移交互图**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/hold.html) · [界面截图](results/fracture/ramp/hold.png) · [各档保压记录](results/fracture/ramp/TRIALS.md#不再增加脚力裂口还会继续吗)
+[**下载保压位移和推杆反力交互图**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/hold.html) · [界面截图](results/fracture/ramp/hold.png) · [各档保压记录](results/fracture/ramp/TRIALS.md#不再增加脚力裂口还会继续吗)
 
 选 15 kN，拖到 5.50 ms。此时豆包和 Qwen 已经单侧撕穿，Kimi 出现局部破坏，DeepSeek 已经软化。点某一家的撕穿时间，可把四套踏板对齐到这一瞬间。再切到 14 kN 和“全 60 ms”观察后续位移。
 
@@ -60,6 +60,21 @@
 |[Kimi](results/fracture/ramp/cases/kimi-hold15.csv)|35.46 mm|5.06 ms|6.12 ms|9.04 ms|
 
 [逐批对照](results/fracture/ramp/TRIALS.md#保压前和持续加力组能否重合)核对了四套各自保压前的 337 个完整批次。与持续升力组相比，脚力、位移、能量等 24 列完全一致，支座反力的最大差小于 0.001 N。四套都因达到 160 mm 行程提前结束，整臂仍相连。保压期间仍有动能，不能从这些毫秒数推断材料的长期寿命。
+
+### 脚力还在，推杆还能传多少力
+
+[切换到推杆反力](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/hold.html) · [7.10 ms 定格](results/fracture/ramp/fork.png) · [反力表和不同平均时长](results/fracture/ramp/TRIALS.md#同样保持脚力推杆还有多少反力)
+
+**保持 15 kN 时，四套总成的推杆反力都从接近 60 kN 大幅下降。** 在交互图中将读数切换到「推杆反力」，拖动到 7.10 ms。豆包、Qwen 和 Kimi 已单侧撕穿。DeepSeek 此刻还有较大反力，约 0.40 ms 后也撕穿。
+
+|推杆反力|14 kN 保持 7.10 ms|15 kN 保持 1.50 ms|15 kN 保持 7.10 ms|15 kN 各自末次读数|
+|---|---:|---:|---:|---:|
+|豆包|57.80 kN|58.58 kN|7.59 kN|6.57 kN|
+|Qwen|57.73 kN|58.54 kN|7.24 kN|6.11 kN|
+|DeepSeek|58.29 kN|59.20 kN|54.05 kN|8.27 kN|
+|Kimi|57.37 kN|58.68 kN|8.62 kN|3.80 kN|
+
+每一档从到达目标脚力开始计时。推杆反力读数使用当时已完成的最后四个积分批次平均，约 0.96 ms。末次读数分别截至保持 7.24 至 9.88 ms。这里的反力来自固定支座，不能直接换算成车轮制动力或制动距离。
 
 ### 加力快慢会改变答案吗
 
@@ -106,6 +121,10 @@
 这组计算保留整圈分力，在销轴和踏板金属接近时增加短程斥力。相对原 CalculiX 单向承压测点，8 个 2000 N 对照的位移差为 +0.19% 至 +0.57%。[两根销的独立几何检查](results/fracture/hull/spacing.json)在原定行程内的 176 张快照里均未检出金属穿透。没有逐步之间的连续碰撞证明。材料损伤、断裂能、焊缝和真实车内边界没有实测标定。真实断裂力仍然未知。
 
 [全部工况和中止记录](results/fracture/RESULTS.md) · [四家同程逐帧读数](results/fracture/film/synchronized.csv) · [算法与复算](FRACTURE.md) · [几何对照](results/fracture/hull/checkpoints.json) · [载荷明细](results/fracture/comparison.csv)
+
+### 换网格会改变最先坏的零件吗
+
+把实体从 8424 个改为 1848 个，在同一套实体间距约束下重新压至 160 mm。豆包、Qwen 和 Kimi 仍然是踏板臂先坏，孔边单侧撕穿的压头行程分别为 68.25、68.21 和 63.26 mm。[DeepSeek 的粗网格](results/fracture/hull/cases/deepseek-centre-coarse.json)最先坏的是推杆销，16 个退出单元全部位于销内，未见臂孔撕穿。换到中网格，最先坏的是踏板臂，压到 93.80 mm 时孔边撕穿。这个差别足以改变破坏模式，不能只按峰值给四家排强度名次。
 
 ### 继续压，销会不会从裂口里跑出来
 

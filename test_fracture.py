@@ -10,6 +10,20 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_pushrod_window_has_no_future_values(self):
+        from fracture.reaction import mean_response
+        # Unequal batch durations, mixed signs. The fifth reaction cannot
+        # influence the first four-batch reading.
+        rows=np.zeros((5,26))
+        rows[:,0]=[2,5,6,10,11]
+        rows[:,25]=rows[:,0]*.005
+        rows[:,22]=[-1000,-2000,500,-5000,30000]
+        t,v=mean_response(rows)
+        np.testing.assert_allclose(t,[.05,.055])
+        np.testing.assert_allclose(v,[(2+6-.5+20)/10,(6-.5+20-30)/9])
+        rows[-1,22]=0
+        self.assertEqual(mean_response(rows)[1][0],v[0])
+
     def test_censored_and_bracketed_events(self):
         from fracture.report import span
         self.assertEqual(span(None),'—')
