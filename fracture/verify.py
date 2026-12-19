@@ -89,7 +89,7 @@ def audit():
             from .surface_screen import verify as verify_screen
             from . import surface,smooth,dense,hull
             verify_screen({'surface':surface,'smooth':smooth,'dense':dense,'hull':hull}[branch])
-        if branch in ('surface/extended','smooth/extended','dense/extended'):
+        if branch in ('surface/extended','smooth/extended','dense/extended','hull/extended'):
             from .terminal import verify as check_end
             check_end(root)
         if branch.endswith('extended'):
@@ -122,6 +122,9 @@ def audit():
     if (RESULT/'hull'/'inspect.html').is_file():
         from .inspect3d import verify as check_inspector
         check_inspector()
+    if (RESULT/'ramp'/'masses.json').is_file():
+        from .force_check import verify as check_force_device
+        check_force_device()
     from .report import verify as check_guide
     check_guide()
     if (RESULT/'film'/'timeline.csv').is_file():
