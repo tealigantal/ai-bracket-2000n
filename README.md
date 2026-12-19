@@ -442,7 +442,7 @@ Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模
 
 ## 自己复核
 
-解压完整仓库，在含 Python 3.12、NumPy、SciPy 的环境中运行 `python -B verify_release.py`。它核对[文件摘要](SHA256SUMS)、运行 24 项测试、复核数值记录，并重新生成 CSV 和交互页与发布版逐字比较。无需模型密钥。这个命令不重新做有限元求解。
+解压完整仓库，在含 Python 3.12、NumPy、SciPy 的环境中运行 `python -B verify_release.py`。它核对[文件摘要](SHA256SUMS)、运行仓库中的单元测试、复核数值记录，并重新生成 CSV 和交互页与发布版逐字比较。无需模型密钥。这个命令不重新做有限元求解。
 
 要从头求解，按[复算说明](REPRODUCE.md)设置 CalculiX 2.24。也可先运行 `python bench.py reference --cases reference --levels 1 2 3` 做三档网格的参考件试算。结果写入 `work/replay`，保留公开数据。
 

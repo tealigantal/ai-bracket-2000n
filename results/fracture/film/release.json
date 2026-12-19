@@ -1,0 +1,17 @@
+{
+  "asset": "pedal-film-4k.mp4",
+  "release": "fracture-1",
+  "bytes": 213161480,
+  "sha256": "b8469153259f8c9f80923db6a488fd625c7cc849078c5eef717f031ad1401b7a",
+  "width": 3840,
+  "height": 2160,
+  "fps": 24,
+  "frames": 864,
+  "seconds": 36,
+  "video": "H.264 BT.709",
+  "audio": "AAC stereo 48 kHz, generated sound design",
+  "renderer": "Blender 4.5.17 Cycles",
+  "camera": "continuous",
+  "frame_cache_signature": "a34df85f91ec1168ac53d6c15fa8d0ad24a53aa4f828384db7d8bd1dd896c68e",
+  "timeline_sha256": "da4a6cef62b60546db2faab94796e9a2389911fb1b61e5079d76e0b72f65563f"
+}

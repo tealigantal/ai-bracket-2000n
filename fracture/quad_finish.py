@@ -10,7 +10,7 @@ from .quad import steps, ledger, verify, check_inputs
 from .titles import Titles, WHITE, SEA, GOLD, GREY, LABELS
 from .guarded import ROOT,OUTPUT
 from .evidence import load
-from .finish import validate
+from .finish import validate,VIDEO_FORMAT
 
 DARK=(5,17,24)
 INK=(13,29,39)
@@ -110,7 +110,7 @@ def encode(frames,out,threads):
     cmd+=['-f','rawvideo','-pixel_format','rgba','-video_size','3840x2160','-framerate',str(FPS),'-i','pipe:0']
     chain=('[0:v][1:v]hstack=inputs=2[top];[2:v][3:v]hstack=inputs=2[bottom];'
            '[top][bottom]vstack=inputs=2[grid];[grid][4:v]overlay=format=rgb:shortest=1,'
-           'scale=out_color_matrix=bt709:out_range=limited,format=yuv420p[view]')
+           f'{VIDEO_FORMAT}[view]')
     tmp=out.with_suffix('.tmp.mp4')
     cmd+=['-filter_complex',chain,'-map','[view]','-an','-c:v','libx264','-preset','medium',
           '-crf','16','-threads',str(threads),'-r',str(FPS),'-g','48','-color_trc','bt709',

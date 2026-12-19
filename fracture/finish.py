@@ -10,6 +10,12 @@ from .titles import CACHE, Titles
 from .tracking import FPS, COUNT, SECONDS
 
 
+# Pin both the limited-range transform and the encoded VUI parameters.
+# A command-line color tag alone can be overridden by the final filter.
+VIDEO_FORMAT=('scale=out_color_matrix=bt709:out_range=limited,format=yuv420p,'
+              'setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709')
+
+
 def validate(path,width=3840,frames=COUNT,sound=True,decode=True):
     cmd=['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)]
     meta=json.loads(subprocess.check_output(cmd))
@@ -18,6 +24,9 @@ def validate(path,width=3840,frames=COUNT,sound=True,decode=True):
     assert v['width']==width and v['height']==width*9//16
     assert v['r_frame_rate']==f'{FPS}/1' and v['pix_fmt']=='yuv420p'
     assert v['color_space']=='bt709' and abs(float(v['duration'])-frames/FPS)<.001
+    if width==3840:
+        assert v.get('color_primaries')==v.get('color_transfer')=='bt709'
+        assert v.get('color_range')=='tv'
     assert len(meta['streams'])==1+int(sound)
     if sound:
         a=meta['streams'][1]
@@ -49,7 +58,7 @@ def encode(directory,out,*,clean=False,step=1,crf=16,threads=5,count=COUNT,overl
         cmd+=['-f','concat','-safe','1','-i',str(lst)]
     else:
         cmd+=['-framerate',str(FPS),'-start_number','0','-i',str(directory/'%04d.png')]
-    resize='scale=out_color_matrix=bt709:out_range=limited,format=yuv420p'
+    resize=VIDEO_FORMAT
     if clean:cmd+=['-vf',resize,'-an']
     else:
         titles=overlay(width)

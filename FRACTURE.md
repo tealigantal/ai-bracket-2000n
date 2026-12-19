@@ -308,9 +308,13 @@ python -B -m fracture.ambience
 blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P fracture/render.py -- --folder director --width 3840 --device OPTIX --samples 24 --duty .46
 python -B -m fracture.finish --folder director --threads 5
 python -B -m fracture.finish --folder director --threads 5 --clean
+python -B -m fracture.film --sign work/cinema/director
+python -B -m fracture.film --video work/cinema/pedal-film-4k.mp4
 ~~~
 
 合成命令需要 FFmpeg 与 ffprobe。带字幕版和剪辑用的无声无字版分别在 work/cinema 下生成。两者均要求 864 张 3840 × 2160 原始渲染帧，并在编码后完整解码检查。画面中的刻度、变色、旋转和裂口仅用于展示，测量请以公开曲线和位移为准。
+
+[36 秒版本的校验记录](results/fracture/film/release.json)包含成片 SHA-256、字节数、画面数量、逐帧表摘要与渲染缓存标识。只核对已下载的文件时，单独运行最后一条命令并替换路径。编码器的画面滤镜指定 BT.709 色彩矩阵、色域、传递标签与视频范围。第一版渲染在压缩后补全了两个缺少的色彩标签，已对比修正前后的全片解码图像与音频哈希。全片使用改进间距约束之前的整圈分力记录，有局部接触穿透。片尾峰值属于这一版模型。
 
 ### 四家同程对比
 
