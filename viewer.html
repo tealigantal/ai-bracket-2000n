@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2000 N · 制动踏板支架挑战</title>
+<style>
+:root{color-scheme:light;--ink:#102a39;--muted:#516977;--line:#d3dee2;--hot:#be4224;--blue:#005d71;--nums:Bahnschrift,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#eaf0f2;color:var(--ink);font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit;cursor:pointer;outline-offset:3px}
+button{border:0;background:none;transition:background .2s,color .2s;border-radius:7px}
+button:hover{background:#dbe7ea}button:focus-visible,input:focus-visible{outline:3px solid #0b8d9d}
+button:disabled{opacity:.38;cursor:default}
+[hidden]{display:none!important}
+b,.num{font-family:var(--nums);font-weight:600}
+small{font-size:16px;color:var(--muted)}
+#stage{position:absolute;width:1440px;height:810px;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden;padding:0 36px;display:grid;grid-template-rows:84px 48px 16px 516px 14px 76px 56px}
+#track{position:absolute;top:0;left:0;width:0;height:4px;background:#ed603b}
+header,.line,nav,section,.mode,#detail,#tour,#legend,.footline,.tabs,.stat,.keys,.key{display:flex;align-items:center}
+header h1{font-size:30px;line-height:1;font-weight:750;letter-spacing:.5px;margin:0}
+header b{font-size:37px;margin-right:17px;line-height:1.2}
+header svg{margin-right:14px}header .context{margin-left:auto;padding-right:28px;color:var(--muted);font-size:17px;font-weight:550;letter-spacing:1px}
+#tour{background:#112e3c;color:#fff;gap:11px;padding:0 20px;height:44px;font-size:17px;font-weight:650;min-width:142px;justify-content:center}
+#tour:hover{background:var(--blue)}
+#tour i{font-style:normal;color:#80e2cc;font-size:15px}
+nav{gap:10px}
+nav button{height:100%;min-width:0;flex:1;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:18px;background:#f9fbfc;border:1px solid var(--line)}
+nav b{font-size:16px;color:#597584}
+nav button[aria-pressed=true]{background:#006579;color:white;border-color:#006579}
+nav button[aria-pressed=true] b{color:#a5e6e8}
+nav button:last-child{margin-left:9px;flex:.82}nav button svg{color:currentColor}
+#detail,#summary,#empty{grid-row:4;min-width:0}
+#detail{display:grid;grid-template-columns:970px 382px;gap:16px;height:100%;align-items:stretch}
+#plot,#summary,#empty,#controls{border:1px solid var(--line);background:#fff;border-radius:12px;overflow:hidden}
+#plot{display:grid;grid-template-rows:65px 380px 69px}
+.line{padding:0 24px;justify-content:space-between;border-bottom:1px solid #e2eaed}
+.line h2{margin:0;font-size:22px;display:flex;align-items:center;gap:11px;font-weight:700}
+.line h2::before{content:"";width:6px;height:23px;border-radius:2px;background:#ee6442}
+#viewInfo{margin-left:auto;font-size:16px;font-weight:600;color:#425e6a;margin-right:15px}
+.switch{font-size:15px;min-width:74px;height:34px;background:white;border:1px solid #cbdade;border-radius:6px;margin-left:7px;color:#315361}
+.switch[aria-pressed=true]{background:#d6f2ee;color:#005d65;border-color:#8ac5bd}
+canvas{width:968px;height:380px;display:block}
+#legend{height:100%;gap:18px;padding:0 24px;border-top:1px solid #dfe8eb;background:#fafcfd;color:#334e5b;font-size:17px}
+#legend b{font-size:20px;color:var(--ink)}
+.spacer{flex:1}.keys{gap:20px}.key{gap:9px}
+.swatch{width:16px;height:16px;border-radius:3px;background:#74b8c1;border:1px solid #317585}
+.removed{background:#e34823;border-color:#ba3414}
+.reference{display:inline-block;width:28px;border-top:2px dashed #425663}
+.scale{width:368px;position:relative;height:39px;margin:0 10px}
+.ramp{position:absolute;width:100%;height:12px;top:2px;border-radius:3px;outline:1px solid #0b314012}
+.ramp span{position:absolute;top:17px;transform:translateX(-50%);color:#435c69;font:16px var(--nums)}
+.ramp span::before{content:"";position:absolute;top:-10px;height:7px;left:50%;width:1px;background:white}
+.scale+.spacer{min-width:4px}
+#panel{border-radius:12px;background:#112d3c;color:white;padding:22px 24px 0;display:flex;flex-direction:column;overflow:hidden}
+#panel h2{font:700 30px/1.3 "Segoe UI","Microsoft YaHei",sans-serif;margin:0}
+#panel .badge{font-size:16px;padding:6px 11px;margin-left:auto;white-space:nowrap}
+.badge{font-size:17px;font-weight:700;display:inline-block;padding:6px 14px;border-radius:6px;line-height:1.45;background:#e2ebef;color:#395764}
+.ok{background:#c8f4e5;color:#006253}.fail{background:#ffe3d9;color:#a5381c}
+#title{margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#bbced7;font-size:17px;line-height:26px}
+#spec{display:flex;margin-top:16px;align-items:center;color:#e0edf3;font-size:17px;gap:12px;padding-bottom:14px;border-bottom:1px solid #3b535f}
+#spec b{font-size:19px}#spec i{height:18px;border-left:1px solid #72909e}
+#mass{margin-top:12px;display:flex;align-items:baseline;gap:8px}
+#mass b{font-size:43px;line-height:56px;color:#89ecda;letter-spacing:.5px}
+#mass span{font-size:20px;color:#a4e6df}
+#mass small{margin-left:auto;font-size:17px;color:#c2d6dd}
+.stat{margin-top:12px;justify-content:space-between;align-items:baseline;font-size:17px;color:#e7eff3}
+.stat b{font-size:23px;color:#fff}.stat b.over{color:#ff9a75}
+.meter{margin:8px 0 2px;position:relative;background:#395562;height:7px;border-radius:2px}
+.meter span{background:#59cfbc;display:block;height:100%;border-radius:2px}
+.meter i{position:absolute;top:-3px;height:13px;width:2px;background:#f4f7fa;left:80%}
+.meter span.over{background:#ff8d69}
+.threshold{color:#b3cbd7;font-size:14px;text-align:right;margin-top:6px}
+#focus{margin:auto -24px 0;background:#1c4251;padding:14px 24px 15px;height:120px}
+#focus .stat{margin-top:0;color:#cfe5eb}#focus b{font-size:29px;color:#a4f0df}#focus .warn{color:#ffab8c}
+#focus p{margin:7px 0 0;line-height:1.6;color:#e4eff1;font-size:16px}
+#controls{grid-row:6;display:flex;align-items:center;padding:0 16px;gap:14px}
+.tabs{gap:4px}
+.tabs button{height:48px;display:flex;align-items:center;gap:9px;font-size:18px;font-weight:650;padding:0 17px;color:#4d6673;white-space:nowrap}
+.tabs b{font-size:16px;color:#697f8e}
+.tabs button[aria-pressed=true]{background:#e1f1f2;color:#006477}.tabs button[aria-pressed=true] b{color:#007e8a}
+#detailHint,#scrub{display:flex;align-items:center;margin-left:auto;gap:14px;border-left:1px solid var(--line);height:38px;padding-left:22px;font-size:17px;color:#49626e}
+#detailHint b{color:var(--blue);font-size:22px}#detailHint{white-space:nowrap}
+#scrub button{width:36px;height:36px;border:1px solid var(--line);font-size:23px}
+#scrub output{font-size:22px;font-family:var(--nums);font-weight:700;color:#ae3f21;width:90px;text-align:right}
+#scrub input{accent-color:#d64c2b;width:280px}
+.footline{grid-row:7;color:#516875;font-size:16px;gap:10px;justify-content:space-between}
+.footline svg{margin-right:9px;vertical-align:-4px}
+.footline b{font-weight:500;font-size:15px;letter-spacing:1px}
+#summary,#empty{padding:26px 32px}
+#summary .line{padding:0 0 21px}#summary h2{font-size:26px}
+#verdict{color:#005f6f;font-size:21px;font-weight:650}
+table{border-collapse:collapse;width:100%;font-size:20px;text-align:right}
+th,td{padding:0 13px;height:76px;border-bottom:1px solid #dce7ea}
+th{font-size:16px;color:#4a6675;height:64px;line-height:1.4}
+td{font-family:var(--nums),"Microsoft YaHei",sans-serif}
+td:nth-child(2),th:nth-child(2){text-align:left;font-weight:700}
+td:first-child,th:first-child{text-align:center}
+td:first-child{color:#296e78;font-size:23px;font-weight:700}
+tr.winner{background:#e6f7f3}td.bad{color:var(--hot)}
+#summary p{font-size:16px;color:#526b79;margin:16px 0 0}
+#rules{display:flex;align-items:center;justify-content:space-evenly;width:100%;font-size:19px}
+#rules b{color:#005b6d;font-size:22px}#rules span{border-right:1px solid var(--line);padding-right:36px}#rules span:last-child{padding-right:0;border:none}
+#empty{display:grid;place-content:center;text-align:center;align-content:center;gap:12px}
+#empty h2{font-size:34px;margin:0}#empty p{margin:0;max-width:980px;color:#4b6471;line-height:1.8;font-size:21px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <div id="track"></div>
+  <header>
+    <svg width="51" height="44" viewBox="0 0 51 44" fill="none" aria-hidden="true"><path d="M0 3L51 15V32L0 41Z" fill="#00677a"/><path d="M1 3V41" stroke="#112d3c" stroke-width="7"/><circle cx="40" cy="23" r="6.6" fill="#eaf0f2"/><circle cx="40" cy="23" r="3.7" fill="#e65532"/></svg>
+    <b>2000 N</b><h1>制动踏板支架挑战</h1>
+    <div class="context">大型豪华 MPV &nbsp; / &nbsp; 虚拟力学试验</div>
+    <button id="tour"><i>▶</i>依次演示</button>
+  </header>
+  <nav id="nav" aria-label="设计方案"></nav>
+  <div id="detail">
+    <div id="plot">
+      <div class="line"><h2 id="modeTitle"></h2><span id="viewInfo"></span><button id="grid" class="switch" aria-pressed="false">网格</button><button id="zoom" class="switch" aria-pressed="false">销孔放大</button></div>
+      <canvas id="field" width="1936" height="760" aria-label="单片支架有限元侧视图"></canvas>
+      <div id="legend"></div>
+    </div>
+    <aside id="panel">
+      <div class="mode"><h2 id="name"></h2><span class="badge" id="pass"></span></div>
+      <div id="title"></div>
+      <div id="spec"></div>
+      <div id="mass"></div>
+      <div class="stat">销孔位移 · 2000 N<b id="tip"></b></div>
+      <div class="meter"><span id="bar1"></span><i></i></div>
+      <div class="threshold">限值 1.00 mm</div>
+      <div class="stat">名义应力 / 屈服参数<b id="ratio"></b></div>
+      <div class="meter"><span id="bar2"></span><i></i></div>
+      <div class="threshold">限值 80%</div>
+      <div id="focus"></div>
+    </aside>
+  </div>
+  <div id="summary" hidden>
+    <div class="line"><h2>2000 N 试验结果</h2><span id="verdict"></span></div>
+    <table>
+      <thead><tr><th>名次</th><th>设计方</th><th>材料</th><th>质量<br>g</th><th>销孔位移<br>mm</th><th>名义应力<br>占屈服比</th><th>首损载荷<br>N</th><th>路径断开<br>N</th><th>主试验</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p>质量为双片净质量。仅达标方案按质量升序排名，同质量时位移小者优先。首损与断开均取自二维脆性假设模型。</p>
+  </div>
+  <div id="empty" hidden><h2 id="emptyName"></h2><p id="emptyReason"></p></div>
+  <div id="controls">
+    <div id="modes" class="tabs" aria-label="试验步骤"></div>
+    <div id="detailHint"></div>
+    <div id="scrub" hidden>
+      <span>踏板力</span><button id="prev" aria-label="上一级">−</button>
+      <input id="load" type="range" min="0" step="1" aria-label="破坏试验步序">
+      <button id="next" aria-label="下一级">+</button><output id="value"></output>
+    </div>
+    <div id="rules" hidden><span>销孔位移 <b>≤ 1.00 mm</b></span><span>名义应力占比 <b>≤ 80%</b></span><span><b>2000 N</b> 及以下承载路径保持连通</span><span>数值复核通过</span></div>
+  </div>
+  <footer class="footline">
+    <span><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9V15M10 5V7" stroke="currentColor" stroke-width="2"/></svg>教学模拟 · 材料参数为虚构值。断开仅指二维模型的承载路径中断，不能据此判断实车是否断裂。</span>
+    <b id="stamp">MPV &nbsp; / &nbsp; 2000 N</b>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const samples=Array.isArray(window.SAMPLES)?window.SAMPLES:[];
+const finite=Number.isFinite;
+const fmt=(value,n=2)=>finite(value)?value.toFixed(n):'—';
+const fmtDisp=value=>!finite(value)?'—':Math.abs(value)<1e-8?'≈ 0':Math.abs(value)<0.001?value.toExponential(2):value.toFixed(4);
+const materials={S:'钢类',A:'铝类',T:'钛类'};
+const sy={S:320,A:210,T:650};
+const modes=['初始几何','加载应力','卸载残余','逐级破坏'];
+const headings=['双片支架 · 单片侧视','线弹性 · 等效应力','弹塑性 · 卸载后位移','二维脆性假设 · 承载路径'];
+const statusText={intact:'路径连通',damaged:'局部损伤',separated:'路径断开',indeterminate:'结果不确定'};
+const colorStops=['#102d67','#0a62b1','#008dbe','#00b4a8','#a1d563','#f6da53','#ff923b','#ee432d','#9c1632'];
+const rawColors=colorStops.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+const palette=Array.from({length:257},(_,j)=>{
+  const x=j*(rawColors.length-1)/256,i=Math.min(Math.floor(x),rawColors.length-2);
+  return 'rgb('+rawColors[i].map((v,k)=>Math.round(v+(x-i)*(rawColors[i+1][k]-v))).join(',')+')';
+});
+const gradient='linear-gradient(to right,'+colorStops.join(',')+')';
+const modesUI=$('modes'),nav=$('nav'),canvas=$('field');
+const width=968,height=380,ctx=canvas.getContext('2d');
+let selected=0,mode=0,step=0,zoom=false,grid=false;
+let touring=false,paused=false,clock=0,elapsed=0,raf=0;
+window.finished=false;
+function resize(){
+  $('stage').style.setProperty('--s',Math.min(innerWidth/1440,innerHeight/810));
+}
+addEventListener('resize',resize);
+resize();
+
+function edgeSet(tri,n){
+  const outline=new Map();
+  for(const face of tri){
+    for(let k=0;k<3;k++){
+      let a=face[k],b=face[(k+1)%3];
+      const id=Math.min(a,b)*n+Math.max(a,b);
+      if(!outline.delete(id))outline.set(id,[a,b]);
+    }
+  }
+  return [...outline.values()];
+}
+function vmax(data){return data.reduce((m,v)=>Math.max(m,v),0)}
+let peak=0;
+for(const d of samples){
+  if(d.missing)continue;
+  try{
+    const n=d.xy.length,m=d.tri.length;
+    const vectors=v=>Array.isArray(v)&&v.length===n&&v.every(p=>p.length===2&&p.every(finite));
+    if(!n||!m||![d.xy,d.u,d.res].every(vectors)||m!==d.stress.length||
+       !d.stress.every(finite)||!d.tri.every(tr=>tr.length===3&&tr.every(i=>Number.isInteger(i)&&i>=0&&i<n))||
+       !d.fracture.frames.length||!d.fracture.frames.every(f=>f.removed.every(i=>Number.isInteger(i)&&i>=0&&i<m))){
+      throw Error('Inconsistent field array sizes or indices');
+    }
+    d.edge=edgeSet(d.tri,n);
+    d.maxStress=vmax(d.stress);
+    d.resSize=d.res.map(p=>Math.hypot(...p));
+    d.maxRes=vmax(d.resSize);
+    d.maxU=vmax(d.u.map(p=>Math.hypot(...p)));
+    d.hole=d.xy.reduce((best,p,i)=>Math.hypot(p[0]-160,p[1]-8.2)<Math.hypot(d.xy[best][0]-160,d.xy[best][1]-8.2)?i:best,0);
+    peak=Math.max(peak,d.maxStress);
+  }catch(e){
+    console.error(d.name,e);
+    d.missing='数据不完整，未展示本方案。';
+  }
+}
+const stressLimit=Math.max(1,Math.ceil(peak/20)*20);
+function amp(q){
+  if(q<1e-8)return 1;
+  return [1000,500,200,100,50,20,10,5,2,1].find(s=>s*q<=4)||1;
+}
+function addButton(where,num,name,click){
+  const el=document.createElement('button');
+  const index=document.createElement('b');
+  index.textContent=num;
+  el.append(index,document.createTextNode(name));
+  el.addEventListener('click',()=>{stopTour();click()});
+  where.append(el);
+}
+samples.forEach((d,i)=>addButton(nav,String(i+1).padStart(2,'0'),d.name,()=>show(i,mode,0)));
+addButton(nav,'','结果总表',()=>show(samples.length));
+nav.lastElementChild.firstChild.outerHTML='<svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><rect x="1" y="10" width="5" height="11" rx="1"/><rect x="9" y="2" width="5" height="19" rx="1"/><rect x="17" y="6" width="5" height="15" rx="1"/></svg>';
+modes.forEach((name,i)=>addButton(modesUI,String(i+1).padStart(2,'0'),name,()=>show(selected,i,0)));
+function select(where,i){
+  [...where.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+function badge(d){
+  return d.pass===true?['ok','通过']:d.pass===false?['fail','失败']:['','不排名'];
+}
+function meter(id,bar,value,limit,label){
+  $(id).textContent=label;
+  $(id).classList.toggle('over',value>limit);
+  $(bar).style.width=(finite(value)?Math.min(100,Math.max(0,value/limit*80)):0)+'%';
+  $(bar).classList.toggle('over',value>limit);
+}
+function facts(d){
+  $('name').textContent=d.name;
+  const [style,status]=badge(d);
+  $('pass').className='badge '+style;
+  $('pass').textContent='2000 N · '+status;
+  $('title').textContent=$('title').title=d.title||'双片式销孔支架';
+  $('spec').innerHTML='<span>材料 '+(materials[d.material]??'—')+'</span><i></i><span>单片厚度 <b>'+fmt(d.t,0)+'</b> mm</span>';
+  $('mass').innerHTML='<b>'+fmt(d.mass,2)+'</b><span>g</span><small>双片净质量</small>';
+  meter('tip','bar1',d.tip,1,fmt(d.tip,4)+' mm');
+  meter('ratio','bar2',d.ratio,.8,fmt(d.ratio*100,2)+' %');
+}
+function scaleLabel(v){return v===0?'0':v<.01?v.toExponential(1):v<1?fmt(v,3):Number(v.toFixed(1)).toString()}
+function ramp(ceiling){
+  let html='<div class="scale"><div class="ramp" style="background:'+gradient+'">';
+  for(let i=0;i<=4;i++)html+='<span style="left:'+25*i+'%">'+scaleLabel(ceiling*i/4)+'</span>';
+  return html+'</div></div>';
+}
+function note(title,value,text,warn=false){
+  $('focus').innerHTML='<div class="stat">'+title+'<b class="'+(warn?'warn':'')+'">'+value+'</b></div><p>'+text+'</p>';
+}
+function describe(d,frame,factor){
+  const legend=$('legend'),hint=$('detailHint');
+  const ref='<span class="key"><i class="reference"></i>初始轮廓</span>';
+  $('viewInfo').textContent=mode===1||mode===2?'变形 × '+factor+'　 /　坐标 mm':'原始比例　 /　坐标 mm';
+  if(mode===0){
+    legend.innerHTML='<span>五站全高</span><b>'+d.heights.map(v=>fmt(v,0)).join('　/　')+'</b><span>mm</span><span class="spacer"></span><span>板长 <b>180</b> mm　销孔 Ø <b>16.4</b> mm</span>';
+    hint.innerHTML='固定端 <b>x = 0</b>　销轴中心 <b>x = 160 mm</b>';
+    note('固定工装','0 N','两片支架对称安装，共用踏板臂。销孔位于右端，脚力经杠杆传递至销轴。');
+  }else if(mode===1){
+    legend.innerHTML='<span>von Mises　MPa</span>'+ramp(stressLimit)+'<span class="spacer"></span>'+ref+'<span class="key" style="color:#b0391b">◎ 峰值</span>';
+    hint.innerHTML='踏板力 <b>2000 N ↓</b>　单片受力 <b>3000 N ↑</b>';
+    note('局部应力峰值',fmt(d.maxStress,1)+' MPa','屈服参数 '+sy[d.material]+' MPa。局部峰值受网格影响，不能单独用来判定断裂。',d.maxStress>sy[d.material]);
+  }else if(mode===2){
+    legend.innerHTML='<span>位移幅值　mm</span>'+(d.maxRes<1e-8?'<span class="key"><i class="swatch" style="background:'+palette[0]+'"></i>全场小于 10⁻⁸ mm</span>':ramp(d.maxRes))+'<span class="spacer"></span>'+ref;
+    hint.innerHTML='踏板力 <b>2000 N → 0 N</b>　保留材料塑性历史';
+    note('孔缘残余位移',fmtDisp(d.residual)+' mm','右上角标明变形倍率。数值按实际尺寸报告，卸载后仍保留的位移为残余量。');
+  }else{
+    legend.innerHTML='<span class="key"><i class="swatch"></i>保留单元</span><span class="key"><i class="swatch removed"></i>删除单元</span><b>'+frame.removed.length+' / '+d.tri.length+'</b><span class="spacer"></span><b style="color:'+(frame.status==='intact'?'#006377':'#ba3c18')+'">'+(statusText[frame.status]||'未判定')+'</b>';
+    const last=step===d.fracture.frames.length-1;
+    $('load').max=d.fracture.frames.length-1;
+    $('load').value=step;$('value').textContent=fmt(frame.load,0)+' N';
+    $('prev').disabled=step===0;$('next').disabled=last;
+    const comment={
+      intact:last?'截至这一载荷，模型未删除单元。':'独立的逐级加载模型。局部最大主应力超出虚构阈值时删除单元。',
+      damaged:'出现局部损伤，销孔受力区与固定端之间仍有网格路径。',
+      separated:'模型中销孔受力区与固定端已失去全部网格路径。仅为假设模型结论。',
+      indeterminate:'无法完成可靠的数值判定，停止加载。此状态不代表试件已经断裂。'
+    };
+    note('当前踏板力',fmt(frame.load,0)+' N',comment[frame.status]||'未判定',frame.status!=='intact');
+  }
+}
+
+// Coordinates are always physical millimetres. Only the drawn offsets are scaled.
+const c=ctx;
+function label(text,x,y,size=16,color='#435c69',align='center',weight=500){
+  c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';
+  c.font=weight+' '+size+'px "Segoe UI","Microsoft YaHei",sans-serif';
+  c.fillText(text,x,y);
+}
+function line(x,y,a,b,color,stroke=1,dashes=[]){
+  c.beginPath();c.moveTo(x,y);c.lineTo(a,b);
+  c.strokeStyle=color;c.lineWidth=stroke;c.setLineDash(dashes);c.stroke();c.setLineDash([]);
+}
+function circle(x,y,r,color,width=1){
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.lineWidth=width;c.strokeStyle=color;c.stroke();
+}
+function draw(d,frame,factor){
+  const origin=zoom?160:90;
+  const scale=zoom?9.6:4.59;
+  const X=x=>490+(x-origin)*scale,Y=z=>177-z*scale;
+  const vec=mode===1?d.u:mode===2?d.res:null;
+  const base=d.xy.map(([x,z])=>[X(x),Y(z)]);
+  const pos=vec?d.xy.map(([x,z],i)=>[X(x+factor*vec[i][0]),Y(z+factor*vec[i][1])]):base;
+  const xTicks=zoom?[120,130,140,150,160,170,180]:[0,30,60,90,120,140,160,180];
+  const zTicks=zoom?[-15,-10,-5,0,5,10,15]:[-30,-20,-10,0,10,20,30];
+  c.setTransform(2,0,0,2,0,0);
+  c.fillStyle='#ffffff';c.fillRect(0,0,width,height);
+  c.lineJoin='round';c.lineCap='round';
+  for(const value of zTicks){
+    line(54,Y(value),941,Y(value),'#e1eaee',.95);
+    label(String(value),40,Y(value),15,'#57717e','right');
+  }
+  for(const value of xTicks){
+    line(X(value),9,X(value),344,'#dfebef',1);
+    line(X(value),341,X(value),347,'#6b8995',1.3);
+    label(String(value),X(value),363,16);
+  }
+  line(54,342,942,342,'#bcced7');
+  line(54,9,54,342,'#bcced7');
+  line(54,Y(0),942,Y(0),'#8eaebc',1.5,[10,6]);
+  label('x',938,362,17,'#2c5664','center',700);
+  label('z',37,14,17,'#2c5664','center',700);
+  c.save();
+  c.beginPath();c.rect(54,4,888,337);c.clip();
+  if(!zoom){
+    const clamp=X(0),top=Y(25),bottom=Y(-25);
+    for(let y=top;y<bottom+6;y+=9)line(clamp-12,y+5,clamp,y-5,'#668796',1.6);
+    line(clamp,top-5,clamp,bottom+5,'#123f52',4);
+  }
+  function face(path,indices){
+    path.moveTo(...pos[indices[0]]);path.lineTo(...pos[indices[1]]);path.lineTo(...pos[indices[2]]);path.closePath();
+  }
+  function edges(points,color,stroke,dashes=[]){
+    const p=new Path2D();
+    for(const [a,b] of d.edge){p.moveTo(...points[a]);p.lineTo(...points[b])}
+    c.strokeStyle=color;c.lineWidth=stroke;c.setLineDash(dashes);c.stroke(p);c.setLineDash([]);
+  }
+  // Group finite elements by colour for sharp contour boundaries.
+  const byColor=new Map(),mesh=grid?new Path2D():null;
+  const deleted=new Set(frame?.removed??[]);
+  const ceiling=mode===1?stressLimit:d.maxRes;
+  const neutral=c.createLinearGradient(0,Y(32),0,Y(-32));
+  neutral.addColorStop(0,'#9dd3d7');neutral.addColorStop(.5,'#6ab2c2');neutral.addColorStop(1,'#5198a9');
+  d.tri.forEach((tri,i)=>{
+    let color=neutral;
+    if(vec){
+      const v=mode===1?d.stress[i]:tri.reduce((a,j)=>a+d.resSize[j]/3,0);
+      const t=ceiling<1e-8?0:v/ceiling;
+      color=palette[Math.max(0,Math.min(256,Math.round(t*256)))];
+    }
+    if(mode===3&&deleted.has(i))color='#ed431e';
+    if(!byColor.has(color))byColor.set(color,new Path2D());
+    face(byColor.get(color),tri);
+    if(mesh)face(mesh,tri);
+  });
+  for(const [color,path] of byColor){
+    c.fillStyle=color;c.fill(path);
+    c.strokeStyle=color;c.lineWidth=.55;c.stroke(path);
+  }
+  if(mesh){c.lineWidth=.65;c.strokeStyle=vec?'#ffffff72':'#164f636b';c.stroke(mesh)}
+  edges(pos,vec?'#192f47':'#15566b',1.8);
+  if(vec){
+    c.setLineDash([5,5]);
+    c.beginPath();
+    // Trace connected edges so dashes retain a uniform cadence.
+    const adjacent=new Map(),remaining=new Set();
+    for(const [a,b] of d.edge){
+      for(const [p,q] of [[a,b],[b,a]]){
+        if(!adjacent.has(p))adjacent.set(p,[]);
+        adjacent.get(p).push(q);
+      }
+      remaining.add(a);remaining.add(b);
+    }
+    while(remaining.size){
+      const start=remaining.values().next().value;
+      let a=start;c.moveTo(...base[a]);
+      while(remaining.delete(a)){
+        const b=adjacent.get(a).find(k=>remaining.has(k));
+        if(b===undefined)break;
+        c.lineTo(...base[b]);a=b;
+      }
+      c.closePath();
+    }
+    c.lineWidth=2.8;c.strokeStyle='#ffffffa8';c.stroke();
+    c.lineWidth=1.4;c.strokeStyle='#243d50';c.stroke();c.setLineDash([]);
+  }
+  if(!zoom&&mode===0){
+    [30,60,90,120,140].forEach((x,i)=>{
+      const h=d.heights[i],X0=X(x);
+      line(X0,Y(h/2)-5,X0,Y(-h/2)+5,'#245a6996',1.2,[5,5]);
+      c.fillStyle='#f5fbfbe8';c.beginPath();c.roundRect(X0-21,Y(0)-16,42,32,5);c.fill();
+      label(fmt(h,0),X0,Y(0),19,'#103c4c','center',700);
+    });
+  }
+  const [a,b]=pos[d.hole];
+  if((mode===1||mode===3&&frame.load>0)&&frame?.status!=='separated'){
+    const head=b-4,end=Math.max(14,head-(zoom?55:64));
+    for(const [width,color] of [[8,'#fff'],[4.5,'#d44121']]){
+      line(a,head,a,end,color,width);
+      line(a-9,end+12,a,end,color,width);line(a+9,end+12,a,end,color,width);
+    }
+    if(!zoom){
+      c.fillStyle='#fff';c.beginPath();c.roundRect(a-49,9,98,29,6);c.fill();
+      label(fmt(mode===1?3000:frame.load*1.5,0)+' N ↑',a,23,17,'#b63118','center',700);
+    }
+  }
+  if(mode===0){
+    line(X(160)-10,Y(0),X(160)+10,Y(0),'#174459',1.7);
+    line(X(160),Y(0)-10,X(160),Y(0)+10,'#174459',1.7);
+    if(zoom)label('Ø 16.4',X(160),Y(0)+35,19,'#174459','center',700);
+    else{
+      label('固支端',X(0)+15,30,17,'#174459','left',700);
+      label('销孔',X(160),23,17,'#174459','center',700);
+      line(X(160),38,X(160),Y(8.2)-3,'#174459',1.2,[5,4]);
+    }
+  }
+  if(mode===1){
+    const apex=d.tri[d.stress.indexOf(d.maxStress)];
+    const [cx,cy]=[0,1].map(j=>apex.reduce((a,i)=>a+pos[i][j]/3,0));
+    circle(cx,cy,9,'white',4);circle(cx,cy,9,'#a02915',2);
+    circle(cx,cy,3,'white',2);
+  }
+  c.restore();
+}
+
+function summary(){
+  const ordered=samples.filter(d=>!d.missing&&d.pass===true).sort((a,b)=>a.mass-b.mass||a.tip-b.tip);
+  const all=[...ordered,...samples.filter(d=>d.missing||d.pass!==true)];
+  const rows=$('rows');rows.replaceChildren();
+  $('verdict').textContent=ordered.length?'最轻达标方案　'+ordered[0].name+'　'+fmt(ordered[0].mass,2)+' g':'暂无达标方案';
+  for(const [idx,d] of all.entries()){
+    const row=document.createElement('tr');
+    if(idx===0&&ordered.length)row.className='winner';
+    const cell=(text,cls='')=>{
+      const td=document.createElement('td');td.textContent=text;td.className=cls;row.append(td);return td;
+    };
+    cell(idx<ordered.length?String(idx+1).padStart(2,'0'):'—');cell(d.name);
+    if(d.missing){
+      const td=cell(d.missing);td.colSpan=6;
+      td.style.cssText='font-size:16px;text-align:center;max-width:580px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+      cell('不排名');
+    }else{
+      const f=d.fracture,last=f.frames[f.frames.length-1];
+      const absent=last.status==='indeterminate'?'未判定':'未发生';
+      cell(materials[d.material]||'—');cell(fmt(d.mass,2));cell(fmt(d.tip,4),d.tip>1?'bad':'');
+      cell(fmt(d.ratio*100,2)+'%',d.ratio>.8?'bad':'');
+      cell(f.first_damage_N??absent);cell(f.separation_N??absent,finite(f.separation_N)&&f.separation_N<=2000?'bad':'');
+      const [cls,result]=badge(d),el=document.createElement('span');
+      el.textContent=result;el.className='badge '+cls;cell('').append(el);
+    }
+    rows.append(row);
+  }
+}
+function show(newIndex=selected,newMode=mode,newStep=step){
+  const changed=newIndex!==selected||newMode!==mode;
+  selected=newIndex;mode=newMode;step=newStep;
+  const d=samples[selected],table=!d&&samples.length>0,empty=!table&&(!d||!!d.missing);
+  select(nav,selected);select(modesUI,mode);
+  $('detail').hidden=table||empty;
+  $('summary').hidden=!table;
+  $('empty').hidden=!empty;
+  $('rules').hidden=!table&&!empty;
+  $('modes').hidden=table||empty;
+  $('detailHint').hidden=table||empty||mode===3;
+  $('scrub').hidden=table||empty||mode!==3;
+  $('zoom').setAttribute('aria-pressed',String(zoom));
+  $('grid').setAttribute('aria-pressed',String(grid));
+  if(table){summary();return}
+  if(empty){
+    $('emptyName').textContent=d?d.name+' · 无有效数据':'尚无试验数据';
+    $('emptyReason').textContent=d?d.missing:'请先在本地生成 data.js，再打开此页面。';
+    $('tour').disabled=!d;
+    return;
+  }
+  facts(d);
+  $('modeTitle').textContent=headings[mode];
+  const frames=d.fracture.frames;
+  step=Math.max(0,Math.min(step,frames.length-1));
+  const frame=mode===3?frames[step]:null;
+  const factor=mode===1?amp(d.maxU):mode===2?amp(d.maxRes):1;
+  describe(d,frame,factor);
+  draw(d,frame,factor);
+  if(changed&&canvas.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    canvas.animate([{opacity:.65},{opacity:1}],{duration:180,easing:'ease-out'});
+}
+function manual(fn){return ()=>{stopTour();fn();show()}}
+$('grid').onclick=manual(()=>grid=!grid);
+$('zoom').onclick=manual(()=>zoom=!zoom);
+$('load').oninput=manual(()=>step=Number($('load').value));
+$('prev').onclick=manual(()=>step--);
+$('next').onclick=manual(()=>step++);
+const tour=[];
+let duration=0;
+function cue(ms,i,m=0,s=0){
+  tour.push({t:duration,i,m,s});duration+=ms;
+}
+samples.forEach((d,i)=>{
+  if(d.missing){cue(3100,i);return}
+  cue(2300,i,0);cue(3150,i,1);cue(2500,i,2);
+  const fs=d.fracture.frames;
+  const delay=4000/Math.max(fs.length-1,1);
+  fs.forEach((f,j)=>cue((j===fs.length-1?1450:delay)+(f.load===2000?600:0),i,3,j));
+});
+cue(6500,samples.length);
+window.tourDurationMs=duration;
+let prevCue=-1;
+function buttonLabel(icon,txt){
+  $('tour').innerHTML='<i>'+icon+'</i>'+txt;
+}
+function tick(now){
+  if(!touring||paused)return;
+  elapsed=Math.min(duration,Math.max(0,now-clock));
+  let index=0;
+  while(index+1<tour.length&&tour[index+1].t<=elapsed)index++;
+  if(index!==prevCue){
+    const {i,m,s}=tour[index];
+    show(i,m,s);prevCue=index;
+  }
+  $('track').style.width=(100*elapsed/duration)+'%';
+  if(elapsed>=duration){
+    touring=false;window.finished=true;buttonLabel('▶','重新演示');
+    return;
+  }
+  raf=requestAnimationFrame(tick);
+}
+function stopTour(){
+  cancelAnimationFrame(raf);touring=false;paused=false;elapsed=0;prevCue=-1;
+  $('track').style.width='0%';buttonLabel('▶','依次演示');
+}
+window.startTour=function(){
+  if(!samples.length)return;
+  stopTour();window.finished=false;grid=false;zoom=false;touring=true;
+  clock=performance.now();buttonLabel('Ⅱ','暂停演示');tick(clock);
+};
+$('tour').onclick=()=>{
+  if(!touring){window.startTour();return}
+  paused=!paused;
+  if(paused){cancelAnimationFrame(raf);buttonLabel('▶','继续演示')}
+  else{clock=performance.now()-elapsed;buttonLabel('Ⅱ','暂停演示');raf=requestAnimationFrame(tick)}
+};
+addEventListener('keydown',ev=>{
+  if(ev.target.matches('button,input'))return;
+  if(ev.code==='Space'){ev.preventDefault();$('tour').click()}
+  if(ev.code==='ArrowRight'||ev.code==='ArrowLeft'){
+    ev.preventDefault();stopTour();
+    const dir=ev.code==='ArrowRight'?1:-1;
+    if(mode===3&&samples[selected]&&!samples[selected].missing)show(selected,3,step+dir);
+    else show((selected+dir+samples.length+1)%(samples.length+1),mode,0);
+  }
+});
+show();
+if(location.hash==='#record')window.startTour();
+</script>
+</body>
+</html>

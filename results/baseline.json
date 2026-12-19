@@ -1,0 +1,470 @@
+{
+  "grids": [
+    {
+      "level": 1,
+      "nodes": 842,
+      "bricks": 360,
+      "states": [
+        {
+          "plate_load_N": 0,
+          "uz_mm": 0.0,
+          "RF_N": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "M_Nmm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_error": 0.0,
+          "moment_error": 0.0
+        },
+        {
+          "plate_load_N": 3000,
+          "uz_mm": 0.20059839287263231,
+          "RF_N": [
+            0.0024790609997548,
+            2.0000000000043854e-10,
+            -2999.99984
+          ],
+          "M_Nmm": [
+            0.0,
+            480000.00625000003,
+            4.999999999970306e-09
+          ],
+          "force_error": 8.280729597835072e-07,
+          "moment_error": 1.3020833406097077e-08,
+          "mises_max_MPa": 117.09781287669247
+        },
+        {
+          "plate_load_N": 0,
+          "uz_mm": 0.0,
+          "RF_N": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "M_Nmm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_error": 0.0,
+          "moment_error": 0.0
+        }
+      ],
+      "input_sha256": "bcb5b65918be2ad1fb52700a81c06289af5a5840f99a304e02d2b426f44f0a82"
+    },
+    {
+      "level": 2,
+      "nodes": 4686,
+      "bricks": 2880,
+      "states": [
+        {
+          "plate_load_N": 0,
+          "uz_mm": 0.0,
+          "RF_N": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "M_Nmm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_error": 0.0,
+          "moment_error": 0.0
+        },
+        {
+          "plate_load_N": 3000,
+          "uz_mm": 0.2008349732421984,
+          "RF_N": [
+            0.0007724133998859039,
+            1.7823393609790133e-10,
+            -2999.99998
+          ],
+          "M_Nmm": [
+            2.92403248625e-09,
+            479999.9859375,
+            -1.0000000001241655e-09
+          ],
+          "force_error": 2.5755742840110507e-07,
+          "moment_error": 2.9296874951494325e-08,
+          "mises_max_MPa": 131.18384810666268
+        },
+        {
+          "plate_load_N": 0,
+          "uz_mm": 0.0,
+          "RF_N": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "M_Nmm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_error": 0.0,
+          "moment_error": 0.0
+        }
+      ],
+      "input_sha256": "46d96b305e0e54a5399cf774c9e68dfad0f1d72858f7076ca02ebaf2ba3d926c"
+    },
+    {
+      "level": 3,
+      "nodes": 13692,
+      "bricks": 9720,
+      "states": [
+        {
+          "plate_load_N": 0,
+          "uz_mm": 0.0,
+          "RF_N": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "M_Nmm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_error": 0.0,
+          "moment_error": 0.0
+        },
+        {
+          "plate_load_N": 3000,
+          "uz_mm": 0.2009452295537966,
+          "RF_N": [
+            0.000324410000050436,
+            0.0,
+            -3000.00000966
+          ],
+          "M_Nmm": [
+            -2.582822844487964e-12,
+            479999.9962083954,
+            -1.563190766065703e-13
+          ],
+          "force_error": 1.0818459724820705e-07,
+          "moment_error": 7.89917624691346e-09,
+          "mises_max_MPa": 148.12308586318883
+        },
+        {
+          "plate_load_N": 0,
+          "uz_mm": 0.0,
+          "RF_N": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "M_Nmm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_error": 0.0,
+          "moment_error": 0.0
+        }
+      ],
+      "input_sha256": "a6bc4694a80fd931ab3bbfce13836a6954771aa5a96579d9b9c49547561500be"
+    }
+  ],
+  "tip": 0.2009452295537966,
+  "change": 0.0005486883756485872,
+  "verified": true,
+  "mass_g": 1379.8352116657015,
+  "nominal_MPa": 115.2,
+  "nominal_ratio": 0.36,
+  "nominal_x": 0.0,
+  "plastic": {
+    "level": 3,
+    "nodes": 13692,
+    "bricks": 9720,
+    "states": [
+      {
+        "plate_load_N": 0,
+        "uz_mm": 0.0,
+        "RF_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "M_Nmm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "force_error": 0.0,
+        "moment_error": 0.0,
+        "peeq_max": 0.0
+      },
+      {
+        "plate_load_N": 3000,
+        "uz_mm": 0.2009452295537966,
+        "RF_N": [
+          0.000324410000050436,
+          0.0,
+          -3000.00000966
+        ],
+        "M_Nmm": [
+          -2.582822844487964e-12,
+          479999.9962083954,
+          -1.563190766065703e-13
+        ],
+        "force_error": 1.0818459724820705e-07,
+        "moment_error": 7.89917624691346e-09,
+        "peeq_max": 0.0
+      },
+      {
+        "plate_load_N": 0,
+        "uz_mm": -3.4347013114235015e-41,
+        "RF_N": [
+          -2.2154320000000026e-37,
+          1.77717192e-36,
+          8.867610322e-37
+        ],
+        "M_Nmm": [
+          6.280252223000626e-36,
+          -9.750898250001301e-35,
+          2.3092483766666668e-34
+        ],
+        "force_error": 6.661470100453416e-40,
+        "moment_error": 5.2238819530619515e-40,
+        "peeq_max": 0.0
+      }
+    ],
+    "input_sha256": "7f61628f4aa041db6e2cc9c849d171c4dc291621cf1cd79c90b733ea40da132b"
+  },
+  "residual": -3.4347013114235015e-41,
+  "fracture": {
+    "frames": [
+      {
+        "load": 0,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 250,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 500,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 750,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 1000,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 1250,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 1500,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 1750,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 2000,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 2250,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 2500,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 2750,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 3000,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 3250,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 3500,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 3750,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 4000,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 4250,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 4500,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 4750,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 5000,
+        "removed": [],
+        "status": "intact"
+      }
+    ],
+    "first_damage_N": null,
+    "separation_N": null,
+    "first_damage_regions": [],
+    "redistributed": false
+  },
+  "fracture_medium": {
+    "frames": [
+      {
+        "load": 0,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 250,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 500,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 750,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 1000,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 1250,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 1500,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 1750,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 2000,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 2250,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 2500,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 2750,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 3000,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 3250,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 3500,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 3750,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 4000,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 4250,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 4500,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 4750,
+        "removed": [],
+        "status": "intact"
+      },
+      {
+        "load": 5000,
+        "removed": [],
+        "status": "intact"
+      }
+    ],
+    "first_damage_N": null,
+    "separation_N": null,
+    "first_damage_regions": [],
+    "redistributed": false
+  },
+  "failures": [],
+  "pass": true
+}

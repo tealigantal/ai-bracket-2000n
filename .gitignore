@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.exe
+*.dll
+.env*
+.venv/
+work/
+*.blend*
+*.dat
+*.frd
+*.sta
+*.cvg
+*.12d
+*.inp
+*.log
+*.bak
+.DS_Store
