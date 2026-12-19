@@ -16,7 +16,7 @@ const num=x=>x==null?'—':fmt(x);
 const on=x=>x?' class="on"':'';
 const partname={arm:'踏板臂',left:'左支架',right:'右支架',pivot:'枢轴销',output:'推杆销',pad:'踏面板'};
 const grade={S:'普通钢',H:'高强钢',A:'铝合金',Q:'调质钢'};
-const tabs=['设计总览','试验依据','查看总成','成绩对照','脚力与行程','网格复核','材料对照','间隙对照'];
+const tabs=['设计总览','试验依据','查看总成','成绩对照','脚力与行程','网格复核','材料对照','间隙对照','过载复核'];
 const modes=['零件','强度','加严','间隙','过载'];
 const board=$('#main');
 function rail(title,sub,end=''){
@@ -90,7 +90,7 @@ function finals(){
     const hot=Object.keys(fields).sort((a,b)=>fields[b].peeq-fields[a].peeq)[0];
     return [s.title,fields[hot].peeq>1e-8?partname[hot]:'未检出',fmt(s.scores.offset.levels.at(-1).at_zero_mm,5)]
  }),'bigtable')+'<p class="mini" style="margin-top:13px">中网格，零力位移相对初始位置。逐档过载继承塑性历史，结果不计名次。</p></div></div>'+
- '<div class="panel final-note grow"><h2 style="margin-bottom:11px">踏板到底断没断？</h2><p>'+(allElastic?'逐档正踩至 5000 N，四家均未检出局部塑性。右偏 35 mm 后，四家都检出了局部塑性。<br>':'')+'<b>断裂未验证。</b> 还需要标定材料和接头的损伤模型，并检查真实样件的裂纹与承载能力。刚度名次不能用来评价实车安全。</p></div>'
+ '<div class="panel final-note grow"><h2 style="margin-bottom:11px">踏板到底断没断？</h2><p>'+(allElastic?'中网格、理想轴套下逐档正踩至 5000 N，四家均未检出塑性。右偏 35 mm 后，四家均出现局部塑性。<br>':'')+'改动销孔接触条件可能改变正踩判断。<b>断裂未验证。</b> 还需要标定损伤模型并检查真实样件。刚度名次不能评价实车安全。</p></div>'
 }
 function displayKey(){
  if(mode===1)return release?'proof_release5':'proof_hold5';
@@ -121,19 +121,25 @@ function stage(s){
 }
 function keyParts(s){
  const d=s.design,b=s.bill.items;
+ const notes={
+   doubao:'用普通钢加大臂和踏面截面，担心偏踩时踏板臂扭转、踏面边缘变形和输出销弯曲相互影响。',
+   qwen:'把预算留给钢臂和支架。预估偏踩挠度约 1.0 至 1.1 mm，担心普通钢推杆销先屈服。',
+   deepseek:'用两根调质钢销承受放大的载荷。预计过载时推杆销的弯曲应力最先接近屈服。',
+   kimi:'升级推杆销，仍担心偏踩下的踏面与臂端连接处，以及推杆销与孔壁的接触区。'
+ };
  const data=[['arm','踏板臂',d.arm[1]+' mm'],['cheeks','双支架',d.cheeks[1]+' mm × 2'],['pad','踏面板',d.pad[1]+' mm'],['pivot','枢轴销','Ø '+d.pivot[1]+' mm'],['output','推杆销','Ø '+d.output[1]+' mm']];
  return '<div class="panel hero">'+item('单套用量 / 100',fmt(s.bill.points,2),'点','accent')+item('剩余预算',fmt(s.bill.margin,2),'点')+'</div>'+
  '<div class="panel grow"><div class="line subhead"><h3>材料与分项核价</h3><span class="data-label">装配及通用件 +6.00</span></div>'+
  table(['部件','材质','厚度或直径','成本点'],data.map(([k,n,m])=>[n,grade[d[k][0]],m,fmt(b[k].points,2)]))+
  '<div class="keyline"></div><p class="note">臂各站全高　<b>'+d.arm.slice(2).join(' / ')+' mm</b></p><p class="note">支架各站全高　<b>'+d.cheeks.slice(2).join(' / ')+' mm</b></p></div>'+
- '<div class="footnote">相同安装位、输出叉和踏面位置。费用按毛坯和工序计点，净金属质量另算。尺寸为教学设定。</div>'
+ '<div class="footnote">'+(notes[s.name]?'<b>原稿要点　</b>'+notes[s.name]:'相同安装位、输出叉和踏面位置。费用按毛坯和工序计点，净金属质量另算。')+'</div>'
 }
 function residual(s){
  const a=s.scores.proof;
  if(!a)return '<div>试验尚未完成</div>';
  return '<div class="panel hero">'+item('第五次受载 / 1500 N',fmt(a.loaded_mm),'mm')+item('卸载相对预载',fmt(a.from_preload_mm,4),'mm','accent')+'</div>'+
  '<div class="panel grow"><h3>从踏面测量，保载 5 s 后卸力</h3>'+historyPlot(s.history.proof)+
- table(['测量项','计算值','参考线'],[['纵向换向',fmt(s.scores.basic.longitudinal_mm)+' mm','≤ 2 mm'],['侧向换向',fmt(s.scores.basic.lateral_mm)+' mm','≤ 4 mm'],['500 N 刚度档',fmt(s.scores.stiffness.loaded_mm)+' mm','≤ 5 mm'],['1500 N 同力残余',fmt(Math.abs(a.same_force_mm),5)+' mm','附加读数']])+'</div>'+
+ table(['测量项','计算值','参考线'],[['纵向换向',fmt(s.scores.basic.longitudinal_mm)+' mm','≤ 2 mm'],['侧向换向',fmt(s.scores.basic.lateral_mm)+' mm','≤ 4 mm'],['500 N 题设刚度档',fmt(s.scores.stiffness.loaded_mm)+' mm','≤ 5 mm'],['1500 N 同力残余',fmt(Math.abs(a.same_force_mm),5)+' mm','附加读数']])+'</div>'+
  '<div class="footnote">5 mm 强度参考线对应卸载后相对预载零点的绝对读数。负值可能来自撤去预载。重新加回 15 N 后可比较同力残余。</div>'
 }
 function historyPlot(records){
@@ -235,17 +241,19 @@ function paint(){
 let clock=0,tourStep=-1;
 function render(s){
  screen=s;
- $('#nav').innerHTML=[0,1,4,2,7,6,5,3].filter(i=>i!==7||DATA.clearance).map(i=>'<button'+on(i===screen)+' onclick="manual('+i+')">'+tabs[i]+'</button>').join('');
- [overview,controls,drawDetail,finals,travelScreen,gridScreen,materialScreen,clearanceScreen][s]();
+ $('#nav').innerHTML=[0,1,4,2,7,6,5,8,3].filter(i=>(i!==7||DATA.clearance)&&(i!==8||peakGrids.length)).map(i=>'<button'+on(i===screen)+' onclick="manual('+i+')">'+tabs[i]+'</button>').join('');
+ [overview,controls,drawDetail,finals,travelScreen,gridScreen,materialScreen,clearanceScreen,peakScreen][s]();
 }
 function manual(s){stopTour();render(s)}
 const tour=[{s:0,t:6800},{s:1,t:8000},{s:4,t:7600},{s:2,i:0,m:1,t:4200},{s:2,i:0,m:1,release:true,t:4200}];
-samples.forEach((s,i)=>tour.push({s:2,i,m:0,t:3700},{s:2,i,m:2,off:0,t:3400},{s:2,i,m:2,off:35,t:4100}));
+samples.forEach((s,i)=>tour.push({s:2,i,m:0,t:5500},{s:2,i,m:2,off:0,t:3400},{s:2,i,m:2,off:35,t:4100}));
 tour.push({s:2,i:0,m:2,off:35,mag:30,t:4600},{s:2,i:0,m:3,t:6100});
 if(DATA.clearance)tour.push({s:7,t:7200});
 tour.push({s:2,i:0,m:4,t:5500});
 samples.forEach((s,i)=>tour.push({s:2,i,m:4,offset:true,t:3200},{s:2,i,m:4,offset:true,zoom:true,t:3700}));
-tour.push({s:6,t:8600},{s:5,t:8900},{s:3,t:10500});
+tour.push({s:6,t:8600},{s:5,t:8900});
+if(peakGrids.length)tour.push({s:8,t:9900});
+tour.push({s:3,t:10500});
 window.tourDurationMs=tour.reduce((a,b)=>a+b.t,0);
 window.finished=false;
 function stopTour(){
@@ -267,6 +275,7 @@ function next(){
   }
  }
  if(f.s===7){gapLevel=2;gapPercent=false}
+ if(f.s===8){peakGrid=peakGrids.at(-1);peakDisplacement=false}
  if(f.s===4)forceIndex=2;
  render(f.s);$('#tour').innerHTML='<span>Ⅱ</span>停止回放';
  const bar=$('#timer');bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;

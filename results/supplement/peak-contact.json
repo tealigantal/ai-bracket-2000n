@@ -1,0 +1,726 @@
+{
+  "supplement/doubao/peak-centre-1.json": {
+    "ideal": {
+      "patch_mm": 1.75783,
+      "balance": 8.000000016181731e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.5658573158469655,
+        "left": 0.44434287905735276,
+        "right": 0.44434287905735276,
+        "pad": 0.08732288791515802,
+        "pivot": 0.6443769342148924,
+        "output": 0.9269449255712721
+      }
+    },
+    "contact": {
+      "patch_mm": 1.812574,
+      "balance": 1.9330225013016628e-07,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.6169747903323952,
+        "left": 0.4450626666205791,
+        "right": 0.4450626666205791,
+        "pad": 0.08732288791515802,
+        "pivot": 0.6861373330419535,
+        "output": 0.9892691408971525
+      }
+    },
+    "iterations": 1,
+    "active": 51,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 198.04000000000002
+  },
+  "supplement/doubao/peak-right-1.json": {
+    "ideal": {
+      "patch_mm": 2.763941,
+      "balance": 1.4880000010062117e-07,
+      "peeq": 0.0006790633,
+      "plastic_parts": [
+        "arm",
+        "output"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0023088145834431,
+        "left": 0.4592710284336728,
+        "right": 0.429941573059441,
+        "pad": 0.5604673989830404,
+        "pivot": 0.6756885198665857,
+        "output": 1.0040169956065375
+      }
+    },
+    "contact": {
+      "patch_mm": 2.855956,
+      "balance": 2.697131822028747e-07,
+      "peeq": 0.001776733,
+      "plastic_parts": [
+        "arm",
+        "output"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0023087153504897,
+        "left": 0.47046959339512523,
+        "right": 0.4210460416726864,
+        "pad": 0.5604673467902241,
+        "pivot": 0.7565673633679759,
+        "output": 1.0105103638693433
+      }
+    },
+    "iterations": 1,
+    "active": 50,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 368.9290000000005
+  },
+  "supplement/qwen/peak-centre-1.json": {
+    "ideal": {
+      "patch_mm": 1.762462,
+      "balance": 7.199999890872277e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.5655434475572745,
+        "left": 0.4383657378023116,
+        "right": 0.4383657378023116,
+        "pad": 0.08732288791515802,
+        "pivot": 0.4373301854666022,
+        "output": 0.9263716306536338
+      }
+    },
+    "contact": {
+      "patch_mm": 1.82117,
+      "balance": 2.410058917409241e-07,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.6165695713726976,
+        "left": 0.43887219123671095,
+        "right": 0.43887219123671095,
+        "pad": 0.08732288791515802,
+        "pivot": 0.4796463173398035,
+        "output": 0.9891854193627453
+      }
+    },
+    "iterations": 1,
+    "active": 52,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 198.39500000000018
+  },
+  "supplement/qwen/peak-right-1.json": {
+    "ideal": {
+      "patch_mm": 2.768589,
+      "balance": 6.810934571859427e-08,
+      "peeq": 0.0006774308,
+      "plastic_parts": [
+        "arm",
+        "output"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0023088145834431,
+        "left": 0.45275342881697284,
+        "right": 0.4239964735995905,
+        "pad": 0.5604673989830404,
+        "pivot": 0.4603664363813854,
+        "output": 1.0040074059083588
+      }
+    },
+    "contact": {
+      "patch_mm": 2.864556,
+      "balance": 1.0847171753040516e-07,
+      "peeq": 0.001773146,
+      "plastic_parts": [
+        "arm",
+        "output"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0023087153504897,
+        "left": 0.4634343111581929,
+        "right": 0.4143644644013995,
+        "pad": 0.5604673467902241,
+        "pivot": 0.5308943831904334,
+        "output": 1.0104890072150636
+      }
+    },
+    "iterations": 1,
+    "active": 52,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 369.0389999999995
+  },
+  "supplement/deepseek/peak-centre-1.json": {
+    "ideal": {
+      "patch_mm": 1.908272,
+      "balance": 7.999999979801942e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.5658573023188735,
+        "left": 0.6496809773156256,
+        "right": 0.6496809773156256,
+        "pad": 0.08732288791515802,
+        "pivot": 0.19464279889800237,
+        "output": 0.4387538214696408
+      }
+    },
+    "contact": {
+      "patch_mm": 1.963839,
+      "balance": 5.5200000377092204e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.6169689307099852,
+        "left": 0.650074768929049,
+        "right": 0.650074768929049,
+        "pad": 0.08732288791515802,
+        "pivot": 0.2109728281989543,
+        "output": 0.46825210562670616
+      }
+    },
+    "iterations": 1,
+    "active": 51,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 198.0530000000001
+  },
+  "supplement/deepseek/peak-right-1.json": {
+    "ideal": {
+      "patch_mm": 2.91212,
+      "balance": 4.554379005599226e-08,
+      "peeq": 0.0003903011,
+      "plastic_parts": [
+        "arm"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0023088145834431,
+        "left": 0.6703607294519874,
+        "right": 0.6290146288596554,
+        "pad": 0.5604673989830404,
+        "pivot": 0.2091740238799197,
+        "output": 0.6280479020381212
+      }
+    },
+    "contact": {
+      "patch_mm": 2.997669,
+      "balance": 1.0508791298408074e-07,
+      "peeq": 0.0003903012,
+      "plastic_parts": [
+        "arm"
+      ],
+      "stress_over_yield": {
+        "arm": 1.002308799754148,
+        "left": 0.6849147008220038,
+        "right": 0.6152730957568359,
+        "pad": 0.5604673989830404,
+        "pivot": 0.22977257102049722,
+        "output": 0.7458546615736525
+      }
+    },
+    "iterations": 1,
+    "active": 51,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 366.24199999999996
+  },
+  "supplement/kimi/peak-centre-1.json": {
+    "ideal": {
+      "patch_mm": 1.793997,
+      "balance": 4.0000000808504424e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.5658573038377265,
+        "left": 0.5229347716524758,
+        "right": 0.5229347716524758,
+        "pad": 0.08732288791515802,
+        "pivot": 0.4188046425705605,
+        "output": 0.4387538214696408
+      }
+    },
+    "contact": {
+      "patch_mm": 1.849616,
+      "balance": 4.0447495645388595e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.616968929341532,
+        "left": 0.5233953364578643,
+        "right": 0.5233953364578643,
+        "pad": 0.08732288791515802,
+        "pivot": 0.4627100709269189,
+        "output": 0.46825210562670616
+      }
+    },
+    "iterations": 1,
+    "active": 51,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 198.0530000000001
+  },
+  "supplement/kimi/peak-right-1.json": {
+    "ideal": {
+      "patch_mm": 2.797532,
+      "balance": 1.3840000051889378e-07,
+      "peeq": 0.0003903011,
+      "plastic_parts": [
+        "arm"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0023088145834431,
+        "left": 0.5404113713323222,
+        "right": 0.5054757627370566,
+        "pad": 0.5604673989830404,
+        "pivot": 0.4399920234959676,
+        "output": 0.6262086217522138
+      }
+    },
+    "contact": {
+      "patch_mm": 2.88257,
+      "balance": 2.545260698274513e-07,
+      "peeq": 0.0003903012,
+      "plastic_parts": [
+        "arm"
+      ],
+      "stress_over_yield": {
+        "arm": 1.002308799754148,
+        "left": 0.5523056234162973,
+        "right": 0.49453323850609215,
+        "pad": 0.5604673989830404,
+        "pivot": 0.5083792695808799,
+        "output": 0.7413492439324422
+      }
+    },
+    "iterations": 1,
+    "active": 51,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 363.6430000000003
+  },
+  "supplement/max_premium/peak-centre-1.json": {
+    "ideal": {
+      "patch_mm": 1.556872,
+      "balance": 4.032333598782619e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.29541064273618955,
+        "left": 0.14020424787462693,
+        "right": 0.14020424787462693,
+        "pad": 0.045587684132178084,
+        "pivot": 0.15334369895911515,
+        "output": 0.43875386333037
+      }
+    },
+    "contact": {
+      "patch_mm": 1.614743,
+      "balance": 4.73881672995643e-07,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.3220899948951089,
+        "left": 0.1405064486211929,
+        "right": 0.1405064486211929,
+        "pad": 0.045587684132178084,
+        "pivot": 0.17216972640878705,
+        "output": 0.46824973335673703
+      }
+    },
+    "iterations": 1,
+    "active": 51,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 198.06700000000004
+  },
+  "supplement/max_premium/peak-right-1.json": {
+    "ideal": {
+      "patch_mm": 2.558136,
+      "balance": 4.080299368340868e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.6061678579876839,
+        "left": 0.14432604718244502,
+        "right": 0.1362866418956016,
+        "pad": 0.29429454319558296,
+        "pivot": 0.1649506747585425,
+        "output": 0.619910906176286
+      }
+    },
+    "contact": {
+      "patch_mm": 2.64366,
+      "balance": 1.5390009789091857e-07,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.6061680106815497,
+        "left": 0.14702429091079344,
+        "right": 0.13441991921569557,
+        "pad": 0.29429454319558296,
+        "pivot": 0.19602240862765427,
+        "output": 0.7267551781281165
+      }
+    },
+    "iterations": 1,
+    "active": 51,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 355.2449999999999
+  },
+  "supplement/doubao/peak-centre-2.json": {
+    "ideal": {
+      "patch_mm": 1.770917,
+      "balance": 7.599999880767429e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.5834104955938069,
+        "left": 0.48610615664712115,
+        "right": 0.48610615664712115,
+        "pad": 0.1156529942421844,
+        "pivot": 0.672953085318801,
+        "output": 0.9549529376253358
+      }
+    },
+    "contact": {
+      "patch_mm": 1.828682,
+      "balance": 9.622946045509613e-07,
+      "peeq": 0.0002051328,
+      "plastic_parts": [
+        "output"
+      ],
+      "stress_over_yield": {
+        "arm": 0.7048534418903684,
+        "left": 0.48740417670871633,
+        "right": 0.48740417670871633,
+        "pad": 0.1156529942421844,
+        "pivot": 0.763187585191531,
+        "output": 1.0012134575247873
+      }
+    },
+    "iterations": 1,
+    "active": 129,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 259.56399999999996
+  },
+  "supplement/doubao/peak-right-2.json": {
+    "ideal": {
+      "patch_mm": 2.822835,
+      "balance": 1.0000000007914559e-07,
+      "peeq": 0.001837082,
+      "plastic_parts": [
+        "arm",
+        "output"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0072727351776334,
+        "left": 0.5007482833400456,
+        "right": 0.4714819521123626,
+        "pad": 0.6602755864654927,
+        "pivot": 0.7155001797347951,
+        "output": 1.0108674061868268
+      }
+    },
+    "contact": {
+      "patch_mm": 2.923944,
+      "balance": 7.203399314562713e-07,
+      "peeq": 0.003463081,
+      "plastic_parts": [
+        "arm",
+        "output"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0072727351776334,
+        "left": 0.5124148447745068,
+        "right": 0.46244596402927723,
+        "pad": 0.6602755864654927,
+        "pivot": 0.8764156757827398,
+        "output": 1.0204857851451445
+      }
+    },
+    "iterations": 2,
+    "active": 124,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 497.58141699703384
+  },
+  "supplement/qwen/peak-centre-2.json": {
+    "ideal": {
+      "patch_mm": 1.774262,
+      "balance": 6.800000082876067e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.5831487992737713,
+        "left": 0.4750095720066176,
+        "right": 0.4750095720066176,
+        "pad": 0.1156529942421844,
+        "pivot": 0.48882728524422314,
+        "output": 0.954503826279605
+      }
+    },
+    "contact": {
+      "patch_mm": 1.836222,
+      "balance": 7.339640944245348e-07,
+      "peeq": 0.0002048361,
+      "plastic_parts": [
+        "output"
+      ],
+      "stress_over_yield": {
+        "arm": 0.706669329050491,
+        "left": 0.47582540967898773,
+        "right": 0.47582540967898773,
+        "pad": 0.1156529942421844,
+        "pivot": 0.5310267808908425,
+        "output": 1.0012115979235787
+      }
+    },
+    "iterations": 1,
+    "active": 130,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 259.9650000000002
+  },
+  "supplement/qwen/peak-right-2.json": {
+    "ideal": {
+      "patch_mm": 2.826182,
+      "balance": 2.4122700560501495e-08,
+      "peeq": 0.001842832,
+      "plastic_parts": [
+        "arm",
+        "output"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0072727351776334,
+        "left": 0.4889837719539469,
+        "right": 0.46105380757565667,
+        "pad": 0.6602755864654927,
+        "pivot": 0.5240667631151847,
+        "output": 1.0109013493541439
+      }
+    },
+    "contact": {
+      "patch_mm": 2.931464,
+      "balance": 1.0871704061003922e-07,
+      "peeq": 0.003457996,
+      "plastic_parts": [
+        "arm",
+        "output"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0072727351776334,
+        "left": 0.49978897247979526,
+        "right": 0.4519193674942031,
+        "pad": 0.6602755864654927,
+        "pivot": 0.6149098167769134,
+        "output": 1.020455738007599
+      }
+    },
+    "iterations": 2,
+    "active": 126,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 497.60902122085866
+  },
+  "supplement/deepseek/peak-centre-2.json": {
+    "ideal": {
+      "patch_mm": 1.920729,
+      "balance": 1.1599999961617869e-07,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.5834102166074586,
+        "left": 0.700382890779773,
+        "right": 0.700382890779773,
+        "pad": 0.1156529942421844,
+        "pivot": 0.24190299897459652,
+        "output": 0.4520110836074249
+      }
+    },
+    "contact": {
+      "patch_mm": 1.97906,
+      "balance": 4.786634440734772e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.7046082604466102,
+        "left": 0.7010205584950362,
+        "right": 0.7010205584950362,
+        "pad": 0.1156529942421844,
+        "pivot": 0.24193498584879145,
+        "output": 0.516099503755331
+      }
+    },
+    "iterations": 1,
+    "active": 129,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 259.37700000000024
+  },
+  "supplement/deepseek/peak-right-2.json": {
+    "ideal": {
+      "patch_mm": 2.967025,
+      "balance": 5.599999932124223e-08,
+      "peeq": 0.001229438,
+      "plastic_parts": [
+        "arm"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0072727351776334,
+        "left": 0.7210595263855577,
+        "right": 0.6797403579084417,
+        "pad": 0.6602755864654927,
+        "pivot": 0.2604818703865699,
+        "output": 0.7037182262255437
+      }
+    },
+    "contact": {
+      "patch_mm": 3.059415,
+      "balance": 7.479057574266532e-08,
+      "peeq": 0.001229438,
+      "plastic_parts": [
+        "arm"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0072727351776334,
+        "left": 0.7393514193401749,
+        "right": 0.6658684019795783,
+        "pad": 0.6602755864654927,
+        "pivot": 0.2740028783831244,
+        "output": 0.9129892246218663
+      }
+    },
+    "iterations": 1,
+    "active": 127,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 498.85075155235717
+  },
+  "supplement/kimi/peak-centre-2.json": {
+    "ideal": {
+      "patch_mm": 1.806143,
+      "balance": 7.599999917147216e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.5834102166047785,
+        "left": 0.565233060578302,
+        "right": 0.565233060578302,
+        "pad": 0.1156529942421844,
+        "pivot": 0.4849500436322383,
+        "output": 0.4520110836074249
+      }
+    },
+    "contact": {
+      "patch_mm": 1.864535,
+      "balance": 3.1925700356307134e-07,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.7046082737734597,
+        "left": 0.5659841375246681,
+        "right": 0.5659841375246681,
+        "pad": 0.1156529942421844,
+        "pivot": 0.5130984637401027,
+        "output": 0.516099503755331
+      }
+    },
+    "iterations": 1,
+    "active": 129,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 259.37800000000004
+  },
+  "supplement/kimi/peak-right-2.json": {
+    "ideal": {
+      "patch_mm": 2.852092,
+      "balance": 1.0201956513467116e-07,
+      "peeq": 0.001229438,
+      "plastic_parts": [
+        "arm"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0072727351776334,
+        "left": 0.5820140159618775,
+        "right": 0.5484695883073281,
+        "pad": 0.6602755864654927,
+        "pivot": 0.521361615667915,
+        "output": 0.7012809953688849
+      }
+    },
+    "contact": {
+      "patch_mm": 2.943856,
+      "balance": 2.8502750686802476e-07,
+      "peeq": 0.001229438,
+      "plastic_parts": [
+        "arm"
+      ],
+      "stress_over_yield": {
+        "arm": 1.0072727351776334,
+        "left": 0.5940069141701244,
+        "right": 0.5380108514095455,
+        "pad": 0.6602755864654927,
+        "pivot": 0.5843162322331681,
+        "output": 0.9067207630533675
+      }
+    },
+    "iterations": 1,
+    "active": 127,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 495.8363502384169
+  },
+  "supplement/max_premium/peak-centre-2.json": {
+    "ideal": {
+      "patch_mm": 1.567831,
+      "balance": 3.2252133047829075e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.3045744518180391,
+        "left": 0.15293535866855223,
+        "right": 0.15293535866855223,
+        "pad": 0.06037766611172863,
+        "pivot": 0.17074714186964482,
+        "output": 0.45201113042817004
+      }
+    },
+    "contact": {
+      "patch_mm": 1.62866,
+      "balance": 5.462087262516801e-07,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.3678884984815604,
+        "left": 0.1533580855957699,
+        "right": 0.1533580855957699,
+        "pad": 0.06037766611172863,
+        "pivot": 0.18907989123182264,
+        "output": 0.5160954461687645
+      }
+    },
+    "iterations": 1,
+    "active": 131,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 259.39599999999996
+  },
+  "supplement/max_premium/peak-right-2.json": {
+    "ideal": {
+      "patch_mm": 2.609902,
+      "balance": 9.400000038998066e-08,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.7655328335717784,
+        "left": 0.15660754293203688,
+        "right": 0.14927319905094044,
+        "pad": 0.340563094768929,
+        "pivot": 0.18084350609620675,
+        "output": 0.693021658396061
+      }
+    },
+    "contact": {
+      "patch_mm": 2.701496,
+      "balance": 4.23682399045923e-07,
+      "peeq": 0.0,
+      "plastic_parts": [],
+      "stress_over_yield": {
+        "arm": 0.7655328335717784,
+        "left": 0.15907722739048283,
+        "right": 0.14766454948554833,
+        "pad": 0.3405630958132527,
+        "pivot": 0.2274046857307527,
+        "output": 0.8855749139979682
+      }
+    },
+    "iterations": 1,
+    "active": 128,
+    "max_violation_mm": 0.0,
+    "max_pressure_MPa": 497.6732246750326
+  }
+}

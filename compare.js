@@ -1,5 +1,28 @@
 // Common kinematics and mesh evidence. Both charts use recorded solver quantities.
 let forceIndex=2;
+const peakGrids=Object.keys(DATA.peaks).map(Number);
+let peakGrid=peakGrids.at(-1),peakDisplacement=false;
+function peakScreen(){
+ const group=DATA.peaks[peakGrid];
+ function value(v){
+   if(!v)return '<span class="warn">接触待核</span>';
+   if(peakDisplacement)return fmt(v.patch_mm,5);
+   return v.peeq>1.e-8?'<span class="detected">'+fmt(v.peeq*100,4)+'%</span>':'未检出'
+ }
+ const rows=group.map(v=>[v.title,value(v.centre.ideal),value(v.centre.contact),value(v.right.ideal),value(v.right.contact)]);
+ const hits=group.filter(v=>v.centre.contact&&v.centre.contact.peeq>1.e-8&&v.centre.ideal.peeq<=1.e-8);
+ const changes=hits.map(v=>v.title).join('、');
+ const changed=group.filter(v=>v.right.iterations>1||v.centre.iterations>1).map(v=>v.title).join('、');
+ board.innerHTML=rail('正踩 5000 N，销孔如何传力有影响吗？','各自从原始状态单次加载到峰值。两处臂孔改为只压不拉，径向间隙为零。没有逐档历史，不测卸载。','<span class="badge">接触敏感性 · 不计名次</span>')+
+ '<div class="panel"><div class="line"><h2>'+(peakDisplacement?'峰值时踏面位移 · 从零力起算':'各部件中的最大等效塑性应变')+'</h2><div class="clear-controls"><div class="seg">'+
+ peakGrids.map(g=>'<button'+on(g===peakGrid)+' onclick="peakGrid='+g+';peakScreen()">'+['粗','中','细'][g-1]+'网格</button>').join('')+
+ '</div><div class="seg">'+[false,true].map(v=>'<button'+on(peakDisplacement===v)+' onclick="peakDisplacement='+v+';peakScreen()">'+(v?'位移 mm':'塑性应变 %')+'</button>').join('')+'</div></div></div>'+
+ '<div style="margin:18px 0">'+table(['总成','正踩 · 理想轴套','正踩 · 只压不拉','右偏 · 理想轴套','右偏 · 只压不拉'],rows,'clearance peak-table')+
+ '</div><p class="mini">右偏 35 mm。末行为超预算的最大尺寸高强钢对照件。橙色数字表示检出局部塑性。所有结果只检查峰值时刻。</p></div>'+
+ '<div class="panel final-note grow"><h2 style="margin:4px 0 13px">'+(changes?'<b>'+changes+'</b> 正踩时也检出了局部塑性':'本档未出现正踩由未检出转为检出的情形')+'</h2>'+
+ '<p>'+(changes?'换成只压不拉的接触后，原先没有检出塑性的正踩工况出现变化。':'局部峰值随网格密度和接触假设而变。')+
+ (changed?changed+' 的受压范围经迭代调整。':'')+'<br>受压区只在加载终点核查，过程中接触的开闭顺序未验证。局部塑性无法证明已断裂。</p></div>'
+}
 let gapLevel=2,gapPercent=false;
 function clearanceScreen(){
  const cases=DATA.clearance[gapLevel];

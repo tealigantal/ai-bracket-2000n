@@ -10,9 +10,29 @@ from design import STOCK
 from geometry import boundary
 from deformation import crosscheck
 from clearance import comparison
+from peak_contact import NAMES as PEAK_NAMES, LOCATIONS
 
 TITLES = dict(doubao='豆包',qwen='Qwen',deepseek='DeepSeek',kimi='Kimi',reference='参考件')
 NAMES = dict(arm='踏板臂',left='左支架',right='右支架',pivot='枢轴销',output='推杆销',pad='踏面板')
+
+
+def peaks(root,preview):
+    file = root/'supplement/peak-contact.json'
+    if preview and not file.exists():
+        return {}
+    rows = read(file)
+    result = {}
+    for g in (1,2,3):
+        group = []
+        for n in PEAK_NAMES:
+            paths = {k:f'supplement/{n}/peak-{k}-{g}.json' for k in LOCATIONS}
+            if preview and any(path not in rows for path in paths.values()):
+                break
+            pair = {k:rows[path] for k,path in paths.items()}
+            group.append(dict(title=TITLES.get(n,'最高规格对照'),**pair))
+        if len(group)==len(PEAK_NAMES):
+            result[str(g)] = group
+    return result
 
 
 def material_study(preview):
@@ -127,7 +147,8 @@ def report(root,names,dst,preview=False):
         if read(gap_file)!=clearance:
             raise ValueError('review the local preload comparison')
     doc = dict(samples=rows,winners=q['winners'],controls=read(ROOT/'results/checks/verified.json'),
-               materials=material_study(preview),clearance=clearance)
+               materials=material_study(preview),clearance=clearance,
+               peaks=peaks(root,preview) if list(names)==list(OFFICIAL) else {})
     js = json.dumps(doc,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('<','\\u003c')
     code = (ROOT/'viewer.html').read_text(encoding='utf8')
     code = code.replace('/*SURFACE*/',(ROOT/'surface.js').read_text(encoding='utf8'))
