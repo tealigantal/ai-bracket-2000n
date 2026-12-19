@@ -91,7 +91,7 @@ def cases():
         u[1:,:,[0,2]]=array(q['delta'],'<i2').reshape(len(steps)-1,-1,2)
         u[1:,:,1]=array(q['deltaY'],'<i2').reshape(len(steps)-1,-1)
         yield ('ring',key,m,p,steps,u.cumsum(0),array(q['dead'],'<i4'),c['samples'])
-    for solver in ('surface','smooth','dense'):
+    for solver in ('surface','smooth','dense','hull'):
         folder=RESULT/solver
         if not (folder/'interference.json').is_file():continue
         for c in load(folder/'interference.json'):

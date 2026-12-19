@@ -8,7 +8,7 @@ from .evidence import load,dump
 from .interference import examine,TOL
 from .payload import pack
 from .series import Config, travel
-from . import surface,smooth,dense
+from . import surface,smooth,dense,hull
 from .topology import geometry
 
 def parts_of_run(key,kind):
@@ -48,7 +48,7 @@ def analyse(data,kind):
     branch,d=list(parts_of_run(key,kind))[-1]
     assert data['extension']==(branch==Path('extended'))
     cfg=Config(**d['config'])
-    assert cfg.grid==2 and cfg.sliding=={surface:3,smooth:4,dense:5}[kind] and cfg.offset==0
+    assert cfg.grid==2 and cfg.sliding=={surface:3,smooth:4,dense:5,hull:6}[kind] and cfg.offset==0
     m,p,_=geometry(cfg.name,cfg.grid)
     steps=data['steps']
     assert data['tolerance_mm']==TOL and data['unit_mm']==.01 and data['dtype'] in ('<i2','<i4')

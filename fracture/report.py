@@ -7,7 +7,7 @@ from .forces import LABELS
 
 TARGET=RESULT/'RESULTS.md'
 NAMES={'doubao':'豆包','qwen':'Qwen','deepseek':'DeepSeek','kimi':'Kimi'}
-SOLVER={'ring':'整圈分力','surface':'三维面搜索','smooth':'三维曲面搜索','dense':'加密孔壁取样','axis':'初版轴心'}
+SOLVER={'ring':'整圈分力','surface':'三维面搜索','smooth':'三维曲面搜索','dense':'加密孔壁取样','hull':'实体间距对照','axis':'初版轴心'}
 PROFILES=['coarse','main','fine','half_speed','small_step','volume','short','long','soft','hard',
           'qt1000','qt1100','qt1200']
 STOPS={'contact_search':'接触搜索中止','numerical_limit':'网格畸变中止',
@@ -161,7 +161,7 @@ def markdown():
     line()
     line('只延长前 160 mm 已完整走完的工况。只有找到可以隔开全部剩余踏板与推杆销节点的平面，才给间距下界。留空可能因为凸包仍重叠。即使证实几何脱开，也不能反推脱开的瞬间或真实踏板断裂力。')
     line()
-    for solver,folder in [('ring',RESULT/'extended'),('surface',RESULT/'surface'/'extended'),('smooth',RESULT/'smooth'/'extended'),('dense',RESULT/'dense'/'extended')]:
+    for solver,folder in [('ring',RESULT/'extended'),('surface',RESULT/'surface'/'extended'),('smooth',RESULT/'smooth'/'extended'),('dense',RESULT/'dense'/'extended'),('hull',RESULT/'hull'/'extended')]:
         if not (folder/'terminal.json').is_file():continue
         cases={r['case']:r for r in load(folder/'terminal.json')}
         rec=[]
@@ -184,7 +184,7 @@ def markdown():
     line()
     compare=[]
     for solver,src in [('axis',RESULT/'validation.json'),('ring',RESULT/'ring'/'proof.json'),
-                       ('surface',RESULT/'surface'/'proof.json'),('smooth',RESULT/'smooth'/'proof.json'),('dense',RESULT/'dense'/'proof.json')]:
+                       ('surface',RESULT/'surface'/'proof.json'),('smooth',RESULT/'smooth'/'proof.json'),('dense',RESULT/'dense'/'proof.json'),('hull',RESULT/'hull'/'proof.json')]:
         if not src.is_file():continue
         data=load(src)
         def span(field):
@@ -204,7 +204,7 @@ def markdown():
     line('显式动力计算会有惯性和振动。360° 孔壁一圈上的接触力平衡、整体支承反力平衡、功差和实体间是否重叠是不同的检查。凸包重叠指标取离散快照的最大值，不能当作实际穿透深度。对应重叠也可能发生在首次删除以前。')
     line()
     overlap=[]
-    for solver,folder in [('ring',RESULT/'extended'),('surface',RESULT/'surface'),('smooth',RESULT/'smooth'),('dense',RESULT/'dense')]:
+    for solver,folder in [('ring',RESULT/'extended'),('surface',RESULT/'surface'),('smooth',RESULT/'smooth'),('dense',RESULT/'dense'),('hull',RESULT/'hull')]:
         if not (folder/'interference.json').is_file():continue
         data=load(folder/'interference.json')
         checks=data['cases'] if solver=='ring' else data
@@ -229,6 +229,22 @@ def markdown():
     table(['方法','答卷','候选帧','确认相交帧','其中首次删除前','最早确认帧行程 mm','最大边长下界 mm'],common)
     line('最早确认帧只反映离散快照，不代表相交起点。相交违反理想不可穿透条件。结果只能说明相应数值假设下的响应。即使低载对照、功差和末帧分离证据通过，也不能消除中途的接触误差。')
     line()
+    guards=[]
+    for r in rows:
+        if r['solver']!='hull':continue
+        stats=load(RESULT/r['evidence'])['guard']['statistics']
+        value=num(stats['projected_minimum_or_threshold_mm'],6)
+        if stats['first_active_step'] is None:value='≥ 0.04'
+        guards.append([rowlink(r,r['case']),num(r['travel_limit_mm'],0),stats['failure_mask'],
+                       stats['first_active_step'] or '—',value,stats['largest_single_pair_N_ceiling'],what(r)])
+    if guards:
+        line('### 两根销轴和踏板实体间的附加约束')
+        line()
+        line('沿用整圈分力，另对存活的臂、踏面与两根销轴的实体凸包逐步检查。间距不足 0.04 mm 时增加短程斥力。该附加约束只用来检查接触近似对结果的影响。表内间距来自离散步的投影下界，未在步间进行连续碰撞检测。单对附加力是某一对单元的力，不能当成脚力。')
+        line()
+        table(['算例','行程上限 mm','异常码','首个激活步','最小间距下界 mm','单对附加力最大值向上取整 N','结果'],guards)
+        line('异常码为零只表示附加间距算法没有触发保护。原有网格和接触检查仍可中止计算。遇到中止时，诊断统计可能包含被拒绝的最后批次，不能作断裂判定。')
+        line()
     supplements(out,table)
     return '\n'.join(out).rstrip()+'\n'
 

@@ -5,7 +5,7 @@ from pathlib import Path
 from .comparison import table
 from .evidence import RESULT,FOLDER,export,dump,load
 from .ring import WORK,RELEASE,revision
-from . import surface,smooth,dense
+from . import surface,smooth,dense,hull
 
 
 def pack(folder,out):
@@ -21,8 +21,8 @@ def pack(folder,out):
     proof=folder/'proof.json'
     if proof.is_file():
         check=load(proof)
-        if folder in (surface.WORK,smooth.WORK,dense.WORK):
-            kind={s.WORK:s for s in (surface,smooth,dense)}[folder]
+        if folder in (surface.WORK,smooth.WORK,dense.WORK,hull.WORK):
+            kind={s.WORK:s for s in (surface,smooth,dense,hull)}[folder]
             assert check['surface_revision']==kind.revision()
         else:
             assert check['ring_revision']==revision()
@@ -50,15 +50,16 @@ def publish(branches):
                     'extended':(Path('work/extended'),RESULT/'extended'),
                     'surface':(surface.WORK,surface.RELEASE),
                     'smooth':(smooth.WORK,smooth.RELEASE),
-                    'dense':(dense.WORK,dense.RELEASE)}[branch]
+                    'dense':(dense.WORK,dense.RELEASE),
+                    'hull':(hull.WORK,hull.RELEASE)}[branch]
         pack(folder,out)
-        if branch in ('surface','smooth','dense') and (out/'summary.json').is_file():
+        if branch in ('surface','smooth','dense','hull') and (out/'summary.json').is_file():
             from .terminal import collect
             from .surface_screen import build
             pack(folder/'extended',out/'extended')
             if (out/'extended'/'summary.json').is_file():
                 collect(out/'extended',folder/'extended')
-            build({'surface':surface,'smooth':smooth,'dense':dense}[branch])
+            build({'surface':surface,'smooth':smooth,'dense':dense,'hull':hull}[branch])
     if 'extended' in branches and (RESULT/'extended'/'summary.json').is_file():
         from .terminal import collect
         collect()
@@ -76,6 +77,6 @@ def publish(branches):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    choices=['axis','ring','extended','surface','smooth','dense']
+    choices=['axis','ring','extended','surface','smooth','dense','hull']
     parser.add_argument('--branches',nargs='+',choices=choices,default=choices)
     publish(parser.parse_args().branches)
