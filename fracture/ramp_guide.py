@@ -115,6 +115,9 @@ def render():
     if plateau:
         line('## 不再增加脚力，裂口还会继续吗')
         line()
+        if all(k+'-'+p in index for k in NAMES for p in ('hold14','hold15')):
+            line('[下载保压位移交互图](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/hold.html) · [查看截图](hold.png)')
+            line()
         line('每次从零开始，按前述速率升到目标力后保持不变，最多 60 ms。下表列出到达目标力后多久发生孔边单侧撕穿。'
              '“未见”要求保压记录满 60 ms。提前停止列出原因。若发生在升力途中，则单列当时的施加力。'
              '本测试为动态加载，保压时仍可能有显著运动，不能据此认定材料发生蠕变。')

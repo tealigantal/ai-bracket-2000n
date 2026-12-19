@@ -35,6 +35,10 @@
 
 ### 脚力停在 14 kN 和 15 kN，结果一样吗
 
+[**下载保压位移交互图**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/hold.html) · [界面截图](results/fracture/ramp/hold.png) · [各档保压记录](results/fracture/ramp/TRIALS.md#不再增加脚力裂口还会继续吗)
+
+选 15 kN，拖到 5.50 ms。此时豆包和 Qwen 已经单侧撕穿，Kimi 出现局部破坏，DeepSeek 已经软化。点某一家的撕穿时间，可把四套踏板对齐到这一瞬间。再切到 14 kN 和“全 60 ms”观察后续位移。
+
 **在这组动态试验里，14 kN 保持 60 ms，四套都没撕穿。15 kN 保持不到 8 ms，四套都单侧撕穿。** 到 14 kN 后，加载器没有继续加力，四块踏面都继续移动，所有方案都触发了材料软化。没有单元退出也不能当作完好无损。
 
 |14 kN 保持|达到设定力时的位移|约 60 ms 后的位移|先触发损伤的零件|孔边单侧撕穿|

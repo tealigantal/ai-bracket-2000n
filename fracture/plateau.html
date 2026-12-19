@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>脚力不再增加，踏板还在动吗？</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--muted:#b1c6d3;--line:#2e4656;--paper:#0a141e;--panel:#101f2b;--teal:#80ecd5;--gold:#ffbf6f;--white:#f5f9fc}
+body{margin:0;background:var(--paper);color:var(--white);font:16px/1.48 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+main{max-width:1760px;margin:0 auto;padding:1.3rem 2.2vw 1.5rem}
+header,#tools,.row,nav,.key,.meta,.part{display:flex;align-items:center;gap:.7rem}
+header{justify-content:space-between;align-items:flex-end;gap:1.7rem}
+h1,h2,p{margin:0}h1{font-size:clamp(1.46rem,2.2vw,2.5rem);line-height:1.22;letter-spacing:.012em}
+h2{font-size:1.46rem;white-space:nowrap}
+.sub,.muted,footer,.key,.meta{color:var(--muted)}
+.sub{margin-top:.46rem}.muted,.key,.meta{font-size:.91rem}
+header .meta{padding-bottom:.25rem;white-space:nowrap}
+header .meta::before{content:"";width:1.45rem;height:.36rem;background:var(--teal)}
+button,select{line-height:1.35;font-family:inherit;font-size:.98rem;font-weight:600;background:#152b3b;color:var(--white);border:1px solid #3c576a;min-height:2.6rem;padding:.5rem .91rem;cursor:pointer;border-radius:.55rem}
+button[aria-pressed=true]{background:#254548;border-color:var(--teal);color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button:hover{background:#244053}
+#go{background:var(--teal);color:#09221e;border-color:transparent;min-width:4.9rem}
+#tools{margin:1.35rem 0 .6rem;gap:1.32rem;flex-wrap:wrap}
+nav,.part{gap:.4rem}
+#load{font-family:Consolas,monospace;font-size:1.15rem}
+.time{flex:1;min-width:14rem;display:flex;align-items:center;gap:.95rem}
+input{accent-color:var(--gold);min-width:4rem;width:100%;cursor:pointer}
+output,.number,.value{font-family:Consolas,"SFMono-Regular",monospace;font-weight:600;font-variant-numeric:tabular-nums}
+output{font-size:1.52rem;white-space:nowrap;min-width:6.1em;text-align:right;letter-spacing:-.02em}
+.key{gap:1.15rem;flex-wrap:wrap;margin:.8rem 0 .85rem}
+.key span{white-space:nowrap;display:inline-flex;align-items:center;gap:.47rem}
+.key i{display:inline-block;width:.69rem;height:.69rem;background:#f8fcff}
+.key .ring{width:.79rem;height:.79rem;border:2px solid var(--white);border-radius:50%;background:transparent}
+.key .diamond{transform:rotate(45deg)}.key .dash{height:2px;width:1.45rem;background:#7392a4}
+.key .last{margin-left:auto}
+#boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+article{border:1px solid var(--line);background:var(--panel);border-radius:.96rem;padding:.85rem 1.12rem}
+.row{justify-content:space-between;flex-wrap:wrap}
+.row > div{display:flex;align-items:baseline;gap:.67rem}
+.status{font-size:1.02rem;font-weight:600;color:var(--teal)}
+.status.warm{color:var(--gold)}
+.number{font-size:1.6rem;line-height:1.3;color:var(--white)}
+svg{width:100%;display:block;height:clamp(163px,21.2vh,265px);overflow:visible;cursor:crosshair;touch-action:pan-y}
+.axis{font:13px Consolas,monospace;fill:#abc4d4}.grid{stroke:#2a4253;stroke-width:1}
+.plot{margin:.4rem 0 .7rem}
+.summary{border-top:1px solid var(--line);padding-top:.73rem;display:flex;gap:.35rem 1.15rem;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:.896rem}
+.summary div,.summary button{white-space:nowrap}.summary button{background:transparent;color:inherit;font:inherit;min-height:0;padding:0;border:0}.summary button .value{text-decoration:underline dotted #778f9d;text-underline-offset:.25rem}.summary button:hover .value{color:var(--teal)}.value{color:var(--white);font-size:1.09rem;margin-left:.5rem}
+.message{font-size:.97rem;color:var(--muted);min-height:1.5em}
+footer{display:flex;gap:1rem 2.2rem;justify-content:space-between;margin-top:1.15rem;font-size:.91rem}
+footer p{flex:1}footer strong{color:var(--white)}a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:1240px){main{padding-top:1.1rem}header .meta{display:none}#tools{gap:.8rem}article{padding:.84rem}.summary{gap:.35rem .6rem}.key .last{margin-left:0}.key{gap:.42rem 1rem}.row{gap:.29rem .68rem}.number{font-size:1.4rem}.status{font-size:.93rem}}
+@media(max-width:1020px){#tools{justify-content:space-between}.time{flex-basis:100%}.row>div{gap:.5rem}.summary{font-size:.85rem}.value{font-size:1rem}.message{font-size:.875rem}h2{font-size:1.24rem}}
+@media(max-width:810px){:root{font-size:15px}main{padding:.92rem .85rem}#boards{grid-template-columns:1fr}.sub{font-size:.94rem}.part label{font-size:.9rem}footer{flex-direction:column}.key{gap:.4rem .75rem}.key span.last{white-space:normal;width:100%}#tools{margin:.95rem 0}.time{gap:.5rem}.time input{margin:0}.message{min-height:2.6em}article{padding:.81rem}svg{height:181px}.summary{justify-content:flex-start;gap:.22rem 1.2rem}}
+@media(max-width:540px){nav{order:2}.part.run{order:1}.part:first-child{flex-basis:100%}.time{order:3}.key{font-size:.83rem}button,select{padding:.43rem .73rem}.row>div:last-child{flex-basis:100%;justify-content:space-between}.number{font-size:1.24rem}.summary{gap:.3rem .78rem}.summary .value{margin-left:.27rem}.sub{line-height:1.62}.status{font-size:.9rem}}
+@media(max-width:365px){button,select{padding:.4rem .56rem;font-size:.93rem}#go{min-width:3.8rem}#tools{gap:.57rem}}
+</style></head>
+<body><main>
+<header><div><h1>脚力不再增加，踏板还在动吗？</h1>
+<p class="sub">四套踏板从零加力，达到目标力后保持不变。把每组刚到达目标力的时刻对齐为 0 ms。</p></div>
+<div class="meta">正踩　 / 　中网格　 / 　200 N/ms</div></header>
+<div id="tools">
+<div class="part"><label for="load">目标脚力</label><select id="load"></select></div>
+<nav aria-label="观察时段"><button id="short" aria-pressed="true">前 12 ms</button><button id="all" aria-pressed="false">全 60 ms</button></nav>
+<div class="part run"><button id="go">播放</button><button id="zero">归零</button></div>
+<div class="time"><input type="range" min="0" max="12" value="5.5" step="any" id="clock" aria-label="保持时间，毫秒"><output for="clock" id="read">5.50 ms</output></div>
+</div>
+<div class="key"><span id="active"><i class="dash"></i><b>选中力档</b></span><span><i class="dash"></i><span id="others">其他力档</span></span>
+<span><i class="ring"></i>首次局部破坏</span><span><i class="diamond"></i>孔边单侧撕穿</span>
+<span class="last">纵轴为踏面位移 mm，横轴为保持时间 ms</span></div>
+<div id="boards"></div>
+<footer><p><strong>如何读图</strong>　点曲线区域可同步定位，方向键每次移动 0.1 ms。下方统计整个力档，点击时间可定位破坏瞬间。到 160 mm 即停止，提前结束的工位保留末态，曲线不向后延伸。批次间线性插值，破坏标记使用实际发生步的时间和位移。</p>
+<p><strong>模型边界</strong>　保压时仍有惯性。软化表示触发了材料损伤条件。局部破坏、孔边撕穿和整臂断开分别判定。断裂参数没有实测标定，不能由此推断实车断裂力。<a href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/results/fracture/ramp/TRIALS.md" target="_blank" rel="noopener">原始数据与方法</a></p></footer>
+<noscript>请启用 JavaScript 以查看本地试验数据。</noscript>
+</main>
+<script id="trial" type="application/json">/*DATA*/</script>
+<script>
+'use strict';
+const by=x=>document.getElementById(x), records=JSON.parse(by('trial').textContent);
+const names=Object.keys(records.names),levels=Object.keys(records.levels).map(Number).sort((a,b)=>a-b);
+const chart={},prefix='http://www.w3.org/2000/svg', ui={n:15000,t:5.5,limit:12};
+let animation=0,stamp=null,queued=false;
+const number=(x,d=2)=>x.toFixed(d),mm=z=>number(z)+' mm',cap=n=>Number((n/1000).toFixed(2))+' kN';
+const reach=(t,x)=>x!=null&&x<=t+1.e-7,valid=q=>q&&!q.cut&&q.stop>=0&&q.samples;
+function measure(q,t){
+ if(!valid(q))return null;
+ const a=q.samples,s=Math.min(t,q.stop);
+ let lo=0,hi=a.length-1;
+ while(hi>lo+1){const m=(hi+lo)>>1;if(a[m][0]>s)hi=m;else lo=m}
+ const [x,y]=a[lo],[e,f]=a[hi], z=y+(f-y)*(s-x)/(e-x||1);
+ const warm=reach(s,q.loss);
+ const state=reach(s,q.split)?'材料路径中断':reach(s,q.tear)?'孔边单侧撕穿':warm?'局部破坏':reach(s,q.damage)?'已触发软化':'尚未触发损伤';
+ return {z,elapsed:s,done:t>=q.stop-1.e-7,state,warm};
+}
+function at(t){return t==null?'未见':t<0?'升力中':number(t)+' ms'}
+function svg(root,tag,attrs,text){
+ const node=document.createElementNS(prefix,tag);
+ for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+ if(text!=null)node.textContent=text;root.append(node);return node;
+}
+function pane(k){
+ const a=document.createElement('article');
+ a.innerHTML='<div class="row"><div><h2></h2><span class="status"></span></div><div><span class="muted">踏面位移</span><strong class="number"></strong></div></div><div class="message"></div><div class="plot"><svg role="img" tabindex="0"></svg></div><div class="summary"></div>';
+ by('boards').append(a);
+ const get=s=>a.querySelector(s),root=get('svg');
+ get('h2').textContent=records.names[k];
+ const seek=e=>{
+   const rect=root.getBoundingClientRect();
+   setTime((e.clientX-rect.left-39)/(rect.width-20-39)*ui.limit);
+ };
+ root.onpointerdown=e=>{if(e.button===0){root.setPointerCapture(e.pointerId);seek(e)}};
+ root.onpointermove=e=>{if(root.hasPointerCapture(e.pointerId))seek(e)};
+ root.onkeydown=keys;
+ chart[k]={root,state:get('.status'),val:get('.number'),info:get('.message'),summary:get('.summary')};
+}
+function redraw(k){
+ const a=chart[k],g=a.root,r=g.getBoundingClientRect(),w=r.width,h=r.height;
+ const x=t=>39+(w-59)*t/ui.limit,y=z=>10+(h-36)*(1-z/160);
+ a.x=x;a.y=y;
+ g.replaceChildren();g.setAttribute('viewBox','0 0 '+w+' '+h);
+ for(const z of [0,40,80,120,160]){
+   svg(g,'line',{x1:39,x2:w-20,y1:y(z),y2:y(z),class:'grid'});
+   svg(g,'text',{x:30,y:y(z)+4,class:'axis','text-anchor':'end'},z);
+ }
+ for(let i=0;i<=6;i++){
+   const t=i*ui.limit/6;
+   svg(g,'text',{x:x(t),y:h-5,class:'axis','text-anchor':'middle'},number(t,0));
+ }
+ const col=ui.n===14000?'#80ecd5':'#ffbf6f';
+ a.col=col;
+ by('active').querySelector('i').style.backgroundColor=col;
+ by('active').querySelector('b').textContent=cap(ui.n);
+ by('active').style.color=col;
+ by('others').textContent=levels.length===2?cap(levels.find(v=>v!==ui.n)):'其他力档';
+ for(const n of [...levels.filter(n=>n!==ui.n),ui.n]){
+    const q=records.levels[n][k];
+    if(!valid(q))continue;
+    const sel=n===ui.n;
+    const points=q.samples.filter(v=>v[0]<ui.limit);
+    const end=measure(q,ui.limit);
+    points.push([end.elapsed,end.z]);
+    const d=points.map(([t,z],i)=>(i?'L':'M')+x(t)+' '+y(z)).join(' ');
+    svg(g,'path',{d,fill:'none',stroke:sel?col:'#7c9bad','stroke-width':sel?3:1.4,opacity:sel?1:.72,'data-n':n});
+ }
+ const q=records.levels[ui.n][k];
+ a.summary.replaceChildren();
+ if(!valid(q)){
+    a.info.textContent=q?(q.cut?'计算中止':'提前结束，未进入保压'):'未发布该项';a.state.textContent='无有效保压数据';a.val.textContent='—';
+    return;
+ }
+ const ref=[['初始位移',mm(q.samples[0][1]),null],['局部破坏',at(q.loss),q.loss],['单侧撕穿',at(q.tear),q.tear]];
+ for(const [label,value,when] of ref){
+   const link=when!=null&&when>=0;
+   const b=document.createElement(link?'button':'div'),v=document.createElement('span');
+   b.textContent=label;v.className='value';v.textContent=value;b.append(v);a.summary.append(b);
+   if(link){
+     b.title='对齐到'+records.names[k]+'的'+label;
+     b.setAttribute('aria-label',b.title+' '+value);
+     b.onclick=()=>{if(when>ui.limit)change(60);setTime(when)};
+   }
+ }
+ a.guide=svg(g,'line',{y1:10,y2:h-26,stroke:'#c6d9df','stroke-width':1.1,'stroke-dasharray':'3 4'});
+ a.point=svg(g,'circle',{r:5,stroke:'#0b1620',fill:col,'stroke-width':2});
+ for(const ev of ['loss','tear']){
+   if(q[ev]==null||q[ev]<0||q[ev]>ui.limit)continue;
+   const xx=x(q[ev]),yy=y(measure(q,q[ev]).z);
+   if(ev==='loss')svg(g,'circle',{cx:xx,cy:yy,r:5.3,stroke:'#f2f7fb',fill:'#192533','stroke-width':2.5,'data-event':ev});
+   else svg(g,'rect',{x:xx-5,y:yy-5,width:10,height:10,fill:'#fff',stroke:'#16202b',transform:'rotate(45 '+xx+' '+yy+')','data-event':ev});
+ }
+}
+function refresh(full=false){
+ by('clock').value=ui.t;by('read').textContent=number(ui.t)+' ms';
+ by('clock').setAttribute('aria-valuetext',by('read').textContent);
+ for(const k of names){
+   if(full)redraw(k);
+   const q=records.levels[ui.n][k],a=chart[k],p=measure(q,ui.t);
+   if(!p)continue;
+   const label=p.done?(q.status==='程序到时'?'已保持 60 ms':q.status+'，停在 '+number(p.elapsed)+' ms'):'保持中，脚力 '+cap(ui.n);
+   a.state.textContent=p.state;a.state.classList.toggle('warm',p.warm);
+   a.val.textContent=mm(p.z);a.info.textContent=label;
+   a.root.setAttribute('aria-label',records.names[k]+'，'+label+'，'+p.state+'，位移 '+a.val.textContent);
+   for(const axis of ['x1','x2'])a.guide.setAttribute(axis,a.x(ui.t));
+   a.point.setAttribute('cx',a.x(p.elapsed));a.point.setAttribute('cy',a.y(p.z));
+ }
+}
+function pause(){if(animation)cancelAnimationFrame(animation);animation=0;stamp=null;by('go').textContent='播放'}
+function setTime(v){pause();ui.t=Math.min(ui.limit,Math.max(0,v));refresh()}
+function change(v){pause();ui.limit=v;ui.t=Math.min(ui.t,v);by('clock').max=v;for(const id of ['short','all'])by(id).setAttribute('aria-pressed',String(id==='short'?v===12:v===60));refresh(true)}
+function keys(e){
+ if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+ e.preventDefault();setTime(e.key==='Home'?0:e.key==='End'?ui.limit:ui.t+(['ArrowRight','ArrowUp'].includes(e.key)?.1:-.1));
+}
+function tick(t){
+ if(stamp==null)stamp=t;
+ ui.t=Math.min(ui.limit,ui.t+Math.min(80,t-stamp)*ui.limit/14000);stamp=t;refresh();
+ if(ui.t>=ui.limit)pause();else animation=requestAnimationFrame(tick);
+}
+for(const k of names)pane(k);
+for(const n of levels)by('load').add(new Option(cap(n),String(n)));
+by('load').value=ui.n;
+by('load').onchange=()=>{pause();ui.n=+by('load').value;refresh(true)};
+by('clock').oninput=()=>setTime(+by('clock').value);by('clock').onkeydown=keys;
+by('short').onclick=()=>change(12);by('all').onclick=()=>change(60);by('zero').onclick=()=>setTime(0);
+by('go').onclick=()=>{if(animation){pause();return}if(ui.t>=ui.limit)setTime(0);by('go').textContent='暂停';animation=requestAnimationFrame(tick)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+new ResizeObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{refresh(true);queued=false})}}).observe(by('boards'));
+refresh(true);
+</script></body></html>

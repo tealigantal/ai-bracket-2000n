@@ -133,6 +133,9 @@ def audit():
         from .ramp_evidence import verify as check_applied
         check_plateaus()
         check_applied()
+    if (RESULT/'ramp'/'hold.html').is_file():
+        from .plateau import verify as check_plateaus_view
+        check_plateaus_view()
     if (RESULT/'ramp'/'motion').is_dir():
         from .ramp_motion import verify as check_ramp_motion
         check_ramp_motion()
