@@ -8,6 +8,7 @@ import numpy as np
 from .evidence import load
 from .force_ramp import RAMP,ROOT
 from .reaction import read as response
+from .force_levels import HOLDS
 from .ramp_guide import LABEL,NAMES,STOPS,tear,split
 
 TARGET=ROOT/'hold.html'
@@ -54,7 +55,7 @@ def trace(row):
 
 
 def build():
-    rows=[q for q in load(ROOT/'summary.json') if q['profile'].startswith('hold') and q['hold_ms']==60]
+    rows=[q for q in load(ROOT/'summary.json') if q['profile'] in HOLDS.values() and q['hold_ms']==60]
     groups={}
     for row in sorted(rows,key=lambda a:(a['cap_N'],NAMES.index(a['name']))):
         group=groups.setdefault(row['cap_N'],{})

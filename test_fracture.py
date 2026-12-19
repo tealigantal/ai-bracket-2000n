@@ -10,6 +10,34 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_plateau_must_match_its_own_grid(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from fracture.evidence import dump
+        from fracture.force_levels import CROSS,PROFILES
+        from fracture.ramp_evidence import same_ramp
+        identity=dict(name='doubao',dt_ms=.001,onset=[[7,1]],losses=[])
+        rows=np.zeros((4,26))
+        rows[:,0]=np.arange(79,83)*1000
+        rows[:,25]=[79.,80.,81.,82.]
+        with TemporaryDirectory() as d:
+            for key,source in CROSS.items():
+                path=Path(d)/('doubao-'+key+'.json')
+                before=path.with_name('doubao-'+source+'.json')
+                base=dict(identity,profile=source,case=before.stem)
+                dump(before,base)
+                np.savetxt(before.with_suffix('.csv'),rows,header='header',delimiter=',')
+                current=dict(identity,profile=key)
+                changed=rows.copy()
+                changed[-1,5]=10
+                verified=same_ramp(path,current,changed,PROFILES[key])
+                self.assertEqual((verified['batches'],verified['reference']),(3,before.stem))
+                changed[1,5]=1
+                with self.assertRaises(AssertionError):
+                    same_ramp(path,current,changed,PROFILES[key])
+                with self.assertRaises(AssertionError):
+                    same_ramp(path,current,rows,PROFILES['hold15'])
+
     def test_pushrod_window_has_no_future_values(self):
         from fracture.reaction import mean_response
         # Unequal batch durations, mixed signs. The fifth reaction cannot

@@ -13,7 +13,7 @@ from .cinema import array
 from .evidence import DIAG,load,dump
 from .faces import separate
 from .force_ramp import WORK,ROOT,signature,LIMIT
-from .force_levels import PROFILES
+from .force_levels import PROFILES,CROSS
 from .model import PARTS
 from .payload import pack
 from .ramp_balance import balance,validate_centroid
@@ -126,9 +126,9 @@ def same_ramp(path,d,rows,prg):
     """Check the *recorded* common history up to, but not beyond, the plateau."""
     if prg.hold!=60:return None
     releasing=isinstance(prg,unload.Release)
-    origin=unload.REFERENCE if releasing else 'rise'
+    origin=unload.REFERENCE if releasing else CROSS.get(d['profile'],'rise')
     base=path.with_name(d['name']+'-'+origin+'.json')
-    if not base.is_file() and not releasing:return None
+    if not base.is_file() and not releasing and d['profile'] not in CROSS:return None
     before=load(base)
     assert before['name']==d['name'] and before['profile']==origin
     assert prg.rate==PROFILES[origin].rate and prg.config(d['name'])==PROFILES[origin].config(d['name'])

@@ -1,6 +1,6 @@
 """A separate reading guide for externally imposed pedal force, in solver time."""
 from .force_ramp import ROOT
-from .force_levels import PROFILES,HOLDS,ORDER
+from .force_levels import PROFILES,HOLDS,ORDER,CROSS
 from . import unload
 from .evidence import load
 from .tracking import NAMES
@@ -11,6 +11,7 @@ MODE={'rise':'基准速率','slow':'速率减半','slower':'四分之一速率',
       'step':'时间步缩短','right':'右偏 35 mm','hold14':'14 kN 保压','hold15':'15 kN 保压'}
 MODE.update({k:f'{n/1000:g} kN 保压' for n,k in HOLDS.items()})
 MODE[unload.KEY]='14 kN 后卸载'
+MODE.update({k:'15 kN 保压 · '+MODE[src] for k,src in CROSS.items()})
 STOPS={'time':'程序到时','stroke':'踏面到行程','arm_span':'整臂路径中断','shoe_free':'踏面路径中断',
        'face_turned':'踏面背转','patch_lost':'加载面脱离','crossed_fork':'越过推杆',
        'numerical_limit':'数值中止','contact_search':'接触中止'}
@@ -118,20 +119,21 @@ def render():
         line('## 不再增加脚力，裂口还会继续吗')
         line()
         if all(k+'-'+p in index for k in NAMES for p in ('hold14','hold15')):
-            line('[下载保压位移交互图](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/hold.html) · [查看截图](hold.png)')
+            line('[下载保压位移和推杆反力交互图](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/hold.html) · [查看截图](hold.png)')
             line()
         line('每次从零开始，按前述速率升到目标力后保持不变，最多 60 ms。下表列出到达目标力后多久发生孔边单侧撕穿。'
              '“未见”要求保压记录满 60 ms。提前停止列出原因。若发生在升力途中，则单列当时的施加力。'
              '本测试为动态加载，保压时仍可能有显著运动，不能据此认定材料发生蠕变。')
         line()
-        def at_plateau(n,k):
-            r=index.get(k+'-'+HOLDS[n])
+        def at_plateau(n,k,force_profile=None):
+            force_profile=force_profile or HOLDS[n]
+            r=index.get(k+'-'+force_profile)
             if r is None:return '—'
             if r['numerically_censored']:return '数值中止'
             x=tear(r)
             if x is None:
                 if r['status']=='time':
-                    assert abs(r['accepted_until_ms']-PROFILES[HOLDS[n]].end())<.00001
+                    assert abs(r['accepted_until_ms']-PROFILES[force_profile].end())<.00001
                     return '未见'
                 return STOPS[r['status']]
             delay=x['time_ms']-n/200-6.
@@ -141,6 +143,15 @@ def render():
         line('同一列只给出已计算的离散工况。没有在两个目标力之间插值，也没有假设破坏随保压力单调。'
              '能保持 60 ms 不撕穿的方案仍可能有损伤或明显变形。')
         line()
+        if any(r['profile'] in CROSS for r in rows):
+            line('### 15 kN 保压对网格的敏感性')
+            line()
+            line('只改变网格。每行从零单独计算，时间以达到 15 kN 为原点。'
+                 '未在规定行程内完成全部保持时间时显示停止原因。没有发布的格子标为横线。')
+            line()
+            table(['网格',*LABEL.values()],
+                  [[f'G{PROFILES[key].grid}',*[at_plateau(15000,k,key) for k in NAMES]]
+                   for key in ('hold15G1','hold15','hold15G3')])
     for profile,prg in PROFILES.items():
         current=list(group(profile))
         if not current:continue
@@ -288,7 +299,7 @@ def render():
     if pairs:
         line('## 保压前和持续加力组能否重合')
         line()
-        line('各次保压从零重新求解。到首次达到上限之前的完整批次，与同一答卷持续加力组逐列核对。'
+        line('各次保压从零重新求解。到首次达到上限之前的完整批次，与同一答卷和网格的持续加力组逐列核对。卸载组另与对应的 14 kN 保持组核对。'
              '两列支座反力的浮点求和顺序可能变动，单列最大绝对差。'
              '其余 24 列、已发生的损伤起始及退出记录要求完全相同。核对时不跨越加载曲线分叉的批次。')
         line()
