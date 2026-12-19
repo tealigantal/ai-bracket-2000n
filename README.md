@@ -2,9 +2,9 @@
 
 [920 行时程 CSV](results/history.csv) · [主试验和逐档补测核验](results/audit.json) · [原始题面](brief.txt) · [建模和计价方法](METHOD.md)
 
-[下载离线交互试验台](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [查看成绩截图](results/summary.png)
+[下载离线交互试验台](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [查看成绩截图](results/summary.png) · [下载整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
-把 `report.html` 下载到电脑后用浏览器打开。可旋转、分解六件总成，切换踩点、显示节点位移、比较材料和网格，也可点击“依次回放”。当前网页已包括锁定排名和三档偏踩历史。单次过载接触复核先展示粗、中两档，五件细网格复核完成后再补入。
+将试验台链接另存为 `report.html` 后用浏览器打开，或解压整个仓库后打开 `results/report.html`。GitHub 在线预览可能会显示源码。可旋转、分解六件总成，切换踩点、显示节点位移、比较材料和网格，也可点击“依次回放”。当前网页已包括锁定排名和三档偏踩历史。单次过载接触复核先展示粗、中两档，五件细网格复核完成后再补入。
 
 **2000 N 刚度赛，豆包、Qwen、Kimi 并列第一。** 四家都在 100 点预算内一次装配成功，均通过预先锁定的数值筛查。DeepSeek 最轻，比豆包少约 153 g，但最差踩点的加载位移比豆包多 5.34%。[完整判定](results/ranking.json)按三个踩点的最大挠度比较，距最小值 2% 以内并列。
 
@@ -158,6 +158,18 @@ Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模
 |[DeepSeek](results/supplement/deepseek)|未检出|未检出|0.1229%|0.1229%|
 |[Kimi](results/supplement/kimi)|未检出|未检出|0.1229%|0.1229%|
 |[最高规格非参赛件](results/supplement/max_premium)|未检出|未检出|未检出|未检出|
+
+**细网格上，最高规格仍出现了一处极小的塑性读数。** 五套总成用同一方法加密。[完整 30 对结果](results/supplement/peak-contact.json)包含 5 套 × 2 踩点 × 3 档网格，每一对各有一次理想轴套求解和至少一次弹塑性接触求解。下表依然是单次加载的最大等效塑性应变。
+
+|细网格|正踩，理想轴套|正踩，只压不拉|右偏，理想轴套|右偏，只压不拉|
+|---|---:|---:|---:|---:|
+|[豆包](results/supplement/doubao/peak-right-3.json)|未检出|0.0279%|0.2788%|0.5095%|
+|[Qwen](results/supplement/qwen/peak-right-3.json)|未检出|0.0279%|0.2790%|0.5086%|
+|[DeepSeek](results/supplement/deepseek/peak-right-3.json)|未检出|未检出|0.2127%|0.2127%|
+|[Kimi](results/supplement/kimi/peak-right-3.json)|未检出|未检出|0.2127%|0.2127%|
+|[最高规格非参赛件](results/supplement/max_premium/peak-right-3.json)|未检出|未检出|未检出|0.0060%|
+
+最高规格件的推杆销在细网格右偏、只压不拉条件下，局部等效应力约为 750.13 MPa，刚超过 750 MPa 的设定初始屈服强度。粗、中网格在相同接触条件下只读到约 545、664 MPa。这个微小信号对建模敏感，不能判为断裂或真实零件不合格。DeepSeek 和 Kimi 的细网格右偏接触解在推杆销上也检出局部塑性，但两者最大塑性应变依然在踏板臂。
 
 ### 交卷时，它们担心的地方和结果一致吗？
 

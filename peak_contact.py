@@ -42,13 +42,13 @@ def measures(model,state,step):
                 stress_over_yield=stress)
 
 
-def test_end(model,step,contact):
+def test_end(model,step,contact,kn=KN):
     f = elastic.forces(model,[step])[:,0]
     disp,info = contact.solve(f,0.)
     closed = contact.B@disp>1.e-10
     trace = []
     for i in range(12):
-        u,body = iteration(model,step,closed,KN)
+        u,body = iteration(model,step,closed,kn)
         gap = contact.B@u
         err = np.where(closed,-gap,gap)
         trace.append(dict(active_ids=np.flatnonzero(closed).tolist(),closure_mm=gap.tolist(),
@@ -60,8 +60,8 @@ def test_end(model,step,contact):
     return dict(initial_elastic=info,trace=trace,peak=body['peak'])
 
 
-def evaluate(model,step,z):
-    if z['level']!=model.level or z['kn_N_mm3']!=KN or z['tolerance_mm']!=TOL:
+def evaluate(model,step,z,kn=KN):
+    if z['level']!=model.level or z['kn_N_mm3']!=kn or z['tolerance_mm']!=TOL:
         raise ValueError('model')
     ideal = z['ideal']
     if (ideal['input_sha256']!=sha256(deck(model,[step],True)).hexdigest() or
@@ -79,7 +79,7 @@ def evaluate(model,step,z):
         closed[row['active_ids']] = True
         if updated is not None and not np.array_equal(updated,closed):
             raise ValueError('contact update')
-        deck_hash = sha256(bearing_deck(model,step,closed,KN)).hexdigest()
+        deck_hash = sha256(bearing_deck(model,step,closed,kn)).hexdigest()
         if deck_hash!=row['input_sha256'] or row['warnings']:
             raise ValueError('contact deck or warning')
         gap = np.array(row['closure_mm'])
@@ -94,7 +94,7 @@ def evaluate(model,step,z):
     peak = measures(model,unilateral['peak'],step)
     return dict(ideal=reference,contact=peak,iterations=len(trace),
                 active=int(closed.sum()),max_violation_mm=trace[-1]['max_violation_mm'],
-                max_pressure_MPa=float(max(gap)*KN))
+                max_pressure_MPa=float(max(gap)*kn))
 
 
 def batch(root,names,levels,check):
