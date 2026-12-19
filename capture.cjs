@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
-const { mkdirSync } = require('node:fs');
+const { mkdirSync, writeFileSync } = require('node:fs');
 
 (async () => {
   const preview = process.argv.includes('--preview');
@@ -64,7 +64,7 @@ const { mkdirSync } = require('node:fs');
             }
             for (const f of tour.filter(v=>v.s===2&&v.i===i)){
               mode=f.m;release=!!f.release;mag=f.mag||0;off=f.off??35;split=mode===0||!!f.offset;
-              overType=f.offset?'offset':'overload';plastic=!!f.offset;peak=5000;
+              overType=f.offset?'offset':'overload';plastic=!!f.offset;peak=f.force||5000;
               partFocus=f.zoom?plasticPart(samples[i]):'';if(partFocus)split=false;render(2);
               const side=document.querySelector('.side');
               if(mode!==f.m||side.scrollHeight>side.clientHeight+3)issues.push('tour '+i+' '+f.m)
@@ -81,6 +81,44 @@ const { mkdirSync } = require('node:fs');
           },i);
           errors.push(...stats);
         }
+        const playback=await page.evaluate(()=>{
+          // Advance the real playback controller without timers, then test the tab controls.
+          const problems=[];
+          window.startTour();
+          for(const f of tour){
+            clearTimeout(clock);
+            const pageTitle=board.querySelector('h1')?.textContent;
+            if(screen!==f.s||!pageTitle)problems.push('wrong screen '+f.s);
+            if(f.s===2){
+              if(current!==f.i||mode!==f.m)problems.push('wrong sample or mode');
+              if(f.force&&displayKey()!=='offset_peak'+f.force)problems.push('wrong recorded step');
+              if(f.zoom&&!partFocus)problems.push('missing focus');
+            }
+            if(f.s===8&&f.level!==peakGrid)problems.push('wrong contact mesh');
+            for(const el of board.querySelectorAll('.rail,.panel,.side,.stage,.tools')){
+              if(el.scrollHeight>el.clientHeight+3||el.scrollWidth>el.clientWidth+3)
+                problems.push('playback overflow at '+pageTitle)
+            }
+            next();
+          }
+          if(!window.finished||window.shown.length!==tour.length)problems.push('incomplete playback');
+          if(DATA.clearance&&peakGrids.length){
+            for(const title of tabs){
+              const button=Array.from(document.querySelectorAll('#nav button')).find(n=>n.textContent===title);
+              if(!button){problems.push('unreachable tab '+title);continue}
+              button.click();
+              if(tabs[screen]!==title)problems.push('tab selection '+title);
+            }
+            const select=label=>Array.from(board.querySelectorAll('button')).find(b=>b.textContent===label).click();
+            select('粗网格');select('位移 mm');
+            if(peakGrid!==1||!peakDisplacement)problems.push('peak toggles');
+            manual(7);select('粗网格');select('距最小值 %');
+            if(gapLevel!==1||!gapPercent)problems.push('gap toggles');
+          }
+          return {errors:problems,steps:window.shown.length,duration:window.tourDurationMs};
+        });
+        errors.push(...playback.errors);
+        console.log('Tested replay and navigation',JSON.stringify(playback));
       }
     } else if (smoke) {
       await page.waitForTimeout(2000);
@@ -93,6 +131,12 @@ const { mkdirSync } = require('node:fs');
       console.log('Recorded sequence target',duration,'ms');
       await page.waitForFunction(()=>window.finished,undefined,{timeout:duration+90000});
       await page.waitForTimeout(600);
+      const shots=await page.evaluate(()=>{
+        if(window.shown.length!==tour.length)throw Error('incomplete run');
+        return window.shown
+      });
+      writeFileSync(path.join(folder,'timing.json'),JSON.stringify(shots,null,2));
+      console.log('Verified',shots.length,'views, last one at',shots.at(-1).at_ms,'ms');
     }
     const video=preview?null:page.video();
     console.log('Closing the offline report');

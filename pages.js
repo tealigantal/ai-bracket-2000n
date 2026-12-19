@@ -245,17 +245,25 @@ function render(s){
  [overview,controls,drawDetail,finals,travelScreen,gridScreen,materialScreen,clearanceScreen,peakScreen][s]();
 }
 function manual(s){stopTour();render(s)}
-const tour=[{s:0,t:6800},{s:1,t:8000},{s:4,t:7600},{s:2,i:0,m:1,t:4200},{s:2,i:0,m:1,release:true,t:4200}];
+const tour=[{s:0,t:6800},{s:1,t:8000},{s:4,forceIndex:0,t:3200},{s:4,forceIndex:1,t:2700},
+ {s:4,forceIndex:2,t:4300},{s:2,i:0,m:1,t:4200},{s:2,i:0,m:1,release:true,t:4200}];
 samples.forEach((s,i)=>tour.push({s:2,i,m:0,t:5500},{s:2,i,m:2,off:0,t:3400},{s:2,i,m:2,off:35,t:4100}));
 tour.push({s:2,i:0,m:2,off:35,mag:30,t:4600},{s:2,i:0,m:3,t:6100});
 if(DATA.clearance)tour.push({s:7,t:7200});
 tour.push({s:2,i:0,m:4,t:5500});
+// Visit computed load steps. Do not interpolate stresses or infer a failure event.
+for(const force of [2000,2500,3000,3500,4000,4500]){
+ tour.push({s:2,i:0,m:4,offset:true,force,t:force===3500?2500:1250})
+}
 samples.forEach((s,i)=>tour.push({s:2,i,m:4,offset:true,t:3200},{s:2,i,m:4,offset:true,zoom:true,t:3700}));
 tour.push({s:6,t:8600},{s:5,t:8900});
-if(peakGrids.length)tour.push({s:8,t:9900});
+if(peakGrids.length>1)tour.push({s:8,level:1,t:4700});
+if(peakGrids.length)tour.push({s:8,level:peakGrids.at(-1),t:9900});
 tour.push({s:3,t:10500});
 window.tourDurationMs=tour.reduce((a,b)=>a+b.t,0);
 window.finished=false;
+window.shown=[];
+let tourStart=0;
 function stopTour(){
  clearTimeout(clock);tourStep=-1;
  $('#tour').innerHTML='<span>▶</span>依次回放';
@@ -267,7 +275,7 @@ function next(){
  const f=tour[tourStep];
  if(f.s===2){
   current=f.i;mode=f.m;angle=59;grid=false;off=f.off??35;release=!!f.release;
-  plastic=!!f.offset;peak=5000;split=mode===0||!!f.offset;
+  plastic=!!f.offset;peak=f.force||5000;split=mode===0||!!f.offset;
   overType=f.offset?'offset':'overload';mag=f.mag||0;partFocus='';
   if(f.zoom){
     partFocus=plasticPart(samples[current]);angle=partFocus==='output'?-144:-52;
@@ -275,14 +283,16 @@ function next(){
   }
  }
  if(f.s===7){gapLevel=2;gapPercent=false}
- if(f.s===8){peakGrid=peakGrids.at(-1);peakDisplacement=false}
- if(f.s===4)forceIndex=2;
+ if(f.s===8){peakGrid=f.level;peakDisplacement=false}
+ if(f.s===4)forceIndex=f.forceIndex;
  render(f.s);$('#tour').innerHTML='<span>Ⅱ</span>停止回放';
+ window.shown.push({index:tourStep,at_ms:Math.round(performance.now()-tourStart),
+   title:board.querySelector('h1').textContent,field:f.s===2?displayKey():'',...f});
  const bar=$('#timer');bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;
  bar.style.transition='width '+f.t+'ms linear';bar.style.width='100%';
  clock=setTimeout(next,f.t);
 }
-window.startTour=function(){stopTour();window.finished=false;next()};
+window.startTour=function(){stopTour();window.finished=false;window.shown=[];tourStart=performance.now();next()};
 function toggleTour(){if(tourStep===-1)window.startTour();else stopTour()}
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape')stopTour();
