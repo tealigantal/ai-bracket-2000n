@@ -29,14 +29,15 @@ def mises(row):
     return math.sqrt(((x-y)**2+(y-z)**2+(z-x)**2)/2+3*(a*a+b*b+c*c))
 
 
-def read(path,m,plastic):
+def read(path,m,plastic,plate_loads=None):
     stream=iter(blocks(path))
     xyz=m.xyz()
     n=len(m.xy)
     nquad=len(m.quads)
     states=[]
     visual={}
-    for step,load in enumerate((0,m.force,0),1):
+    history=(0,m.force,0) if plate_loads is None else plate_loads
+    for step,load in enumerate(history,1):
         def take(kind):
             label,time,rows=next(stream)
             if label!=kind or not math.isclose(time,step):
@@ -60,6 +61,11 @@ def read(path,m,plastic):
                  moment_error=math.hypot(mx,my-arm*load,mz)/(arm*m.force))
         if plastic:
             rec['peeq_max']=max(float(row[2]) for row in field)
+            if plate_loads is not None:
+                stress=take('stresses')
+                if len(stress)!=len(field):
+                    raise ValueError('stress field incomplete')
+                rec['mises_max_MPa']=max(map(mises,stress))
             if step==3:
                 visual['res']=disp
         elif step==2:
@@ -75,13 +81,15 @@ def read(path,m,plastic):
     return states,visual
 
 
-def run(d,r,plastic=False,control=False):
+def run(d,r,plastic=False,control=False,plate_loads=None):
     m=mesh(d,r)
     if control:
         if d or not plastic:
             raise ValueError('invalid control')
         m.force=650
-    inp=deck(m,d['material'] if d else 'S',plastic).encode()
+    if plate_loads is not None:
+        m.force=max(plate_loads)
+    inp=deck(m,d['material'] if d else 'S',plastic,plate_loads).encode()
     with tempfile.TemporaryDirectory(prefix='mpv-') as folder:
         p=Path(folder)
         (p/'part.inp').write_bytes(inp)
@@ -91,7 +99,7 @@ def run(d,r,plastic=False,control=False):
         proc=subprocess.run([os.environ.get('CCX','ccx'),'part'],cwd=p,env=env,capture_output=True)
         if proc.returncode or b'Job finished' not in proc.stdout or b'*ERROR' in proc.stdout:
             raise RuntimeError((proc.stdout+proc.stderr)[-1000:])
-        states,view=read(p/'part.dat',m,plastic)
+        states,view=read(p/'part.dat',m,plastic,plate_loads)
     summary=dict(level=r,nodes=len(m.xyz()),bricks=len(m.quads)*m.r,states=states,
                  input_sha256=hashlib.sha256(inp).hexdigest())
     return summary,view

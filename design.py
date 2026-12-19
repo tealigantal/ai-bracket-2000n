@@ -154,7 +154,7 @@ def mesh(d,r):
     return Mesh(xy,quads,fixed,dict(w),d['t'] if d else 12,r,3000 if d else 20)
 
 
-def deck(m,mat,plastic=False):
+def deck(m,mat,plastic=False,plate_loads=None):
     E,nu,_,sy,_=MATS[mat]
     n=len(m.xy)
     rows=['*HEADING','Twin support: one plate','*NODE,NSET=ALLN']
@@ -167,14 +167,15 @@ def deck(m,mat,plastic=False):
     if plastic:
         rows.extend(['*PLASTIC',f'{sy},0.',f'{sy+E*.001},0.10'])
     rows.extend(['*SOLID SECTION,ELSET=SOLID,MATERIAL=M','*BOUNDARY','ROOT,1,3'])
-    for load in (0,m.force,0):
+    for load in ((0,m.force,0) if plate_loads is None else plate_loads):
         rows.extend(['*STEP,INC=100','*STATIC,SOLVER=SPOOLES'])
         if plastic:
-            rows.append('0.25,1.,1.e-5,0.5')
+            rows.append('0.25,1.,1.e-5,0.5' if plate_loads is None else '1.,1.,1.e-5,1.')
         rows.append('*CLOAD,OP=NEW')
         rows.extend(f'{i+j*n+1},3,{load*w*q:.12g}' for j,q in m.layers() for i,w in m.weights.items())
         rows.extend(['*NODE PRINT,NSET=ROOT,FREQUENCY=99999','RF',
                      '*NODE PRINT,NSET=ALLN,FREQUENCY=99999','U',
-                     '*EL PRINT,ELSET=SOLID,FREQUENCY=99999','PEEQ' if plastic else 'S',
+                     '*EL PRINT,ELSET=SOLID,FREQUENCY=99999',
+                     ('PEEQ' if plate_loads is None else 'PEEQ\nS') if plastic else 'S',
                      '*END STEP'])
     return '\n'.join(rows)+'\n'
