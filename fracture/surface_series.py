@@ -42,7 +42,8 @@ def proofs(g,path,variant):
 
 
 OPTIONS=('checks','main','coarse','extended','half_speed','small_step','offset','fine',
-         'beyond_coarse','beyond_fine','beyond_half_speed')
+         'beyond_coarse','beyond_fine','beyond_half_speed',
+         'short','long','soft','hard','volume','quarter_speed','tighter')
 
 
 def batch(g,label,names,variant):

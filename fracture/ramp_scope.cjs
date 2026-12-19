@@ -26,6 +26,10 @@ async function verify(p){
        if((t>d.end+1.e-6)&&!a.finished)throw Error('Extrapolation');
        n++;
      }
+     if(d.damage){
+       if(Math.abs(command(d.damage.t)-d.damage.n)>=.002)throw Error('Damage onset');
+       if(d.loss&&d.damage.t>d.loss.t)throw Error('Late damage');
+     }
      for(const e of [d.loss,d.side,d.span,d.free]){
        if(!e)continue;
        const q=sample(d,e.t);
@@ -57,8 +61,15 @@ async function verify(p){
    assert(Math.abs(await p.evaluate(()=>command(view.t))-x)<.0001);
  }
  await key('solo');await key('hide');await key('mesh');await key('zero');
- await key('play');await p.waitForFunction(()=>view.t>1);await key('play');
- assert(await p.evaluate(()=>view.t>1&&!anim));
+ for(const mode of [0.6,5,12]){
+   await key('zero');await settle();
+   const value=await p.evaluate(v=>Array.from($('speed').options).find(o=>Number(o.value)===v)?.value,mode);
+   assert(value);
+   await p.selectOption('#speed',value);
+   await key('play');await p.waitForFunction(()=>view.t>.2);await key('play');
+   assert(await p.evaluate(()=>view.t>.2&&!anim));
+ }
+ await p.selectOption('#speed','5');
  for(const k of ['doubao','qwen','deepseek','kimi']){
    await p.selectOption('#focus',k);await settle();
    for(const row of await p.locator('#events button:enabled').all()){
@@ -92,7 +103,12 @@ async function film(p){
  const wait=ms=>p.waitForTimeout(ms);
  const command=async(fn,hold)=>{await p.evaluate(fn);await p.waitForFunction(()=>!dirty);await wait(hold)};
  const advance=async(limit,speed)=>{
-   await p.evaluate(x=>{$('speed').value=x;$('play').click()},String(speed));
+   await p.evaluate(x=>{
+     const menu=$('speed');
+     menu.selectedIndex=Array.from(menu.options).findIndex(o=>Number(o.value)===x);
+     if(menu.selectedIndex<0||!(Number(menu.value)>0))throw Error('Unknown playback speed');
+     $('play').click();
+   },speed);
    await p.waitForFunction(x=>view.t>=x,limit,{timeout:60000});
    await p.evaluate(x=>seek(x),limit);
  };

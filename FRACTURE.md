@@ -387,3 +387,50 @@ python -B -m fracture.verify
 用 `python -B -m fracture.surface_series --kind hull --stages extended` 从零重算，要求每 64 步记录的第一段时间、受力斑位移、压头力和前段末尾的损伤事件表与原 160 mm 算例重合。终点延至约 300 mm。执行 `python -B -m fracture.publish --branches hull` 后，查看[末帧](results/fracture/hull/extended/terminal.json)和[逐帧分离平面](results/fracture/hull/extended/separation.json)。[程序](fracture/hull_clearance.py)另按平面的法向，逐个检查仍承载的踏板臂及踏面节点和推杆销节点是否分处两侧，分别扣除 0.0071 mm 以上的舍入余量。
 
 本组 311 张快照含 4 个零状态。四套的最后一张位于 300.198 mm。每套的销孔都只失去一侧的金属路径，另一侧仍然连接，推杆销自身也没有断成两截。末段推杆几乎不受力。请把“踏板臂没有分成两段”和“仍能把制动力传出去”当成两个独立问题。没有模拟车内止挡、液压回路或整车制动。
+
+## 从支座反力复核运动
+
+[直接加力记录](results/fracture/ramp/TRIALS.md)列出每个工况的两项独立核对。这里的“独立”指通过公开的三列力、质量和快照重算。反力和位移仍来自同一次求解。没有外部仪器数据。
+
+- 用每个批次的 `mean_foot_N + mean_body_N + mean_fork_N` 算净外力。规定脚力沿 +z，支座对试样的力保留正负号。去掉 z 向受约束节点的质量，删除刚度后的质量仍在。取其余总质量 M 和质量加权位移 Z。把批次内的净力近似为常量，解析积分 M(Z″ + γZ′) = F，初始静止。再和快照重算的质心位移比较。均力近似会漏掉批内变化，尤其在突然撕开时。不能将偏差当作踏面误差或断裂力误差。
+- 另一项核对沿用积分器的交错半步速度。把各批平均净力乘真实批时长再累加得到冲量 I。动量 P 满足 (1 − γΔt/2)P + γMZ = I，其中 Δt 是单个积分步，γ 是 0.05 /ms。由同一时刻的总动能 K 得到必要条件 |P| ≤ √(2MK)。由公开坐标推算 P 时，给 Z 留 0.00501 mm 量化余量。越界需另查。通过这一条件仍可能存在局部误差。末批越过停止时刻时，原始数据单列，不记入统计。
+- [独立计算](fracture/ramp_balance.py)用持续推力、撤力和反向力的解析解校验，分别测零阻尼及两个非零阻尼。可在[汇总文件](results/fracture/ramp/summary.json)各算例的 `momentum` 下查看每张快照的值。位移用 mm，质量用 g，动能用 mJ，冲量和动量用 N·ms。
+- [显式动力分析的能量检查](https://docs.software.vt.edu/abaqusv2026/English/SIMACAEANLRefMap/simaanl-c-expdynamic.htm)说明准静态解释需要关注动能能否保持较小。此处的“内力功”是节点内力做功的累计值，包含接触项，不能直接等同于商业软件的材料内能列。力控下材料软化后，加载器仍对快速移动的踏面做功。须同时查看末段速度、动能、保压及减速结果。
+
+## 同一脚力下观察四套踏板
+
+下载[直接加力三维观察台](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/inspect.html)后在浏览器中打开。四格来自各自的 `rise` 算例。先选 2 kN 对照低载位移，再点“孔边撕穿”或“首次局部破坏”，可在同一施加力下转动几何、切换总成和局部、隐藏推杆销或显示网格。某家先到停止时刻后，该工位的读数与模型都会停住。其他工位继续到各自终点。
+
+[表面位置](results/fracture/ramp/motion)每个被接受的积分批次留一帧，三轴位移按 0.01 mm 取整、相邻相减再无损压缩。初始坐标由答卷重建。检查器对比所有重合的全体节点快照、固定端、推杆约束及受力斑。位置在两个批次之间线性插值，破坏只按真实退出步换面。切换到事件时，插值位置可能与[按步保存的位移](results/fracture/ramp/events.csv)略有差别。停止时刻所在的批次跨过 160 mm 时，末帧也可能略偏离该值。
+
+[连续镜头](fracture/force_path.py)从力表拉到四套工装，再依次接近各家的销孔。第 17 到 31 秒相机仍在运动，求解时间暂停。按[预先写入的取景规则](fracture/force_film.py)，取第二与第三次单侧撕穿时刻的中点，同时不得超过所有方案的共同计算区间。表盘和角标均读取当时的力指令。交互观察台把新露出的表面标红，渲染镜头则给断面使用暖色金属材质。镜头、标记与合成音响均为展示。[逐帧表](results/fracture/film/prescribed.csv)的第一个画面是第 0 帧，含每一帧的相机位置、施力、位移、失效数和停止标志。
+
+复现网页和镜头只需公开数据。网页校验需要 Node.js、Playwright 和 Chrome。[44 秒录屏](results/fracture/ramp/observe.mp4)来自独立无界面浏览器，不录桌面。用 FFmpeg 去掉开头加载和末尾静止的片段，做轻微降噪并转成 1920 × 1080、25 帧每秒的 H.264。操作顺序由脚本指定，浏览器实际刷新速度取决于设备。渲染和编码另需上文的 Blender、Python 环境、SciPy 和 FFmpeg。
+
+~~~powershell
+python -B -m fracture.ramp_motion --cache
+python -B -m fracture.ramp_scope --write
+node fracture/ramp_scope.cjs --check
+node fracture/ramp_scope.cjs --record
+python -B -m fracture.force_film --prepare
+python -B -m fracture.force_audio
+blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P fracture/force_render.py -- --output master --width 3840 --device OPTIX --samples 20 --duty .47
+python -B -m fracture.force_finish --threads 5
+python -B -m fracture.force_finish --clean --threads 5
+~~~
+
+标注版与无字无声版分别在 work/cinema/force 下生成。标注版需要 1008 张原生 3840 × 2160 图像，每秒 24 帧，42 秒。画面时长与加载时间分开。
+
+## 补充对照的选择
+
+先用实体间距对照组重复粗、中、细网格、半速、缩短积分步和偏踩。另把既有的 short、long、soft、hard 材料假设移到同一套带间距保护的接触模型中，避免只在早期发现穿透的算法下讨论材料差异。每种假设同时应用到当次总成的 S、Q 级零件。厚度、外形、装配和成本保持原值。低硬化和高硬化只动屈服后曲线，短延性和长延性同时动损伤起始与破坏位移。[工况表](results/fracture/RESULTS.md)及 [CSV](results/fracture/comparison.csv) 只列已经完成的算例。
+
+~~~powershell
+python -B -m fracture.surface_series --kind hull --stages coarse fine half_speed small_step offset
+python -B -m fracture.surface_series --kind hull --stages short long soft hard
+python -B -m fracture.publish --branches hull
+python -B -m fracture.force_ramp --profiles coarse step right fine slower
+python -B -m fracture.ramp_evidence --write
+~~~
+
+不同加载器之间不交换材料事件表。用直接加力对比不同网格和速率下的事件力，用行程控制对比不同材料假设下的阻力、裂口与峰后变化。只报告实际观察到的破坏类型，不预设断点，不以数值中止代替断开。

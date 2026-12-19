@@ -31,7 +31,8 @@ def status(r):
     if r['paths']['output_pin'] or r['paths']['pivot_pin']:return '销轴路径中断'
     if tear(r):return '两侧撕穿' if r['paths']['negative_z'] and r['paths']['positive_z'] else '孔边单侧撕穿'
     if r['first_loss']:return '、'.join(PARTS[k] for k in r['first_parts'])+'局部破坏'
-    return '未见单元退出'
+    if r['first_damage']:return '发生软化，未见单元退出'
+    return '未触发损伤'
 
 
 def fmt(event,field='force_N',scale=.001):
@@ -52,7 +53,8 @@ def render():
     def link(r):
         return '['+LABEL[r['name']]+'](cases/'+r['case']+'.csv)'
     lines=[]
-    line=lines.append
+    def line(value=''):
+        lines.append(value)
     def table(header,items):
         line('|'+'|'.join(header)+'|')
         line('|'+'|'.join(['---']*len(header))+'|')
@@ -62,7 +64,7 @@ def render():
         line()
     line('# 直接规定脚力，踏板会怎样')
     line()
-    line('[项目首页](../../../README.md) · [加力方法](../../../FRACTURE.md#直接加力的独立对照) · [事件表](events.csv) · [逐案复核](summary.json) · [按行程驱动的另一组](../RESULTS.md)')
+    line('[项目首页](../../../README.md) · [加力方法](../../../FRACTURE.md#直接加力的独立对照) · [同力三维观察台](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/inspect.html) · [回放方法](../../../FRACTURE.md#同一脚力下观察四套踏板) · [事件表](events.csv) · [逐案复核](summary.json) · [按行程驱动的另一组](../RESULTS.md)')
     line()
     good=[r for r in rows if not r['numerically_censored']]
     broken=[r for r in good if split(r)]
@@ -77,6 +79,36 @@ def render():
          '表格按各自发生的那一积分步读施加力，不做行程平均。位移取受力斑的实际位移。横线表示本次未观察到或记录中止。'
          '峰后失稳时理想加载器仍追着踏面施力，不能用这些动态结果推算真实车辆的踩断力。')
     line()
+    primary=list(group('rise'))
+    if len(primary)==4:
+        line('## 同一瞬间的踏面位移与损伤')
+        line()
+        line('每格先列位移，单位 mm，再列到达该力时整套总成已经出现的现象。'
+             '“未触发”只表示还未达到损伤起始条件，可能已经屈服或存在塑性变形。'
+             '“软化”指至少一个积分点触发损伤模型，“局部破坏”指已经有实体单元停止传力。'
+             '以首次达到各档的时刻为准，行程结束后不外推。位移按相邻批次插值。')
+        line()
+        cells={k:{v['force_N']:v for v in r['levels']} for k,r in zip(NAMES,primary,strict=True)}
+        phases={'before_damage':'未触发','softening':'软化','lost':'局部破坏','one_side':'单侧撕穿',
+                'arm_span':'整臂中断','shoe_free':'踏面脱离'}
+        matrix=[]
+        for f in sorted(set().union(*(set(t) for t in cells.values()))):
+            entry=[f'{f} N']
+            for r in primary:
+                v=cells[r['name']].get(f)
+                entry.append('—' if not v or r['numerically_censored'] else
+                             f"{v['shoe_mm']:.3f}　{phases[v['stage']]}")
+            matrix.append(entry)
+        table(['正踩，200 N/ms',*LABEL.values()],matrix)
+        def location(items):
+            return '、'.join(PARTS[p] for p in items) if items else '—'
+        def stages(r):
+            d=r['first_damage']
+            if r['numerically_censored']:return [link(r),*['—']*5]
+            return [link(r),fmt(d),location(d['parts'] if d else []),fmt(r['first_loss']),
+                    location(r['first_parts']),fmt(tear(r))]
+        table(['答卷','触发损伤 kN','最早软化的零件','首个单元退出 kN','最早退出的零件','孔边撕穿 kN'],
+              [stages(r) for r in primary])
     for profile,prg in PROFILES.items():
         current=list(group(profile))
         if not current:continue
@@ -90,11 +122,11 @@ def render():
         records=[]
         for r in current:
             x=tear(r)
-            fields=[fmt(r['first_loss']),fmt(x),fmt(x,'time_ms',1),fmt(x,'shoe_mm',1),
+            fields=[fmt(r['first_damage']),fmt(r['first_loss']),fmt(x),fmt(x,'time_ms',1),fmt(x,'shoe_mm',1),
                     fmt(r['paths']['arm_span']),fmt(r['paths']['shoe_free'])]
-            if r['numerically_censored']:fields=['—']*6
+            if r['numerically_censored']:fields=['—']*7
             records.append([link(r),*fields,f"{r['observed_N']*.001:.2f}",status(r),STOPS[r['status']]])
-        table(['答卷','首次局部破坏 kN','孔边撕穿 kN','撕穿时刻 ms','撕穿时位移 mm',
+        table(['答卷','触发损伤 kN','首次局部破坏 kN','孔边撕穿 kN','撕穿时刻 ms','撕穿时位移 mm',
                '整臂中断 kN','踏面路径中断 kN','记录到 kN','材料状态','停止原因'],records)
         if profile.startswith('hold'):
             def elapsed(k):
@@ -104,7 +136,7 @@ def render():
             details=[]
             for r in current:
                 if r['numerically_censored']:continue
-                max_t=min(prg.end(),r['end_ms'])
+                max_t=r['accepted_until_ms']
                 hold=min(prg.hold,max(0.,max_t-(prg.cap/prg.rate+6)))
                 if r['observed_N']<prg.cap-.001:hold=0.
                 details.append([link(r),f'{hold:.2f}',elapsed(r['first_loss']),elapsed(tear(r))])
@@ -128,10 +160,31 @@ def render():
             return fmt(r['first_loss'])+' / '+fmt(tear(r))
         data.append([MODE[profile],*[cell(k) for k in NAMES]])
     if data:table(['正踩',*LABEL.values()],data)
+    line('## 何时开始有明显的动力效应')
+    line()
+    line('直接加力相当于一个能追着踏面运动的理想加载器。撕穿以后它仍在做功，踏板可能迅速加速。'
+         '速度按连续两个批次末位移之差除以时间间隔计算。事件列使用事件前最后一个完整批次。'
+         '末段列使用停机条件前最后一个完整批次，剔除跨越行程或保压终点的批次。'
+         '这些速度和动能变化只描述数值加载器，不代表人脚的运动能力。')
+    line()
+    dyn=[]
+    for profile in PROFILES:
+        for r in group(profile):
+            if r['numerically_censored']:continue
+            x=tear(r)
+            last=r['last_complete']
+            def speed(event):
+                return f"{event['preceding_batch']['speed_m_s']:.2f}" if event else '—'
+            dyn.append([MODE[profile],link(r),speed(r['first_loss']),speed(x),
+                        f"{r['max_batch_speed_m_s']:.2f}",f"{last['kinetic_over_internal']*100:.2f}%",
+                        f"{last['external_work_J']:.1f}",f"{last['kinetic_J']:.1f}"])
+    if dyn:
+        table(['工况','答卷','首损前 m/s','撕穿前 m/s','最大批均速 m/s','末段动能 / 内力功','末段外功 J','末段动能 J'],dyn)
     line('## 如何核对')
     line()
     line('一行 CSV 对应一个完整积分批次。end_command_N 为末端指令，mean_foot_N 为实际施加力的批次平均。'
-         '批次有可能超过终止位移，材料事件只统计至首次到达限位的步。'
+         '终止条件按批次检查。原始末批读数 raw_last_batch_shoe_mm 和 raw_last_batch_ms 可能超出限位或时间。'
+         '材料事件只统计至 accepted_until_ms。2000 N 位移以相邻批次线性插值。'
          '动能列取首次失效前最后完整批次，未失效时取停止前的完整批次。功差按末批次的动能、内力功、阻尼耗散之和减外力功，再除以外力功。'
          '两根销轴用量化三维坐标独立检查，表中显示能同时证明正间距的快照数及总数。')
     line()
@@ -145,7 +198,19 @@ def render():
                           '—' if disp is None else f'{disp:.4f}',f"{100*r['kinetic_over_internal']:.3f}%",
                           f"{100*r['end_energy_error_over_work']:+.4f}%",str(ok)+' / '+str(len(q)),r['deleted']])
     table(['工况','答卷','2000 N 时位移 mm','动能 / 内力功','末批功差','快照复核','退出单元数'],items)
-    line('检查通过只支持所列数值实现。压力分布、材料断裂参数、焊缝、车身、摩擦、止挡和人体运动都没有实物标定。')
+    line('## 支座反力和总成运动是否相符')
+    line()
+    line('把踏面脚力、两端吊耳对总成的约束力、推杆约束力按正负号相加，结合质量和阻尼重算可沿加载方向运动的节点的质心。'
+         '表中最大偏差将这个估值与节点坐标比较。重算时每个批次只用一个平均合力，快速变化会带来差异。'
+         '再用冲量推算总动量，核对其能否由同一时刻的动能支持。计数只含停机前的快照。'
+         '[公式和限制](../../../FRACTURE.md#从支座反力复核运动) · [每张快照的有符号冲量与质心](summary.json)')
+    line()
+    table(['工况','答卷','可动质量 g','最大质心偏差 mm','动量越界 / 检查数'],
+          [[MODE[r['profile']],link(r),f"{m['moving_z_mass_g']:.1f}",
+            '—' if m['max_centroid_difference_mm'] is None else f"{m['max_centroid_difference_mm']:.4f}",
+            f"{m['exceedances']} / {m['examined']}"]
+           for profile in PROFILES for r in group(profile) for m in (r['momentum'],)])
+    line('上述复核只针对数值实现。压力分布、材料断裂参数、焊缝、车身、摩擦、止挡和人体运动都没有实物标定。')
     return '\n'.join(lines)+'\n'
 
 

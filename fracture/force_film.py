@@ -82,10 +82,10 @@ def ledger():
             assert abs(load_N-PROFILES['rise'].target(ms))<1.e-6
             r=data[name]
             code='loading'
-            for key,action in [('local_loss',r['first_loss']),('one_side_open',tear(r)),
+            for key,action in [('damage_onset',r['first_damage']),('local_loss',r['first_loss']),('one_side_open',tear(r)),
                                ('arm_span',r['paths']['arm_span']),('shoe_free',r['paths']['shoe_free'])]:
                 if action and step>=action['step']-1:code=key
-            assert (count>0)==(code!='loading')
+            assert (count>0)==(code not in ('loading','damage_onset'))
             line.extend([round(ms,8),round(load_N,3),round(z,5),count,code,int(test>=until-1.e-8)])
         writer.writerow(line)
     return table.getvalue()

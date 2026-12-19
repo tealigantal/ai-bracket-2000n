@@ -39,7 +39,7 @@ def payload(name,record):
                 faces=pack(faces.astype('<i2')),dead=pack(np.maximum(0,dead-1).astype('<i4')),
                 delta=motion['delta'],dt=dt,batch=int(steps[0]),end=float(end),
                 z=[0.,*rows[:,1].round(5).tolist()],censored=record['numerically_censored'],
-                stop=STOPS[record['status']],loss=event(record['first_loss']),
+                stop=STOPS[record['status']],damage=event(record['first_damage']),loss=event(record['first_loss']),
                 side=event(tear(record)),span=event(record['paths']['arm_span']),
                 free=event(record['paths']['shoe_free']))
 

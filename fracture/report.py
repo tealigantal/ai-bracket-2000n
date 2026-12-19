@@ -8,7 +8,7 @@ from .forces import LABELS
 TARGET=RESULT/'RESULTS.md'
 NAMES={'doubao':'豆包','qwen':'Qwen','deepseek':'DeepSeek','kimi':'Kimi'}
 SOLVER={'hull':'实体间距对照','ring':'整圈分力','surface':'三维面搜索','smooth':'三维曲面搜索','dense':'加密孔壁取样','axis':'初版轴心'}
-PROFILES=['coarse','main','fine','half_speed','small_step','volume','short','long','soft','hard',
+PROFILES=['coarse','main','fine','half_speed','quarter_speed','small_step','tighter','volume','short','long','soft','hard',
           'qt1000','qt1100','qt1200']
 STOPS={'contact_search':'接触搜索中止','numerical_limit':'网格畸变中止',
        'face_turned':'踏面背转','patch_lost':'加载面脱离','crossed_fork':'越过推杆位置',

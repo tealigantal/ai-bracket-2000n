@@ -15,12 +15,14 @@ from .faces import separate
 from .force_ramp import PROFILES,WORK,ROOT,signature,LIMIT
 from .model import PARTS
 from .payload import pack
+from .ramp_balance import balance,validate_centroid
 from .spacing import separation
 from .topology import geometry,paths
 
 FOLDER=ROOT/'cases'
 HEAD=DIAG+('end_command_N','mean_foot_N','mean_body_N','mean_fork_N','min_shoe_mm','max_shoe_mm','end_ms')
 NUMERIC=('contact_search','numerical_limit')
+LEVELS=(500,1500,2000,5000,10000,12000,14000,15000,15500,15800,16000,16500)
 
 
 def write(path):
@@ -83,7 +85,8 @@ def images(d,m,part,prg,dead,rows):
         metal=x[m.cells[live&(part<=1)]]
         gaps=[separation(metal,x[m.cells[live&(part==j)]]) for j in (4,5)]
         proof.append([step,*gaps])
-    return proof
+    return proof,balance(m,rows,it,u,d['dt_ms'],prg.config(d['name']).visc,
+                         min(prg.end(),(d['first_160_step'] if d['first_160_step']>0 else steps[-1])*d['dt_ms']))
 
 
 def accepted_forces(prg,dt,rows):
@@ -161,36 +164,77 @@ def review(path):
         assert abs(prg.target((k-1)*dt)-force)<.00111
         j=np.searchsorted(rows[:,0],k)
         assert rows[j,23]-.000025<=u<=rows[j,24]+.000025
-    proof=images(d,m,part,prg,dead,rows)
+    proof,mechanics=images(d,m,part,prg,dead,rows)
     valid=np.where(dead<=cutoff,dead,0)
     links=paths(cfg,valid)
     faces=separate(name,prg.grid,prg.offset,valid)
     for key,value in links.items():
         if value is not None:assert faces[key] and faces[key]<=value
     if status in ('arm_span','shoe_free'):assert paths(cfg,dead)[status]
+    tstop=min(prg.end(),(limit if limit>0 else last)*dt)
+    completed=np.flatnonzero(rows[:,0]*dt<=tstop+1.e-9)
+    # mm/ms is numerically m/s. Do not let the last overrun batch affect
+    # the reported speeds, forces, or kinetic ratios at the stop.
+    speed=np.diff(rows[:,1],prepend=0)/(rows[0,0]*dt)
+    def kinematics(j):
+        return dict(step=int(rows[j,0]),time_ms=round(float(rows[j,0])*dt,6),
+                    shoe_mm=round(float(rows[j,1]),5),speed_m_s=round(float(speed[j]),5),
+                    external_work_J=round(float(rows[j,5])*.001,5),
+                    kinetic_J=round(float(rows[j,2])*.001,5),
+                    kinetic_over_internal=round(float(rows[j,2]/max(rows[j,3],.001)),7))
     def event(k):
         if not k:return None
         u,cmd=changes[k]
-        return dict(step=int(k),time_ms=round((k-1)*dt,6),force_N=round(cmd,3),shoe_mm=round(u,5))
+        j=np.flatnonzero(rows[:,0]<k)[-1]
+        return dict(step=int(k),time_ms=round((k-1)*dt,6),force_N=round(cmd,3),shoe_mm=round(u,5),
+                    preceding_batch=kinematics(j))
     first=int(valid[valid>0].min()) if valid.any() else None
-    before=rows[:,0]<first if first else rows[:,0]<=cutoff
-    j=np.where(before)[0][-1]
+    j=completed[rows[completed,0]<first][-1] if first else completed[-1]
     ratio=lambda a,b:round(float(a/max(abs(b),.001)),7)
     threshold=min(prg.cap,prg.target((cutoff-1)*dt))
     loss_part=sorted({PARTS[part[i]] for i in np.where(valid==first)[0]}) if first else []
-    good=rows[:,19]>=2000
+    damage=None
+    starts=init[(init>0)&(init<=cutoff)]
+    if len(starts):
+        k=int(np.min(starts))
+        damage=dict(step=k,time_ms=round((k-1)*dt,6),
+                    force_N=round(float(prg.target((k-1)*dt)),3),
+                    parts=sorted({PARTS[int(v)] for v in part[init==k]}))
+    if first:assert damage and damage['step']<=first
+    # Record the first rising crossing of each force level, before any hold.
+    # Invert the analytical command so a plateau never picks the final state.
+    levels=[]
     disp2=None
-    if good.any():disp2=round(float(np.interp(2000,rows[:,19],rows[:,1])),6)
+    for value in LEVELS:
+        if value>threshold+1.e-6:continue
+        lo,hi=0.,tstop
+        for _ in range(50):
+            mid=.5*(lo+hi)
+            if prg.target(mid)<value:lo=mid
+            else:hi=mid
+        assert abs(prg.target(hi)-value)<1.e-5
+        z=round(float(np.interp(hi,rows[:,25],rows[:,1])),6)
+        step=hi/dt+1.
+        assert rows[0,25]<hi
+        if value==2000:disp2=z
+        def hit(k):return k is not None and k<=step+1.e-7
+        stage=('arm_span' if hit(links['arm_span']) else 'shoe_free' if hit(links['shoe_free'])
+               else 'one_side' if hit(links['negative_z']) or hit(links['positive_z'])
+               else 'lost' if hit(first) else 'softening' if damage and hit(damage['step'])
+               else 'before_damage')
+        levels.append(dict(force_N=value,time_ms=round(hi,6),shoe_mm=z,stage=stage))
     return dict(case=d['case'],status=status,profile=d['profile'],name=name,
        grid=cfg.grid,offset_mm=cfg.offset,rate_N_ms=prg.rate,cap_N=prg.cap,hold_ms=prg.hold,
        numerically_censored=status in NUMERIC,accepted_to_step=int(cutoff),observed_N=round(float(threshold),3),
-       at_2000_mm=disp2,deleted=int(np.sum(valid>0)),first_parts=loss_part,first_loss=event(first),
+       at_2000_mm=disp2,levels=levels,first_damage=damage,deleted=int(np.sum(valid>0)),first_parts=loss_part,first_loss=event(first),
        paths={k:event(v) for k,v in links.items()},faces={k:event(v) for k,v in faces.items()},
        last_complete_batch_before_loss_or_stop=int(rows[j,0]),
        kinetic_over_internal=ratio(rows[j,2],rows[j,3]),
        end_energy_error_over_work=ratio(rows[-1,2:5].sum()-rows[-1,5],rows[-1,5]),
-       end_shoe_mm=round(float(rows[-1,1]),4),end_ms=round(last*dt,6),
-       spacing_columns=['step','pivot_lower_mm','output_lower_mm'],spacing_mm=proof)
+       accepted_until_ms=round(tstop,8),last_complete=kinematics(completed[-1]),
+       max_batch_speed_m_s=round(float(np.max(speed[completed])),5),
+       raw_last_batch_shoe_mm=round(float(rows[-1,1]),4),raw_last_batch_ms=round(last*dt,6),
+       spacing_columns=['step','pivot_lower_mm','output_lower_mm'],spacing_mm=proof,momentum=mechanics)
 
 
 def summary(records):
@@ -198,12 +242,14 @@ def summary(records):
     w=csv.writer(out,lineterminator='\n')
     events=('first_loss','negative_z','positive_z','arm_span','shoe_free','pivot_pin','output_pin')
     keys=('case','status','grid','rate_N_ms','offset_mm','cap_N','hold_ms','observed_N','deleted',
-          'at_2000_mm','kinetic_over_internal','end_energy_error_over_work','numerically_censored')
+          'at_2000_mm','accepted_until_ms','max_batch_speed_m_s','kinetic_over_internal','end_energy_error_over_work','numerically_censored')
     labels=['force_N','time_ms','shoe_mm']
-    w.writerow([*keys,*[k+'_'+field for k in events for field in labels]])
+    w.writerow([*keys,'first_damage_force_N','first_damage_time_ms',*[k+'_'+field for k in events for field in labels]])
     for r in records:
         items=[r['first_loss']]+[r['paths'][k] for k in events[1:]]
-        w.writerow([*[r[k] for k in keys],*[e[field] if e is not None else '' for e in items for field in labels]])
+        damage=r['first_damage']
+        w.writerow([*[r[k] for k in keys],*[damage[k] if damage else '' for k in labels[:2]],
+                    *[e[field] if e is not None else '' for e in items for field in labels]])
     return out.getvalue()
 
 
@@ -220,6 +266,7 @@ def publish():
 
 
 def verify():
+    validate_centroid()
     files=sorted(FOLDER.glob('*.json'))
     assert files and {p.stem for p in files}=={p.stem for p in FOLDER.glob('*.csv')}
     rows=[review(p) for p in files]

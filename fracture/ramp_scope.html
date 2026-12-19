@@ -24,7 +24,7 @@
 #onset button:hover{color:var(--mint)}
 @media(max-width:1190px){.playback{flex-wrap:wrap}.playback .stamp{margin-left:auto}#time{font-size:.96rem}#position{font-size:1.32rem}}
 @media(max-width:950px){.chartArea{grid-row:2/5}.chartHead{grid-row:1}.readings,#onset{grid-column:1}.readings strong{font-size:1.45rem}}
-@media(max-width:630px){#position{font-size:1.38rem}.meta>span{font-size:.7rem}.stamp{gap:.35rem}}
+@media(max-width:630px){#onset{display:grid;grid-template-columns:repeat(3,1fr)}#position{font-size:1.38rem}.meta>span{font-size:.7rem}.stamp{gap:.35rem}}
 </style>
 </head>
 <body>
@@ -52,9 +52,9 @@
 </section>
 <aside aria-label="力控试验读数">
  <div class="strip"><h2>加力试验</h2><select id="focus" aria-label="选择答卷"></select></div>
- <p class="spec">从零起步，在踏面正中施力。12 ms 后每毫秒增加 200 N。选下方脚力可立即跳转。</p>
+ <p class="spec">从零起步，在踏面正中施力。12 ms 后每毫秒增加 200 N。下方可选脚力。</p>
  <div id="onset" aria-label="脚力预设">
-  <button data-n="2000">2 kN</button><button data-n="10000">10 kN</button>
+  <button data-n="500">500 N</button><button data-n="1500">1.5 kN</button><button data-n="2000">2 kN</button><button data-n="10000">10 kN</button>
   <button data-n="14000">14 kN</button><button data-n="15000">15 kN</button>
  </div>
  <div class="readings"><div><small>踏面位移</small><strong id="shoe">—</strong></div><div><small>本方案记录至</small><strong id="end">—</strong></div></div>

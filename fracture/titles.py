@@ -52,7 +52,7 @@ def cues(rows):
         (.12,4.16,'四家 AI 设计的刹车踏板，能踩断吗？','相同的装车接口和受力位置，四份方案独立计算。'),
         (4.52,8.45,'从踏面正中加压','镜头跟随豆包方案。橙色区域宽 30 mm，高 20 mm。'),
         (8.84,12.7,'沿踏板臂，找到推杆销','橙色销轴连接输出端。靠近镜头一侧的夹具省略显示。'),
-        (13.02,16.24,'销孔周围的金属开始变形','压头持续推进，脚下阻力还在上升。'),
+        (13.02,16.24,'销孔周围的金属逐渐变形','压头持续推进，脚下阻力接近破坏前的峰值。'),
         (16.50,18.50,f'{peak:.2f} kN　脚下阻力达到峰值','这个峰值出现在首次局部破坏之前。'),
         (18.61,20.37,'孔边出现局部破坏',f'首个单元失效前，脚下阻力约 {first:.2f} kN。'),
         (20.52,23.37,'销孔一侧撕穿',f'撕穿前约 {side:.2f} kN，另一侧仍有金属相连。'),
@@ -128,7 +128,7 @@ class Titles:
         extra=x>160.001
         accent=GOLD if extra else SEA
         self.bar(143,102,13,42,accent)
-        tag='虚拟试验  /  正踩  ·  中网格' if not extra else '延长行程  /  仅作模型观察'
+        tag='行程控制  /  正踩  ·  中网格' if not extra else '延长行程  /  仅作模型观察'
         self.text(187,121,tag,43,'bold')
         if 4.2<t<30.72:
             strength=fade(4.2,30.72,t,.25)
@@ -161,11 +161,11 @@ class Titles:
                 self.bar(px,1648,785,4,WHITE,.44*f)
                 self.text(px,1743,LABELS[j],58,'bold',WHITE,f)
                 self.text(px,1874,f"{self.rows[key]['peak']['foot_N']*UNITS:.2f} kN",102,'digits',WHITE,f)
-        note='本组接触计算存在局部穿透，不能据此推断实车断裂力。'
+        note='虚拟试验　/　本组接触计算存在局部穿透，不能推断实车断裂力。'
         if t>=30.77:
             note='换用细网格后，DeepSeek 到 160 mm 未见局部破坏。以上峰值均不能当作实车断裂力。'
         self.text(151,2062,note,43 if t>=30.77 else 38,'body',GREY,.98)
-        self.text(3690,2062,'三维慢放    /    合成音效',38,'body',GREY,.94,'rm')
+        self.text(3690,2062,'形变帧间插值    /    合成音效',38,'body',GREY,.94,'rm')
         return Image.alpha_composite(base,ink)
 
 

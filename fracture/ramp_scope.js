@@ -145,7 +145,7 @@ function draw(){
    d.force.textContent=f(q.h,1)+' mm';
    const reached=ev=>ev&&q.live+1.e-8>=ev.t;
    const state=reached(d.span)?'整臂中断':reached(d.free)?'踏面脱离':reached(d.side)?'孔边单侧撕穿':
-       q.gone?'局部破坏':q.live>0?'加载中':'起点';
+       q.gone?'局部破坏':reached(d.damage)?'材料已触发损伤':q.live>0?'加载中':'起点';
    d.status.textContent=q.finished&&d.censored?'计算中止':q.finished&&state==='加载中'?'未见破坏':state;
    d.status.className=q.gone||q.finished&&d.censored?'warm':'';
    d.mode.textContent=q.finished?'停在 '+kn(command(q.live))+' kN':'退出 '+q.gone;

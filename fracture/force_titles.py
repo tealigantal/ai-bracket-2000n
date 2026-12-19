@@ -12,7 +12,7 @@ from .ramp_guide import tear,split,LABEL,fmt
 from .ramp_motion import CACHE
 from .titles import Titles,WHITE,SEA,GOLD,GREY,fade
 
-STATUS={'loading':'尚未出现单元失效','local_loss':'局部破坏','one_side_open':'孔边单侧撕穿',
+STATUS={'loading':'尚未触发损伤','damage_onset':'开始软化，尚无单元退出','local_loss':'局部破坏','one_side_open':'孔边单侧撕穿',
         'arm_span':'踏板臂的材料路径中断','shoe_free':'踏面到两孔的路径中断'}
 
 
@@ -37,7 +37,7 @@ class ForceTitles(Titles):
         self.feature=[
             (.12,3.96,'四家 AI 的刹车踏板，能踩断吗？','踏面正中施力。指针显示每套踏板承受的脚力。'),
             (4.18,7.02,'从 2 kN 继续加力','工装跟随踏面移动，每毫秒再加 200 N。'),
-            (7.34,10.42,'同一套安装位，每家 100 点预算','四份独立答卷都选了 12 mm 厚的普通钢臂。'),
+            (7.34,10.42,'同一套安装位，每家 100 点预算','四份独立答卷都选了 12 mm 厚的 S 级钢臂。'),
             (10.72,12.95,'看橙色推杆销的孔边','孔边撕穿一侧时，另一侧仍可能传力。')]
         # Keep the laboratory visible behind the readout.
         self.shades=[]
@@ -70,7 +70,7 @@ class ForceTitles(Titles):
         self.text(192,116,'直接加力  /  正踩  ·  中网格',46,'bold')
         if frozen:
             self.bar(1457,66,925,106,(6,21,30),.84)
-            self.text(1920,119,'时间暂停　·　比较同一脚力',52,'bold',GOLD,1,'mm')
+            self.text(1920,119,f"同力定格　·　{float(row['sim_ms']):.3f} ms",52,'bold',GOLD,1,'mm')
         elif t>31 and t<33.18:
             self.text(1920,119,'继续加力',52,'bold',SEA,fade(31.,33.18,t),'mm')
         common=len(set(row[k+'_applied_N'] for k in NAMES))==1
@@ -113,7 +113,7 @@ class ForceTitles(Titles):
                     self.text(953+i*718,1692+119*j,fmt(event),72,'digits' if event else 'bold',
                               GOLD if j==1 else WHITE,final)
         self.text(151,2054,'虚拟试验　/　材料未经实测标定，不能推断实车断裂力。',39,'body',GREY)
-        self.text(3694,2054,'三维慢放　 /　合成音效',38,'body',GREY,1,'rm')
+        self.text(3694,2054,'按积分步判定破坏　/　形变帧间插值　/　合成音效',38,'body',GREY,1,'rm')
         return Image.alpha_composite(base,ink)
 
 

@@ -8,13 +8,38 @@
 
 ## 多大的脚力能踩断
 
+**先分清哪一处断了。** 四套虚拟踏板都出现了推杆销孔到一侧外缘的贯穿裂口。另一侧仍有金属连接。到受力斑位移 160 mm，四套都没有测到整条踏板臂断成两段的力。也不能据此认定踏板还能正常制动。
+
+### 直接加大脚力
+
+[**下载同力三维观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/inspect.html) · [**44 秒 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/observe.mp4) · [**各档脚力下的位移和破坏**](results/fracture/ramp/TRIALS.md) · [逐步事件 CSV](results/fracture/ramp/events.csv) · [计算和复核方法](FRACTURE.md#直接加力的独立对照)
+
+从静止状态正踩，平滑起步 12 ms，随后每毫秒加力 200 N。四家分别用 8424 个八节点实体，材料、预算和接口均按交卷记录。模拟的试验机持续跟随踏面运动。1 kN 等于 1000 N。这是一场动态过载试验，没有实车断裂力或安全名次。
+
+|中网格正踩|2000 N 时踏面位移|首个单元失效|孔边单侧撕穿|撕穿时踏面位移|整臂断开力|
+|---|---:|---:|---:|---:|---|
+|[豆包](results/fracture/ramp/cases/doubao-rise.csv)|0.734 mm|15.64 kN|15.85 kN|76.71 mm|未测到|
+|[Qwen](results/fracture/ramp/cases/qwen-rise.csv)|0.737 mm|15.64 kN|15.86 kN|77.03 mm|未测到|
+|[DeepSeek](results/fracture/ramp/cases/deepseek-rise.csv)|0.795 mm|16.00 kN|16.13 kN|93.45 mm|未测到|
+|[Kimi](results/fracture/ramp/cases/kimi-rise.csv)|0.749 mm|15.86 kN|16.02 kN|66.48 mm|未测到|
+
+最先触发材料损伤的是哪个零件？豆包、Qwen 和 DeepSeek 先在推杆销出现软化，Kimi 先在踏板臂。四套最先退出承载的单元都在踏板臂。**在同一时刻施加约 15.94 kN，豆包和 Qwen 孔边已撕穿，Kimi 局部破坏，DeepSeek 仍在软化。** [第 408 帧起的定格读数](results/fracture/film/prescribed.csv)保留这一时刻。
+
+豆包与 Qwen 的撕穿力实际只差约 2 N。表中保留两位小数用于回查，不能据此分出安全高低。撕穿前一整批次的踏面平均速度已达 9.10 至 10.25 m/s。随后运动继续加速，四套末段动能与内力功之比约 53% 至 107%。数值加载器没有人体速度限制。
+
+![同一脚力时刻的四套踏板，橙色为推杆销，红色标出失效单元露出的表面](results/fracture/ramp/inspect.png)
+
+下载 HTML 后在浏览器打开。选 500 N、1500 N 或 2 kN 查看踏面位移。选某一家的“孔边撕穿”可定格四个工位，切到“整套总成”看变形。**力和破坏读自积分步，几何在相邻快照之间插值**，不同工位到行程后分别停止。数值模型没有实测标定的断裂参数、真实焊缝、鞋底和车辆止挡。
+
+### 改用压头控制行程
+
 [**四家三维观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/inspect.html) · [**45 秒录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/observe.mp4) · [快照与插值说明](FRACTURE.md#四家同步三维观察台)
 
 下载 HTML 后用浏览器打开。试试选豆包，点“单侧撕穿前”，再点“隐藏推杆销”和“网格”。压头走到 80.08 mm 时，豆包和 Kimi 的孔边已经撕穿，Qwen 尚有一小段金属相连，DeepSeek 还没有单元退出。切回整套总成可以对照变形。
 
 ![四套踏板在同一压头行程下的推杆孔，红色表示失效后新露出的材料面](results/fracture/hull/inspect.png)
 
-**四套踏板都没有测出整臂断开的力。** 如果把“断”理解为推杆销孔一侧的金属撕穿，这组中网格正踩计算观察到了四次。撕穿瞬间的阻力比之前的峰值低。下表只回答这两个数值问题，不能当作实车踩断力或安全排名。
+**同样的总成，为什么这次撕穿时的脚力小了？** 这次试验规定压头走多远，力由压头弹簧压缩量决定。孔边软化后即使压头继续前进，阻力也可能下降。四套总成都先经过接近 15 kN 的峰值，随后孔边单侧撕穿。两种试验中都没有测到整臂断开。
 
 |实体间距对照组|第一次局部破坏前峰值|局部破坏前脚力|单侧撕穿前脚力|单侧撕穿行程|整臂断开力|
 |---|---:|---:|---:|---:|---|
@@ -349,7 +374,7 @@ Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模
 
 ## 试验依据及边界
 
-本项目借用大型 MPV 的使用场景。没有任何在售车型的踏板图纸、车辆标定或厂商验收标准。下列数值只在各自试验范围内使用。
+本项目借用大型 MPV 的使用场景。没有任何在售车型的踏板图纸、车辆标定或厂商验收标准。作为新闻背景，[市场监管总局 2026 年 12 月 19 日公布的召回信息](https://www.samr.gov.cn/zw/zh/art/2026/art_c149d770cdfe410d8734b52ec7fcb5b3.html)涉及制动踏板总成，未列断裂力。这里的四份 AI 答卷不对应公告中的车辆，也不能用来重建事故原因。下列数值只在各自试验范围内使用。
 
 - [GB 21670—2025](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5CC330073FDA2E395D2554FEFC1256DF) 的[公开条文](https://www.huaxiajianyan.com/ueditor/php/upload/file/20250904/1756946195992205.pdf)中，5.2.2 j）与 7.4.2.2 涉及制动踏板和支架强度及检查。表 3 的 65–500 N 属于整车 O 型制动性能试验，本项目不测制动距离或整车减速度。
 - [GB 7258—2017](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=06A0C376A0CA7B14E93106194C99730F) 的[第 7.2.9 条](https://jjzd.quanzhou.gov.cn/jtfg/201801/W020180110305858072424.pdf#page=30)规定，乘用车的行车制动在产生最大制动效能时，所需踏板力不超过 500 N。该值回答驾驶员需要多大操作力，不能用来判断金属何时断开。[GB 7258—2026 实施时间公告](https://www.sac.gov.cn/xw/bzhdt/art/2026/art_1ac09dacebde4c9c8ad56b6b9c6a8408.html)列明自 2027 年 7 月 1 日实施。本次按 2026 年 12 月的标准状态记录。
