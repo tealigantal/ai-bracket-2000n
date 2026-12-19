@@ -4542,5 +4542,482 @@
       ],
       "cube_edge_mm": 0.0855
     }
+  },
+  {
+    "solver": "smooth",
+    "name": "deepseek",
+    "step": 909568,
+    "head_mm": 77.679,
+    "removed": 0,
+    "nominal_deficit_mm": 0.01853,
+    "cells": [
+      165,
+      7449
+    ],
+    "certificate": null
+  },
+  {
+    "solver": "smooth",
+    "name": "deepseek",
+    "step": 953344,
+    "head_mm": 81.995,
+    "removed": 0,
+    "nominal_deficit_mm": 0.02553,
+    "cells": [
+      796,
+      7558
+    ],
+    "certificate": null
+  },
+  {
+    "solver": "smooth",
+    "name": "deepseek",
+    "step": 982528,
+    "head_mm": 84.872,
+    "removed": 4,
+    "nominal_deficit_mm": 0.03243,
+    "cells": [
+      797,
+      7537
+    ],
+    "certificate": null
+  },
+  {
+    "solver": "smooth",
+    "name": "deepseek",
+    "step": 1021440,
+    "head_mm": 88.709,
+    "removed": 8,
+    "nominal_deficit_mm": 0.04576,
+    "cells": [
+      797,
+      7537
+    ],
+    "certificate": {
+      "point_mm": [
+        78.626769092,
+        0.021640115,
+        -5.976613792
+      ],
+      "centres": [
+        [
+          -0.985525007,
+          -0.056010414,
+          0.984659851
+        ],
+        [
+          0.985525007,
+          -0.985525007,
+          0.985525007
+        ]
+      ],
+      "half_sides": [
+        0.014460518,
+        0.014460518
+      ],
+      "cube_edge_mm": 0.0016
+    }
+  },
+  {
+    "solver": "smooth",
+    "name": "doubao",
+    "step": 510720,
+    "head_mm": 38.354,
+    "removed": 0,
+    "nominal_deficit_mm": 0.0234,
+    "cells": [
+      166,
+      7342
+    ],
+    "certificate": null
+  },
+  {
+    "solver": "smooth",
+    "name": "doubao",
+    "step": 554496,
+    "head_mm": 42.671,
+    "removed": 0,
+    "nominal_deficit_mm": 0.0718,
+    "cells": [
+      2056,
+      7774
+    ],
+    "certificate": {
+      "point_mm": [
+        75.360637891,
+        -4.938478047,
+        -4.377589612
+      ],
+      "centres": [
+        [
+          -0.979813594,
+          0.320567243,
+          0.403882797
+        ],
+        [
+          0.979813594,
+          0.979813594,
+          0.979813594
+        ]
+      ],
+      "half_sides": [
+        0.02016622,
+        0.02016622
+      ],
+      "cube_edge_mm": 0.0132
+    }
+  },
+  {
+    "solver": "smooth",
+    "name": "doubao",
+    "step": 598272,
+    "head_mm": 46.987,
+    "removed": 0,
+    "nominal_deficit_mm": 0.1295,
+    "cells": [
+      2056,
+      7774
+    ],
+    "certificate": {
+      "point_mm": [
+        75.37509035,
+        -4.862595907,
+        -3.95873311
+      ],
+      "centres": [
+        [
+          -0.96410273,
+          0.251254442,
+          0.386425513
+        ],
+        [
+          0.96410273,
+          0.96410273,
+          0.96410273
+        ]
+      ],
+      "half_sides": [
+        0.035861373,
+        0.035861373
+      ],
+      "cube_edge_mm": 0.0314
+    }
+  },
+  {
+    "solver": "smooth",
+    "name": "doubao",
+    "step": 642048,
+    "head_mm": 51.303,
+    "removed": 0,
+    "nominal_deficit_mm": 0.19333,
+    "cells": [
+      166,
+      7342
+    ],
+    "certificate": {
+      "point_mm": [
+        75.357338653,
+        4.883835855,
+        -3.430190455
+      ],
+      "centres": [
+        [
+          -0.946747197,
+          0.170337477,
+          -0.41752826
+        ],
+        [
+          0.946747197,
+          0.946747197,
+          0.946747197
+        ]
+      ],
+      "half_sides": [
+        0.05319955,
+        0.05319955
+      ],
+      "cube_edge_mm": 0.0293
+    }
+  },
+  {
+    "solver": "smooth",
+    "name": "doubao",
+    "step": 685824,
+    "head_mm": 55.619,
+    "removed": 0,
+    "nominal_deficit_mm": 0.27092,
+    "cells": [
+      166,
+      7342
+    ],
+    "certificate": {
+      "point_mm": [
+        75.344761994,
+        4.838527709,
+        -2.93822081
+      ],
+      "centres": [
+        [
+          -0.925482733,
+          0.09732142,
+          -0.412758618
+        ],
+        [
+          0.925482733,
+          0.925482733,
+          0.925482733
+        ]
+      ],
+      "half_sides": [
+        0.07444275,
+        0.07444275
+      ],
+      "cube_edge_mm": 0.0437
+    }
+  },
+  {
+    "solver": "smooth",
+    "name": "kimi",
+    "step": 608000,
+    "head_mm": 47.946,
+    "removed": 0,
+    "nominal_deficit_mm": 0.01825,
+    "cells": [
+      797,
+      7559
+    ],
+    "certificate": null
+  },
+  {
+    "solver": "smooth",
+    "name": "kimi",
+    "step": 651776,
+    "head_mm": 52.262,
+    "removed": 0,
+    "nominal_deficit_mm": 0.02113,
+    "cells": [
+      796,
+      7558
+    ],
+    "certificate": null
+  },
+  {
+    "solver": "smooth",
+    "name": "kimi",
+    "step": 695552,
+    "head_mm": 56.578,
+    "removed": 0,
+    "nominal_deficit_mm": 0.04392,
+    "cells": [
+      166,
+      7559
+    ],
+    "certificate": {
+      "point_mm": [
+        75.961914834,
+        2.794350709,
+        -6.888777854
+      ],
+      "centres": [
+        [
+          -0.98683377,
+          0.334143431,
+          0.98683377
+        ],
+        [
+          0.98683377,
+          -0.98683377,
+          -0.875361732
+        ]
+      ],
+      "half_sides": [
+        0.013153064,
+        0.013153064
+      ],
+      "cube_edge_mm": 0.0056
+    }
+  },
+  {
+    "solver": "smooth",
+    "name": "kimi",
+    "step": 715008,
+    "head_mm": 58.496,
+    "removed": 4,
+    "nominal_deficit_mm": 0.02471,
+    "cells": [
+      165,
+      7448
+    ],
+    "certificate": null
+  },
+  {
+    "solver": "smooth",
+    "name": "kimi",
+    "step": 758784,
+    "head_mm": 62.812,
+    "removed": 8,
+    "nominal_deficit_mm": 0.03223,
+    "cells": [
+      795,
+      7556
+    ],
+    "certificate": null
+  },
+  {
+    "solver": "smooth",
+    "name": "qwen",
+    "step": 510720,
+    "head_mm": 38.354,
+    "removed": 0,
+    "nominal_deficit_mm": 0.0234,
+    "cells": [
+      166,
+      7342
+    ],
+    "certificate": null
+  },
+  {
+    "solver": "smooth",
+    "name": "qwen",
+    "step": 554496,
+    "head_mm": 42.671,
+    "removed": 0,
+    "nominal_deficit_mm": 0.07184,
+    "cells": [
+      166,
+      7342
+    ],
+    "certificate": {
+      "point_mm": [
+        75.37058178,
+        4.972130272,
+        -4.372771767
+      ],
+      "centres": [
+        [
+          -0.979954944,
+          0.319426041,
+          -0.426396368
+        ],
+        [
+          0.979954944,
+          0.979954944,
+          0.979954944
+        ]
+      ],
+      "half_sides": [
+        0.020025011,
+        0.020025011
+      ],
+      "cube_edge_mm": 0.0049
+    }
+  },
+  {
+    "solver": "smooth",
+    "name": "qwen",
+    "step": 598272,
+    "head_mm": 46.987,
+    "removed": 0,
+    "nominal_deficit_mm": 0.12834,
+    "cells": [
+      2056,
+      7774
+    ],
+    "certificate": {
+      "point_mm": [
+        75.385266948,
+        -4.872448434,
+        -3.958949765
+      ],
+      "centres": [
+        [
+          -0.964291414,
+          0.253464079,
+          0.389397808
+        ],
+        [
+          0.964291414,
+          0.964291414,
+          0.964291414
+        ]
+      ],
+      "half_sides": [
+        0.035672877,
+        0.035672877
+      ],
+      "cube_edge_mm": 0.0311
+    }
+  },
+  {
+    "solver": "smooth",
+    "name": "qwen",
+    "step": 642048,
+    "head_mm": 51.303,
+    "removed": 0,
+    "nominal_deficit_mm": 0.20172,
+    "cells": [
+      166,
+      7342
+    ],
+    "certificate": {
+      "point_mm": [
+        75.36495973,
+        4.894835287,
+        -3.447915096
+      ],
+      "centres": [
+        [
+          -0.944323812,
+          0.168263042,
+          -0.424967979
+        ],
+        [
+          0.944323812,
+          0.944323812,
+          0.944323812
+        ]
+      ],
+      "half_sides": [
+        0.055620512,
+        0.055620512
+      ],
+      "cube_edge_mm": 0.0305
+    }
+  },
+  {
+    "solver": "smooth",
+    "name": "qwen",
+    "step": 685824,
+    "head_mm": 55.619,
+    "removed": 0,
+    "nominal_deficit_mm": 0.27856,
+    "cells": [
+      166,
+      7342
+    ],
+    "certificate": {
+      "point_mm": [
+        75.353384437,
+        4.830144733,
+        -2.946523088
+      ],
+      "centres": [
+        [
+          -0.924102958,
+          0.094692258,
+          -0.412570997
+        ],
+        [
+          0.924102958,
+          0.924102958,
+          0.924102958
+        ]
+      ],
+      "half_sides": [
+        0.075821145,
+        0.075821145
+      ],
+      "cube_edge_mm": 0.0447
+    }
   }
 ]

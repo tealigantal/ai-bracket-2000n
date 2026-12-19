@@ -43,3 +43,7 @@ surface,deepseek-centre-main,160.0,travel_limit,160.0,surface/cases/deepseek-cen
 surface,doubao-centre-main,160.0,contact_search,55.6,surface/cases/doubao-centre-main.csv,,,,,,,
 surface,kimi-centre-main,160.0,travel_limit,160.0,surface/cases/kimi-centre-main.csv,59279.41,3826.10,6.4543,76.5,146.0,,
 surface,qwen-centre-main,160.0,contact_search,56.0,surface/cases/qwen-centre-main.csv,,,,,,,
+smooth,deepseek-centre-main,160.0,travel_limit,160.0,smooth/cases/deepseek-centre-main.csv,59912.13,6415.81,10.7087,98.8,,,
+smooth,doubao-centre-main,160.0,contact_search,58.4,smooth/cases/doubao-centre-main.csv,,,,,,,
+smooth,kimi-centre-main,160.0,travel_limit,160.0,smooth/cases/kimi-centre-main.csv,58888.84,3606.69,6.1246,74.9,146.9,,
+smooth,qwen-centre-main,160.0,contact_search,58.4,smooth/cases/qwen-centre-main.csv,,,,,,,
