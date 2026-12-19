@@ -134,6 +134,9 @@ def audit():
     if (RESULT/'ramp'/'motion').is_dir():
         from .ramp_motion import verify as check_ramp_motion
         check_ramp_motion()
+    if (RESULT/'ramp'/'inspect.html').is_file():
+        from .ramp_scope import verify as check_scope
+        check_scope()
     from .report import verify as check_guide
     check_guide()
     if (RESULT/'film'/'timeline.csv').is_file():
@@ -142,6 +145,9 @@ def audit():
     if (RESULT/'film'/'synchronized.csv').is_file():
         from .quad import verify as check_quad
         check_quad()
+    if (RESULT/'film'/'prescribed.csv').is_file():
+        from .force_film import verify as check_direct
+        check_direct()
     from .check_gauge import review as gauge_review
     gauge_review(RESULT/'gauges.json')
     for path in (RESULT/'gauges').glob('*.json'):gauge_review(path)

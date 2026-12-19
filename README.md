@@ -31,7 +31,20 @@
 
 [全部工况和中止记录](results/fracture/RESULTS.md) · [四家同程逐帧读数](results/fracture/film/synchronized.csv) · [算法与复算](FRACTURE.md) · [几何对照](results/fracture/hull/checkpoints.json) · [载荷明细](results/fracture/comparison.csv)
 
-## 整圈分力延长段，推杆销脱开后踏板臂仍相连
+### 继续压，销会不会从裂口里跑出来
+
+**在这组模型里，四根推杆销都脱开了。** 将同一条正踩路径延长到约 300 mm，先逐步核对前 160 mm 的脚力、位移及失效记录。下表列的是第一次找到分离平面的快照，实际脱开可能更早。之后每张快照都能证明整根推杆销与踏板分开。踏板臂仍连成一件，传到推杆的反力已经很小。
+
+|实体间距对照|首次确认销臂分开的行程|末帧间距下界|150 至 160 mm 推杆反力|290 至 300 mm 推杆反力|
+|---|---:|---:|---:|---:|
+|[豆包](results/fracture/hull/extended/cases/doubao-centre-main.csv)|243.1 mm|21.38 mm|6.00 kN|3.2 N|
+|[Qwen](results/fracture/hull/extended/cases/qwen-centre-main.csv)|242.2 mm|22.20 mm|5.89 kN|7.3 N|
+|[DeepSeek](results/fracture/hull/extended/cases/deepseek-centre-main.csv)|247.9 mm|20.84 mm|6.47 kN|21.6 N|
+|[Kimi](results/fracture/hull/extended/cases/kimi-centre-main.csv)|229.2 mm|26.13 mm|4.29 kN|6.6 N|
+
+[推杆反力](results/fracture/transmission.csv)取每 0.1 mm 的区间平均值的绝对值，再按 10 mm 平均。包含延长段的 [311 张快照](results/fracture/hull/spacing.json)都能逐对确认两根销轴与踏板实体存在正间距。另用[整根销的分离平面](results/fracture/hull/extended/separation.json)判断销是否完全脱出。这里没有车内地板或限位件，约 300 mm 只为看清模型后续运动。
+
+## 早期整圈分力对照及接触误差
 
 [**读完整工况表**](results/fracture/RESULTS.md) · [**下载承载曲线对比页**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/forces.html)　保存后用浏览器打开。拖动压头行程看同一时刻的脚力和推杆反力。选中名称可以单独突出一条曲线。切换比较对象，可查看同一设计在不同接触算法下的结果。
 
@@ -339,6 +352,7 @@ Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模
 本项目借用大型 MPV 的使用场景。没有任何在售车型的踏板图纸、车辆标定或厂商验收标准。下列数值只在各自试验范围内使用。
 
 - [GB 21670—2025](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5CC330073FDA2E395D2554FEFC1256DF) 的[公开条文](https://www.huaxiajianyan.com/ueditor/php/upload/file/20250904/1756946195992205.pdf)中，5.2.2 j）与 7.4.2.2 涉及制动踏板和支架强度及检查。表 3 的 65–500 N 属于整车 O 型制动性能试验，本项目不测制动距离或整车减速度。
+- [GB 7258—2017](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=06A0C376A0CA7B14E93106194C99730F) 的[第 7.2.9 条](https://jjzd.quanzhou.gov.cn/jtfg/201801/W020180110305858072424.pdf#page=30)规定，乘用车的行车制动在产生最大制动效能时，所需踏板力不超过 500 N。该值回答驾驶员需要多大操作力，不能用来判断金属何时断开。[GB 7258—2026 实施时间公告](https://www.sac.gov.cn/xw/bzhdt/art/2026/art_1ac09dacebde4c9c8ad56b6b9c6a8408.html)列明自 2027 年 7 月 1 日实施。本次按 2026 年 12 月的标准状态记录。
 - [QC/T 788—2018](https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F26987BB19E05397BE0A0AB44A) 是机械铰接式金属踏板装置的推荐性行业标准。依据[公开条文摘录](https://www.gb-gbt.com/PDF/Chinese.aspx/QCT788-2018)，模拟中行程约束、正反向位移、踏面预载置零和 5 次加载卸载。4.4、6.4 要求考察永久变形（≤5 mm）并检查裂纹和损坏。
 - 载荷出处单列。1500±20 N 见[第一财经](https://m.yicai.com/news/103386641.html)与[每日经济新闻](https://www.nbd.com.cn/articles/2026-10-10/4600689.html)的转述。刚度档 500 N 也见[分析测试百科网解读](https://www.antpedia.com/standard/1923439716-10.html)。正式表 1、表 2 原表均未核得，保留 500 N 为赛题设定、1500 N 为公开资料对照的口径。二者均未作为国标断裂限值。
 - 与实物台架的差别包括固定输出销代替实际夹具、等温材料参数和理想连接。台架每项建议至少 3 件样品，三档网格只代表同一虚拟几何的三种离散精度，不能充当独立样本。未进行温度、疲劳、振动、腐蚀、焊缝损伤或制造偏差验证。

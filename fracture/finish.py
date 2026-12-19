@@ -29,16 +29,16 @@ def validate(path,width=3840,frames=COUNT,sound=True,decode=True):
     print('checked',path,frames,width,path.stat().st_size,'bytes',flush=True)
 
 
-def encode(directory,out,*,clean=False,step=1,crf=16,threads=5):
+def encode(directory,out,*,clean=False,step=1,crf=16,threads=5,count=COUNT,overlay=Titles,audio=CACHE/'score.wav'):
     width=None
-    expected=range(0,COUNT,step)
+    expected=range(0,count,step)
     for j in expected:
         path=directory/f'{j:04}.png'
         with Image.open(path) as pic:
             if width is None:width=pic.width
             assert (width,width*9//16)==pic.size and pic.format=='PNG'
             pic.verify()
-    assert COUNT%step==0 and FPS%step==0 and (step>1 or width==3840)
+    assert count%step==0 and FPS%step==0 and (step>1 or width==3840)
     assert (directory/'signature.txt').is_file()
     cmd=['ffmpeg','-hide_banner','-nostdin','-v','warning','-y','-threads','3',
          '-filter_complex_threads','2']
@@ -52,24 +52,24 @@ def encode(directory,out,*,clean=False,step=1,crf=16,threads=5):
     resize='scale=out_color_matrix=bt709:out_range=limited,format=yuv420p'
     if clean:cmd+=['-vf',resize,'-an']
     else:
-        titles=Titles(width)
+        titles=overlay(width)
         cmd+=['-f','rawvideo','-pixel_format','rgba','-video_size',f'{width}x{width*9//16}',
-              '-framerate',str(FPS),'-i','pipe:0','-i',str(CACHE/'score.wav')]
+              '-framerate',str(FPS),'-i','pipe:0','-i',str(audio)]
         use=f'[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=1[clip];[clip]' if step>1 else '[0:v]'
         cmd+=['-filter_complex',use+'[1:v]overlay=format=rgb:shortest=1,'+resize+'[view]',
               '-map','[view]','-map','2:a:0','-c:a','aac','-b:a','224k','-ar','48000']
     tmp=out.with_suffix('.tmp.mp4')
     cmd+=['-c:v','libx264','-crf',str(crf),'-preset','medium','-threads',str(threads),
           '-r',str(FPS),'-g','48','-color_trc','bt709','-colorspace','bt709','-color_primaries','bt709',
-          '-movflags','+faststart','-t',str(SECONDS),'-map_metadata','-1',str(tmp)]
+          '-movflags','+faststart','-t',str(count/FPS),'-map_metadata','-1',str(tmp)]
     with subprocess.Popen(cmd,stdin=subprocess.DEVNULL if clean else subprocess.PIPE) as proc:
         if not clean:
-            for frame in range(COUNT):
+            for frame in range(count):
                 proc.stdin.write(titles(frame).tobytes())
                 if frame%120==0:print('composite',frame,flush=True)
             proc.stdin.close()
         if proc.wait()!=0:raise RuntimeError('encode failed')
-    validate(tmp,width,COUNT,not clean)
+    validate(tmp,width,count,not clean)
     tmp.replace(out)
 
 

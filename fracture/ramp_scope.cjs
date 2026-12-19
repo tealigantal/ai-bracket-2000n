@@ -1,0 +1,134 @@
+// No network, pointer or desktop interaction. Check the actual released HTML.
+'use strict';
+const {chromium}=require('playwright');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const dir=path.resolve('work/inspection/force'),root=path.resolve('results/fracture/ramp');
+const poster=process.argv.includes('--poster'),record=process.argv.includes('--record');
+fs.mkdirSync(dir,{recursive:true});
+const size={width:1920,height:1080};
+const sizes=[[1920,1080],[1366,768],[1280,720],[1024,768],[768,1000],[390,844],[360,740],[320,680]];
+
+async function verify(p){
+ const key=(id,k='Enter')=>p.locator('#'+id).press(k);
+ const settle=()=>p.waitForFunction(()=>!dirty&&!fresh);
+ const where=await p.evaluate(()=>[view.t,view.selected]);
+ const states=await p.evaluate(()=>{
+   let n=0;
+   for(const d of rigs){
+     const elapsed=d.batch*d.dt;
+     for(let j=0;j<=d.b;j++){
+       const t=j*elapsed;
+       const a=sample(d,t);
+       const active=d.drop.filter(k=>k*d.dt<=a.live+1.e-9).length;
+       if(t<=d.end&&Math.abs(a.h-d.z[j])>.0001)throw Error('Position '+d.key+' '+j);
+       if(a.gone!==active)throw Error('Loss count');
+       if((t>d.end+1.e-6)&&!a.finished)throw Error('Extrapolation');
+       n++;
+     }
+     for(const e of [d.loss,d.side,d.span,d.free]){
+       if(!e)continue;
+       const q=sample(d,e.t);
+       if(Math.abs(command(e.t)-e.n)>.002||!q.gone)throw Error('Event command');
+       if(!(sample(d,e.t-.5*d.dt).gone<q.gone))throw Error('Deletion step');
+     }
+   }
+   return n;
+ });
+ console.log(states,'surface states and time/force mapping checked');
+ await key('zero');await settle();
+ assert(await p.evaluate(()=>view.t===0&&$('prev').disabled&&rigs.every(r=>!r.now.gone&&!r.visible.output)));
+ await key('next');await settle();
+ assert(await p.evaluate(()=>Math.abs(view.t-chosen().batch*chosen().dt)<.000001));
+ await key('prev');await settle();
+ await key('head','ArrowRight');await settle();
+ assert(await p.evaluate(()=>view.t===.1));
+ await key('hide');await key('mesh');await settle();
+ assert(await p.evaluate(()=>!view.mesh&&!view.hide&&rigs.every(r=>r.visible.output>0)));
+ await key('wide');await settle();
+ await p.locator('.panel canvas').first().press('ArrowLeft');await settle();
+ assert(await p.evaluate(()=>view.wide&&view.yaw===-41));
+ await key('reset');await key('wide');await key('solo');
+ await p.selectOption('#focus','deepseek');await settle();
+ assert(await p.evaluate(()=>chosen().key==='deepseek'&&rigs.filter(r=>!r.panel.hidden).length===1));
+ for(const b of await p.locator('#onset button:enabled').all()){
+   const x=+(await b.getAttribute('data-n'));
+   await b.press('Enter');await settle();
+   assert(Math.abs(await p.evaluate(()=>command(view.t))-x)<.0001);
+ }
+ await key('solo');await key('hide');await key('mesh');await key('zero');
+ await key('play');await p.waitForFunction(()=>view.t>1);await key('play');
+ assert(await p.evaluate(()=>view.t>1&&!anim));
+ for(const k of ['doubao','qwen','deepseek','kimi']){
+   await p.selectOption('#focus',k);await settle();
+   for(const row of await p.locator('#events button:enabled').all()){
+     await row.press('Enter');await settle();
+     assert(await p.evaluate(()=>chosen().now.gone>0&&chosen().visible.newFaces>0&&!!document.querySelector('#events button.on')));
+   }
+ }
+ for(const [width,height] of sizes){
+   await p.setViewportSize({width,height});await p.waitForTimeout(130);
+   const errors=await p.evaluate(([t,k])=>{
+     const issues=new Set();
+     for(const time of [0,t,data.duration]){
+       select(k);seek(time);draw();
+       if(document.documentElement.scrollWidth>innerWidth+2)issues.add('page width');
+       if(innerWidth>950&&document.documentElement.scrollHeight>innerHeight+2)issues.add('page height');
+       if(time===data.duration&&!rigs.every(d=>d.now.finished&&d.mode.textContent.includes('kN')))issues.add('stop');
+       for(const el of document.querySelectorAll('button,.panel,.pick,.meta,.buttons,.stamp,.spec,#key,.readings,.strip')){
+         if(el.scrollWidth>el.clientWidth+3)issues.add(el.tagName+' '+el.className);
+       }
+     }
+     seek(t);document.activeElement.blur();draw();
+     return [...issues];
+   },where);
+   assert.deepEqual(errors,[],String(width)+' '+errors);
+   if([1920,390].includes(width))await p.screenshot({path:path.join(poster&&width===1920?root:dir,width===1920?'inspect.png':'mobile.png'),fullPage:true});
+ }
+ console.log('Matched 8 screen widths and offline playback controls');
+}
+
+async function film(p){
+ const wait=ms=>p.waitForTimeout(ms);
+ const command=async(fn,hold)=>{await p.evaluate(fn);await p.waitForFunction(()=>!dirty);await wait(hold)};
+ const advance=async(limit,speed)=>{
+   await p.evaluate(x=>{$('speed').value=x;$('play').click()},String(speed));
+   await p.waitForFunction(x=>view.t>=x,limit,{timeout:60000});
+   await p.evaluate(x=>seek(x),limit);
+ };
+ const [duration,start,loss]=await p.evaluate(()=>[data.duration,data.start,
+    Math.min(...rigs.map(d=>d.loss?d.loss.t:d.end))]);
+ await command(()=>{$('hide').click();$('mesh').click();$('wide').click();select(0);seek(0)},1900);
+ await advance(16,5);await wait(1700);
+ await advance(Math.min(56,loss-7),12);
+ await command(()=>$('wide').click(),900);
+ await advance(Math.max(56,loss-1.5),5);
+ await command(()=>{$('hide').click();$('mesh').click()},1250);
+ await advance(start,.6);await wait(2100);
+ await advance(duration,.6);await wait(1900);
+ for(let k=0;k<4;k++){
+   await p.evaluate(i=>{
+     select(i);let q=chosen();seek(q.side?.t??q.loss?.t??q.end);
+   },k);
+   await wait(1900);
+ }
+ await command(()=>{seek(data.duration);$('hide').click();$('mesh').click();$('wide').click()},2600);
+}
+
+async function main(){
+ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-gpu']});
+ try{
+   const context=await browser.newContext({offline:true,locale:'zh-CN',viewport:size,...(record?{recordVideo:{dir,size}}:{})});
+   const p=await context.newPage(),video=p.video(),errors=[];
+   p.on('pageerror',e=>errors.push(e.message));
+   p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
+   p.on('request',req=>{if(!req.url().startsWith('file:'))errors.push('Remote resource')});
+   await p.goto(pathToFileURL(path.join(root,'inspect.html')).href);
+   await p.waitForFunction(()=>!fresh,null,{timeout:30000});
+   if(record)await film(p);else await verify(p);
+   await context.close();
+   if(video){await video.saveAs(path.join(dir,'record.webm'));await video.delete()}
+   assert.deepEqual(errors,[]);
+ }finally{await browser.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1});

@@ -381,3 +381,9 @@ python -B -m fracture.ramp_motion --write
 python -B -m fracture.report
 python -B -m fracture.verify
 ~~~
+
+## 实体间距对照的延长段
+
+用 `python -B -m fracture.surface_series --kind hull --stages extended` 从零重算，要求每 64 步记录的第一段时间、受力斑位移、压头力和前段末尾的损伤事件表与原 160 mm 算例重合。终点延至约 300 mm。执行 `python -B -m fracture.publish --branches hull` 后，查看[末帧](results/fracture/hull/extended/terminal.json)和[逐帧分离平面](results/fracture/hull/extended/separation.json)。[程序](fracture/hull_clearance.py)另按平面的法向，逐个检查仍承载的踏板臂及踏面节点和推杆销节点是否分处两侧，分别扣除 0.0071 mm 以上的舍入余量。
+
+本组 311 张快照含 4 个零状态。四套的最后一张位于 300.198 mm。每套的销孔都只失去一侧的金属路径，另一侧仍然连接，推杆销自身也没有断成两截。末段推杆几乎不受力。请把“踏板臂没有分成两段”和“仍能把制动力传出去”当成两个独立问题。没有模拟车内止挡、液压回路或整车制动。

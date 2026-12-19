@@ -55,7 +55,8 @@ def build():
 def template():
     html=(HERE/'inspect3d.html').read_text(encoding='utf8')
     return html.replace('/*RENDER*/',(HERE/'project.js').read_text(encoding='utf8')).replace(
-        '/*CONTROLS*/',(HERE/'inspect3d.js').read_text(encoding='utf8'))
+        '/*CONTROLS*/',(HERE/'inspect3d.js').read_text(encoding='utf8')).replace(
+        '/*PANEL*/',(HERE/'panel.js').read_text(encoding='utf8').strip())
 
 
 def save():

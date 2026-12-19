@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一脚力下，四套踏板发生了什么</title>
+<style>
+/*BASE*/
+#events button{grid-template-columns:1.36fr 1.04fr .93fr;gap:.25rem;padding:.48rem .55rem}
+#events button.on{border-color:var(--gold)}
+#events button b{font-size:.9rem}
+#events button span:first-child{font-size:.85rem}
+#events button span:last-child{font-size:.8rem}
+#time{min-width:4.8rem;font:600 1.1rem Consolas,monospace}
+#position{font-size:1.58rem}
+#program{color:var(--mint);font-size:1.05rem}
+#key{font-size:.81rem}
+.readings strong:after{content:' mm'}
+.readings div:last-child strong:after{content:' ms'}
+.readings strong{font-size:1.72rem}
+#plot{min-height:0}
+#onset{display:flex;gap:.35rem}
+#onset button{font:600 .93rem Consolas,monospace;padding:.36rem .1rem;flex:1}
+#onset button:hover{color:var(--mint)}
+@media(max-width:1190px){.playback{flex-wrap:wrap}.playback .stamp{margin-left:auto}#time{font-size:.96rem}#position{font-size:1.32rem}}
+@media(max-width:950px){.chartArea{grid-row:2/5}.chartHead{grid-row:1}.readings,#onset{grid-column:1}.readings strong{font-size:1.45rem}}
+@media(max-width:630px){#position{font-size:1.38rem}.meta>span{font-size:.7rem}.stamp{gap:.35rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="titlebar"><div class="brand"><h1>同一脚力，四套踏板</h1></div><small>直接加力　/　正踩　/　中网格</small></div>
+ <nav aria-label="三维视图">
+ <button id="solo" aria-pressed="false">单独查看</button><button id="wide" aria-pressed="false">整套总成</button>
+ <button id="hide" aria-pressed="false">隐藏推杆销</button><button id="mesh" aria-pressed="false">网格</button><button id="reset">复位视角</button>
+ </nav>
+</header>
+<div class="work">
+<section class="desk" aria-label="四路同步回放">
+ <div class="scene" id="scene"></div>
+ <div class="timeline">
+  <div class="playback">
+   <div class="buttons"><button id="play">▶ 播放</button><button id="zero">回起点</button>
+   <select id="speed" aria-label="回放速度"><option value=".6">慢放</option><option value="5" selected>常速</option><option value="12">快放</option></select></div>
+   <div class="buttons"><button id="prev">上一帧</button><button id="next">下一帧</button></div>
+   <div class="stamp"><label for="head">施加脚力</label><output id="position" for="head">—</output><span id="time"></span></div>
+  </div>
+  <input id="head" type="range" min="0" max="118" step="any" value="0" aria-label="同步时间，毫秒">
+  <div class="legend" id="ticks"></div>
+ </div>
+</section>
+<aside aria-label="力控试验读数">
+ <div class="strip"><h2>加力试验</h2><select id="focus" aria-label="选择答卷"></select></div>
+ <p class="spec">从零起步，在踏面正中施力。12 ms 后每毫秒增加 200 N。选下方脚力可立即跳转。</p>
+ <div id="onset" aria-label="脚力预设">
+  <button data-n="2000">2 kN</button><button data-n="10000">10 kN</button>
+  <button data-n="14000">14 kN</button><button data-n="15000">15 kN</button>
+ </div>
+ <div class="readings"><div><small>踏面位移</small><strong id="shoe">—</strong></div><div><small>本方案记录至</small><strong id="end">—</strong></div></div>
+ <div class="strip chartHead"><strong>踏面位移</strong><small>纵轴 mm　横轴 kN</small></div>
+ <div class="chartArea"><canvas id="plot" role="img" aria-label="相同加力过程下的踏面位移曲线"></canvas></div>
+ <div class="strip eventHead"><strong>事件发生时的脚力</strong><small>点选跳转</small></div>
+ <div id="events"></div><div id="key" role="status">正在读取三维数据。</div>
+</aside>
+</div>
+<footer>
+ <p><strong>查看裂口</strong>　点名称选中。拖动或聚焦后用方向键转动，滚轮缩放。橙色为推杆销，红色为破坏后露出的材料面。隐藏推杆销只影响画面。时间条及力曲线均可定位。结束的工位保留末态，数值不再更新。</p>
+ <p><strong>如何解读</strong>　直接按时间加力，显示各自受力斑的位移。帧间线性插值。行程到 160 mm 或触发停止条件就终止。<span class="warning">同一加载程序下的虚拟结果，无法据此判定实车断裂力。</span>　<a href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/results/fracture/ramp/TRIALS.md" target="_blank" rel="noopener">试验记录</a></p>
+</footer>
+<noscript>请启用 JavaScript 解码本地三维数据。</noscript>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*RENDER*/</script>
+<script>/*CONTROLS*/</script>
+</body>
+</html>
