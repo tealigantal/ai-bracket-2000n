@@ -30,7 +30,7 @@ Qwen 首次流在 12:13:44 UTC 结束，收到模型标识，未收到任何可�
 
 ## 当前进度
 
-[DeepSeek 原稿](entries/deepseek.json)的五项配置已锁定。普通钢厚臂配调质钢销，核价 99.18 点，[预算与装配记录](results/deepseek/design.json)可复核。其余稿件仍在接收，尚无最终排名。
+首两份锁稿均通过装配，尚无最终排名。[DeepSeek 原稿](entries/deepseek.json)用 4 mm 双支架与调质枢轴销，[核价 99.18 点](results/deepseek/design.json)。[Kimi 原稿](entries/kimi.json)采用 5 mm 双支架与普通钢枢轴销，[核价 99.49 点](results/kimi/design.json)。两者均选择 12 mm 普通钢臂、8 mm 普通钢面板及直径 14 mm 的调质推杆销。
 
 已公开[结构和计价方案](METHOD.md)、[预算分布](results/budget.json)及[参考总成三档网格数据](results/checks/reference)。在中行程锁住输出端，踏面中心施力 2000 N。粗、中、细网格位移依次为 1.318061、1.324335、1.326355 mm。中细差约 0.15%。三档推杆反力幅值均为 8000 N 左右。这里只核验了静力参考件，未评定参赛作品。
 
