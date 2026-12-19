@@ -14,7 +14,7 @@ TITLES = dict(doubao='豆包',qwen='Qwen',deepseek='DeepSeek',kimi='Kimi',refere
 NAMES = dict(arm='踏板臂',left='左支架',right='右支架',pivot='枢轴销',output='推杆销',pad='踏面板')
 
 
-def sample(root,name,verdict):
+def sample(root,name,verdict,preview=False):
     folder = root/name
     d = entry(name)
     info = read(folder/'design.json')
@@ -78,7 +78,7 @@ def sample(root,name,verdict):
             v['zero'] = z['states'][-1]['patch_mm'][2]
         mesh.append(v)
     if verdict and (len(frames)!=27 or len(displacements)!=3 or
-                    len(mesh)!=3 or not all('onset' in v for v in mesh)):
+                    len(mesh)!=3 or (not preview and not all('onset' in v for v in mesh))):
         raise ValueError('incomplete report '+name+' frames='+str(len(frames)))
     contact = read(folder/'contact-2.json')
     gap_study = [dict(gap=v['gap_mm'],play=v['reversal_mm'],
@@ -94,10 +94,12 @@ def sample(root,name,verdict):
                 history=paths,mesh=mesh,displacements=displacements)
 
 
-def report(root,names,dst):
+def report(root,names,dst,preview=False):
     q = read(root/'ranking.json') if (root/'ranking.json').exists() else dict(rows=[],winners=[])
     index = {r['name']:r for r in q['rows']}
-    rows = [sample(root,name,index.get(name)) for name in names]
+    if not preview and (list(names)==list(OFFICIAL) and set(index)!=set(OFFICIAL)):
+        raise ValueError('run scoring.py before packing the four-entry report')
+    rows = [sample(root,name,index.get(name),preview) for name in names]
     doc = dict(samples=rows,winners=q['winners'],controls=read(ROOT/'results/checks/verified.json'))
     js = json.dumps(doc,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('<','\\u003c')
     code = (ROOT/'viewer.html').read_text(encoding='utf8')
@@ -114,5 +116,6 @@ if __name__=='__main__':
     p.add_argument('--root',type=Path,default=ROOT/'results')
     p.add_argument('--names',nargs='+',default=OFFICIAL,choices=TITLES)
     p.add_argument('--out',type=Path,default=ROOT/'work'/'report.html')
+    p.add_argument('--preview',action='store_true',help='allow an unfinished fine-mesh supplement')
     a = p.parse_args()
-    report(a.root,a.names,a.out)
+    report(a.root,a.names,a.out,a.preview)

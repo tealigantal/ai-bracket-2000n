@@ -7,6 +7,7 @@ const { mkdirSync } = require('node:fs');
 (async () => {
   const preview = process.argv.includes('--preview');
   const small = process.argv.includes('--small');
+  const smoke = process.argv.includes('--check-video');
   const size = small ? {width:1280, height:720} : {width:1920,height:1080};
   const folder = path.resolve('work/capture');
   mkdirSync(folder,{recursive:true});
@@ -77,6 +78,12 @@ const { mkdirSync } = require('node:fs');
           errors.push(...stats);
         }
       }
+    } else if (smoke) {
+      await page.waitForTimeout(2000);
+      await page.evaluate(()=>{current=0;mode=2;off=35;mag=30;render(2)});
+      await page.waitForTimeout(2600);
+      await page.evaluate(()=>{mode=4;peak=5000;overType='offset';plastic=true;mag=0;render(2);closeup('output')});
+      await page.waitForTimeout(2600);
     } else {
       const duration=await page.evaluate(()=>{window.startTour();return window.tourDurationMs});
       console.log('Recorded sequence target',duration,'ms');
@@ -88,7 +95,7 @@ const { mkdirSync } = require('node:fs');
     await context.close();
     console.log('Viewport closed');
     if (video) {
-      await video.saveAs(path.join(folder,'take.webm'));
+      await video.saveAs(path.join(folder,smoke?'check.webm':'take.webm'));
       await video.delete();
     }
     if (errors.length) throw Error(errors.join('; '));

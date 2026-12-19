@@ -29,16 +29,28 @@ def check_record(m,z,steps,plastic):
     require((z['level'],z['elements'],z['nodes'],z['plastic'])==
             (m.level,len(m.hex),len(m.nodes),plastic),'mesh or material')
     require(len(z['states'])==len(steps),'step count')
+    forces = [np.linalg.norm([st.normal,st.lateral,1000*st.torque/35]) for st in steps]
+    reference = max(1.,*forces)
+    balance = 0.
     elapsed = 0.
     for st,s in zip(steps,z['states']):
         elapsed += st.seconds
         require(all(s[k]==v for k,v in asdict(st).items()) and s['time']==elapsed,'time or load')
         require(set(s['fields'])==set(m.group),'missing part')
         require(np.allclose(s['applied_N'],[0,st.lateral,st.normal],atol=1.e-6),'foot load')
+        require(set(s['RF_N'])=={'fork','left','right'},'missing reaction')
+        net = np.sum([s['applied_N'],*s['RF_N'].values()],axis=0)
+        error = float(np.linalg.norm(net))
+        require(abs(error-s['force_error_N'])<1.e-7,'reaction sum')
+        balance = max(balance,error/reference,s['moment_error_Nmm']/(300*reference))
         require(abs(s['patch_mm'][2]-s['edges_mm'][1+st.offset//35])<1.e-10,'gauge')
+        require(abs(s['center_mm'][2]-s['edges_mm'][1])<1.e-10,'central gauge')
         if st.normal:
             require(abs(s['applied_Nmm'][0]-st.offset*st.normal)<.001,'eccentric moment')
             require(abs(s['applied_Nmm'][1]+300*st.normal)<.001,'central moment')
+        if st.torque:
+            require(abs(s['applied_Nmm'][0]-1000*st.torque)<.001,'torsion moment')
+    require(abs(balance-z['balance_error'])<1.e-8,'balance normalization')
     return check_job(z)
 
 

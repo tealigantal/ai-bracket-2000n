@@ -174,7 +174,7 @@ function drawDetail(){
  const s=samples[current];if(!s)return;
  if(!s.frames[displayKey()]&&(mode===1||mode===2||mode===4))mode=0;
  const title=['总成与成本','1500 N 强度对照','2000 N 加严试验','装配间隙影响','逐档过载'][mode];
- const sub=['同一虚拟 MPV 工装 · 枢轴、推杆、踏面三处接口固定','五个加载周期 · 检查永久变形','三处独立加载 · 同一受力面积 20 × 30 mm','改变轴孔接触假设，检查结果依赖程度','从 2000 N 到 5000 N · 观察局部塑性，不计入排名'][mode];
+ const sub=['同一虚拟 MPV 工装 · 枢轴、推杆、踏面三处接口固定','五个加载周期 · 检查永久变形','三处独立加载 · 同一受力面积 20 × 30 mm'+(off?' · 偏踩额外产生 70 N·m 扭矩':''),'改变轴孔接触假设，检查位移读数的变化','从 2000 N 到 5000 N · 观察局部塑性，不计入排名'][mode];
  board.innerHTML=rail(s.title+'　/　'+title,sub,'<div class="meta">'+samples.map((t,i)=>'<button'+on(current===i)+' onclick="selectModel('+i+')">'+t.title+'</button>').join('')+'</div>')+
  '<div class="detail">'+stage(s)+'<div class="side"><div class="controls">'+modes.map((m,i)=>'<button'+on(mode===i)+' onclick="selectMode('+i+')">'+m+'</button>').join('')+'</div>'+[keyParts,residual,pressure,gaps,overload][mode](s)+'</div></div>';
  paint()

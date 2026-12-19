@@ -12,7 +12,7 @@ body{margin:0;background:#0f1e29;color:var(--ink);font-family:"Segoe UI","Micros
 button{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0}
 button:focus-visible,input:focus-visible{outline:4px solid #ff9055;outline-offset:4px}
 button:hover{filter:brightness(1.14);text-decoration:underline;text-underline-offset:6px}
-#app{position:absolute;top:50%;left:50%;width:1920px;height:1080px;transform-origin:center center;background:#f3f5f5;padding:0 56px;display:grid;grid-template-rows:100px 914px 66px;overflow:hidden}
+#app{position:absolute;top:50%;left:50%;width:1920px;height:1080px;transform-origin:center center;background:#f3f5f5;padding:0 56px;display:grid;grid-template-rows:100px 914px 66px;overflow:hidden;visibility:hidden}
 header,footer,.flex,.rail,.mhead,.tagrow,.seg,.meta,.tabs,.line{display:flex;align-items:center}
 header,footer,.line,.rail,.mhead,.tagrow{justify-content:space-between}
 header{border-bottom:2px solid #c7d2d8}
@@ -212,5 +212,6 @@ window.onresize=fit;fit();
 /*SURFACE*/
 /*COMPARE*/
 /*PAGE*/
+$('#app').style.visibility='visible';
 </script>
 </body></html>

@@ -80,6 +80,10 @@ class EvidenceTests(unittest.TestCase):
         z['states'][3]['seconds'] = 4.9
         with self.assertRaisesRegex(ValueError,'time or load'):
             check_record(m,z,*schemes()['centre'])
+        z['states'][3]['seconds'] = 5.
+        z['states'][3]['RF_N']['left'][0] += 1.
+        with self.assertRaisesRegex(ValueError,'reaction sum'):
+            check_record(m,z,*schemes()['centre'])
 
     def test_budget_extremes_excluded(self):
         a,b = [entry(k) for k in ('max_steel','max_premium')]
