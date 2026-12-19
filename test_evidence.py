@@ -8,6 +8,8 @@ from audit import check_record, check_surface, overload_rows
 from bench import ROOT, OFFICIAL, Assembly, entry, read, schemes, staircase, summarize
 from material_checks import designs
 from clearance import comparison, summarize as local_preloads
+from peak_contact import evaluate as check_peak
+from solver import Step
 from design import quote
 from geometry import boundary
 from offset import series
@@ -135,3 +137,17 @@ class EvidenceTests(unittest.TestCase):
         q['right15']['patch_mm'][2] += .001
         with self.assertRaisesRegex(ValueError,'mirror'):
             local_preloads(q)
+
+    def test_peak_contact_requires_consistent_open_nodes(self):
+        model = Assembly(entry('doubao'),1)
+        z = read(ROOT/'results/supplement/doubao/peak-right-1.json')
+        step = Step('right',5000,35)
+        checked = check_peak(model,step,z)
+        self.assertIn('contact',checked)
+        trial = z['unilateral']['trace'][-1]
+        open_id = next(i for i in range(len(model.bearings)) if i not in trial['active_ids'])
+        trial['closure_mm'][open_id] = .01
+        with self.assertRaisesRegex(ValueError,'contact error'):
+            check_peak(model,step,z)
+        trial['max_violation_mm'] = .01
+        self.assertNotIn('contact',check_peak(model,step,z))
