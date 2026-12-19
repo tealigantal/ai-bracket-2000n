@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>从第一处失效到完全断开 · 带孔钢板拉伸</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#eef5fc;--soft:#adc3d2;--faint:#7895aa;--rule:#304758;--one:#ffb660;--two:#5de1cd;--loss:#fc704e;--paper:#0a141f;--panel:#102230}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+main{max-width:1400px;padding:21px 3.7% 15px;margin:auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(22px,2.4vw,35px);line-height:1.3;letter-spacing:.01em;margin:5px 0 8px}
+h2{font-size:17px;line-height:1.35}
+a{color:var(--two);text-underline-offset:3px}
+button,select,input{font:inherit;cursor:pointer}
+button,select{color:var(--ink);background:#182e3e;border:1px solid #446276;border-radius:6px;padding:8px 13px;line-height:1.25}
+button:hover,select:hover{border-color:#d8eef9;background:#244055}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #FFF1C5;outline-offset:3px}
+select{max-width:100%;min-width:0}
+span,output,button{font-variant-numeric:tabular-nums}
+.row,header,.tools,.group,.control,.caption,.charts,.readings,.pair,.event,.legends{display:flex;align-items:center;gap:12px}
+.row,header,.tools,.caption,.event{justify-content:space-between}
+.muted,p,.event,summary{color:var(--soft)}
+header{gap:30px}
+.kicker{color:var(--two);font-size:13px;letter-spacing:.13em;font-weight:650}
+header p{font-size:14px}
+.mini{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--soft);flex-shrink:0}
+.mini svg{width:144px;height:95px}
+.mini b{display:block;font-size:16px;margin-bottom:5px;color:var(--ink)}
+.tools{padding:15px 0;border-top:1px solid var(--rule);margin-top:13px}
+.group{gap:8px}
+.group label{font-size:14px;color:var(--soft)}
+.group button{font-weight:600}
+#play{background:var(--two);color:#05251f;border-color:var(--two);min-width:73px}
+#jump{color:#fdce80}
+.control{padding:11px 16px;background:#112536;border-block:1px solid var(--rule);gap:18px}
+.control label{font-size:14px}
+output{white-space:nowrap;font-size:25px;font-weight:650;min-width:110px;text-align:right}
+output span{font-size:15px;font-weight:400;color:var(--soft)}
+input[type=range]{width:100%;height:25px;margin:0;accent-color:var(--two);flex:1;min-width:80px}
+.caption{font-size:13px;color:var(--soft);margin:12px 0 9px;gap:6px;flex-wrap:wrap}
+.caption b{color:var(--ink);font-size:15px;font-weight:600}
+.legends{gap:16px}
+.key{display:inline-block;width:13px;height:11px;border-radius:1px;background:#617e95;vertical-align:-1px;margin-right:6px}
+.key.lost{background:repeating-linear-gradient(135deg,#7d2e23 0px 3px,#ff936d 3px 5px)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+article{background:var(--panel);border-top:3px solid var(--tone);padding:13px 19px 9px}
+article .row{gap:8px;flex-wrap:wrap}
+article h2,.tone{color:var(--tone)}
+.status{font-weight:600}
+.status[data-damage=yes]{color:#ff9976}
+.stats{display:flex;align-items:baseline;gap:10px;margin-top:7px;line-height:1.35}
+.stats .n{font-size:27px;font-weight:600}
+.stats .sub{color:var(--soft);margin-left:auto;font-size:13px}
+.stats small,.event span{font-size:13px;color:var(--soft)}
+.sheet svg{width:100%;height:auto;display:block}
+.sheet{margin:12px auto 2px;max-width:490px}
+.sheet .row{font-size:12px;color:var(--soft);justify-content:space-between;margin:4px 0 7px}
+.event{border-top:1px solid var(--rule);padding:9px 0 0;gap:8px}
+.jump{padding:4px 6px;background:none;border:1px solid transparent;font-weight:600;text-align:left;border-radius:4px;font-size:14px}
+.jump span{display:block;font-weight:400;margin-bottom:2px}
+.jump:last-child{text-align:right}
+.jump:hover{border-color:var(--tone)}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,28%);align-items:stretch;gap:20px;margin-top:15px}
+.graph{min-width:0}
+.graph h2,.comment h2{font-size:15px}
+#curve{display:block;width:100%;height:176px;touch-action:pan-y;cursor:crosshair}
+.small{font-size:12px}
+.comment{padding:13px 0 6px 18px;border-left:1px solid var(--rule);font-size:14px}
+.comment h2{font-size:17px;margin-bottom:8px}
+.comment p+p{margin-top:8px}
+details{border-top:1px solid var(--rule);margin-top:10px;padding:10px 0 2px;font-size:14px}
+summary{cursor:pointer}
+details p{margin-top:7px}
+footer{font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#curve text{fill:var(--soft);font-size:12px;font-family:inherit}
+@media(min-width:1600px){main{max-width:1480px;padding-top:27px}.sheet{max-width:525px}#curve{height:211px}}
+@media(max-width:1080px){main{padding-inline:24px}.group{flex-wrap:wrap}.tools{align-items:flex-end}.mini svg{width:112px}.mini{font-size:12px;gap:7px}.mini b{font-size:14px}.stats .sub{margin-left:0}.stats{flex-wrap:wrap;column-gap:6px;row-gap:0}.event,.jump{font-size:12px}.jump{padding-inline:2px}.group label{font-size:13px}.charts{grid-template-columns:minmax(0,1fr) 230px}.tools .group:last-child{flex-wrap:nowrap}.tools button{white-space:nowrap}}
+@media(max-width:850px){.mini{display:none}article{padding:11px 12px 8px}.pair{gap:10px}.stats .n{font-size:23px}.charts{display:block}.comment{padding:12px 0;border-left:0;border-top:1px solid var(--rule)}.tools{flex-wrap:wrap;gap:10px}.caption{row-gap:7px}.group label{white-space:nowrap}.tools .group{gap:7px}.stats .sub{flex-basis:100%;font-size:12px}.sheet .row{gap:2px}.tools .group:last-child{flex-wrap:wrap}.tools select,.tools button{font-size:14px;padding:8px 10px}.comment h2{margin-bottom:6px}#curve{height:177px}}
+@media(max-width:620px){main{padding:17px 14px}.tools{margin-top:12px;padding:12px 0}.tools .group:first-child{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1.3fr);gap:6px}.tools .group:last-child{width:100%}.group button{flex:1}.pair{grid-template-columns:minmax(0,1fr)}.control{padding:8px 4px;gap:10px;position:sticky;z-index:3;top:0}.control label{font-size:13px}output{font-size:20px;min-width:86px}.caption{font-size:12px}.caption b{font-size:14px}.legends{gap:10px}.stats .sub{flex-basis:auto;margin-left:auto}article h2{font-size:15px}article .status{font-size:14px}.sheet{max-width:325px;margin-top:8px}.jump{font-size:13px}.jump span{font-size:12px}.stats{margin-top:4px}.event{padding-top:5px}.graph .row{display:block}.graph .row span{display:block;margin-top:3px}header p{font-size:13px}.tools select{padding-inline:4px}.tools button{padding-inline:6px}#play{min-width:60px}footer,summary{font-size:12px}}
+@media(max-width:372px){.tools .group:first-child{grid-template-columns:auto minmax(0,1fr)}.event,.jump{font-size:12px}.stats{flex-wrap:wrap}.stats .sub{flex-basis:100%}.stats .n{font-size:21px}.control{gap:4px}.jump{font-size:11px}.sheet .row{font-size:11px}.caption b{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker">模拟机自检　/　带孔钢板拉伸</div>
+<h1 id="question">同样拉长，粗细网格算出的结果一样吗？</h1>
+<p>网格把钢板分成许多小块。拖动总伸长，看看哪些块已经退出承载。</p></div>
+<div class="mini">
+<svg viewBox="0 0 144 95" role="img" aria-label="孔边到右侧板边的一段截面，以橙色标出。沿纸面竖直方向拉伸。">
+<defs><marker id="arr" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0,0 L6,3 0,6Z" fill="#afccde"/></marker></defs>
+<path d="M26,14h92v67H26Z" fill="#506b7f" stroke="#8faabc"/>
+<path d="M26,17h92 M26,78h92" stroke="#91adbc" stroke-dasharray="3 3"/>
+<rect id="hole" x="56.667" y="32.17" width="30.666" height="30.666" rx="4.1" fill="#0a141f" stroke="#c0d5e4"/>
+<path d="M72,27V2 M72,68V93" stroke="#afccde" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M26,47.5H56.667" stroke="#d6e9f6" stroke-dasharray="3 3" stroke-width="1.6"/>
+<path d="M87.333,47.5H118" stroke="#ffb660" stroke-width="6"/>
+</svg>
+<div><b>看右侧橙色截面</b>单侧宽 15 mm<br>板厚 4 mm</div></div>
+</header>
+<section class="tools" aria-label="选择比较条件">
+<div class="group">
+<label for="r">圆角</label><select id="r"><option value="2">R2 mm</option><option value="4">R4 mm</option></select>
+<label for="mode">比较</label><select id="mode"><option value="grid">网格粗细</option><option value="rate">拉伸速度</option></select>
+</div>
+<div class="group"><button id="play">播放</button><button id="reset">归零</button><button id="jump">对比时刻</button></div>
+</section>
+<div class="control">
+<label for="travel">总伸长</label>
+<input id="travel" type="range" min="0" max="18" step=".001" value="11.60">
+<output for="travel"><b id="ext">11.600</b> <span>mm</span></output>
+</div>
+<div class="caption">
+<b id="sub"></b>
+<div class="legends"><span><i class="key"></i>尚未退出</span><span><i class="key lost"></i>已退出</span><span>按初始位置绘制</span></div>
+</div>
+<div class="pair"></div>
+<template id="panel">
+<article>
+<div class="row"><h2></h2><span class="status"></span></div>
+<div class="stats"><span class="n"></span><small>面积已退出</small><span class="sub"></span></div>
+<div class="sheet"><svg viewBox="0 0 600 160" role="img"></svg><div class="row"><span>孔边</span><span>宽 15 mm · 厚 4 mm</span><span>板外缘</span></div></div>
+<div class="event"><button class="jump peak"><span>峰值 MPa</span><b></b></button><button class="jump first"><span>首次退出 mm</span><b></b></button><button class="jump split"><span>完全断开 mm</span><b></b></button></div>
+</article>
+</template>
+<section class="charts">
+<div class="graph">
+<div class="row"><h2>净截面名义应力 / MPa　·　后向平均 0.30 mm</h2><span class="muted small">虚线为论文峰值　·　横轴为总伸长 / mm</span></div>
+<div class="readings" style="font-size:13px;margin:5px 0 1px;gap:16px;flex-wrap:wrap"><span id="read0" style="color:var(--one)"></span><span id="read1" style="color:var(--two)"></span></div>
+<svg id="curve" role="img" aria-label="两个模型在不同总伸长下的名义应力曲线"></svg>
+</div>
+<div class="comment"><h2 id="finding"></h2><p id="explain"></p><p id="exp"></p></div>
+</section>
+<details><summary>如何读图、下载数据及复核分离判据</summary>
+<p>两幅图展示同一位置的两次独立模拟。从方孔右侧向外看 15 × 4 mm 的原始面积。左侧对称。每个矩形代表接触这个截面的一个实体单元的端面。斜纹表示材料单元已经停止传力。实际裂缝宽度没有在图中表示。网格尺寸为近孔目标值，远离孔边时单元逐渐拉长。蓝灰色仍可能含有塑性或损伤。</p>
+<p>一个单元内的八个积分点中，只要有一点达到失效条件，整个单元就退出。加密会改变局部应变的分布，也改变一次被移除的材料范围。两组结果不足以确认哪一组更接近实际断裂伸长。</p>
+<p>按原始积分批次读取单元退出。竖线表示选定的总伸长，截面显示到这个位置时最后一条完整记录。两次采样间发生的事件以区间标出，点击事件可对齐到首次确认的记录。已结束的计算停留在最后一帧。三维模型以两端不再存在相连材料判定完全分离，六次也都在此时失去整个中截面。</p>
+<p>曲线用加载端反力除以 120 mm²，按前 0.30 mm 伸长加权平均。采样不足时不画线。贯穿后加载端仍可能短暂振荡。虚线只标文献报告的试验峰值，不代表实测曲线。对照试验采用 S355MC 和 0.5 mm/min。此处采用踏板 S 级材料假设，拉伸速度更快。不可据此推断踏板或实车断裂力。</p>
+<p><a href="https://doi.org/10.3390/ma13163460">试验论文</a>　<a href="https://github.com/tealigantal/ai-bracket-2000n/tree/main/results/fracture/perforated">六份原始记录</a>　<a href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/FRACTURE.md">复核方法</a></p>
+</details>
+<footer><span>虚拟材料对照　/　无法据此预测实车断裂力</span><span>拖动滑块或用方向键微调，点击事件数字定位</span></footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const el=s=>document.getElementById(s);
+const tones=['#ffb660','#5de1cd'];
+let series=[],limit=18,timer=0,x0=0,t0=0,panels=[],mapX;
+const last=a=>a[a.length-1];
+function nearest(v,t){
+ let lo=0,hi=v.length;
+ while(lo<hi){const m=(lo+hi)>>1;if(v[m][0]<=t)lo=m+1;else hi=m}
+ return lo-1;
+}
+function snapshot(q,t){
+ const i=nearest(q.samples,t),end=t>last(q.samples)[0];
+ let area=0;
+ for(const [a,b,u,v,k] of q.rects)if(k!==null&&i>=k)area+=2*(b-a)*(v-u);
+ const percent=Math.max(0,Math.min(100,area*100/60));
+ const state=i>=q.splitIndex?'完全断开':i>=q.firstIndex?'部分退出':'未见单元退出';
+ return {i,end,percent,state,dx:i<0?0:q.samples[i][0]};
+}
+function caption(q,j){
+ if(el('mode').value==='grid')return (j?'细网格':'粗网格')+' · '+(1/q.grid).toFixed(1)+' mm';
+ return (j?'减速':'基准')+' · '+q.speed.toFixed(1)+' mm/ms';
+}
+function build(q,j){
+ const panel=el('panel').content.cloneNode(true).querySelector('article');
+ const get=k=>panel.querySelector(k);
+ panel.style.setProperty('--tone',tones[j]);
+ get('h2').textContent=caption(q,j);
+ const svg=get('svg'),id='hatch'+j;
+ svg.innerHTML='<defs><pattern id="'+id+'" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#712b24"/><path d="M-1 1L1 -1 M0 10L10 0 M9 11L11 9" stroke="#ff926f" stroke-width="3"/></pattern></defs>'+
+  q.rects.map(([a,b,u,v,k,i])=>'<g data-k="'+k+'" fill="#617e95" stroke="#102230" stroke-width="1.4"><title>计算域单元 '+i+' · '+(a-7.5).toFixed(2)+' 至 '+(b-7.5).toFixed(2)+' mm 处</title>'+
+   [2-v,2+u].map(y=>'<rect x="'+((a-7.5)*40)+'" y="'+y*40+'" width="'+(b-a)*40+'" height="'+(v-u)*40+'"/>').join('')+'</g>').join('');
+ const groups=[...svg.querySelectorAll('g')];
+ for(const [k,txt,time] of [['peak',q.peak.toFixed(2),q.peakAt],['first',q.first,q.samples[q.firstIndex][0]],['split',q.split,q.samples[q.splitIndex][0]]]){
+  const btn=get('.'+k);
+  btn.querySelector('b').textContent=txt;
+  btn.addEventListener('click',()=>{pause();move(Math.ceil(time*1000)/1000)});
+  btn.title='跳到首次确认的记录';
+ }
+ document.querySelector('.pair').appendChild(panel);
+ let previous=-2;
+ return (t)=>{
+  const {i,end,percent,state,dx}=snapshot(q,t);
+  if(previous!==i){
+   groups.forEach((g,k)=>{
+     const gone=q.rects[k][4]!==null&&q.rects[k][4]<=i;
+     g.setAttribute('fill',gone?'url(#'+id+')':'#617e95');
+     g.dataset.lost=String(+gone);
+   });
+   previous=i;
+  }
+  get('.n').textContent=percent.toFixed(1)+'%';
+  get('.sub').textContent=(end?'末条记录 ':'记录至 ')+dx.toFixed(3)+' mm';
+  get('.status').textContent=state;
+  get('.status').dataset.damage=percent>0?'yes':'no';
+  svg.setAttribute('aria-label',caption(q,j)+'，'+state+'，已有 '+percent.toFixed(1)+'% 的初始面积退出');
+ };
+}
+function graph(){
+ const s=el('curve'),width=s.clientWidth,h=s.clientHeight;
+ const left=36,right=width-18,top=16,base=h-28;
+ const x=d=>left+(right-left)*d/limit, y=z=>top+(base-top)*(510-z)/535;
+ mapX=x;
+ let src='';
+ const line=(a,b,c,d,clr,attr='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+clr+'" '+attr+'/>';
+ const txt=(a,b,label,anchor)=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+label+'</text>';
+ for(const z of [0,200,400]){
+  src+=line(left,y(z),right,y(z),'#35485a');
+  src+=txt(left-6,y(z)+4,z,'end');
+ }
+ const step=limit>14?(width>470?2:3):2;
+ for(let d=0;d<=limit;d+=step){
+  src+=line(x(d),y(0),x(d),y(0)+4,'#7895aa')+txt(x(d),base+16,d,'middle');
+ }
+ const test=series[0].reference;
+ src+=line(left,y(test),right,y(test),'#b6c6d3','stroke-dasharray="6 5"');
+ src+=txt(right,y(test)-6,test+' MPa','end');
+ for(const [j,q] of series.entries()){
+  const pts=q.samples.filter(v=>v[1]!==null).map(([d,z])=>x(d).toFixed(3)+','+y(z).toFixed(3));
+  src+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+tones[j]+'" stroke-width="'+(j?2.2:3.8)+'" stroke-linejoin="round" '+(j?'stroke-dasharray="7 3"':'')+'/>';
+  src+='<circle id="dot'+j+'" r="4.5" stroke="#0a141f" stroke-width="1.2" fill="'+tones[j]+'"/>';
+ }
+ s.setAttribute('viewBox','0 0 '+width+' '+h);
+ s.innerHTML=src+'<line id="mark" y1="'+(top-4)+'" y2="'+y(0)+'" stroke="#f8fcff" stroke-width="1.3"/>';
+ move(+el('travel').value);
+}
+function move(input){
+ const t=Math.max(0,Math.min(limit,Math.round(input*1000)/1000));
+ el('travel').value=t;
+ el('ext').textContent=t.toFixed(3);
+ el('travel').setAttribute('aria-valuetext',t.toFixed(3)+' 毫米');
+ const mark=el('mark');
+ if(mark)for(const k of ['x1','x2'])mark.setAttribute(k,mapX(t));
+ for(const [j,q] of series.entries()){
+  panels[j](t);
+  const v=q.samples[nearest(q.samples,t)];
+  const dot=el('dot'+j);
+  el('read'+j).textContent=(j?'┄ ':'━ ')+caption(q,j).split(' ·')[0]+'  '+(v&&v[1]!==null?v[1].toFixed(1)+' MPa':'窗口不足')+(t>last(q.samples)[0]?'（末值）':'');
+  if(!dot)continue;
+  const visible=v&&v[1]!==null;
+  dot.style.visibility=visible?'visible':'hidden';
+  if(visible){
+   dot.setAttribute('cx',mapX(v[0]));
+   dot.setAttribute('cy',16+(el('curve').clientHeight-44)*(510-v[1])/535);
+  }
+ }
+}
+function pause(){
+ cancelAnimationFrame(timer);
+ timer=0;
+ el('play').textContent='播放';
+}
+function play(){
+ if(timer){pause();return}
+ t0=performance.now();
+ x0=+el('travel').value;
+ if(x0>=limit-.001)x0=0;
+ function tick(t){
+  const v=x0+(t-t0)/1000;
+  move(v);
+  if(v>=limit)pause();
+  else timer=requestAnimationFrame(tick);
+ }
+ el('play').textContent='暂停';
+ timer=requestAnimationFrame(tick);
+}
+function example(){
+ pause();
+ const r=+el('r').value;
+ move(el('mode').value==='grid'?(r===2?11.6:10.7):(r===2?9.6:9.2));
+}
+function update(){
+ pause();
+ const r=+el('r').value,grid=el('mode').value==='grid';
+ const a=data['R'+r+'-G1-v0.6'],b=data['R'+r+(grid?'-G2-v0.6':'-G1-v0.3')];
+ series=[a,b];
+ limit=grid?18:12;
+ el('travel').max=limit;
+ el('hole').setAttribute('rx',r*92/45);
+ el('question').textContent=grid?'同样拉长，粗细网格算出的结果一样吗？':'拉伸速度减半，钢板会更早断开吗？';
+ el('sub').textContent=grid?'拉伸速度相同，均为 0.6 mm/ms':'近孔网格相同，目标尺寸 1 mm';
+ const mid=q=>(q.samples[q.splitIndex-1][0]+q.samples[q.splitIndex][0])/2;
+ const pct=(mid(b)/mid(a)-1)*100;
+ el('finding').textContent=grid?'峰值相近，断开伸长增加约 '+Math.round(pct)+'%':'拉伸速度减半，峰值变化很小';
+ el('explain').textContent=grid?'总伸长达到 '+(r===2?'11.6':'10.7')+' mm 时，粗网格的整截面已经断开，细网格仍未出现首个单元退出。':
+ '相同网格下，峰值只差 '+Math.abs(a.peak-b.peak).toFixed(2)+' MPa。'+(a.samples[a.splitIndex-1][0]>b.samples[b.splitIndex][0]?'减速组完全断开稍早，按记录区间估计差距小于 0.03 mm。':'两次完全断开的伸长区间重叠，无法从区间分辨先后。');
+ el('exp').textContent='论文峰值 '+a.reference+' MPa。这里算的是带孔钢板，不能把偏差套到踏板上。';
+ document.querySelector('.pair').replaceChildren();
+ panels=series.map(build);
+ graph();
+ example();
+}
+el('r').addEventListener('change',update);
+el('mode').addEventListener('change',update);
+el('play').addEventListener('click',play);
+el('jump').addEventListener('click',example);
+el('reset').addEventListener('click',()=>{pause();move(0)});
+el('travel').addEventListener('input',e=>{pause();move(+e.target.value)});
+const curve=el('curve');
+function pick(e){
+ const rect=curve.getBoundingClientRect();
+ pause();
+ move(limit*(e.clientX-rect.left-36)/(rect.width-54));
+}
+curve.addEventListener('pointerdown',e=>{curve.setPointerCapture(e.pointerId);pick(e)});
+curve.addEventListener('pointermove',e=>{if(curve.hasPointerCapture(e.pointerId))pick(e)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+new ResizeObserver(graph).observe(curve);
+update();
+</script>
+</body>
+</html>

@@ -10,6 +10,27 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_censored_and_bracketed_events(self):
+        from fracture.report import span
+        self.assertEqual(span(None),'—')
+        self.assertEqual(span([8.4447765,8.4607248]),'8.444–8.461')
+        self.assertEqual(span([1.,1.]),'1.000–1.000')
+        with self.assertRaises(AssertionError):
+            span([3.,2.])
+
+    def test_cross_section_loss(self):
+        from fracture.ligament import payload
+        q=payload(check=False)
+        for r,d in ((2,11.6),(4,10.7)):
+            a,b=(q[f'R{r}-G{g}-v0.6'] for g in (1,2))
+            self.assertLess(a['samples'][a['splitIndex']][0],d)
+            self.assertGreater(b['samples'][b['firstIndex']-1][0],d)
+            for item in (a,b):
+                self.assertGreater(item['firstX'],0.)
+                self.assertLess(item['firstX'],15.)
+                self.assertEqual(item['samples'][-1][2],len(item['rects']))
+
+
     def test_geometry_and_mass(self):
         for name in ('doubao','qwen','deepseek','kimi'):
             m,_,_=geometry(name,2)

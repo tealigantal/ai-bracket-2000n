@@ -76,6 +76,10 @@
 
 ### 模拟机能算出彻底断开吗
 
+[**24 秒截面录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/perforated/section.mp4) · [**下载钢板截面对照图**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/perforated/section.html) · [看定格](results/fracture/perforated/section.png)
+
+选孔角半径 2 mm，拖到总伸长 **11.6 mm**。粗网格的钢板已经完全断开，细网格连第一个单元都还没有退出。改为半径 4 mm，拉长 **10.7 mm** 时也会看到这种差异。斜纹表示退出承载的单元原来占了多少截面。
+
 [六次带孔钢板拉伸](results/fracture/RESULTS.md#用公开拉伸试验检验材料假设)都算到了完全分离。用相同的材料假设与[公开的 S355MC 试验](https://doi.org/10.3390/ma13163460)比较，计算的净截面峰值高约 2.3% 至 3.3%，两种孔角的强弱顺序却相反。加密网格后，计算到完全断开所需的伸长量增加约 48% 至 50%。**算出断开过程和能预测实际断裂力是两件事。** 这组试样的误差不能作为踏板的精度。
 
 ### 改用压头控制行程

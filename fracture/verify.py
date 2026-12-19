@@ -161,6 +161,9 @@ def audit():
     for path in (RESULT/'gauges').glob('*.json'):gauge_review(path)
     from .perforated import verify as verify_coupon
     for path in (RESULT/'perforated').glob('*.json'):verify_coupon(path)
+    if (RESULT/'perforated'/'section.html').is_file():
+        from .ligament import verify as verify_section
+        verify_section(checked=True)
     if (RESULT/'extended'/'clearance.json').is_file():
         from .clearance import verify as check_clearance
         check_clearance()
