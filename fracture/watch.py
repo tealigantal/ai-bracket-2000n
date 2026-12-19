@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .catalogue import data as bills
 from .columns import make
+from . import instruments
 from .evidence import load
 from .ramp_guide import LABEL
 from .study import (FOLDER,INFO,OUT,ASSET,SMALL,SECTIONS,START,FPS,FILE,NAMES,
@@ -61,7 +62,8 @@ def frames():
         if key=='force':
             v=force[i]
             d=[float(v['sim_ms']),int(v['frozen_comparison']),v['focus'],
-               [[float(v[n+'_applied_N'])/1.e3,float(v[n+'_shoe_mm']),v[n+'_state'],int(v[n+'_finished'])] for n in NAMES]]
+               [[float(v[n+'_applied_N'])/1.e3,float(v[n+'_shoe_mm']),v[n+'_state'],int(v[n+'_finished']),
+                 float(v[n+'_ms'])] for n in NAMES]]
         elif key=='design':
             d=[[b['points'],b['grams']/1000,b['readings'][2]['shoe_mm'],b['design']['pivot'],
                 b['design']['output'],b['design']['cheeks'][1]] for b in items]
@@ -112,7 +114,7 @@ def payload(preview=False):
     files=physical()
     if INFO.exists():assert len(files)==6
     assert len({f['bytes'] for f in files})==len(files)
-    return dict(fps=FPS,frames=frames(),chapters=chapters,files=files,
+    return dict(fps=FPS,frames=frames(),chapters=chapters,files=files,channels=instruments.extract()[0],
                 names=[LABEL[n] for n in NAMES],keys=list(NAMES))
 
 
@@ -120,11 +122,13 @@ def page(preview=False):
     blob=json.dumps(payload(preview),ensure_ascii=False,separators=(',',':'),allow_nan=False)
     assert '<' not in blob
     text=(HERE/'watch.html').read_text(encoding='utf8')
-    return text.replace('__JSON__',blob).replace('__MONITOR__',(HERE/'watch.js').read_text(encoding='utf8'))
+    script='\n'.join((HERE/name).read_text(encoding='utf8') for name in ['watch_charts.js','watch.js'])
+    return text.replace('__JSON__',blob).replace('__MONITOR__',script)
 
 
 def verify():
     assert PAGE.read_text(encoding='utf8')==page()
+    assert instruments.FILE.read_text(encoding='utf8')==instruments.extract()[1]
     print('Checked data monitor and source references on all',FRAMES,'frames')
 
 
@@ -133,6 +137,7 @@ def write(preview=False):
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(page(preview),encoding='utf8',newline='\n')
     if not preview:
+        instruments.FILE.write_text(instruments.extract()[1],encoding='utf8',newline='\n')
         (OUT/PAGE.name).write_bytes(PAGE.read_bytes())
     print('Wrote',target.name,target.stat().st_size)
 

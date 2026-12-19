@@ -24,7 +24,7 @@ async function main(){
   await p.goto(pathToFileURL(route).href);
   await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('24 fps')&&!document.querySelector('#status').textContent.includes('正在'));
   if(!preview)await p.waitForFunction(id=>ui.clip?.id===id,sample?'compact':'preview');
-  await p.locator('#data').press('Enter');
+  if(await p.locator('#data').isEnabled())await p.locator('#data').press('Enter');
   const unique=await p.evaluate(()=>{
    const sizes=new Map();
    for(let i=0;i<frames.length;i++){
@@ -46,13 +46,53 @@ async function main(){
          seek(i);
          if(ui.i!==i||+$('seek').value!==i||!$('frame').textContent.includes(('0000'+i).slice(-4)))issues.push('seek '+i);
          if(document.documentElement.scrollWidth>innerWidth)issues.push('root '+i);
-         for(const el of document.querySelectorAll('main,aside,header,#samples,.ctrl,.line,.end,#blank,.tools,.reader-top,td,th,#chapters button')){
+         for(const el of document.querySelectorAll('main,aside,header,#samples,.ctrl,.line,.end,#blank,.tools,.reader-top,td,th,#chapters button,#meter,#loadCells')){
             if(el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)issues.push(el.tagName+' '+(el.className||el.id)+' '+i);
          }
        }
        return [...new Set(issues)].slice(0,10);
     });
     assert.deepEqual(issues,[],String(w)+' '+issues.join(';'));
+  }
+  const projected=await p.evaluate(()=>{
+    const seen=new Set();
+    for(let i=0;i<frames.length;i++){
+      const v=getView(i);updatePanel(i,v);
+      const d=$('plot').innerHTML;
+      if(/undefined|null|NaN|Infinity/.test(d))throw Error('plot '+i);
+      if(!$('meter').hidden!==(v.ch.id==='force'))throw Error('averages at '+i);
+      seen.add(v.ch.id);
+      if(i<1008)for(let k=0;k<4;k++){
+        const q=cellAt(i,k),t=frames[i][3][k][4];
+        if(q.end>t||(q.n<q.a.length-1&&q.a[q.n+1][0]<=t))throw Error('source frame '+i);
+      }
+    }
+    return seen.size;
+  });
+  assert.equal(projected,7);
+  for(const [w,values] of [['1','5.90/7.11/59.85/49.62'],['8','42.01/41.76/60.01/57.59'],['4','28.91/28.89/59.98/55.99']]){
+    await p.evaluate(()=>seek(408));
+    await p.locator('#windowSize').selectOption(w);
+    assert.equal(await p.evaluate(()=>[...document.querySelectorAll('#loadCells b')].map(x=>x.textContent).join('/')),values);
+    assert.equal(await p.evaluate(()=>ui.i),408);
+  }
+  const [csv]=await Promise.all([p.waitForEvent('download'),p.locator('#tsv').press('Enter')]);
+  const content=fs.readFileSync(await csv.path(),'utf8');
+  assert(content.includes('28.9083814')&&content.includes('85.602591916')&&content.includes('85.698574'));
+  await csv.delete();
+  for(const w of [1520,390]){
+    await p.setViewportSize({width:w,height:w>1000?960:850});
+    for(const frame of [408,1152,1800,2141,2799,3240,3599]){
+      await p.evaluate(n=>{seek(n);document.activeElement.blur();scrollTo(0,0)},frame);
+      const bad=await p.evaluate(()=>[...document.querySelectorAll('#plot text')].filter(q=>{
+         const t=q.getBBox();return t.x<0||t.x+t.width>720||t.y<0||t.y+t.height>405;
+      }).map(q=>q.textContent));
+      assert.deepEqual(bad,[],w+' '+frame+' '+bad);
+      await p.screenshot({path:path.join(tmp,'data-'+frame+'-'+w+'.png'),fullPage:true});
+      if(!preview&&w===1520&&frame===408&&process.argv.includes('--poster')){
+        await p.screenshot({path:path.join(published,'monitor.png'),fullPage:true});
+      }
+    }
   }
   console.log('Compared',unique.reduce((x,y)=>x+y),'frame records at',sized.length,'widths');
   await p.locator('[data-jump="408"]').press('Enter');
@@ -62,6 +102,10 @@ async function main(){
   assert(!await p.evaluate(()=>ui.running));
   await p.locator('#movie').setInputFiles({name:'sample.mp4',mimeType:'video/mp4',buffer:Buffer.from('not an asset')});
   assert(await p.locator('#tip').isVisible());
+  const damaged=fs.readFileSync(path.join(published,'panels.mp4'));
+  damaged[damaged.length-1]^=1;
+  await p.locator('#movie').setInputFiles({name:'panels.mp4',mimeType:'video/mp4',buffer:damaged});
+  await p.waitForFunction(()=>!ui.clip&&$('tip').textContent.includes('摘要'));
   const playlist=[{file:path.join(published,'panels.mp4'),key:'preview',ids:[1008,1031,1392,1800,1919]}];
   if(!preview&&sample)playlist.push({file:path.join(lab,'pedal-study-1080p.mp4'),key:'compact',ids:[0,408,1007,1008,1392,1800,1920,2141,2304,2799,2976,3240,3408,3599]});
   if(checkCuts||sample){
@@ -106,6 +150,10 @@ async function main(){
      assert(body.includes('"'+frame+'"')&&body.includes('https://github.com/tealigantal/ai-bracket-2000n/'));
      await download.delete();
      console.log(item.key,item.ids.length,'seeks, playback, file hash and CSV checked');
+     await p.locator('#data').press('Enter');
+     await p.evaluate(n=>seek(n),frame+1);
+     await p.locator('#data').press('Enter');
+     await p.waitForFunction(n=>ui.clip&&ui.i===n&&video.readyState>=2&&!video.seeking,frame+1);
      await p.locator('#data').press('Enter');
   }
   assert.deepEqual(errors,[]);

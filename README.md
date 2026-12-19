@@ -1,6 +1,6 @@
 # 四家 AI，给同一辆虚拟 MPV 设计制动踏板总成
 
-[**下载逐帧播放器**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-study.html) · [使用方法和关键帧](FRACTURE.md#逐帧查脚力和破坏位置) · [3600 帧读数表](results/fracture/film/study.csv)
+[**下载逐帧播放器**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-study.html) · [使用方法和关键帧](FRACTURE.md#逐帧查脚力和破坏位置) · [3600 帧读数表](results/fracture/film/study.csv) · [定格截图](results/fracture/film/monitor.png)
 
 [**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
@@ -32,6 +32,8 @@
 豆包与 Qwen 的撕穿力实际只差约 2 N。表中保留两位小数用于回查，不能据此分出安全高低。撕穿前一整批次的踏面平均速度已达 9.10 至 10.25 m/s。随后运动继续加速，四套末段动能与内力功之比约 53% 至 107%。数值加载器没有人体速度限制。
 
 ![同一脚力、同一视角下的四个销孔。豆包和 Qwen 单侧撕穿，Kimi 局部破坏，DeepSeek 开始软化](results/fracture/film/same-force.png)
+
+点“只看数据”，跳到「15.94 kN 同力」。四套都承受约 15.94 kN 的脚力，推杆反力却从 **28.89 到 59.98 kN** 不等。把推杆反力平均时长从约 0.96 ms 改为 0.24 ms，豆包的读数从 28.91 降到 5.90 kN。孔边刚撕穿，较长的窗口还包含撕穿前的高反力。[同一时刻的四种读数](FRACTURE.md#定格时推杆反力为什么会随读数设置改变) · [逐帧反力 CSV](results/fracture/film/pushrod.csv)
 
 [同角度 4K 原图](results/fracture/film/same-force.png) · [相机和数据说明](FRACTURE.md#同角度查看-1594-kn) · [可旋转网格效果图](results/fracture/ramp/inspect.png)
 

@@ -18,7 +18,7 @@ function tc(n){return z(Math.floor(n/(60*fps)))+':'+z(Math.floor(n/fps)%60)}
 function node(name,s){
  const n=document.createElement(name);if(s!=null)n.textContent=s;return n;
 }
-const ui={i:-1,idx:-1,clip:null,mode:'data',running:false,token:0,raf:0,monitor:0,blob:null};
+const ui={i:-1,idx:-1,clip:null,mode:'data',running:false,restore:null,token:0,raf:0,monitor:0,blob:null};
 const lower=()=>ui.clip?.first??0,upper=()=>(ui.clip?.last??frames.length)-1;
 function getView(i){
  const idx=chapters.findIndex(q=>i>=q.first&&i<q.last),ch=chapters[idx];
@@ -116,12 +116,13 @@ function draw(n,force=false){
  if(n===ui.i&&!force)return;
  const v=getView(n);table(v);
  if(ui.idx!==v.idx||force){
-   text('chapter',z(v.idx+1)+'　/　'+short[v.idx]);text('headline',v.ch.title);
+   text('chapter',z(v.idx+1)+'　/　'+short[v.idx]);
    text('subheading',v.ch.title);$('evidence').href=v.ch.link;
    for(const [j,b] of [...$('chapters').children].entries())b.setAttribute('aria-current',v.idx===j);
  }
  ui.idx=v.idx;ui.i=n;
- text('kind',v.tag);text('metric',v.number);text('big',v.number);text('caption',v.note);
+ updatePanel(n,v);
+ text('kind',v.tag);text('metric',v.number);text('caption',v.note);
  text('time',tc(n)+'.'+z(Math.floor(100*(n%fps)/fps)));
  text('frame','帧 '+z(n,4)+' / 3599');
  $('prev').disabled=n===lower();$('next').disabled=n===upper();
@@ -171,14 +172,16 @@ async function toggle(){
 }
 function setControls(clip,frame,verified=false){
  ui.clip=clip;
+ text('data',!clip&&ui.restore?'返回视频':'只看数据');
+ $('data').disabled=!clip&&!ui.restore;
  const a=lower(),b=upper();
  $('seek').min=a;$('seek').max=b;
  for(const el of document.querySelectorAll('[data-jump]'))el.disabled=!(a<=+el.dataset.jump&&+el.dataset.jump<=b);
  $('blank').hidden=!!clip;$('screen').hidden=!clip;
- $('mute').disabled=!clip||clip.id==='compare';$('expand').disabled=!clip||!$('stage').requestFullscreen;
+ $('mute').disabled=!clip||clip.id==='compare';$('expand').disabled=!$('stage').requestFullscreen;
  text('status',clip?(clip.width===3840?'4K':'1080p')+'　·　24 fps'+(verified?'　·　文件已核对':''):'数据模式　·　24 fps');
  text('origin',clip?clip.file+'　/　'+(clip.last-clip.first)/fps+' 秒　'+(a||b!==last?'总片 '+tc(a)+' 至 '+tc(b+1)+'。按“只看数据”可查其他章节。':'完整回放'):
-      '内嵌 3600 帧读数。选择项目发布的影片即可同步画面。');
+      (ui.restore?'可查七节数据。点“返回视频”回到对应画面。':'只看数据　/　3600 帧。点“选择本地视频”可同步观看。'));
  draw(frame,true);
 }
 function reset(){
@@ -191,8 +194,8 @@ function dataMode(msg=''){
  const frame=ui.i<0?408:ui.i;
  reset();setControls(null,frame);showProblem(msg);
 }
-function loadMovie(clip,url,verified=false,fallback=null){
- reset();const token=ui.token;
+function loadMovie(clip,url,verified=false,fallback=null,frame=clip.first){
+ reset();const token=ui.token,local=url;
  if(typeof url!=='string'){ui.blob=URL.createObjectURL(url);url=ui.blob}
  text('status','正在核对视频时长');showProblem('');
  video.onloadedmetadata=()=>{
@@ -201,9 +204,10 @@ function loadMovie(clip,url,verified=false,fallback=null){
        Math.abs(video.duration-(clip.last-clip.first)/fps)>.03){
        if(fallback)fallback();else dataMode('分辨率或时长与项目记录不符，已切换为只读帧表。');return;
     }
-    setControls(clip,clip.first,verified);
+    ui.restore={clip,local,verified};
+    setControls(clip,frame,verified);
     video.playbackRate=+$('speed').value;
-    seek(clip.first);
+    seek(frame);
  };
  video.onerror=()=>{if(ui.token===token){if(fallback)fallback();else dataMode('视频未能解码。可重新选择原片。')}};
  video.src=url;video.load();
@@ -216,7 +220,7 @@ async function selected(f){
  const token=++ui.token;
  try{
     text('status','正在本机核对文件');
-    if(!window.crypto?.subtle){loadMovie(clip,f,false);return}
+    if(!window.crypto?.subtle){dataMode('当前浏览器无法核对文件摘要。可使用支持本地文件校验的浏览器。');return}
     const hash=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
     if(ui.token!==token)return;
     const code=Array.from(new Uint8Array(hash),k=>k.toString(16).padStart(2,'0')).join('');
@@ -227,6 +231,7 @@ async function selected(f){
 function jump(parent,title,n){
  const b=node('button',title);b.dataset.jump=n;b.onclick=()=>seek(n);parent.append(b);return b;
 }
+$('windowSize').onchange=()=>draw(ui.i,true);
 for(const [i,c] of chapters.entries()){
  const b=jump($('chapters'),null,c.first),row=node('span');row.className='chap';
  row.append(node('b',tc(c.first)),node('small',(c.last-c.first)/fps+' s'));
@@ -235,7 +240,13 @@ for(const [i,c] of chapters.entries()){
 for(const [title,n] of marks)jump($('tags'),title,n);
 $('browse').onclick=()=>$('movie').click();
 $('movie').onchange=async e=>{const f=e.target.files[0];e.target.value='';await selected(f)};
-$('data').onclick=()=>dataMode();
+$('data').onclick=()=>{
+ if(ui.clip){ui.restore.frame=ui.i;dataMode();return}
+ if(!ui.restore)return;
+ const {clip,local,verified,frame}=ui.restore;
+ const dest=ui.i>=clip.first&&ui.i<clip.last?ui.i:frame??clip.first;
+ loadMovie(clip,local,verified,null,dest);
+};
 $('play').onclick=toggle;$('prev').onclick=()=>seek(ui.i-1);$('next').onclick=()=>seek(ui.i+1);
 $('speed').onchange=()=>{if(ui.clip)video.playbackRate=+$('speed').value};
 $('mute').onclick=()=>{video.muted=!video.muted;text('mute',video.muted?'取消静音':'静音')};
@@ -253,6 +264,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)freeze()});
 $('tsv').onclick=()=>{
  const v=getView(ui.i);
  const list=[['总片帧号','秒','章节',v.tag],[''+ui.i,(ui.i/fps).toFixed(6),v.ch.title,v.number],[],v.head,...v.lines,[],[v.note],[v.ch.link]];
+ if(v.ch.id==='force')list.push([],...instrumentCSV(ui.i));
  const csv='\ufeff'+list.map(a=>a.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
  const link=node('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
  link.download='pedal-frame-'+z(ui.i,4)+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
