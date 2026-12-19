@@ -1,0 +1,96 @@
+"""Evidence invariants in addition to the frozen protocol tests. No API or CCX calls."""
+from dataclasses import replace
+import unittest
+
+import numpy as np
+
+from audit import check_record, check_surface, overload_rows
+from bench import ROOT, OFFICIAL, Assembly, entry, read, schemes, staircase
+from design import quote
+from geometry import boundary
+from offset import series
+from reconnect import eligible
+from reverse_hold import reverse
+from scoring import check_job
+from submissions import verify_protocol
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_locked_entries(self):
+        verify_protocol()
+        for name in OFFICIAL:
+            folder = ROOT/'results'/name
+            d = entry(name)
+            self.assertEqual(read(folder/'design.json')['design'],d)
+            public = read(folder/'design.json')['bill']
+            cost = quote(d)
+            self.assertEqual(public['points'],cost['points'])
+            self.assertAlmostEqual(public['metal_g'],cost['metal_g'],places=8)
+            self.assertFalse((ROOT/'entries'/(name+'.fit.json')).exists())
+            self.assertFalse((ROOT/'entries'/(name+'.retry.json')).exists())
+
+    def test_independent_transport_loss(self):
+        old = read(ROOT/'entries/transport/qwen.json')
+        new = read(ROOT/'entries/qwen.json')
+        for key in ('requested','endpoint','prompt_sha256'):
+            self.assertEqual(old[key],new[key])
+        self.assertEqual(old['finish'],'interrupted')
+        self.assertEqual(eligible('qwen',ROOT/'entries/transport'),ROOT/'entries/transport/qwen.json')
+        with self.assertRaises(ValueError):
+            eligible('qwen')
+        self.assertEqual(old['content'],'')
+        self.assertNotIn('retry_parameters',new)
+        self.assertEqual(new['finish'],'stop')
+        self.assertTrue(new['content'])
+
+    def test_supplement_only_changes_offset(self):
+        self.assertEqual(series(),[replace(s,offset=35) for s in staircase()])
+        self.assertNotIn('offset',schemes())
+        self.assertEqual([s.seconds for s in reverse()],[1,5,1]*4)
+        z = read(ROOT/'results/supplement/qwen/offset-1.json')
+        rows = overload_rows(z)
+        self.assertEqual([v['N'] for v in rows],list(range(2000,5001,500)))
+        for row,level in zip(rows,z['summary']['levels']):
+            self.assertAlmostEqual(row['zero_force_mm']-z['states'][1]['patch_mm'][2],
+                                   level['residual_mm'],places=9)
+
+    def test_all_three_points(self):
+        for name in OFFICIAL:
+            for case in ('centre','left','right'):
+                job = read(ROOT/'results'/name/(case+'-2.json'))
+                self.assertEqual(check_job(job),[])
+                self.assertAlmostEqual(job['summary']['output_N'],8000,delta=.01)
+                self.assertEqual(job['states'][3]['seconds'],5)
+
+    def test_surface_and_history_detect_corruption(self):
+        m = Assembly(entry('reference'),2)
+        p = ROOT/'results/checks/reference'
+        z = read(p/'centre-2.json')
+        raw = read(p/'fields/centre.json')
+        geo,owner,nodes = boundary(m,with_nodes=True)
+        self.assertEqual(len(geo['parts']),6)
+        self.assertEqual(len(geo['faces']),len(owner))
+        np.testing.assert_allclose(geo['xyz'],m.xyz[nodes],atol=5.1e-6)
+        ids = np.unique(owner)
+        self.assertEqual(check_surface(m,ids,z,raw,'centre'),2)
+        self.assertFalse(check_record(m,z,*schemes()['centre']))
+        raw['states']['hold1']['mises_x10'][0] += 1000000
+        with self.assertRaisesRegex(ValueError,'surface maximum'):
+            check_surface(m,ids,z,raw,'centre')
+        z['states'][3]['seconds'] = 4.9
+        with self.assertRaisesRegex(ValueError,'time or load'):
+            check_record(m,z,*schemes()['centre'])
+
+    def test_budget_extremes_excluded(self):
+        a,b = [entry(k) for k in ('max_steel','max_premium')]
+        self.assertEqual([v[1:] for v in a.values()],[v[1:] for v in b.values()])
+        self.assertGreater(quote(a)['points'],100)
+        self.assertGreater(quote(b)['points'],quote(a)['points'])
+        for level in (1,2):
+            for case in ('reference','edge'):
+                first,second = [read(ROOT/'results/checks'/name/f'{case}-{level}.json')
+                                for name in ('max_steel','max_premium')]
+                self.assertNotEqual(first['input_sha256'],second['input_sha256'])
+                self.assertEqual(first['summary']['peak_mm'],second['summary']['peak_mm'])
+                self.assertEqual(first['states'][0]['fields'],second['states'][0]['fields'])
+                self.assertFalse(check_job(first)+check_job(second))
