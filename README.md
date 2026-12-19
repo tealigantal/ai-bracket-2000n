@@ -30,7 +30,16 @@ Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模
 
 ## 当前进度
 
-前三份锁稿均通过装配，尚无最终排名。[DeepSeek 原稿](entries/deepseek.json)用 4 mm 双支架与调质枢轴销，[核价 99.18 点](results/deepseek/design.json)。[Kimi 原稿](entries/kimi.json)采用 5 mm 双支架与普通钢枢轴销，[核价 99.49 点](results/kimi/design.json)。[Qwen 原稿](entries/qwen.json)用 6 mm 双支架与两根普通钢销，[核价 99.29 点](results/qwen/design.json)。三者均选择 12 mm 普通钢臂和 8 mm 普通钢面板。
+四家均已锁稿并通过装配，无返修。全部选择 12 mm 普通钢臂、8 mm 普通钢面板和直径 14 mm 的推杆销。各自核价与销轴选材如下，初步计算不作排名。
+
+|官方原稿|单片支架厚度|枢轴销|推杆销|每套成本点|
+|---|---:|---|---|---:|
+|[豆包](entries/doubao.json)|6 mm|S 14 mm|S|[99.74](results/doubao/design.json)|
+|[Qwen](entries/qwen.json)|6 mm|S 16 mm|S|[99.29](results/qwen/design.json)|
+|[DeepSeek](entries/deepseek.json)|4 mm|Q 16 mm|Q|[99.18](results/deepseek/design.json)|
+|[Kimi](entries/kimi.json)|5 mm|S 16 mm|Q|[99.49](results/kimi/design.json)|
+
+豆包原稿估算 99.73 点，按分项四舍五入得 99.74 点，采用统一计算器的数值。
 
 已公开[结构和计价方案](METHOD.md)、[预算分布](results/budget.json)及[参考总成三档网格数据](results/checks/reference)。在中行程锁住输出端，踏面中心施力 2000 N。粗、中、细网格位移依次为 1.318061、1.324335、1.326355 mm。中细差约 0.15%。三档推杆反力幅值均为 8000 N 左右。这里只核验了静力参考件，未评定参赛作品。
 
