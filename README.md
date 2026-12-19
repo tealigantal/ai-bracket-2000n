@@ -26,11 +26,11 @@
 
 ### 收稿通信记录
 
-Qwen 首次流在 12:13:44 UTC 结束，收到模型标识，未收到任何可见正文或终止原因。[通信恢复脚本](reconnect.py)只处理已关闭、无任何正文、缺失正常终止的连接。先排他保存原记录，再调用冻结的收稿程序，同题同参数重连一次。此处理不会增加长度额度，不适用于正常交卷、部分正文、拒答、预算或测试失败。没有把该次流误记为服务商长度终止。
+Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模型标识，未收到可见正文或终止原因。为此在收稿时新增了[通信恢复脚本](reconnect.py)，只处理已关闭、无任何正文、缺失正常终止的连接。先排他保存原记录，再调用冻结的收稿程序，同题同参数重连一次。重连收到唯一完整方案。没有增加长度额度。正常交卷、部分正文、拒答、超支或强度问题均不触发重连。
 
 ## 当前进度
 
-首两份锁稿均通过装配，尚无最终排名。[DeepSeek 原稿](entries/deepseek.json)用 4 mm 双支架与调质枢轴销，[核价 99.18 点](results/deepseek/design.json)。[Kimi 原稿](entries/kimi.json)采用 5 mm 双支架与普通钢枢轴销，[核价 99.49 点](results/kimi/design.json)。两者均选择 12 mm 普通钢臂、8 mm 普通钢面板及直径 14 mm 的调质推杆销。
+前三份锁稿均通过装配，尚无最终排名。[DeepSeek 原稿](entries/deepseek.json)用 4 mm 双支架与调质枢轴销，[核价 99.18 点](results/deepseek/design.json)。[Kimi 原稿](entries/kimi.json)采用 5 mm 双支架与普通钢枢轴销，[核价 99.49 点](results/kimi/design.json)。[Qwen 原稿](entries/qwen.json)用 6 mm 双支架与两根普通钢销，[核价 99.29 点](results/qwen/design.json)。三者均选择 12 mm 普通钢臂和 8 mm 普通钢面板。
 
 已公开[结构和计价方案](METHOD.md)、[预算分布](results/budget.json)及[参考总成三档网格数据](results/checks/reference)。在中行程锁住输出端，踏面中心施力 2000 N。粗、中、细网格位移依次为 1.318061、1.324335、1.326355 mm。中细差约 0.15%。三档推杆反力幅值均为 8000 N 左右。这里只核验了静力参考件，未评定参赛作品。
 
