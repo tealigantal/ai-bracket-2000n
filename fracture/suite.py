@@ -57,7 +57,7 @@ def gauges(duty):
 
 
 STAGES=('contact','main','beyond','grades','ductility','hardening','speed','coarse',
-        'fine','offset','volume','gauges','step')
+        'fine','offset','volume','gauges','step','perforated')
 
 
 def stage(label,duty):
@@ -74,6 +74,10 @@ def stage(label,duty):
     elif label=='volume':ring.simulate(['volume'],[0,35],OFFICIAL,duty)
     elif label=='gauges':gauges(duty)
     elif label=='step':ring.simulate(['small_step'],[0],['doubao','deepseek'],duty)
+    elif label=='perforated':
+        from .perforated import run
+        run([1,2],[2,4],.6,duty,Path('work/perforated'))
+        run([1],[2,4],.3,duty,Path('work/perforated'))
     else:raise ValueError(label)
 
 

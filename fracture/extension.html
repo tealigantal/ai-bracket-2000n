@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>踏板臂和推杆销 · 延长行程试验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112c36;--teal:#007d69;--line:#ccd9dc;--dim:#516e78;--yellow:#ffc364;--paper:#f3f5f3;--pad:clamp(15px,2.2vw,48px);font-size:clamp(13.5px,1.075vw,25px)}
+body{margin:0;color:var(--ink);font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;background:var(--paper)}
+.shell{width:100%;max-width:2560px;margin:auto;padding:2.4vh var(--pad) 1.6vh;display:grid;grid-template-rows:max-content minmax(0,1fr) max-content max-content;height:100dvh;gap:1.55vh}
+h1,h2,p{margin:0}h1{font-size:2.04rem;letter-spacing:-.055em;line-height:1.26}
+h2{font-size:1.14rem;line-height:1.4}
+button{font:inherit;color:var(--ink);font-weight:700;cursor:pointer;padding:.38em .83em;border:1px solid #c9d6d9;background:var(--paper);border-radius:.42rem;white-space:nowrap}
+button:hover,button:focus-visible{border-color:var(--teal);color:#00725e}
+button[aria-pressed=true],#play{background:var(--ink);color:white;border-color:var(--ink)}
+header,.flex,.controls,.brand,.ruler,footer,.legend,.datahead{display:flex;align-items:center;justify-content:space-between}
+.brand{justify-content:start;gap:.55em;font-size:.83rem;font-weight:700;letter-spacing:.13em;color:var(--teal);margin-bottom:.14rem}
+.brand::before{content:"";display:inline-block;width:1.5em;height:.59em;transform:skewX(-24deg);background:linear-gradient(90deg,#047866 46%,transparent 46%,transparent 55%,#047866 55%)}
+.tabs{display:flex;gap:.24rem;border-radius:.74rem;padding:.24rem;background:white;border:1px solid var(--line)}
+.tabs button{background:white;border:1px solid transparent;padding:.55em .96em}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);min-height:0;gap:1.1rem}
+.panel,.controls{border-radius:.94rem;background:white;border:1px solid var(--line)}
+.dark{background:#102a36;border:0;color:white;overflow:hidden;display:grid;grid-template-rows:max-content minmax(0,1.86fr) max-content minmax(0,1fr);padding:1.12rem 1.4rem;gap:.58rem}
+.dark h2{font-size:1.44rem}
+.badge{color:#b3d2dc;font-size:.89rem}
+.label{color:#aac9d1;font-size:.88rem}
+.legend{justify-content:start;gap:1.24rem;color:#cee3e9;font-size:.82rem}
+.legend i,.key i{display:inline-block;vertical-align:middle;width:.75em;height:.75em;background:#8eb8cb;border-radius:.18rem;margin-right:.36em}
+.legend span:nth-child(2) i{background:var(--yellow)}
+.legend span:nth-child(3) i{background:#75f4ce;width:1.2em;height:.14em}
+.canvas{position:relative;min-height:0;min-width:0;overflow:hidden}
+canvas{width:100%;height:100%;position:absolute;inset:0;display:block}
+#zoom{background:#0a202a;border-radius:.6rem}
+.story{display:grid;grid-template-columns:34% 1fr;gap:1.1rem;border-top:1px solid #36545e;padding-top:.65rem}
+.story .canvas{border:1px solid #47646e;border-radius:.58rem;overflow:hidden;background:#0a202a}
+.story article{display:flex;flex-direction:column;justify-content:center;gap:.48rem}
+#title{font-size:1.34rem;line-height:1.3;color:#80f4d0}
+#text{font-size:.95rem;line-height:1.56;color:#d9e8eb}
+.rhs{display:grid;min-height:0;grid-template-rows:max-content minmax(0,1fr) max-content;gap:.8rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;padding:1rem 0}
+.stat{padding:0 1.25rem}
+.stat+div{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:2.35rem;letter-spacing:-.05em;line-height:1.15;font-family:Consolas,monospace;margin-top:.22rem;white-space:nowrap}
+.num,#fc{font-variant-numeric:tabular-nums;font-family:Consolas,monospace}
+.stat:first-child b,.key:first-child{color:var(--teal)}
+.stat:nth-child(2) b{color:#af5b09}
+.stat b small{font-size:.9rem;margin-left:.26em;letter-spacing:0}
+.stat>span{color:var(--dim)}
+.plot{display:grid;grid-template-rows:max-content minmax(0,1fr);padding:.84rem 1.12rem .5rem;gap:.43rem}
+.plot span{font-size:.84rem;color:var(--dim)}
+#phase{background:#e4f4f0;color:var(--teal);border-radius:2em;padding:.23em .8em;font-size:.87rem;font-weight:700}
+#phase.extra{background:#ffe9cc;color:#934b08}
+.compare{padding:.78rem 1.1rem .82rem}
+.datahead{margin-bottom:.42rem}.datahead span{color:var(--dim);font-size:.83rem}
+table{border-collapse:collapse;width:100%;font-size:.91rem;white-space:nowrap;line-height:1.26}
+th,td{text-align:right;padding:.3rem .32rem}
+th{text-align:right;color:var(--dim);font-weight:500;font-size:.85rem}
+th:first-child,td:first-child{text-align:left}
+tbody td{border-top:1px solid #e3ebed;font-weight:700}
+tbody td:not(:first-child){font-family:Consolas,monospace}
+tr.current td{background:#e1f4ed;color:var(--teal)}
+.controls{gap:.78rem;padding:.72rem 1rem;justify-content:flex-start}
+#play{min-width:6.15rem}
+input{accent-color:var(--teal);cursor:pointer;flex:1 1 auto;width:auto;min-width:4rem}
+#fc{min-width:5.6rem;text-align:center;font-size:1rem}
+.jumps{display:flex;gap:.4rem}
+.jumps button{font-size:.88rem;padding:.44rem .65rem}
+.jumps button.on{background:#e0f2ed;color:#00755f;border-color:#00755f}
+footer{font-size:.82rem;color:var(--dim);gap:1rem;line-height:1.35}
+footer strong{color:#a35109;margin-right:.55rem}
+#head{white-space:nowrap}
+#notice{position:fixed;inset:0;text-align:center;background:var(--paper);padding:30vh 3rem;z-index:10}
+@media(min-width:1100px) and (max-aspect-ratio:3/2){.shell{height:clamp(700px,78vw,100dvh)}}
+@media(min-width:1100px) and (min-aspect-ratio:2/1){:root{font-size:clamp(13px,1.85vh,24px)}.shell{min-height:680px}}
+@media(max-width:1099px){
+ .shell{height:auto;gap:1rem;padding:1.35rem var(--pad)}
+ header{gap:.8rem;flex-wrap:wrap}h1{font-size:1.87rem}
+ .shell{grid-template-rows:auto}
+ main{display:contents}.dark{order:1}.controls{order:2}.rhs{order:3}footer{order:4}
+ .dark{min-height:510px;height:72vw;max-height:670px}
+ .rhs{grid-template-rows:max-content minmax(270px,30vh) max-content}
+ .controls{flex-wrap:wrap;padding:.85rem;gap:.6rem}
+ .jumps{flex-basis:100%;flex-wrap:wrap;justify-content:center}
+ .jumps button{flex:auto}
+ .tabs{flex-grow:1}.tabs button{flex:auto}
+ footer{flex-wrap:wrap;gap:.4rem}
+}
+@media(max-width:540px){
+ :root{font-size:13.5px;--pad:12px}
+ .shell{gap:.85rem}h1{font-size:1.67rem}.brand{font-size:.76rem}
+ .tabs button{font-size:.94rem;padding:.54em .44em}
+ .dark{gap:.72rem;padding:1rem .88rem;min-height:405px;grid-template-rows:max-content minmax(0,1fr) max-content max-content}
+ .dark h2{font-size:1.24rem}.badge,.legend{font-size:.79rem}.legend{gap:.85em}
+ .story{grid-template-columns:33% minmax(0,1fr);gap:.75rem;padding-top:.9rem;min-height:115px}
+ .story article{gap:.3rem}#text{font-size:.86rem}#title{font-size:1.06rem}
+ .stat{padding:0 .8rem}.stat b{font-size:1.86rem}
+ .stat>span{font-size:.88rem}
+ .datahead span{font-size:.76rem}th{font-size:.78rem}td{font-size:.87rem}
+ .plot,.compare{padding:.8rem}
+ th,td{padding:.35rem .17rem}
+ .controls{padding:.8rem}
+ .jumps button{flex:1 0 28%}
+}
+</style>
+</head>
+<body>
+<div id="notice">正在解压求解器快照…</div>
+<div class="shell">
+<header>
+<div><div class="brand">虚拟试验台　/　正踩 · 延长行程</div>
+<h1>销孔撕开后，推杆还能受力吗？</h1></div>
+<nav class="tabs" id="tabs" aria-label="选择设计"></nav>
+</header>
+<main>
+<section class="panel dark">
+<div class="flex"><h2 id="heading"></h2><span class="badge">中面剖切　·　变形 1×</span></div>
+<div class="canvas"><canvas id="zoom" aria-label="推杆销孔的材料剖面"></canvas></div>
+<div class="legend"><span><i></i>踏板臂</span><span><i></i>推杆销</span><span><i></i>分离平面</span></div>
+<div class="story">
+<div class="canvas"><canvas id="overview" aria-label="踏板臂完整中面"></canvas></div>
+<article><h2 id="title"></h2><p id="text"></p></article>
+</div>
+</section>
+<aside class="rhs">
+<section class="panel stats">
+<div class="stat"><span>当前脚力</span><b><span id="foot"></span><small>kN</small></b></div>
+<div class="stat"><span>推杆叉反力</span><b><span id="fork"></span><small>kN</small></b></div>
+</section>
+<section class="panel plot">
+<div class="flex"><h2>脚力与推杆叉反力</h2><span id="phase"></span></div>
+<div class="canvas"><canvas id="chart" aria-label="随压头行程改变的脚力与推杆叉反力，千牛"></canvas></div>
+</section>
+<section class="panel compare">
+<div class="datahead"><h2>四家正踩</h2><span>行程单位 mm</span></div>
+<table>
+<thead><tr><th>设计</th><th>峰值 kN</th><th>单侧撕穿</th><th>确认分离</th></tr></thead>
+<tbody id="entries"></tbody>
+</table>
+</section>
+</aside>
+</main>
+<div class="controls">
+<button type="button" id="play">▶ 播放</button>
+<input type="range" id="seek" min="0" value="0" step="1" aria-label="求解器快照">
+<span id="fc"></span><div class="jumps" id="jumps"></div>
+</div>
+<footer><span><strong>仅为数值试验</strong>峰值取首次局部破坏前。160 mm 后为延长段。首次确认分离的画面只能证明当时已脱开，具体时刻未知。</span><span>中网格 · 整圈分力</span></footer>
+</div>
+<script id="payload" type="application/json">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

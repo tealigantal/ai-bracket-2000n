@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 
 from .evidence import RESULT,load
+from .faces import separate
+from .series import Config,travel
 
 
 def values(directory,row):
@@ -36,6 +38,15 @@ def values(directory,row):
     half=row['half_load_10mm']
     low=row['lowest_10mm']
     paths=row['paths']
+    cfg=Config(**data['config'])
+    dead=np.zeros(data['cells'],int)
+    for eid,step,*_ in data['deleted']:dead[eid-1]=step
+    by_face=separate(cfg.name,cfg.grid,cfg.offset,dead)
+    for key,item in paths.items():
+        if item:assert by_face[key] and by_face[key]<=item['step']
+    def faces(key):
+        step=by_face[key]
+        return round(float(travel((step-1)*data['dt_ms'],cfg)),3) if step else ''
     def earliest(*keys):
         return min((paths[k] for k in keys if paths[k]),key=lambda q:q['step'],default=None)
     side=earliest('negative_z','positive_z')
@@ -58,6 +69,9 @@ def values(directory,row):
                 max_until_metal_path_lost_N=span['max_to_event_N'] if span else '',
                 output_end_to_end_lost_mm=when(row['paths']['output_pin']),
                 pivot_end_to_end_lost_mm=when(row['paths']['pivot_pin']),
+                face_negative_cut_mm=faces('negative_z'),face_positive_cut_mm=faces('positive_z'),
+                face_span_lost_mm=faces('arm_span'),face_shoe_free_mm=faces('shoe_free'),
+                face_output_lost_mm=faces('output_pin'),face_pivot_lost_mm=faces('pivot_pin'),
                 below_half_10mm_end=half['head_end_mm'] if half else '',
                 lowest_10mm_N=low['mean_foot_N'] if low else '',
                 lowest_10mm_fraction=low['fraction'] if low else '',

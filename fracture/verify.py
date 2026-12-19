@@ -69,10 +69,19 @@ def audit():
                 # Last bin can differ if its centre is at a stored cut-off.
                 np.testing.assert_allclose(a[:-1,:3],b[:len(a)-1,:3],rtol=1e-6,atol=.01)
         print('Verified',branch,len(records),'cases')
+    from .faces import check as check_faces
+    for grid in (1,2,3):
+        for design in OFFICIAL:check_faces(design,grid)
     from .comparison import table
     assert table()==(RESULT/'comparison.csv').read_text(encoding='utf8')
     from .check_gauge import review as gauge_review
     gauge_review(RESULT/'gauges.json')
+    for path in (RESULT/'gauges').glob('*.json'):gauge_review(path)
+    from .perforated import verify as verify_coupon
+    for path in (RESULT/'perforated').glob('*.json'):verify_coupon(path)
+    if (RESULT/'extended'/'clearance.json').is_file():
+        from .clearance import verify as check_clearance
+        check_clearance()
     from .payload import verify_replay
     verify_replay()
     print('Fracture evidence checked:',len(rows),'overload histories,',len(notch),'notch meshes,',

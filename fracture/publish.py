@@ -24,11 +24,27 @@ def pack(folder,out):
         dump(out/'proof.json',check)
 
 
+def coupons():
+    from .check_gauge import review
+    from .perforated import verify
+    for folder,pattern,check,output in (
+        (Path('work'),'gauge-*.json',review,RESULT/'gauges'),
+        (Path('work/perforated'),'R*-G*-v*.json',verify,RESULT/'perforated')):
+        for f in sorted(folder.glob(pattern)):
+            check(f)
+            output.mkdir(parents=True,exist_ok=True)
+            target=output/f.name
+            if target.exists() and load(target)!=load(f):
+                raise ValueError('Would replace a released coupon: '+str(target))
+            target.write_text(f.read_text(encoding='utf8').strip()+'\n',encoding='utf8',newline='\n')
+
+
 def publish(branches):
     for branch in branches:
         folder,out={'axis':(FOLDER,RESULT),'ring':(WORK,RELEASE),
                     'extended':(Path('work/extended'),RESULT/'extended')}[branch]
         pack(folder,out)
+    coupons()
     (RESULT/'comparison.csv').write_text(table(),encoding='utf8',newline='\n')
 
 
