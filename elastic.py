@@ -171,6 +171,8 @@ class Contact:
         # Trace closure from a seated fit. At very small forces an in-plane
         # sliding mode may be free. Select its minimum-norm displacement and
         # independently test force equilibrium, including at every open node.
+        if gap<0 or not math.isfinite(gap):
+            raise ValueError('invalid gap')
         start = max(1.e-9,float(np.max(np.abs(y0))))
         schedule = [0.]
         while start<gap:

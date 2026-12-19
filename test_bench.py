@@ -2,10 +2,9 @@
 import json
 import math
 import unittest
-from pathlib import Path
 import numpy as np
 
-from design import BASE, parse, presets, quote, profile, amounts, validate
+from design import BASE, parse, presets, quote, amounts, validate
 from mechanism import fit, travel, station, SWING
 from mesh import Assembly
 from solver import cycle, low_force, Step, deck

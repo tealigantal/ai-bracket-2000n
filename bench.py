@@ -5,9 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import time
-import numpy as np
-
-from design import presets, quote, STOCK
+from design import presets, quote
 from mechanism import travel
 from mesh import Assembly
 from solver import Step, cycle, low_force, deck, run
@@ -43,8 +41,10 @@ def staircase():
 
 def schemes():
     return {'proof':(cycle(1500),True),'stiffness':(cycle(500),True),
+            'refine':([Step('load1500',1500),Step('off')],True),
             'basic':(low_force(),True),
             'reference':([Step('linear2000',2000)],False),
+            'edge':([Step('linear2000',2000,35)],False),
             'left':(cycle(2000,1,-35),True),'right':(cycle(2000,1,35),True),
             'centre':(cycle(2000,1),True),'overload':(staircase(),True)}
 
@@ -68,6 +68,9 @@ def summarize(z):
                  lateral_mm=abs(u('right',axis=1)-u('left',axis=1)))
     if 'linear2000' in rows:
         m.update(peak_mm=u('linear2000'),output_N=-rows['linear2000']['RF_N']['fork'][2])
+    if 'load1500' in rows:
+        m.update(peak_mm=u('load1500'), unloaded_mm=u('off'),
+                 peak_peeq=max(x['peeq'] for x in rows['load1500']['fields'].values()))
     if 'peak2000' in rows:
         m['levels'] = [dict(N=F,peak_mm=u('peak'+str(F)),
                           residual_mm=u('release'+str(F))-u('preload'),

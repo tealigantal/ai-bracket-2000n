@@ -32,10 +32,19 @@ def request_one(name, *, fit_request=False, empty_retry=False):
     key,host,model = PROVIDERS[name]
     url = f'https://{host}/chat/completions'
     prompt=BRIEF
+    if name=='deepseek' and os.name=='nt':
+        # An existing terminal can predate a key rotation in the user profile.
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER,'Environment') as env:
+                value = winreg.QueryValueEx(env,key)[0]
+                if value:
+                    os.environ[key] = value
+        except FileNotFoundError:
+            pass
     if fit_request:
-        from repair import correction_prompt
-        from contest import submission
-        original,_=submission(name,SOURCE)
+        from submissions import correction_prompt,original_design
+        original=original_design(name,SOURCE)
         prompt=correction_prompt(original)
     body=payload(model,prompt)
     if empty_retry:
@@ -45,7 +54,11 @@ def request_one(name, *, fit_request=False, empty_retry=False):
         body.update(allowance(name,SOURCE))
     req = urllib.request.Request(url,data=json.dumps(body,ensure_ascii=False).encode(),
         headers={'Authorization':'Bearer '+os.environ[key],'Content-Type':'application/json'})
-    SOURCE.mkdir(exist_ok=True)
+    if fit_request or empty_retry:
+        if not SOURCE.is_dir():
+            raise ValueError('Missing originals')
+    else:
+        SOURCE.mkdir(exist_ok=True)
     suffix='.fit' if fit_request else '.retry' if empty_retry else ''
     file = SOURCE/(name+suffix+'.json')
     record = dict(requested=model,endpoint=url,start=now(),prompt_sha256=sha256(prompt.encode()).hexdigest(),
@@ -93,11 +106,19 @@ def request_one(name, *, fit_request=False, empty_retry=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--collect',action='store_true',required=True)
-    parser.parse_args()
+    mode=parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--collect',action='store_true')
+    mode.add_argument('--fit-only',choices=PROVIDERS)
+    args=parser.parse_args()
+    if args.fit_only:
+        request_one(args.fit_only,fit_request=True)
+        raise SystemExit(0)
     if any(not os.environ.get(k) for k,_,_ in PROVIDERS.values()):
         raise SystemExit('Missing provider credentials')
     if SOURCE.exists():
         raise SystemExit('Existing collection, refusing to resubmit')
+    from submissions import verify_protocol
+    verify_protocol()
+    SOURCE.mkdir()
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(request_one,PROVIDERS))

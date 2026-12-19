@@ -1,0 +1,20 @@
+{
+  "edition": 2,
+  "brief_sha256": "37dedd5fe4f06141dae26c95a382e507c5e8b373362cbbc48ef620fbdb388e16",
+  "files": {
+    "brief.txt": "37dedd5fe4f06141dae26c95a382e507c5e8b373362cbbc48ef620fbdb388e16",
+    "design.py": "85c88f19824c7eddb6bd79b2cf1aa5c6a71bd1437ad93e65d24aac773b0716f2",
+    "budget.py": "3a108622f03fef5bb1855008153e65ef82317681da4d67867aba3d216d8e4724",
+    "mechanism.py": "0a90180380e6bb89ba52847bed4cb91d7723a21882bde7bef60710612b85f130",
+    "mesh.py": "57f77bb4a6d27131e0b2462feea3586c337ff23837b5f1dd7c0af8233e66573b",
+    "solver.py": "213c9b3f13f1671769afbf2ef394411f831f5df8614c7839778ead8f65eb5d49",
+    "elastic.py": "5f9a7e89cf697d908944d969b04f45c5da89ee4c508ae5bedc38c6a3e548d1bf",
+    "bench.py": "9bc94ef204c00db4d6a44f767965edd1c05ccbddf7d82065f3923e197e1cc7e2",
+    "scoring.py": "6122aa9ef61ee466759fca0ac89a547732b19b2b50515a77d95d4dfddbb75df3",
+    "sensitivity.py": "257a4a3882e486a5805a9f506ee0481bd48769a281668a5b357e466d2279ad01",
+    "invite.py": "5d0f765c73989fa818f6a933fc942b88497166f4cc948710c48b8677c978e9bd",
+    "submissions.py": "ae19a5da5c76ac3527b89d2148182a536cdd4fb9ed810ed8611ae51d8488ff7b",
+    "retry_empty.py": "b8337d83527049460089d004159538f65e63a7bdad7bcbbd93957a8e9d893b78",
+    "results/checks/verified.json": "ca65ad33a12e47b68702366d1e691db6cbe49ccb562cd911e03eb685a5e8d6c8"
+  }
+}

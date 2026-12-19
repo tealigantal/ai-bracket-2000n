@@ -1,0 +1,86 @@
+{
+  "beam_error": 0.0033208374999998957,
+  "reference": [
+    {
+      "balance": 2.784000006007166e-07,
+      "peak_mm": 0.988546,
+      "pre_mm": 0.00988546,
+      "loaded_mm": 0.97866054,
+      "unloaded_mm": 3.814285e-21,
+      "from_preload_mm": -0.00988546,
+      "same_force_mm": 0.0,
+      "peak_peeq": 0.0,
+      "output_N": 6000.000022399998
+    },
+    {
+      "balance": 2.133333368874446e-07,
+      "peak_mm": 0.993251,
+      "pre_mm": 0.00993251,
+      "loaded_mm": 0.98331849,
+      "unloaded_mm": 2.472381e-22,
+      "from_preload_mm": -0.00993251,
+      "same_force_mm": 0.0,
+      "peak_peeq": 0.0,
+      "output_N": 6000.000060000002
+    }
+  ],
+  "pliant": [
+    {
+      "balance": 1.4014933332418877e-05,
+      "peak_mm": 6.675544,
+      "pre_mm": 0.04116465,
+      "loaded_mm": 6.634379350000001,
+      "unloaded_mm": 2.559079,
+      "from_preload_mm": 2.5179143500000003,
+      "same_force_mm": 2.55907935,
+      "peak_peeq": 0.01760292,
+      "output_N": 6000.000022399998
+    },
+    {
+      "balance": 3.6000000409330826e-07,
+      "peak_mm": 7.220284,
+      "pre_mm": 0.04144231,
+      "loaded_mm": 7.1788416900000005,
+      "unloaded_mm": 3.076053,
+      "from_preload_mm": 3.03461069,
+      "same_force_mm": 3.07605269,
+      "peak_peeq": 0.02638063,
+      "output_N": 6000.000060000002
+    }
+  ],
+  "weak": [
+    {
+      "balance": 0.00010654826666556498,
+      "peak_mm": 9.768964,
+      "pre_mm": 0.04595992,
+      "loaded_mm": 9.72300408,
+      "unloaded_mm": 5.172972,
+      "from_preload_mm": 5.12701208,
+      "same_force_mm": 5.17297208,
+      "peak_peeq": 0.02680518,
+      "output_N": 6000.000022399998
+    },
+    {
+      "balance": 1.5466666157711667e-07,
+      "peak_mm": 11.0494,
+      "pre_mm": 0.04619992,
+      "loaded_mm": 11.003200080000001,
+      "unloaded_mm": 6.429413,
+      "from_preload_mm": 6.38321308,
+      "same_force_mm": 6.42941308,
+      "peak_peeq": 0.03984995,
+      "output_N": 6000.000060000002
+    }
+  ],
+  "reference_mesh_mm": [
+    1.318061,
+    1.324335,
+    1.326355
+  ],
+  "edge_mesh_mm": [
+    2.246997,
+    2.288749,
+    2.305973
+  ],
+  "contact_005_mm": 1.747905311743872
+}
