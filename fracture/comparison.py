@@ -51,7 +51,7 @@ def values(directory,row):
         return min((paths[k] for k in keys if paths[k]),key=lambda q:q['step'],default=None)
     side=earliest('negative_z','positive_z')
     span=earliest('arm_span','shoe_free')
-    return dict(solver='ring' if data['config']['sliding']==2 else 'axis',
+    return dict(solver={0:'fixed',1:'axis',2:'ring',3:'surface'}[cfg.sliding],
                 travel_limit_mm=data.get('upper_mm',160.),
                 case=row['case'],grid=row['grid'],offset_mm=row['offset'],
                 stage=stage,stop=row['status'],max_before_first_or_observed_N=row['peak']['foot_N'],
@@ -88,7 +88,7 @@ def values(directory,row):
 
 
 def all_cases():
-    for directory in [RESULT,RESULT/'ring',RESULT/'extended']:
+    for directory in [RESULT,RESULT/'ring',RESULT/'extended',RESULT/'surface',RESULT/'surface'/'extended']:
         if (directory/'summary.json').is_file():
             for row in load(directory/'summary.json'):
                 yield values(directory,row)

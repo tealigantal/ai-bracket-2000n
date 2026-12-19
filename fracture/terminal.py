@@ -17,8 +17,8 @@ SOURCE=Path('work/extended')
 CENSORED=('contact_search','numerical_limit')
 
 
-def snapshot(key,d):
-    with np.load(SOURCE/(key+'-frames.npz'),allow_pickle=False) as src:
+def snapshot(key,d,folder=SOURCE):
+    with np.load(folder/(key+'-frames.npz'),allow_pickle=False) as src:
         assert src['digest'].item()==d['inputs']
         step=int(src['steps'][-1])
         u=src['u'][-1].astype(float)[:,[0,2]]
@@ -30,7 +30,7 @@ def snapshot(key,d):
 def inspect(record,d):
     """Validate the last saved frame, which may precede a numerical stop."""
     cfg=Config(**d['config'])
-    assert cfg.offset==0 and cfg.sliding==2 and d['upper_mm']==300
+    assert cfg.offset==0 and cfg.sliding in (2,3) and d['upper_mm']==300
     m,parts,_=geometry(cfg.name,cfg.grid)
     step=record['step']
     diag={int(row[0]):row for row in d['diagnostics']}
@@ -63,24 +63,24 @@ def inspect(record,d):
                 eroded=int(gone.sum()),certificate=cert)
 
 
-def collect():
+def collect(root=TARGET,folder=SOURCE):
     out=[]
-    for r in load(TARGET/'summary.json'):
+    for r in load(root/'summary.json'):
         key=r['case']
-        d=load(TARGET/'cases'/(key+'.json'))
-        item=snapshot(key,d)
+        d=load(root/'cases'/(key+'.json'))
+        item=snapshot(key,d,folder)
         item.update(inspect(item,d))
         out.append(item)
-    dump(FILE,out)
+    dump(root/'terminal.json',out)
 
 
-def verify():
-    rows=load(FILE)
-    main={r['case']:r for r in load(TARGET/'clearance.json')}
-    assert [r['case'] for r in rows]==[r['case'] for r in load(TARGET/'summary.json')]
+def verify(root=TARGET):
+    rows=load(root/'terminal.json')
+    main={r['case']:r for r in load(root/'clearance.json')} if root==TARGET else {}
+    assert [r['case'] for r in rows]==[r['case'] for r in load(root/'summary.json')]
     for item in rows:
         key=item['case']
-        d=load(TARGET/'cases'/(key+'.json'))
+        d=load(root/'cases'/(key+'.json'))
         expected=inspect(item,d)
         assert all(item[k]==v for k,v in expected.items())
         if key in main:

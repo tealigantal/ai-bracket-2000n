@@ -124,7 +124,7 @@ node fracture/capture.cjs
 
 [延长行程计算](fracture/overtravel.py)专门追踪在 160 mm 之后仍然相连的金属。沿同一路径从零重新计算，逐段比对头 160 mm 的时间步、踏面位移、脚力和全部单元事件。只有前段一致才接受延长段。若先前已经数值中止，不从异常状态续算。压头最多走到 300 mm，踏板臂的整段金属路径中断、踏面脱离两孔、加载面背转、加载区越过原输出销位置或数值异常会提前停算。超过 160 mm 后的行为仅用于检验数学模型中的分离判定。模型缺少实车止挡、滑脚和断面再次接触，不能把这段描述成车内可能实现的载荷或行程。
 
-[对照表](results/fracture/comparison.csv)按 axis、ring 区分算法。表内 max_before_first_or_observed_N 指首次删除之前的最大阻力，未发生删除时记已观察到的最大值。stage 中 ligament_cut 表示销孔一侧材料路径中断，metal_path_lost 表示踏板臂整体跨度或踏面至两个销孔的金属路径已消失，none_observed 表示没有单元退出承载，censored_numerics 表示程序先遇到计算限制。**数值中止的局部删除标记只供诊断，不作断裂结论。** 没有触发的事件留空。行程列指压头前进量，只有 shoe 列表示踏面位移。min_J、max_J 反映单元内部高斯点的局部体积变化。平均体积约束会使各点体积与平均值不同，局部畸变过大时应谨慎解读。
+[对照表](results/fracture/comparison.csv)按 axis、ring、surface 区分轴心、整圈分力和三维面搜索算法。表内 max_before_first_or_observed_N 指首次删除之前的最大阻力，未发生删除时记已观察到的最大值。stage 中 ligament_cut 表示销孔一侧材料路径中断，metal_path_lost 表示踏板臂整体跨度或踏面至两个销孔的金属路径已消失，none_observed 表示没有单元退出承载，censored_numerics 表示程序先遇到计算限制。**数值中止的局部删除标记只供诊断，不作断裂结论。** 没有触发的事件留空。行程列指压头前进量，只有 shoe 列表示踏面位移。min_J、max_J 反映单元内部高斯点的局部体积变化。平均体积约束会使各点体积与平均值不同，局部畸变过大时应谨慎解读。
 
 以下命令复算批次，可能耗时很长。可用 --stages 只选其中一组，不需重新生成答卷。
 
@@ -215,3 +215,27 @@ python -B -m fracture.verify
 ~~~
 
 为了定位轴向接触误差，另设销轴外表面重配试验。四套原始答卷、流动曲线、损伤参数及受力点不改变。预先规定比较低载荷与 CalculiX 的差别、全厚度重叠指标、破坏前峰值、单侧撕穿、整件金属路径和推杆销脱开的几何证据。保留不收敛或未破坏记录。
+
+### 三维面搜索
+
+新增[三维接触内核](fracture/surface.cu)和[配对几何](fracture/surface.py)。孔壁节点保留原积分面积。销轴外侧四边形按周向和轴向交替的对角线分成三角形。每一积分步都在当前坐标下搜索相应轴的面片，求孔壁节点到最近三角形的距离，允许投影点沿轴向跨过初始站位。两端各保留一圈保护区。距离小于 0.1 mm 的虚拟衬层厚度时，按侵入衬层的距离乘以面积和原法向罚刚度得到斥力。方向沿节点与最近点的连线，反力按三角形面积坐标回传给三个节点。
+
+断开后不传拉力。接触命中保护区、最近距离不足 0.001 mm、投影已在背面、接触到退化三角形或参与搜索的销轴表面单元退出时，中止计算。此处的 gap 表示衬层压缩量。轴向监测取原配对节点在全局 y 方向的位移差。与前两种算法相比，轴向重配、局部法向、圆柱面离散和衬层模型同时变化，不能把结果变化完全归因于其中某一项。
+
+这是一方向节点对面算法。它没有对每一对反向主从节点再施加一遍约束，也不自动把新裂面加入接触集。[接触离散方法说明](https://docs.software.vt.edu/abaqusv2026/English/SIMACAEITNRefMap/simaitn-c-contactpairform.htm)讨论了这种离散可能漏检的反向穿透。本程序是独立实现。另用同一套[凸包检查](fracture/surface_screen.py)覆盖正踩中网格的离散快照，按三轴位移复核。
+
+[接触单项测试](fracture/surface_test.py)对三档网格赋予已知外表面微扰和转角。让孔壁节点在指定三角形内部的投影点受压，有些投影点越过原来的接触带。检查节点力、合力、力矩、接触势能差分和张开状态。该测试是一个构造的数值验证。对 2000 N 的整机差值另报，不能用单项测试替代。
+
+~~~powershell
+python -B -m fracture.surface_test
+python -B -m fracture.surface_series --stages checks main
+python -B -m fracture.surface_series --stages coarse extended half_speed small_step offset fine
+python -B -m fracture.publish
+python -B -m fracture.verify
+~~~
+
+### 怎样比较曲线
+
+[交互曲线](results/fracture/forces.html)由每一条已公开的行程 CSV 自动生成，拖动条使用 0.1 mm 间隔。图上力值四舍五入至 N，表中显示到 0.01 kN。事件前脚力按未跨过事件的最后完整窗口读数。曲线中的虚线表示首次局部破坏之后的响应。震荡中一次回到零可能只意味着压头暂时脱开。橙色方块表示数值中止。切换到推杆反力时，峰值和事件前力这几列仍指脚力。交互页只对已有记录作图，不延伸中止后的曲线。
+
+`python -B -m fracture.verify` 可重建页面并核对读数。另有可选的无界面浏览器测试 `node fracture/forces.cjs`，需已有的 Playwright 与 Chrome。

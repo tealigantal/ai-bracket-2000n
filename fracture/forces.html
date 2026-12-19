@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>过载试验 · 踏板承载曲线</title>
+<style>
+:root{--ink:#132f36;--muted:#48636a;--line:#ccdad8;--green:#026c5b;--paper:#f0f4f2;
+font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;font-size:clamp(14px,1.04vw,21px);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{background:var(--paper);color:var(--ink)}
+main{width:min(94vw,1740px);margin:1.65rem auto}header,.flex,.pair,.scales,.rule{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{margin-bottom:1.2rem}header div{display:flex;align-items:center;gap:1rem}
+h1{font-size:1.86rem;line-height:1.12;letter-spacing:-.04em}
+em{font-style:normal;font-size:.76rem;letter-spacing:.14em;font-weight:700;color:var(--green);display:inline-flex;gap:.54rem;align-items:center}
+em:before{content:"";display:inline-block;width:1.45rem;height:.55rem;transform:skewX(-22deg);background:linear-gradient(90deg,var(--green) 46%,transparent 46% 55%,var(--green) 55%)}
+a{color:var(--green);text-underline-offset:.22em}a:hover{color:#ab4300}
+small,.muted,footer{font-size:.82rem;color:var(--muted);line-height:1.55}
+select,button,input{font:inherit;cursor:pointer;min-width:0}button,select{background:white;color:var(--ink);border-radius:.45rem;border:1px solid var(--line);padding:.54rem .68rem;font-size:.93rem;font-weight:600}
+select{width:100%;color:var(--ink);padding-right:.5rem}
+button:hover,select:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:.16rem solid #c76621;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:1rem;align-items:end;margin-bottom:1.06rem}
+label{font-size:.78rem;display:flex;flex-direction:column;gap:.32rem;color:var(--muted)}
+section{border:1px solid var(--line);border-radius:.8rem;background:white;overflow:hidden}
+.graph{padding:1.1rem 1.2rem 1rem}
+h2{font-size:1.11rem;line-height:1.4}
+.pair{gap:.3rem;flex-shrink:0}button{padding:.35rem .7rem;font-size:.87rem}
+.scales{position:relative;height:clamp(222px,32vh,530px);margin-top:.4rem}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+#cursor{display:block;position:relative;margin:.25rem 0 .44rem}
+#cursor span{position:absolute;right:0;top:1.55rem;letter-spacing:0;color:var(--ink)}
+#seek{display:block;margin-top:0;margin-bottom:0}
+.name button{padding:.13rem .24rem;border-color:transparent;display:flex;align-items:center;gap:.46rem;font:inherit}
+.name button[aria-pressed=true]{background:white;border-color:var(--color);color:var(--color)}
+.name button:hover{background:#edf3f2}
+.row.fade{color:var(--muted)}
+.row.fade .chip{opacity:.45}
+.rule{padding-right:10rem}
+input[type=range]{width:100%;accent-color:var(--green)}
+#pos{font-size:1.1rem;font-weight:700}
+.rule{gap:1.25rem;margin-top:.38rem;flex-wrap:wrap;justify-content:start;color:var(--muted);font-size:.81rem}
+.rule span{display:inline-flex;gap:.4rem;align-items:center}
+.line,.point,.dash,.end{display:inline-block;width:1.7rem;border-top:2.5px solid #35535b}.dash{border-top-style:dashed}
+.point,.end{width:.6rem;height:.6rem;border:2px solid #35535b;border-radius:50%}.end{border:none;border-radius:.04rem;background:#a24d0f}
+section.table{margin-top:1rem;padding:.3rem 1.2rem .55rem}
+.row{display:grid;grid-template-columns:1.44fr 1.08fr 1fr 1.18fr 1.21fr 1.16fr 1.44fr .4fr;align-items:center;gap:.42rem;border-bottom:1px solid #dce5e4;padding:.8rem 0;font-size:.94rem}
+.row:last-child{border:none}.labels{font-size:.78rem;color:var(--muted);line-height:1.4}
+.name{display:flex;align-items:center;gap:.6rem;font-weight:700}
+.chip{width:.8rem;height:.8rem;border-radius:50%;display:inline-block;flex-shrink:0;background:var(--color)}
+.read{font-size:1.04rem;font-weight:700;color:var(--color)}
+.cell small{display:none}
+.state{font-size:.84rem;line-height:1.28}
+.warn{color:#964717;font-weight:700}.link{font-size:.8rem;text-align:right}
+.headnote{max-width:52%;text-align:right;line-height:1.55;color:var(--muted);font-size:.84rem}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;margin:.99rem .25rem 1.2rem}
+footer strong{color:var(--ink)}abbr{text-decoration:none}
+@media(max-width:960px){
+ main{width:94%;margin:1.15rem auto}
+ header div{flex-direction:column;gap:.36rem;align-items:flex-start}header{gap:.5rem}
+ .controls{grid-template-columns:1fr 1fr;gap:.6rem 1rem}
+ .row{font-size:.84rem;gap:.32rem}
+ .graph,.table{padding-left:1rem;padding-right:1rem}
+ .name{gap:.32rem}.read{font-size:.98rem}.headnote{font-size:.8rem}
+}
+@media(max-width:730px){
+ header,.flex{align-items:flex-start;flex-wrap:wrap}header{margin-bottom:.86rem}.headnote{max-width:100%;text-align:left}
+ .controls{gap:.5rem}.graph{padding:.85rem .84rem}.scales{height:245px}#pos{font-size:.98rem}
+ #cursor span{position:static;display:block;text-align:right;margin-top:.33rem}.rule{padding-right:0}
+ .name button{gap:.29rem;padding:.1rem .14rem}
+ h1{font-size:1.65rem}h2{font-size:1.05rem}.rule{font-size:.77rem;gap:.45rem .81rem}.flex{gap:.5rem}
+ section.table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:.2rem .85rem;column-gap:1.4rem}
+ .row{grid-template-columns:1fr auto;gap:.32rem .21rem;padding:.85rem 0;position:relative}
+ .row.labels{display:none}.name{font-size:1rem;grid-column:1/-1;margin-bottom:.14rem}.link{position:absolute;top:.9rem;right:0}
+ .cell{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:.28rem}
+ .cell small{display:inline;font-size:.77rem}.state{grid-column:1/-1;margin-top:.15rem;font-size:.83rem}
+ .row:nth-last-child(2):nth-child(even){border:none}
+ footer{grid-template-columns:1fr;gap:.5rem;margin-bottom:1rem}
+}
+@media(max-width:420px){
+ section.table{column-gap:1rem;padding:.15rem .7rem}.cell{font-size:.8rem}.cell.read{font-size:.87rem}.cell small{font-size:.72rem}
+ .headnote{font-size:.8rem}select{padding:.43rem .32rem;font-size:.84rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><em>MPV　过载试验</em><h1>踏板承载曲线</h1></div>
+ <p class="headnote">首次局部破坏、孔边撕穿和整件断开是三个事件。<br>模拟材料未经实物标定，峰值不能当作实车踩断力。</p>
+</header>
+<div class="controls">
+ <label>比较对象<select id="mode"></select></label>
+ <label id="axis">接触算法<select id="solver"></select></label>
+ <label>加载位置与行程<select id="condition"></select></label>
+ <label>网格和材料假设<select id="profile"></select></label>
+</div>
+<section class="graph" aria-labelledby="title">
+ <div class="flex"><h2 id="title"></h2>
+  <div class="pair"><button id="foot" type="button" aria-pressed="true">脚下阻力</button><button id="fork" type="button" aria-pressed="false">推杆反力</button></div>
+ </div>
+ <div class="scales"><canvas id="chart" aria-label="各组在压头行程中的力曲线。下方表格展示读数。" role="img"></canvas></div>
+ <label id="cursor"><input type="range" id="seek" min="0" value="750" max="1600" step="1" aria-label="压头行程"><span>压头行程　<output id="pos"></output></span></label>
+ <div class="rule"><span><i class="line"></i>首次局部破坏前</span><span><i class="point"></i>首次局部破坏</span><span><i class="dash"></i>破坏后</span><span><i class="end"></i>数值中止</span><span>纵轴 kN　横轴 mm</span></div>
+</section>
+<section class="table" aria-label="各设计事件和当前读数" id="sheet"></section>
+<footer>
+ <p id="context"></p>
+ <p><strong>读数说明</strong>　点选名称突出单条曲线，再选恢复全部。力按压头行程向后平均 1 mm，起步时按已有区间平均。¹ 峰值取首次局部破坏前的最大脚力，事件前力也指脚力。未见破坏或计算中止时仅报观测值。<a href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/FRACTURE.md" target="_blank" rel="noopener">完整方法与局限</a></p>
+</footer>
+</main>
+<script type="application/json" id="records">/*EVIDENCE*/</script>
+<script>/*LOGIC*/</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ from pathlib import Path
 from .comparison import table
 from .evidence import RESULT,FOLDER,export,dump,load
 from .ring import WORK,RELEASE,revision
+from . import surface
 
 
 def pack(folder,out):
@@ -20,7 +21,10 @@ def pack(folder,out):
     proof=folder/'proof.json'
     if proof.is_file():
         check=load(proof)
-        assert check['ring_revision']==revision()
+        if folder==surface.WORK:
+            assert check['surface_revision']==surface.revision()
+        else:
+            assert check['ring_revision']==revision()
         dump(out/'proof.json',check)
 
 
@@ -42,17 +46,27 @@ def coupons():
 def publish(branches):
     for branch in branches:
         folder,out={'axis':(FOLDER,RESULT),'ring':(WORK,RELEASE),
-                    'extended':(Path('work/extended'),RESULT/'extended')}[branch]
+                    'extended':(Path('work/extended'),RESULT/'extended'),
+                    'surface':(surface.WORK,surface.RELEASE)}[branch]
         pack(folder,out)
+        if branch=='surface' and (out/'summary.json').is_file():
+            from .terminal import collect
+            from .surface_screen import build
+            pack(folder/'extended',out/'extended')
+            if (out/'extended'/'summary.json').is_file():
+                collect(out/'extended',folder/'extended')
+            build()
     if 'extended' in branches and (RESULT/'extended'/'summary.json').is_file():
         from .terminal import collect
         collect()
     coupons()
     (RESULT/'comparison.csv').write_text(table(),encoding='utf8',newline='\n')
+    from .forces import page,FILE
+    FILE.write_text(page(),encoding='utf8',newline='\n')
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--branches',nargs='+',choices=['axis','ring','extended'],
-                        default=['axis','ring','extended'])
+    choices=['axis','ring','extended','surface']
+    parser.add_argument('--branches',nargs='+',choices=choices,default=choices)
     publish(parser.parse_args().branches)

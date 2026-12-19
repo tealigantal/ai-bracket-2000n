@@ -40,30 +40,49 @@ def audit():
     keys={q['case'] for q in rows}
     assert {p.stem for p in directory.glob('*.csv')}==keys
     assert {key for key,cfg in cases(['main','coarse'],[0,35])}<=keys
-    for branch in ('ring','extended'):
+    for branch in ('ring','extended','surface','surface/extended'):
         root=RESULT/branch
         if not (root/'summary.json').is_file():continue
         records=[review(f) for f in sorted((root/'cases').glob('*.json'))]
         assert records==load(root/'summary.json')
         assert {r['case'] for r in records}=={f.stem for f in (root/'cases').glob('*.csv')}
-        if branch=='ring' and (root/'proof.json').exists():
-            from .ring import revision
+        if branch in ('ring','surface') and (root/'proof.json').exists():
             proof2=load(root/'proof.json')
-            assert proof2['ring_revision']==revision()
-            assert proof2['contact']['virtual_work_error']<.001
-            assert proof2['contact']['force_imbalance']<1.e-6
-            assert proof2['contact']['moment_imbalance']<1.e-6
-            assert proof2['contact']['open_force_N']==0
+            if branch=='ring':
+                from .ring import revision
+                assert proof2['ring_revision']==revision()
+                assert proof2['contact']['virtual_work_error']<.001
+                assert proof2['contact']['force_imbalance']<1.e-6
+                assert proof2['contact']['moment_imbalance']<1.e-6
+                assert proof2['contact']['open_force_N']==0
+            else:
+                from .surface import revision
+                from .surface_test import check_record
+                assert proof2['surface_revision']==revision()
+                assert [q['grid'] for q in proof2['contact']]==[1,2,3]
+                for item in proof2['contact']:check_record(item)
             assert {(r['name'],r['offset']) for r in proof2['low']}=={
                 (name,side) for name in OFFICIAL for side in (0,35)}
             for case in proof2['low']:
                 ref=load(RESULT.parents[1]/case['source'])['peak']
-                assert abs(case['gpu_mm']/ref['patch_mm'][2]-1)<.02
-                assert abs(case['fork_N']/ref['RF_N']['fork'][2]-1)<.02
-        if branch=='extended':
+                assert case['ccx_mm']==ref['patch_mm'][2]
+                assert abs(case['gpu_mm']/case['ccx_mm']-1-case['relative_displacement'])<1e-9
+                assert abs(case['fork_N']/ref['RF_N']['fork'][2]-1-case['relative_fork'])<1e-9
+                assert abs(2000+case['body_N']+case['fork_N']-case['balance_N'])<1e-6
+                if branch=='ring':
+                    assert abs(case['relative_displacement'])<.02
+                    assert abs(case['relative_fork'])<.02
+        if branch=='surface':
+            from .surface_screen import verify as verify_screen
+            verify_screen()
+        if branch=='surface/extended':
+            from .terminal import verify as check_end
+            check_end(root)
+        if branch.endswith('extended'):
+            primary=RESULT/('ring' if branch=='extended' else 'surface')
             for r in records:
                 name=r['case']+'.csv'
-                a=np.loadtxt(RESULT/'ring'/'cases'/name,delimiter=',',skiprows=1)
+                a=np.loadtxt(primary/'cases'/name,delimiter=',',skiprows=1)
                 b=np.loadtxt(root/'cases'/name,delimiter=',',skiprows=1)
                 assert len(b)>=len(a)
                 # Last bin can differ if its centre is at a stored cut-off.
@@ -74,6 +93,8 @@ def audit():
         for design in OFFICIAL:check_faces(design,grid)
     from .comparison import table
     assert table()==(RESULT/'comparison.csv').read_text(encoding='utf8')
+    from .forces import verify as check_forces
+    check_forces()
     from .check_gauge import review as gauge_review
     gauge_review(RESULT/'gauges.json')
     for path in (RESULT/'gauges').glob('*.json'):gauge_review(path)

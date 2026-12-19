@@ -8,6 +8,8 @@
 
 ## 踏板臂没断成两截，推杆销先脱开了
 
+[**下载承载曲线对比页**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/forces.html)　保存后用浏览器打开。拖动压头行程看同一时刻的脚力和推杆反力。选中名称可以单独突出一条曲线。切换比较对象，可查看同一设计在不同接触算法下的结果。
+
 [**查看 63 秒延长试验录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/extended/extended.mp4) · [**下载交互回放**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/extended/extension.html) · [空间间隔核验](results/fracture/extended/clearance.json)
 
 ![豆包的正踩延长计算，绿色虚线将推杆销与踏板臂隔开](results/fracture/extended/extended.png)
