@@ -599,3 +599,36 @@ python -B -m fracture.guarded
 blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P fracture/catalogue_render.py --
 python -B -m fracture.catalogue --write
 ~~~
+
+
+## 把镜头与试验逐帧对齐
+
+[38 秒片段](results/fracture/film/panels.mp4)前 16 秒并列原始装配、计价和三档踏面位移。随后把脚力保持在 14 kN，再换独立试样保持在 15 kN。选择 7.10 ms 的观察点是为了显示四家不同的进度。画面中 7.46 倍只比较这一瞬间的推杆反力。继续推进，DeepSeek 的推杆反力也会大幅减少。
+
+[150 秒回放的帧表](results/fracture/film/study.csv)按 24 帧每秒编排七段不同试验和说明图。表头中的 frame_zero_based 从 0 到 3599，section_frame 从各段首帧重新计数。相机记录和数据图按各自试验查表，章节之间没有跨工况插值。整段回放有剪辑，同力巡视和双表特写各自使用一条连续相机轨迹。
+
+|起始帧|时间|内容与来源|
+|---:|---:|---|
+|0|00:00|每毫秒加 200 N，[同一加载时刻观察四家](results/fracture/film/prescribed.csv)|
+|1008|00:42|[原稿、销轴材料、预算与低载位移](results/fracture/film/designs.json)|
+|1392|00:58|[先 14 kN、再 15 kN，各自从零加载](results/fracture/ramp/hold.html)|
+|1920|01:20|[相同行程的四路镜头](results/fracture/film/synchronized.csv)，每路 1920 × 1080|
+|2304|01:36|[DeepSeek 双表](results/fracture/film/transfer.csv)，延长行程至 300 mm|
+|2976|02:04|[三种网格](results/fracture/hull/columns.html)，原始位置标记退出的单元|
+|3408|02:22|[直接加力的单侧撕穿与整臂路径结果](results/fracture/ramp/events.csv)|
+
+保压段的 ms 列是每个工位已到达的保持时间，mm 为踏面位移。kN 取截至 sample 时刻的四批推杆反力均值，绝不提前取后续批次。各自到达行程后，finished 记为 1，保留末次读数。网格段的 G1、G2、G3 分别表示粗、中、细网格。三维运动取决于记录中的节点和退出步，未用镜头决定何时判为撕穿。
+
+复现时先完成同力、同程、双表三个独立视频及各自的核验记录，准备两段长镜头的原始合成音轨。下面的命令可生成数据图、配乐和合辑。合辑不采用存在局部穿透的早期整圈分力长镜头。
+
+~~~powershell
+python -B -m fracture.study --write
+node fracture/columns_capture.cjs --check
+node fracture/columns_capture.cjs
+python -B -m fracture.study_cards
+python -B -m fracture.study_audio
+python -B -m fracture.study_finish --preflight
+python -B -m fracture.study_finish
+~~~
+
+预检只用原稿和保压两节。4K 版本逐帧解码为 YUV 4:2:0，比对拼接前后的画面和显示时刻。预检片段共 912 帧，另存 1080p 副本，音轨在两端淡入淡出。完整版保留章节，另编码 1080p 版本。所有音轨为本项目独立合成，不能作为材料实际发声的证据。

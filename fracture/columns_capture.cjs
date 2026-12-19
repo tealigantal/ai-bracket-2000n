@@ -24,7 +24,21 @@ function schedule(i){
  const k=keys.findIndex(([x])=>t<x),[a,p]=keys[k-1],[b,q]=keys[k];
  return +(p+(q-p)*(t-a)/(b-a)).toFixed(3);
 }
+function compareFrames(){
+ const ledger=path.resolve('results/fracture/film/study.csv');
+ const body=fs.readFileSync(ledger,'utf8').trim().split(/\r?\n/);
+ const head=body.shift().split(',');
+ const entries=body.map(r=>r.split(',')).filter(v=>v[head.indexOf('section')]==='mesh');
+ assert.equal(entries.length,total);
+ entries.forEach((v,i)=>{
+   assert.equal(+v[head.indexOf('section_frame')],i);
+   assert.equal(+v[head.indexOf('head_mm')],schedule(i));
+ });
+ console.log('Matched',total,'grid positions to the film ledger');
+}
 async function main(){
+ if(!preview)compareFrames();
+ if(process.argv.includes('--check'))return;
  fs.mkdirSync(out,{recursive:true});
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-gpu']});
  const errors=[];

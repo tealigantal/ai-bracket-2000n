@@ -1,0 +1,12 @@
+{
+  "file": "panels.mp4",
+  "sha256": "9e557a071709f5933063fedaac0e190d95f6c69ad6955843ba0334d0ecfe8003",
+  "bytes": 5288361,
+  "first": 1008,
+  "stop": 1920,
+  "width": 1920,
+  "height": 1080,
+  "frames": 912,
+  "fps": 24,
+  "timeline_sha256": "d80424ae69eeaf27f8273f4ce876aab65887fa9b330e587a8b53ea9114232417"
+}

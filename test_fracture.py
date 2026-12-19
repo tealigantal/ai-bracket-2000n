@@ -10,6 +10,59 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_projection_keeps_distinct_tapers_and_depth_ids(self):
+        from fracture.columns import projection
+        for grade in (1,2,3):
+            base=projection('deepseek',grade)
+            other=projection('qwen',grade)
+            self.assertNotEqual(base['columns'],other['columns'])
+            ids=set()
+            pin=0
+            for part,polygon,layers in base['columns']:
+                self.assertEqual(len(polygon),4)
+                self.assertEqual(len(layers),grade*(2 if part==0 else 8))
+                self.assertAlmostEqual(sum(b-a for _,a,b in layers),12 if part==0 else 30)
+                for idx,_,_ in layers:
+                    self.assertNotIn(idx,ids)
+                    ids.add(idx)
+                if part==5:pin+=len(layers)
+            _,parts,_=geometry('deepseek',grade)
+            self.assertEqual(pin,np.count_nonzero(parts==5))
+
+    def test_reaction_display_never_looks_ahead(self):
+        from fracture.study import row_at
+        q=dict(damage=-1.,loss=.2,tear=.35,split=None,stop=.5,
+               fork=[[-.15,57],[.1,58],[.3,36],[.48,7]],
+               samples=[(0.,30.),(.5,130.)])
+        for at,x,k,state,stop in [(0.,30.,57,'damage',0),(.2,70.,58,'loss',0),
+                                  (.349,99.8,36,'loss',0),(.35,100.,36,'tear',0),
+                                  (.8,130.,7,'tear',1)]:
+            v=row_at(q,at)
+            self.assertEqual((v['mm'],v['kN'],v['state'],v['finished']),(x,k,state,stop))
+            self.assertLessEqual(v['sample'],min(at,q['stop']))
+
+    def test_two_gauges_show_reversal_without_clamping(self):
+        from fracture.transfer_path import angle,stroke
+        from fracture.transfer_titles import value
+        self.assertLess(angle(-1.),angle(0.))
+        self.assertAlmostEqual(np.degrees(angle(70000)-angle(-10000)),270.)
+        for x in (-10001.,70001.):
+            with self.assertRaises(ValueError):angle(x)
+        self.assertEqual(value(-1000.),'-1.00 kN')
+        self.assertEqual(value(-.7),'0.00 kN')
+        self.assertEqual(stroke(18.),160.)
+        self.assertLess(stroke(494/24),247.925)
+        self.assertGreater(stroke(495/24),247.925)
+        self.assertEqual(stroke(22.75),300.)
+
+    def test_distinct_mesh_positions_never_reset(self):
+        from fracture.study import mesh_mm
+        stroke=[mesh_mm(i) for i in range(432)]
+        self.assertEqual(stroke[0],0.)
+        self.assertTrue(np.all(np.diff(stroke)>=0))
+        self.assertGreater(stroke.count(94),48)
+        self.assertEqual(stroke[-1],160.)
+
     def test_plateau_must_match_its_own_grid(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory

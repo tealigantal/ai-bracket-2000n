@@ -160,6 +160,9 @@ def audit():
         from .transfer_titles import verify as check_gauges_cues
         check_gauges_film()
         check_gauges_cues()
+    if (RESULT/'film'/'study.csv').is_file():
+        from .study import verify as check_study
+        check_study()
     if (RESULT/'film'/'designs.json').is_file():
         from .catalogue import verify as check_catalogue
         check_catalogue()

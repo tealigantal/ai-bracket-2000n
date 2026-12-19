@@ -37,6 +37,8 @@
 
 ### 脚力停在 14 kN 和 15 kN，结果一样吗
 
+[**38 秒视频，先看四份原稿，再看保压过程**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/panels.mp4) · [逐帧对照方法](FRACTURE.md#把镜头与试验逐帧对齐)
+
 [**下载保压位移和推杆反力交互图**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/hold.html) · [界面截图](results/fracture/ramp/hold.png) · [各档保压记录](results/fracture/ramp/TRIALS.md#不再增加脚力裂口还会继续吗)
 
 选 15 kN，拖到 5.50 ms。此时豆包和 Qwen 已经单侧撕穿，Kimi 出现局部破坏，DeepSeek 已经软化。点某一家的撕穿时间，可把四套踏板对齐到这一瞬间。再切到 14 kN 和“全 60 ms”观察后续位移。
