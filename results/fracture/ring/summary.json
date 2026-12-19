@@ -86,6 +86,92 @@
     }
   },
   {
+    "case": "doubao-centre-coarse",
+    "name": "doubao",
+    "grid": 1,
+    "offset": 0,
+    "peak": {
+      "head_mm": 54.6,
+      "shoe_mm": 53.067,
+      "foot_N": 14836.4
+    },
+    "onset": {
+      "step": 236465,
+      "trigger_head_mm": 26.8685,
+      "last_intact_sample": {
+        "head_mm": 26.8,
+        "shoe_mm": 25.357,
+        "foot_N": 13849.6
+      },
+      "max_to_event_N": 13849.6,
+      "element": 1648,
+      "part": "output",
+      "xyz_mm": [
+        73.812,
+        3.0,
+        5.785
+      ]
+    },
+    "first_loss": {
+      "step": 423121,
+      "trigger_head_mm": 57.5499,
+      "last_intact_sample": {
+        "head_mm": 57.5,
+        "shoe_mm": 55.967,
+        "foot_N": 14804.1
+      },
+      "max_to_event_N": 14836.4,
+      "element": 79,
+      "part": "arm",
+      "xyz_mm": [
+        72.856,
+        3.0,
+        -11.622
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 465438,
+        "trigger_head_mm": 64.5057,
+        "last_intact_sample": {
+          "head_mm": 64.4,
+          "shoe_mm": 62.989,
+          "foot_N": 12490.8
+        },
+        "max_to_event_N": 14836.4
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 68.3,
+      "mean_foot_N": 7412.1,
+      "mean_output_N": 30075.5,
+      "fraction": 0.4996
+    },
+    "lowest_10mm": {
+      "head_end_mm": 158.9,
+      "mean_foot_N": 183.7,
+      "mean_output_N": 286.3,
+      "fraction": 0.0124
+    },
+    "cut_count": 6,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.002092,
+      "work_error_max_after_5mm": 3.13e-05,
+      "support_imbalance_peak": 0.01045,
+      "max_gap_to_first_mm": 0.00655,
+      "max_axial_to_first_mm": 1.6068,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.97071
+    }
+  },
+  {
     "case": "doubao-centre-fine",
     "name": "doubao",
     "grid": 3,
@@ -341,6 +427,92 @@
       "max_axial_to_first_mm": 0.4302,
       "inactive_to_first": 0,
       "min_face_cos_to_first": 0.96675
+    }
+  },
+  {
+    "case": "qwen-centre-coarse",
+    "name": "qwen",
+    "grid": 1,
+    "offset": 0,
+    "peak": {
+      "head_mm": 54.6,
+      "shoe_mm": 53.067,
+      "foot_N": 14834.0
+    },
+    "onset": {
+      "step": 236861,
+      "trigger_head_mm": 26.9336,
+      "last_intact_sample": {
+        "head_mm": 26.9,
+        "shoe_mm": 25.458,
+        "foot_N": 13869.0
+      },
+      "max_to_event_N": 13869.0,
+      "element": 1648,
+      "part": "output",
+      "xyz_mm": [
+        73.812,
+        3.0,
+        5.785
+      ]
+    },
+    "first_loss": {
+      "step": 422177,
+      "trigger_head_mm": 57.3947,
+      "last_intact_sample": {
+        "head_mm": 57.3,
+        "shoe_mm": 55.768,
+        "foot_N": 14789.3
+      },
+      "max_to_event_N": 14834.0,
+      "element": 359,
+      "part": "arm",
+      "xyz_mm": [
+        72.856,
+        -3.0,
+        -11.622
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 464609,
+        "trigger_head_mm": 64.3694,
+        "last_intact_sample": {
+          "head_mm": 64.3,
+          "shoe_mm": 62.857,
+          "foot_N": 12618.6
+        },
+        "max_to_event_N": 14834.0
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 68.2,
+      "mean_foot_N": 7374.9,
+      "mean_output_N": 30006.7,
+      "fraction": 0.4972
+    },
+    "lowest_10mm": {
+      "head_end_mm": 119.8,
+      "mean_foot_N": 0.0,
+      "mean_output_N": 2261.0,
+      "fraction": 0.0
+    },
+    "cut_count": 6,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.002094,
+      "work_error_max_after_5mm": 3.13e-05,
+      "support_imbalance_peak": 0.01068,
+      "max_gap_to_first_mm": 0.00657,
+      "max_axial_to_first_mm": 1.6054,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.97071
     }
   },
   {

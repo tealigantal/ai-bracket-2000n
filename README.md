@@ -6,7 +6,24 @@
 
 **2000 N 刚度赛，豆包、Qwen、Kimi 并列第一。** 四家都在 100 点预算内一次装配成功，均通过预先锁定的数值筛查。DeepSeek 最轻，比豆包少约 153 g，但最差踩点的加载位移比豆包多 5.34%。[完整判定](results/ranking.json)按三个踩点的最大挠度比较，距最小值 2% 以内并列。
 
-## 压到开裂需要多大脚力
+## 踏板臂没断成两截，推杆销先脱开了
+
+[**查看 63 秒延长试验录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/extended/extended.mp4) · [**下载交互回放**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/extended/extension.html) · [空间间隔核验](results/fracture/extended/clearance.json)
+
+![豆包的正踩延长计算，绿色虚线将推杆销与踏板臂隔开](results/fracture/extended/extended.png)
+
+**四家的完整断裂力都没有测到。** 在三维中网格、整圈分力、参考材料假设下，正踩的阻力峰值约 15 kN。四组都是推杆孔通到一侧外缘的金属被撕开，另一侧仍然相连。到 160 mm 原定行程后，在模型中继续压至约 300 mm，推杆销均已与踏板臂彻底分开。最后 10 mm 的推杆反力幅值平均只剩约 7 至 21 N。这里的脱开是极端几何下的数值结果，无法推断量产车的踩断力。
+
+|整圈分力模型|破坏前脚力峰值|首处破坏前脚力|单侧撕穿行程|首次能明确隔开销与臂的快照|末帧间距下界|
+|---|---:|---:|---:|---:|---:|
+|[豆包](results/fracture/extended/cases/doubao-centre-main.csv)|14.83 kN|14.72 kN|77.2 mm|235.5 mm|24.33 mm|
+|[Qwen](results/fracture/extended/cases/qwen-centre-main.csv)|14.83 kN|14.71 kN|77.2 mm|230.2 mm|25.07 mm|
+|[DeepSeek](results/fracture/extended/cases/deepseek-centre-main.csv)|15.18 kN|15.03 kN|89.9 mm|245.5 mm|21.42 mm|
+|[Kimi](results/fracture/extended/cases/kimi-centre-main.csv)|14.88 kN|14.67 kN|66.0 mm|229.2 mm|24.86 mm|
+
+脚力读数按压头行程向后平均 1 mm。第一次删除单元、单侧撕穿、销轴脱开是三个不同事件。表中的快照行程仅能证明当时已经脱开。延长计算保留相同的前 160 mm，未建模座舱止挡、真实鞋底及裂面再接触。不同网格未必都会开裂，不能根据表中小数判断安全名次。[方法及局限](FRACTURE.md) · [所有工况对照](results/fracture/comparison.csv)
+
+### 初版接触模型与偏踩
 
 [**下载断裂试验 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/record.mp4) · [**下载离线交互回放**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/replay.html) · [右偏 35 mm 截图](results/fracture/offset.png)
 

@@ -1,0 +1,726 @@
+[
+  {
+    "case": "doubao-centre-main",
+    "stop": "travel_limit",
+    "n_frames": 77,
+    "max_pre_loss_N": 14832.5,
+    "arm_span": null,
+    "shoe_free": null,
+    "output_pin": null,
+    "first_certificate_frame": 62,
+    "certified_to_end": true,
+    "final_10mm_foot_N": 460.9,
+    "final_10mm_abs_fork_N": 20.4,
+    "final_10mm_fork_N": -0.0,
+    "certificates": [
+      {
+        "step": 2509824,
+        "head_mm": 235.456,
+        "unit_xz": [
+          0.5985968,
+          -0.80105048
+        ],
+        "plane_mm": 41.32691,
+        "lower_mm": 1.09
+      },
+      {
+        "step": 2553600,
+        "head_mm": 239.772,
+        "unit_xz": [
+          0.61400129,
+          -0.78930502
+        ],
+        "plane_mm": 42.03479,
+        "lower_mm": 2.57
+      },
+      {
+        "step": 2597376,
+        "head_mm": 244.088,
+        "unit_xz": [
+          0.62789814,
+          -0.77829553
+        ],
+        "plane_mm": 42.69497,
+        "lower_mm": 3.89
+      },
+      {
+        "step": 2641152,
+        "head_mm": 248.405,
+        "unit_xz": [
+          0.64005521,
+          -0.76832892
+        ],
+        "plane_mm": 43.2822,
+        "lower_mm": 5.03
+      },
+      {
+        "step": 2684928,
+        "head_mm": 252.721,
+        "unit_xz": [
+          0.65800855,
+          -0.75301045
+        ],
+        "plane_mm": 44.12911,
+        "lower_mm": 6.69
+      },
+      {
+        "step": 2728704,
+        "head_mm": 257.037,
+        "unit_xz": [
+          0.67481017,
+          -0.73799135
+        ],
+        "plane_mm": 44.89997,
+        "lower_mm": 8.31
+      },
+      {
+        "step": 2772480,
+        "head_mm": 261.353,
+        "unit_xz": [
+          0.68889927,
+          -0.72485709
+        ],
+        "plane_mm": 45.5683,
+        "lower_mm": 9.64
+      },
+      {
+        "step": 2816256,
+        "head_mm": 265.669,
+        "unit_xz": [
+          0.70337658,
+          -0.71081741
+        ],
+        "plane_mm": 46.27325,
+        "lower_mm": 10.98
+      },
+      {
+        "step": 2860032,
+        "head_mm": 269.985,
+        "unit_xz": [
+          0.71534015,
+          -0.69877641
+        ],
+        "plane_mm": 46.549,
+        "lower_mm": 12.7
+      },
+      {
+        "step": 2903808,
+        "head_mm": 274.301,
+        "unit_xz": [
+          0.71534015,
+          -0.69877641
+        ],
+        "plane_mm": 45.88235,
+        "lower_mm": 14.12
+      },
+      {
+        "step": 2947584,
+        "head_mm": 278.617,
+        "unit_xz": [
+          0.67404101,
+          -0.73869392
+        ],
+        "plane_mm": 41.40366,
+        "lower_mm": 15.61
+      },
+      {
+        "step": 2991360,
+        "head_mm": 282.933,
+        "unit_xz": [
+          0.69390622,
+          -0.72006538
+        ],
+        "plane_mm": 42.30805,
+        "lower_mm": 17.49
+      },
+      {
+        "step": 3035136,
+        "head_mm": 287.249,
+        "unit_xz": [
+          0.7098528,
+          -0.70435006
+        ],
+        "plane_mm": 43.03679,
+        "lower_mm": 19.01
+      },
+      {
+        "step": 3078912,
+        "head_mm": 291.565,
+        "unit_xz": [
+          0.72945136,
+          -0.68403269
+        ],
+        "plane_mm": 43.9478,
+        "lower_mm": 20.79
+      },
+      {
+        "step": 3122688,
+        "head_mm": 295.882,
+        "unit_xz": [
+          0.74786507,
+          -0.66385076
+        ],
+        "plane_mm": 44.76863,
+        "lower_mm": 22.53
+      },
+      {
+        "step": 3166464,
+        "head_mm": 300.198,
+        "unit_xz": [
+          0.71837715,
+          -0.69565385
+        ],
+        "plane_mm": 41.22892,
+        "lower_mm": 24.33
+      }
+    ]
+  },
+  {
+    "case": "qwen-centre-main",
+    "stop": "travel_limit",
+    "n_frames": 77,
+    "max_pre_loss_N": 14825.2,
+    "arm_span": null,
+    "shoe_free": null,
+    "output_pin": null,
+    "first_certificate_frame": 60,
+    "certified_to_end": true,
+    "final_10mm_foot_N": 259.2,
+    "final_10mm_abs_fork_N": 7.4,
+    "final_10mm_fork_N": 0.0,
+    "certificates": [
+      {
+        "step": 2456320,
+        "head_mm": 230.181,
+        "unit_xz": [
+          0.58169561,
+          -0.81340655
+        ],
+        "plane_mm": 40.72201,
+        "lower_mm": 0.1
+      },
+      {
+        "step": 2500096,
+        "head_mm": 234.497,
+        "unit_xz": [
+          0.59280952,
+          -0.80534271
+        ],
+        "plane_mm": 41.27644,
+        "lower_mm": 1.18
+      },
+      {
+        "step": 2543872,
+        "head_mm": 238.813,
+        "unit_xz": [
+          0.60692872,
+          -0.79475627
+        ],
+        "plane_mm": 41.99121,
+        "lower_mm": 2.48
+      },
+      {
+        "step": 2587648,
+        "head_mm": 243.129,
+        "unit_xz": [
+          0.62582227,
+          -0.77996569
+        ],
+        "plane_mm": 42.83663,
+        "lower_mm": 4.36
+      },
+      {
+        "step": 2631424,
+        "head_mm": 247.445,
+        "unit_xz": [
+          0.64164897,
+          -0.76699843
+        ],
+        "plane_mm": 43.64128,
+        "lower_mm": 5.79
+      },
+      {
+        "step": 2675200,
+        "head_mm": 251.761,
+        "unit_xz": [
+          0.65641799,
+          -0.75439739
+        ],
+        "plane_mm": 44.32395,
+        "lower_mm": 7.27
+      },
+      {
+        "step": 2718976,
+        "head_mm": 256.078,
+        "unit_xz": [
+          0.6696212,
+          -0.7427028
+        ],
+        "plane_mm": 44.95115,
+        "lower_mm": 8.55
+      },
+      {
+        "step": 2762752,
+        "head_mm": 260.394,
+        "unit_xz": [
+          0.68481678,
+          -0.72871529
+        ],
+        "plane_mm": 45.69598,
+        "lower_mm": 9.98
+      },
+      {
+        "step": 2806528,
+        "head_mm": 264.71,
+        "unit_xz": [
+          0.70269851,
+          -0.71148774
+        ],
+        "plane_mm": 46.52811,
+        "lower_mm": 11.72
+      },
+      {
+        "step": 2850304,
+        "head_mm": 269.026,
+        "unit_xz": [
+          0.71236006,
+          -0.70181418
+        ],
+        "plane_mm": 46.73929,
+        "lower_mm": 13.2
+      },
+      {
+        "step": 2894080,
+        "head_mm": 273.342,
+        "unit_xz": [
+          0.71236006,
+          -0.70181418
+        ],
+        "plane_mm": 46.1342,
+        "lower_mm": 14.51
+      },
+      {
+        "step": 2937856,
+        "head_mm": 277.658,
+        "unit_xz": [
+          0.71541093,
+          -0.69870394
+        ],
+        "plane_mm": 45.64682,
+        "lower_mm": 16.14
+      },
+      {
+        "step": 2981632,
+        "head_mm": 281.974,
+        "unit_xz": [
+          0.69109761,
+          -0.72276144
+        ],
+        "plane_mm": 42.55126,
+        "lower_mm": 17.91
+      },
+      {
+        "step": 3025408,
+        "head_mm": 286.29,
+        "unit_xz": [
+          0.70710678,
+          -0.70710678
+        ],
+        "plane_mm": 43.27158,
+        "lower_mm": 19.5
+      },
+      {
+        "step": 3069184,
+        "head_mm": 290.606,
+        "unit_xz": [
+          0.72544607,
+          -0.68827901
+        ],
+        "plane_mm": 44.14155,
+        "lower_mm": 21.19
+      },
+      {
+        "step": 3112960,
+        "head_mm": 294.922,
+        "unit_xz": [
+          0.74527734,
+          -0.66675459
+        ],
+        "plane_mm": 45.04739,
+        "lower_mm": 23.05
+      },
+      {
+        "step": 3156736,
+        "head_mm": 299.239,
+        "unit_xz": [
+          0.76380374,
+          -0.64544856
+        ],
+        "plane_mm": 45.9548,
+        "lower_mm": 24.68
+      },
+      {
+        "step": 3166464,
+        "head_mm": 300.198,
+        "unit_xz": [
+          0.76754436,
+          -0.64099583
+        ],
+        "plane_mm": 46.10903,
+        "lower_mm": 25.07
+      }
+    ]
+  },
+  {
+    "case": "deepseek-centre-main",
+    "stop": "travel_limit",
+    "n_frames": 77,
+    "max_pre_loss_N": 15175.8,
+    "arm_span": null,
+    "shoe_free": null,
+    "output_pin": null,
+    "first_certificate_frame": 64,
+    "certified_to_end": true,
+    "final_10mm_foot_N": 622.1,
+    "final_10mm_abs_fork_N": 13.8,
+    "final_10mm_fork_N": -0.2,
+    "certificates": [
+      {
+        "step": 2611968,
+        "head_mm": 245.527,
+        "unit_xz": [
+          0.66228729,
+          -0.74924999
+        ],
+        "plane_mm": 47.88196,
+        "lower_mm": 0.03
+      },
+      {
+        "step": 2655744,
+        "head_mm": 249.843,
+        "unit_xz": [
+          0.6768143,
+          -0.73615379
+        ],
+        "plane_mm": 48.4003,
+        "lower_mm": 1.47
+      },
+      {
+        "step": 2699520,
+        "head_mm": 254.159,
+        "unit_xz": [
+          0.69394564,
+          -0.72002739
+        ],
+        "plane_mm": 49.10965,
+        "lower_mm": 2.97
+      },
+      {
+        "step": 2743296,
+        "head_mm": 258.475,
+        "unit_xz": [
+          0.71010568,
+          -0.70409511
+        ],
+        "plane_mm": 49.68509,
+        "lower_mm": 4.57
+      },
+      {
+        "step": 2787072,
+        "head_mm": 262.792,
+        "unit_xz": [
+          0.72428086,
+          -0.68950507
+        ],
+        "plane_mm": 50.22194,
+        "lower_mm": 5.93
+      },
+      {
+        "step": 2830848,
+        "head_mm": 267.108,
+        "unit_xz": [
+          0.74088723,
+          -0.67162945
+        ],
+        "plane_mm": 50.87903,
+        "lower_mm": 7.45
+      },
+      {
+        "step": 2874624,
+        "head_mm": 271.424,
+        "unit_xz": [
+          0.67690749,
+          -0.7360681
+        ],
+        "plane_mm": 44.73291,
+        "lower_mm": 9.14
+      },
+      {
+        "step": 2918400,
+        "head_mm": 275.74,
+        "unit_xz": [
+          0.69390622,
+          -0.72006538
+        ],
+        "plane_mm": 45.36192,
+        "lower_mm": 10.75
+      },
+      {
+        "step": 2962176,
+        "head_mm": 280.056,
+        "unit_xz": [
+          0.71327604,
+          -0.70088322
+        ],
+        "plane_mm": 46.12021,
+        "lower_mm": 12.5
+      },
+      {
+        "step": 3005952,
+        "head_mm": 284.372,
+        "unit_xz": [
+          0.73210693,
+          -0.68118972
+        ],
+        "plane_mm": 46.82261,
+        "lower_mm": 14.28
+      },
+      {
+        "step": 3049728,
+        "head_mm": 288.688,
+        "unit_xz": [
+          0.75172319,
+          -0.65947877
+        ],
+        "plane_mm": 47.53769,
+        "lower_mm": 16.17
+      },
+      {
+        "step": 3093504,
+        "head_mm": 293.004,
+        "unit_xz": [
+          0.77069726,
+          -0.63720149
+        ],
+        "plane_mm": 48.28003,
+        "lower_mm": 17.91
+      },
+      {
+        "step": 3137280,
+        "head_mm": 297.32,
+        "unit_xz": [
+          0.79149686,
+          -0.61117323
+        ],
+        "plane_mm": 49.00401,
+        "lower_mm": 20.02
+      },
+      {
+        "step": 3166464,
+        "head_mm": 300.198,
+        "unit_xz": [
+          0.75267243,
+          -0.65839518
+        ],
+        "plane_mm": 45.03348,
+        "lower_mm": 21.42
+      }
+    ]
+  },
+  {
+    "case": "kimi-centre-main",
+    "stop": "travel_limit",
+    "n_frames": 76,
+    "max_pre_loss_N": 14875.6,
+    "arm_span": null,
+    "shoe_free": null,
+    "output_pin": null,
+    "first_certificate_frame": 59,
+    "certified_to_end": true,
+    "final_10mm_foot_N": 486.6,
+    "final_10mm_abs_fork_N": 10.6,
+    "final_10mm_fork_N": 0.1,
+    "certificates": [
+      {
+        "step": 2446592,
+        "head_mm": 229.222,
+        "unit_xz": [
+          0.57564383,
+          -0.81770054
+        ],
+        "plane_mm": 41.68413,
+        "lower_mm": 0.32
+      },
+      {
+        "step": 2490368,
+        "head_mm": 233.538,
+        "unit_xz": [
+          0.59112029,
+          -0.80658342
+        ],
+        "plane_mm": 42.41445,
+        "lower_mm": 1.61
+      },
+      {
+        "step": 2534144,
+        "head_mm": 237.854,
+        "unit_xz": [
+          0.60644918,
+          -0.79512225
+        ],
+        "plane_mm": 43.03567,
+        "lower_mm": 3.1
+      },
+      {
+        "step": 2577920,
+        "head_mm": 242.17,
+        "unit_xz": [
+          0.61839474,
+          -0.78586764
+        ],
+        "plane_mm": 43.58488,
+        "lower_mm": 4.11
+      },
+      {
+        "step": 2621696,
+        "head_mm": 246.486,
+        "unit_xz": [
+          0.63554066,
+          -0.7720674
+        ],
+        "plane_mm": 44.34541,
+        "lower_mm": 5.55
+      },
+      {
+        "step": 2665472,
+        "head_mm": 250.802,
+        "unit_xz": [
+          0.65300842,
+          -0.75735065
+        ],
+        "plane_mm": 45.04687,
+        "lower_mm": 7.17
+      },
+      {
+        "step": 2709248,
+        "head_mm": 255.118,
+        "unit_xz": [
+          0.66683283,
+          -0.74520734
+        ],
+        "plane_mm": 45.66333,
+        "lower_mm": 8.34
+      },
+      {
+        "step": 2753024,
+        "head_mm": 259.435,
+        "unit_xz": [
+          0.68048424,
+          -0.73276271
+        ],
+        "plane_mm": 46.27288,
+        "lower_mm": 9.49
+      },
+      {
+        "step": 2796800,
+        "head_mm": 263.751,
+        "unit_xz": [
+          0.6107787,
+          -0.79180135
+        ],
+        "plane_mm": 39.52013,
+        "lower_mm": 11.27
+      },
+      {
+        "step": 2840576,
+        "head_mm": 268.067,
+        "unit_xz": [
+          0.62772543,
+          -0.77843483
+        ],
+        "plane_mm": 40.26795,
+        "lower_mm": 12.67
+      },
+      {
+        "step": 2884352,
+        "head_mm": 272.383,
+        "unit_xz": [
+          0.64303026,
+          -0.76584077
+        ],
+        "plane_mm": 40.91214,
+        "lower_mm": 14.02
+      },
+      {
+        "step": 2928128,
+        "head_mm": 276.699,
+        "unit_xz": [
+          0.663677,
+          -0.74801928
+        ],
+        "plane_mm": 41.77954,
+        "lower_mm": 15.83
+      },
+      {
+        "step": 2971904,
+        "head_mm": 281.015,
+        "unit_xz": [
+          0.68034501,
+          -0.73289199
+        ],
+        "plane_mm": 42.47637,
+        "lower_mm": 17.29
+      },
+      {
+        "step": 3015680,
+        "head_mm": 285.331,
+        "unit_xz": [
+          0.6980647,
+          -0.71603469
+        ],
+        "plane_mm": 43.25864,
+        "lower_mm": 18.79
+      },
+      {
+        "step": 3059456,
+        "head_mm": 289.647,
+        "unit_xz": [
+          0.71806768,
+          -0.69597329
+        ],
+        "plane_mm": 44.07628,
+        "lower_mm": 20.6
+      },
+      {
+        "step": 3103232,
+        "head_mm": 293.963,
+        "unit_xz": [
+          0.67860252,
+          -0.7345057
+        ],
+        "plane_mm": 39.9652,
+        "lower_mm": 22.11
+      },
+      {
+        "step": 3147008,
+        "head_mm": 298.279,
+        "unit_xz": [
+          0.70086338,
+          -0.71329554
+        ],
+        "plane_mm": 40.91574,
+        "lower_mm": 24.04
+      },
+      {
+        "step": 3166464,
+        "head_mm": 300.198,
+        "unit_xz": [
+          0.71020808,
+          -0.70399182
+        ],
+        "plane_mm": 41.30606,
+        "lower_mm": 24.86
+      }
+    ]
+  }
+]

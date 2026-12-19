@@ -166,3 +166,25 @@ python -B -m fracture.publish
 坐标位移保存至 0.01 mm。报告的投影间距减去 0.015 mm 以覆盖两个集合的取整误差，再向下取整到 0.01 mm。它只是间距的下界。不能找到这样的平面时，两者也可能已经分离。第一张能证明空间隔开的快照通常晚于实际失去接触的时刻。不能给这些帧的瞬时脚力贴上「踩断力」标签。
 
 中心剖面取初始 y=0 且属于正 y 一侧实体的面，投影到 x–z 平面。支架位于截面之外。脚力和推杆叉反力的曲线各按 1 mm 后向平均，推杆叉反力取 z 向的相反数。末 10 mm 另报告有符号均值以及每 0.1 mm 区间反力均值绝对值的平均。压头目标行程到达后在第一个完整积分批次停机，因此末帧位置可能多出不足 0.5 mm。超出目标的快照，力读数沿用曲线最后一个完整区间。分离证据反映该模型的几何状态。没有验证撕裂后销轴与新形成的裂面之间是否曾发生干涉。
+
+### 本次延长试验
+
+四组的前 160 mm 均通过同一输入重新计算的一致性检查。307 帧加载快照另加 4 个零状态。全部正向隔离证据见[逐帧数据](results/fracture/extended/clearance.json)。四组剩余金属之间用节点和完整面两种方式检查，都没有检测到臂整体或销轴端到端的断开。延长段的脚力偶尔会回升，销轴与臂隔开后，压头还可以推着绕主轴转动的踏板。
+
+|设计|最后 10 mm 脚力均值 N|同段推杆叉反力绝对值均值 N|首个证据帧以后各快照均能隔开|
+|---|---:|---:|---|
+|豆包|460.9|20.4|是|
+|Qwen|259.2|7.4|是|
+|DeepSeek|622.1|13.8|是|
+|Kimi|486.6|10.6|是|
+
+[延长试验回放](results/fracture/extended/extension.html)内含以 0.01 mm 为单位的三轴节点位移、实体删除信息、力曲线及步号。可由 [坐标核验程序](fracture/clearance.py)重新验证。回放默认显示末帧，选择其他设计时从起点开始。[63 秒录屏](results/fracture/extended/extended.mp4)依次从约 0、22、36、49 秒展示四组。公开影片仅含程序画面，无实车影像。
+
+~~~powershell
+python -B -m fracture.clearance
+node fracture/extension.cjs --check
+node fracture/extension.cjs
+ffmpeg -i work/extended-film/record.webm -vf "scale=in_range=limited:out_range=limited:out_color_matrix=bt709" -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags +faststart -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an results/fracture/extended/extended.mp4
+~~~
+
+第一行需要本机重算后的中网格和延长段快照。只做离线复核请运行 `python -B -m fracture.verify`。

@@ -1351,6 +1351,57 @@
     }
   },
   {
+    "case": "qwen-right-fine",
+    "name": "qwen",
+    "grid": 3,
+    "offset": 35,
+    "peak": {
+      "head_mm": 42.9,
+      "shoe_mm": 41.753,
+      "foot_N": 10969.7
+    },
+    "onset": {
+      "step": 420342,
+      "trigger_head_mm": 17.3626,
+      "last_intact_sample": {
+        "head_mm": 17.3,
+        "shoe_mm": 16.251,
+        "foot_N": 9951.9
+      },
+      "max_to_event_N": 9951.9,
+      "element": 985,
+      "part": "arm",
+      "xyz_mm": [
+        278.75,
+        5.0,
+        -20.555
+      ]
+    },
+    "first_loss": null,
+    "paths": {
+      "negative_z": null,
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": null,
+    "lowest_10mm": null,
+    "cut_count": 0,
+    "end_head_mm": 77.9,
+    "status": "numerical_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.003798,
+      "work_error_max_after_5mm": 1.33e-05,
+      "support_imbalance_peak": 0.01112,
+      "max_gap_to_first_mm": 0.00973,
+      "max_axial_to_first_mm": 3.3134,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.63895
+    }
+  },
+  {
     "case": "qwen-right-main",
     "name": "qwen",
     "grid": 2,

@@ -68,11 +68,15 @@ def read_file(name):
         np.testing.assert_allclose(base['u'][-1],ext['u'][0],atol=1e-5)
         it=np.r_[0,base['steps'],ext['steps'][1:]].astype(int)
         # All nodes are retained, including both outer surfaces and the pin ends.
-        u=np.concatenate([base['u'],ext['u'][1:]])[:,:,[0,2]].astype(float)
+        all_u=np.concatenate([base['u'],ext['u'][1:]]).astype(float)
+        y=np.rint(all_u[:,:,1]*100).astype(np.int64)
+        dy=np.diff(y,axis=0,prepend=np.zeros_like(y[:1]))
+        assert np.max(abs(dy))<32767
+        u=all_u[:,:,[0,2]]
         u=np.rint(u*100).astype(np.int64)
         dp=np.diff(u,axis=0,prepend=np.zeros_like(u[:1]))
         if np.max(np.abs(dp))>=32767:raise ValueError('Displacement delta overflow')
-    return it,np.concatenate([np.zeros_like(u[:1]),u]),dp.astype('<i2')
+    return it,np.concatenate([np.zeros_like(u[:1]),u]),dp.astype('<i2'),dy.astype('<i2')
 
 
 def history(curve):
@@ -139,9 +143,10 @@ def build(names=OFFICIAL):
     raw={}
     proof=[]
     for name in names:
-        it,u,delta=read_file(name)
+        it,u,delta,dy=read_file(name)
         row,case=summarize(name,it,u)
         case['delta']=pack(delta)
+        case['deltaY']=pack(dy)
         raw[name]=case
         proof.append(row)
         cert=row['certificates']
@@ -174,6 +179,15 @@ def verify():
         delta=gzip.decompress(base64.b64decode(case.pop('delta'),validate=True))
         u=np.frombuffer(delta,'<i2').reshape(len(steps)-1,case['nn'],2).cumsum(axis=0)
         u=np.concatenate([np.zeros_like(u[:1]),u])
+        y=gzip.decompress(base64.b64decode(case.pop('deltaY'),validate=True))
+        y=np.frombuffer(y,'<i2').reshape(len(steps)-1,case['nn']).cumsum(axis=0)
+        m,_,_=geometry(name,2)
+        diag=load(TARGET/'cases'/(name+'-centre-main.json'))['diagnostics']
+        dy={int(v[0]):v[18] for v in diag}
+        w=m.weights(0)
+        patch=np.array(list(w))-1
+        np.testing.assert_allclose(.01*y[:,patch]@np.array(list(w.values())),
+                                   [dy[k] for k in steps[1:]],atol=.006)
         row,expected=summarize(name,steps,u)
         for key in ('panels','original','dead'):
             def unpack(source):
