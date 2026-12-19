@@ -1,10 +1,10 @@
 # 四家 AI，给同一辆虚拟 MPV 设计制动踏板总成
 
-[920 行时程 CSV](results/history.csv) · [主试验和逐档补测核验](results/audit.json) · [原始题面](brief.txt) · [建模和计价方法](METHOD.md)
+[920 行时程 CSV](results/history.csv) · [主试验和逐档补测核验](results/audit.json) · [原始题面](brief.txt) · [建模和计价方法](METHOD.md) · [完整复算步骤](REPRODUCE.md)
 
 [下载离线交互试验台](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [查看成绩截图](results/summary.png) · [下载整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
-将试验台链接另存为 `report.html` 后用浏览器打开，或解压整个仓库后打开 `results/report.html`。GitHub 在线预览可能会显示源码。可旋转、分解六件总成，切换踩点、显示节点位移、比较材料和网格，也可点击“依次回放”。当前网页已包括锁定排名和三档偏踩历史。单次过载接触复核先展示粗、中两档，五件细网格复核完成后再补入。
+将试验台链接另存为 `report.html` 后用浏览器打开，或解压整个仓库后打开 `results/report.html`。GitHub 在线预览可能会显示源码。可以旋转、分解六件总成，切换踩点、显示节点位移、比较材料和三档网格，也可以点击“依次回放”。在“过载复核”中点“复核最高规格”，可以看同一根销在不同接触条件下的读数。
 
 **2000 N 刚度赛，豆包、Qwen、Kimi 并列第一。** 四家都在 100 点预算内一次装配成功，均通过预先锁定的数值筛查。DeepSeek 最轻，比豆包少约 153 g，但最差踩点的加载位移比豆包多 5.34%。[完整判定](results/ranking.json)按三个踩点的最大挠度比较，距最小值 2% 以内并列。
 
@@ -25,7 +25,7 @@
 
 ![四套踏板与各自的支架厚度、销轴材料、净金属质量和核价](results/overview.png)
 
-[查看 2000 N 右偏的节点位移，放大 30 倍](results/deflection.png) · [查看 5000 N 右偏的推杆销塑性应变](results/offset.png) · [下载四套三维数据](results/geometry)
+[查看 2000 N 右偏的节点位移，放大 30 倍](results/deflection.png) · [查看 5000 N 右偏的推杆销塑性应变](results/offset.png) · [五套总成的接触复核](results/peak.png) · [最高规格对照](results/premium.png) · [下载四套三维数据](results/geometry)
 
 这一轮从踏面一直测到车身安装处。此前的单片支架试验、视频、成绩及算例已从当前版本移出，保留 Git 历史供查证。旧榜不能用来推断总成表现。
 
@@ -171,6 +171,18 @@ Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模
 
 最高规格件的推杆销在细网格右偏、只压不拉条件下，局部等效应力约为 750.13 MPa，刚超过 750 MPa 的设定初始屈服强度。粗、中网格在相同接触条件下只读到约 545、664 MPa。这个微小信号对建模敏感，不能判为断裂或真实零件不合格。DeepSeek 和 Kimi 的细网格右偏接触解在推杆销上也检出局部塑性，但两者最大塑性应变依然在踏板臂。
 
+### 最高规格那根销的读数有多可靠？
+
+为核查上面这处很小的读数，另对同一套 177.92 点的非参赛件做[接触刚度复核](results/supplement/max_premium/contact-stiffness.json)。右偏 35 mm、单次 5000 N 和零间隙均不变。只把两处臂孔的单位面积法向刚度减半与加倍。基准档沿用原记录，另算六组。应力单位为 MPa。
+
+|接触刚度 N/mm³|推杆销峰值应力，粗 / 中 / 细|细网格峰值等效塑性应变|细网格踏面位移 mm|
+|---:|---:|---:|---:|
+|50000|551.42 / 678.15 / 750.37|0.0178%|2.74110|
+|100000|545.07 / 664.18 / 750.13|0.0060%|2.72519|
+|200000|541.51 / 655.82 / 749.09|未检出|2.71643|
+
+三档接触刚度的粗、中网格都没有检出塑性。细网格上，踏面位移最大差约 0.025 mm，局部塑性却会从检出变为未检出。**仅凭最高配置或一张应力图，无法给出“肯定踩不断”的结论。** 九组来自同一套虚拟几何，不能把两组检出解释成 2/9 的失效概率。
+
 ### 交卷时，它们担心的地方和结果一致吗？
 
 以下对照采用四份原稿中的判断，以及中网格逐档加载至 5000 N 的结果。正踩一栏按各部件峰值等效应力除以各自初始屈服强度比较。右偏是收稿后才加入的补测，不据此给预测打分。
@@ -233,7 +245,11 @@ Qwen [首次流](entries/transport/qwen.json)在 12:13:44 UTC 结束，收到模
 
 已公开[结构和计价方案](METHOD.md)、[预算分布](results/budget.json)及[参考总成三档网格数据](results/checks/reference)。非参赛参考件在中行程锁住输出端，踏面中心施力 2000 N。粗、中、细网格位移依次为 1.318061、1.324335、1.326355 mm。中细差约 0.15%。三档推杆反力幅值均为 8000 N 左右。
 
-在 Python 3.12、NumPy、SciPy 环境运行 `python -m unittest -v` 和 `python budget.py` 可复核基础测试与计价。将环境变量 `CCX` 指向 CalculiX 2.24 可执行程序后，运行 `python bench.py reference --cases reference --levels 1 2 3`，记录写入 `work/replay`。离线复算不会调用任何模型。
+## 自己复核
+
+解压完整仓库，在含 Python 3.12、NumPy、SciPy 的环境中运行 `python -B verify_release.py`。它核对[文件摘要](SHA256SUMS)、运行 24 项测试、复核数值记录，并重新生成 CSV 和交互页与发布版逐字比较。无需模型密钥。这个命令不重新做有限元求解。
+
+要从头求解，按[复算说明](REPRODUCE.md)设置 CalculiX 2.24。也可先运行 `python bench.py reference --cases reference --levels 1 2 3` 做三档网格的参考件试算。结果写入 `work/replay`，保留公开数据。
 
 ## 试验依据及边界
 

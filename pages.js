@@ -259,6 +259,7 @@ samples.forEach((s,i)=>tour.push({s:2,i,m:4,offset:true,t:3200},{s:2,i,m:4,offse
 tour.push({s:6,t:8600},{s:5,t:8900});
 if(peakGrids.length>1)tour.push({s:8,level:1,t:4700});
 if(peakGrids.length)tour.push({s:8,level:peakGrids.at(-1),t:9900});
+if(DATA.premium.length===9)tour.push({s:8,level:3,premium:true,t:9500});
 tour.push({s:3,t:10500});
 window.tourDurationMs=tour.reduce((a,b)=>a+b.t,0);
 window.finished=false;
@@ -283,7 +284,7 @@ function next(){
   }
  }
  if(f.s===7){gapLevel=2;gapPercent=false}
- if(f.s===8){peakGrid=f.level;peakDisplacement=false}
+ if(f.s===8){peakGrid=f.level;peakDisplacement=false;seePremium=!!f.premium}
  if(f.s===4)forceIndex=f.forceIndex;
  render(f.s);$('#tour').innerHTML='<span>Ⅱ</span>停止回放';
  window.shown.push({index:tourStep,at_ms:Math.round(performance.now()-tourStart),

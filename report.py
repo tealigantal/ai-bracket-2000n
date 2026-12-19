@@ -146,9 +146,13 @@ def report(root,names,dst,preview=False):
         clearance = {str(g):comparison(root,g) for g in (1,2)}
         if read(gap_file)!=clearance:
             raise ValueError('review the local preload comparison')
+    stiffness = root/'supplement/max_premium/contact-stiffness.json'
+    premium = read(stiffness) if stiffness.exists() else []
+    if list(names)==list(OFFICIAL) and not preview and len(premium)!=9:
+        raise ValueError('missing premium contact checks')
     doc = dict(samples=rows,winners=q['winners'],controls=read(ROOT/'results/checks/verified.json'),
                materials=material_study(preview),clearance=clearance,
-               peaks=peaks(root,preview) if list(names)==list(OFFICIAL) else {})
+               peaks=peaks(root,preview) if list(names)==list(OFFICIAL) else {},premium=premium)
     js = json.dumps(doc,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('<','\\u003c')
     code = (ROOT/'viewer.html').read_text(encoding='utf8')
     code = code.replace('/*SURFACE*/',(ROOT/'surface.js').read_text(encoding='utf8'))

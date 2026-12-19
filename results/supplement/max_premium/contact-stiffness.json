@@ -1,0 +1,105 @@
+[
+  {
+    "level": 1,
+    "kn_N_mm3": 50000,
+    "iterations": 1,
+    "patch_mm": 2.657777,
+    "max_peeq": 0.0,
+    "plastic_parts": [],
+    "output_peak_MPa": 551.4208013853605,
+    "output_peeq": 0.0,
+    "max_violation_mm": 0.0
+  },
+  {
+    "level": 1,
+    "kn_N_mm3": 100000,
+    "iterations": 1,
+    "patch_mm": 2.64366,
+    "max_peeq": 0.0,
+    "plastic_parts": [],
+    "output_peak_MPa": 545.0663835960873,
+    "output_peeq": 0.0,
+    "max_violation_mm": 0.0
+  },
+  {
+    "level": 1,
+    "kn_N_mm3": 200000,
+    "iterations": 1,
+    "patch_mm": 2.636177,
+    "max_peeq": 0.0,
+    "plastic_parts": [],
+    "output_peak_MPa": 541.5051522879462,
+    "output_peeq": 0.0,
+    "max_violation_mm": 0.0
+  },
+  {
+    "level": 2,
+    "kn_N_mm3": 50000,
+    "iterations": 1,
+    "patch_mm": 2.717033,
+    "max_peeq": 0.0,
+    "plastic_parts": [],
+    "output_peak_MPa": 678.1542323372435,
+    "output_peeq": 0.0,
+    "max_violation_mm": 0.0
+  },
+  {
+    "level": 2,
+    "kn_N_mm3": 100000,
+    "iterations": 1,
+    "patch_mm": 2.701496,
+    "max_peeq": 0.0,
+    "plastic_parts": [],
+    "output_peak_MPa": 664.1811854984761,
+    "output_peeq": 0.0,
+    "max_violation_mm": 0.0
+  },
+  {
+    "level": 2,
+    "kn_N_mm3": 200000,
+    "iterations": 1,
+    "patch_mm": 2.693016,
+    "max_peeq": 0.0,
+    "plastic_parts": [],
+    "output_peak_MPa": 655.818458010461,
+    "output_peeq": 0.0,
+    "max_violation_mm": 0.0
+  },
+  {
+    "level": 3,
+    "kn_N_mm3": 50000,
+    "iterations": 1,
+    "patch_mm": 2.741098,
+    "max_peeq": 0.0001784489,
+    "plastic_parts": [
+      "output"
+    ],
+    "output_peak_MPa": 750.3747261507772,
+    "output_peeq": 0.0001784489,
+    "max_violation_mm": 0.0
+  },
+  {
+    "level": 3,
+    "kn_N_mm3": 100000,
+    "iterations": 1,
+    "patch_mm": 2.72519,
+    "max_peeq": 6.002141e-05,
+    "plastic_parts": [
+      "output"
+    ],
+    "output_peak_MPa": 750.126023927686,
+    "output_peeq": 6.002141e-05,
+    "max_violation_mm": 0.0
+  },
+  {
+    "level": 3,
+    "kn_N_mm3": 200000,
+    "iterations": 1,
+    "patch_mm": 2.71643,
+    "max_peeq": 0.0,
+    "plastic_parts": [],
+    "output_peak_MPa": 749.0861586931444,
+    "output_peeq": 0.0,
+    "max_violation_mm": 0.0
+  }
+]

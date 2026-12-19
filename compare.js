@@ -1,8 +1,23 @@
 // Common kinematics and mesh evidence. Both charts use recorded solver quantities.
 let forceIndex=2;
 const peakGrids=Object.keys(DATA.peaks).map(Number);
-let peakGrid=peakGrids.at(-1),peakDisplacement=false;
+let peakGrid=peakGrids.at(-1),peakDisplacement=false,seePremium=false;
+function premiumScreen(){
+ const grids=['粗网格','中网格','细网格'];
+ const cases=[50000,100000,200000].map(k=>DATA.premium.filter(x=>x.kn_N_mm3===k));
+ const rows=cases.map(c=>[c[0].kn_N_mm3.toLocaleString('en-US'),...c.map(r=>r.review?'待核':fmt(r.output_peak_MPa,2)),
+     ...c.map(r=>r.review?'待核':r.output_peeq>1.e-8?'<span class="detected">'+fmt(r.output_peeq*100,4)+'%</span>':'未检出')]);
+ const hit=DATA.premium.filter(r=>r.output_peeq>1.e-8).length;
+ const fine=cases[1][2];
+ board.innerHTML=rail('尺寸和材料都选最高档，结果稳吗？','只看 177.92 点的非参赛对照件。右偏 35 mm，单次加载到 5000 N。推杆销为调质钢，初始屈服强度 750 MPa。','<div class="meta"><button class="on" onclick="seePremium=false;peakScreen()">返回五套对照</button></div>')+
+ '<div class="panel"><div class="line"><h2>推杆销 · 只压不拉，零间隙</h2><span class="badge">接触刚度减半、保持基准、加倍</span></div>'+
+ '<div style="margin-top:29px">'+table(['接触刚度 N/mm³',...grids.map(g=>g+' MPa'),...grids.map(g=>g+' 塑性应变')],rows,'comparison')+
+ '</div><p class="mini" style="margin-top:23px">每个单元取积分点极值。左侧比较峰值等效应力，右侧比较最大等效塑性应变。二者的峰值不一定出现在同一点。</p></div>'+
+ '<div class="panel final-note grow"><h2 style="margin:8px 0 21px"><b>'+hit+' / 9 组</b>在推杆销检出局部塑性</h2>'+
+ '<p>基准接触刚度下，细网格峰值应力约 '+fmt(fine.output_peak_MPa,2)+' MPa。粗、中网格在同一条件下均未检出局部塑性。<br><br>接触刚度未经实物标定，局部应变也未稳定收敛。九组是同一套数值几何的复核，不能换算成损坏概率。<br>这组计算未模拟断裂和裂纹扩展。</p></div>'
+}
 function peakScreen(){
+ if(seePremium&&DATA.premium.length===9)return premiumScreen();
  const group=DATA.peaks[peakGrid];
  function value(v){
    if(!v)return '<span class="warn">接触待核</span>';
@@ -13,12 +28,12 @@ function peakScreen(){
  const hits=group.filter(v=>v.centre.contact&&v.centre.contact.peeq>1.e-8&&v.centre.ideal.peeq<=1.e-8);
  const changes=hits.map(v=>v.title).join('、');
  const changed=group.filter(v=>v.right.iterations>1||v.centre.iterations>1).map(v=>v.title).join('、');
- board.innerHTML=rail('正踩 5000 N，销孔如何传力有影响吗？','各自从原始状态单次加载到峰值。两处臂孔改为只压不拉，径向间隙为零。没有逐档历史，不测卸载。','<span class="badge">接触敏感性 · 不计名次</span>')+
+ board.innerHTML=rail('踩到 5000 N，销孔如何传力有影响吗？','各自从原始状态单次加载到峰值。两处臂孔改为只压不拉，径向间隙为零。没有逐档历史，不测卸载。',DATA.premium.length===9?'<div class="meta"><button class="on" onclick="seePremium=true;peakScreen()">复核最高规格 →</button></div>':'<span class="badge">接触敏感性 · 不计名次</span>')+
  '<div class="panel"><div class="line"><h2>'+(peakDisplacement?'峰值时踏面位移 · 从零力起算':'各部件中的最大等效塑性应变')+'</h2><div class="clear-controls"><div class="seg">'+
  peakGrids.map(g=>'<button'+on(g===peakGrid)+' onclick="peakGrid='+g+';peakScreen()">'+['粗','中','细'][g-1]+'网格</button>').join('')+
  '</div><div class="seg">'+[false,true].map(v=>'<button'+on(peakDisplacement===v)+' onclick="peakDisplacement='+v+';peakScreen()">'+(v?'位移 mm':'塑性应变 %')+'</button>').join('')+'</div></div></div>'+
  '<div style="margin:18px 0">'+table(['总成','正踩 · 理想轴套','正踩 · 只压不拉','右偏 · 理想轴套','右偏 · 只压不拉'],rows,'clearance peak-table')+
- '</div><p class="mini">右偏 35 mm。末行为超预算的最大尺寸高强钢对照件。橙色数字表示检出局部塑性。所有结果只检查峰值时刻。</p></div>'+
+ '</div><p class="mini">右偏 35 mm。末行为超预算的最大尺寸高强钢对照件。'+(peakDisplacement?'':'橙色数字表示检出局部塑性。')+'所有结果只检查峰值时刻。</p></div>'+
  '<div class="panel final-note grow"><h2 style="margin:4px 0 13px">'+(changes?'<b>'+changes+'</b> 正踩时也检出了局部塑性':'本档未出现正踩由未检出转为检出的情形')+'</h2>'+
  '<p>'+(changes?'换成只压不拉的接触后，原先没有检出塑性的正踩工况出现变化。':'局部峰值随网格密度和接触假设而变。')+
  (changed?changed+' 的受压范围经迭代调整。':'')+'<br>受压区只在加载终点核查，过程中接触的开闭顺序未验证。局部塑性无法证明已断裂。</p></div>'

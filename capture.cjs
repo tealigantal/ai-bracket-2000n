@@ -31,6 +31,7 @@ const { mkdirSync, writeFileSync } = require('node:fs');
         [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
       if(!fixture&&!partial&&await page.evaluate(()=>!!DATA.clearance))views.push(19,20);
       if(!fixture&&!partial&&await page.evaluate(()=>peakGrids.length>0))views.push(21,22,23,24);
+      if(!fixture&&!partial&&await page.evaluate(()=>DATA.premium.length===9))views.push(25);
       for (const v of views) {
         const result = await page.evaluate(v=>{
           current=v===17?2:0;split=(v===8||v===12);grid=v===15;plastic=v===12||v>=16;off=35;peak=5000;
@@ -39,7 +40,7 @@ const { mkdirSync, writeFileSync } = require('node:fs');
           partFocus=v>=16?plasticPart(samples[current]):'';
           if(v===14){off=-35;angle=86}else angle=partFocus==='output'?-144:partFocus==='arm'?-52:59;
           if(v===20){gapPercent=true;gapLevel=1}
-          if(v>=21){peakGrid=peakGrids[v-21]||peakGrids.at(-1);peakDisplacement=v===24}
+          if(v>=21){peakGrid=peakGrids[v-21]||peakGrids.at(-1);peakDisplacement=v===24;seePremium=v===25}
           render(v===7 ? 3 : v===9 ? 4 : v===10 ? 5 : v===18 ? 6 : v>=21 ? 8 : v>=19 ? 7 : v<2 ? v : 2);
           const overflow = [...document.querySelectorAll('main,.side,.panel,.card,.stage,.rail,.tools,header')].filter(
             el=>el.scrollHeight>el.clientHeight+3||el.scrollWidth>el.clientWidth+3
@@ -110,6 +111,7 @@ const { mkdirSync, writeFileSync } = require('node:fs');
               if(tabs[screen]!==title)problems.push('tab selection '+title);
             }
             const select=label=>Array.from(board.querySelectorAll('button')).find(b=>b.textContent===label).click();
+            if(seePremium){select('返回五套对照');select('复核最高规格 →');select('返回五套对照')}
             select('粗网格');select('位移 mm');
             if(peakGrid!==1||!peakDisplacement)problems.push('peak toggles');
             manual(7);select('粗网格');select('距最小值 %');
