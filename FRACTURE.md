@@ -67,3 +67,17 @@ python -B -m fracture.verify
 ~~~
 
 前两条用于另行测试和导出工作目录中已算好的时程，最后一条从公开记录离线再算峰值和断开事件，不需显卡。
+
+## 中网格回放
+
+离线打开 [replay.html](results/fracture/replay.html) 可切换设计与踩点。[录屏](results/fracture/record.mp4)只采集离线 Chrome 窗口内容，无系统桌面和音轨。力曲线显示后向 1 mm 均值，首个毫米只平均已走过的部分。横轴为压头行程，纵轴为脚力，浅灰线为其他三份设计，橙色竖虚线标出首个单元退出。曲线末段的零力可由暂时脱离压头引起。网格畸变时只显示最后一批已接受的数据。
+
+回放包括 315 帧求解器快照和各算例的零状态。位移按 0.01 mm 量化，按真实比例叠加在几何上。颜色前半表示损伤起始判据的累积，后半表示临界塑性位移的完成比例，每个单元取最高的高斯点，显示精度为 0.01。颜色不是应力值。失效单元从表面移除，并露出新表面。缺口宽度受网格限制，不能拿来量裂纹张开量。正踩显示臂的 y=0 切面，右偏显示推杆销 z=0 纵剖，均选初始坐标上的材料面。每帧收录对应数字，未补画裂痕。
+
+~~~powershell
+python -B -m fracture.payload
+node fracture/capture.cjs --check
+node fracture/capture.cjs
+~~~
+
+如需更新回放，先在同一版本下重新运行八个 main 算例并导出证据。录屏用现有 Playwright、Chrome 和 FFmpeg。交互页只要求浏览器支持 DecompressionStream。为减少共享电脑上的占用，可将求解命令中的 fracture.series 替换为 fracture.shared，用 --duty 指定运算占空比。这个开关只改变真实等待时间。

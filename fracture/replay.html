@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; worker-src 'none'">
+<title>AI 踏板会被踩断吗？ · 虚拟断裂试验</title>
+<style>
+*{box-sizing:border-box}
+:root{--fg:#152f38;--muted:#516875;--line:#cfd9db;--hot:#b64418;--accent:#087860;--mint:#72efc3;--paper:#f3f5f3;--sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;--num:Consolas,"Liberation Mono",monospace}
+body{background:var(--paper);color:var(--fg);font:1.3vw/1.45 var(--sans);margin:0}
+h1,h2,p,figure{margin:0}button,input{font:inherit}button{border:none;border-radius:.43em;background:transparent;color:inherit;padding:.38em .93em;cursor:pointer;font-size:.86em;font-weight:650;white-space:nowrap}button:hover{background:#dae5e7}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible{outline:.2em solid #ff963c;outline-offset:.14em}button.on{background:var(--fg);color:white}
+main{padding:1.4vw 2.3vw .45vw;min-height:100svh;max-width:2048px;margin:auto}
+.top,.bar,.line,.tools,.stamp,.heading,.badge,.subtitles,.controls,.tabs,.step,.numbers,footer{display:flex;align-items:center}
+.top,.bar,.line,.heading,.subtitles,.numbers,footer{justify-content:space-between}
+.top{height:4.5vw}
+.stamp{gap:.6em;letter-spacing:.11em;text-transform:uppercase;font:bold .71em var(--num);color:var(--accent)}
+.stamp i{width:1.6em;height:.56em;display:inline-block;background:linear-gradient(115deg,#087860 38%,transparent 38% 48%,#087860 48% 86%,transparent 86%)}
+h1{font-size:1.72em;line-height:1.35;letter-spacing:-.035em}
+h2{font-size:1.02em;line-height:1.45}
+.tools{gap:1.18em}.tabs{border:1px solid var(--line);padding:.19em;border-radius:.61em;background:white;gap:.1em}
+.tabs .on{box-shadow:0 2px 4px #24495621}
+.bar{margin-top:1.23vw;gap:1.15vw;align-items:stretch}
+.stage,.numbers,.chart,.readout,.controls{border-radius:.75em}
+.stage{position:relative;background:#102833;color:#edf6f8;width:59.6vw;height:40.6vw;overflow:hidden;flex:0 0 62.5%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.stage canvas:active{cursor:grabbing}
+.heading{position:absolute;inset:1.07em 1.25em auto 1.25em;pointer-events:none}
+.heading .tools{gap:.28em;pointer-events:auto}.stage button{font-size:.72em;background:#28434d;color:#cce3ec;padding:.39em .74em}.stage button.on,.stage button:hover{color:#112f39;background:#cfe7e7}
+#run{font-size:1.14em;font-weight:700}
+#count{font-family:var(--num);color:#99bbc5;letter-spacing:.035em;font-size:.82em}
+.sceneNote{position:absolute;top:3.35em;left:1.54em;color:#9dbac6;font-size:.81em;pointer-events:none}
+.zoom{position:absolute;bottom:1.4em;left:1.25em;border:1px solid #41616b;border-radius:.5em;width:43%;height:39%;background:#0b202a;overflow:hidden}
+#section{cursor:auto}
+.subtitles{position:absolute;left:1em;top:.6em;right:1em;font-size:.76em;color:#bed4dc}
+#mode{color:white;font-weight:700}
+.legend{position:absolute;left:48%;bottom:1.52em;right:1.35em;pointer-events:none;}
+#finding{font-size:1.18em;line-height:1.45;color:var(--mint);font-weight:700;margin:.2em 0}
+#detail{font-size:.88em;line-height:1.65;color:#deecee;min-height:3.3em}
+.legendbar{height:.38em;margin:.65em 0 .24em;border-radius:.13em;background:linear-gradient(90deg,#98bfd3,#37dcb4 28%,#fae076 50%,#fc953e 75%,#ff443b)}
+.scale{display:flex;justify-content:space-between;gap:.3em;color:#cedee3;font-size:.71em}
+.side{display:grid;grid-template-rows:8.15vw 17.3vw 1fr;gap:.85vw;flex:1;min-width:0}
+.numbers,.chart,.readout,.controls{border:1px solid var(--line);background:#fff}
+.numbers{padding:.68em 1.15em;gap:.8em}
+.metric+ .metric{border-left:1px solid var(--line);padding-left:1em}.metric{flex:1;line-height:1.34;white-space:nowrap}
+.meta{font-size:.81em;color:var(--muted)}
+.big{font:bold 2.12em/1.06 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.06em;display:inline-block;margin-top:.12em}
+#current{color:var(--accent)}
+.unit{font:bold .85em var(--num);padding-left:.35em}
+.chart{padding:.76em 1em .54em;display:flex;flex-direction:column;gap:.28em}
+.tag{background:#e3f4ed;color:#036c55;border-radius:1em;font-size:.73em;font-weight:bold;padding:.16em .68em}
+.plotBox{flex:1;min-height:0;position:relative}
+#plot{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.readout{padding:.67em 1em .54em}
+.grid{display:grid;grid-template-columns:1.24fr .82fr .98fr 1.15fr;align-items:baseline;font-size:.81em;margin:.36em -.38em 0}
+.grid>div{padding:.16em .38em;text-align:right;white-space:nowrap}
+.grid .label{color:var(--muted);font-size:.88em}.grid .first{text-align:left}.grid .active{background:#e3f4ed;color:#055d4e;font-weight:bold}
+.grid .link{cursor:pointer}.grid .value{font-family:var(--num);font-size:1.08em}
+.controls{padding:.71em .85em;margin-top:1.0vw;gap:.6em;min-height:3.1vw}
+#play{min-width:5.8em;background:var(--fg);color:white}
+.step{gap:.5em;flex:1}.step input{width:100%;accent-color:var(--accent);cursor:pointer;min-width:3em}
+#pos{font:.85em var(--num);white-space:nowrap;min-width:6.1em;text-align:right}
+.seek{display:flex;align-items:center;gap:.4em}
+.seek button{padding:.34em .75em;font-size:.79em;border:1px solid var(--line);background:#f4f7f7}.seek button.on{background:#e1f2e9;border-color:var(--accent);color:var(--accent)}
+footer{margin:.58em .15em 0;color:var(--muted);font-size:.76em;gap:.7em}
+footer b{color:var(--hot);white-space:nowrap}footer p{flex:1}footer .mono{font-family:var(--num);white-space:nowrap}
+#error{position:fixed;inset:0;background:#142a36;color:#fff;display:grid;place-items:center;z-index:8}#error[hidden]{display:none}
+@media (min-width:2049px){body{font-size:26px}main{padding:30px 48px}.stage{height:828px}.side{grid-template-rows:160px 340px 1fr}.top{height:94px}}
+@media (max-width:900px) or (orientation:portrait){
+ body{font-size:clamp(14px,2.6vw,22px)}main{padding:2.5vw}.top,.bar{height:auto;display:block}.top .tools{margin:.8em 0;flex-wrap:wrap;gap:.45em;justify-content:space-between}
+ .stage{width:100%;height:70vw;min-height:19em;font-size:clamp(12px,2.2vw,20px)}.legend{left:48%}#detail{font-size:.81em}.zoom{left:.9em}
+ .side{margin-top:.7em;grid-template-rows:auto 15em auto;gap:.68em}.controls{flex-wrap:wrap;margin-top:.7em}.seek{width:100%;gap:.25em;justify-content:space-around}.seek button{padding:.45em .46em}.top button{font-size:.82em;padding:.38em .67em}
+ footer{flex-wrap:wrap}.grid{font-size:.94em}.stage .heading{inset:.69em .86em auto}.sceneNote{top:2.94em;left:1.08em}
+ .legend{bottom:1em;right:1em}.zoom{bottom:.97em;height:40%}.legendbar{margin-top:.42em}#finding{font-size:1em}footer .mono{display:none}
+}
+@media(max-width:520px){
+ .stage{height:93vw;min-height:27em}.heading .tools{gap:.4em}.heading .tools button{padding:.4em .6em}
+ .zoom{height:38%;left:.64em;width:43%}.legend{left:47%;right:.7em}.scale{font-size:.64em}.subtitles{font-size:.81em;left:.65em}#count{display:none}
+ .stage h2{font-size:.92em}.sceneNote{font-size:.77em}.tag{font-size:.66em}.step{gap:.1em}.grid{font-size:.85em}.top h1{font-size:1.42em}
+ #play{padding:.42em .4em}.metric + .metric{padding-left:.5em}.big{font-size:1.98em}
+}
+</style>
+</head>
+<body>
+<div id="error" role="alert">正在读取离线试验记录…</div>
+<main>
+<header class="top">
+ <div><div class="stamp"><i></i>虚拟试验台　/　断裂附加试验</div><h1>AI 设计的刹车踏板，会被踩断吗？</h1></div>
+ <div class="tools">
+ <div class="tabs" id="models" aria-label="选择设计"><button>豆包</button><button>Qwen</button><button>DeepSeek</button><button>Kimi</button></div>
+ <div class="tabs" id="offsets" aria-label="选择受力位置"><button>正踩</button><button>右偏 35 mm</button></div>
+ </div>
+</header>
+<div class="bar">
+ <figure class="stage">
+  <canvas id="assembly" aria-label="按求解器位移显示的踏板总成，可左右拖动旋转"></canvas>
+  <div class="heading"><h2 id="run"></h2><div class="tools"><button id="wire">网格</button><button id="reset">复位视角</button></div></div>
+  <div class="sceneNote">变形 1×　·　中网格 8424 单元　·　可拖动旋转</div>
+  <div class="zoom"><canvas id="section" aria-label="推杆销孔或推杆销处剖面"></canvas><div class="subtitles"><span id="mode"></span><span id="count"></span></div></div>
+  <div class="legend">
+   <div id="finding"></div><p id="detail"></p>
+   <div class="legendbar"></div><div class="scale"><span>无累积</span><span>开始软化</span><span>临近失效</span></div>
+  </div>
+ </figure>
+ <div class="side">
+  <div class="numbers">
+   <div class="metric"><div class="meta">当前脚力</div><span class="big" id="current"></span><span class="unit">kN</span></div>
+   <div class="metric"><div class="meta" id="peakTitle">破坏前峰值</div><span class="big" id="peak"></span><span class="unit">kN</span></div>
+  </div>
+  <figure class="chart">
+    <div class="line"><h2>脚力 / kN</h2><span class="meta">灰线为其余方案</span><span class="tag" id="travel"></span></div>
+    <div class="plotBox"><canvas id="plot" aria-label="四份方案的脚力随压头行程变化曲线，点击跳转"></canvas></div>
+  </figure>
+  <div class="readout">
+    <div class="line"><h2 id="tableTitle"></h2><span class="meta">单位 kN</span></div>
+    <div class="grid" id="table"></div>
+  </div>
+ </div>
+</div>
+<div class="controls">
+ <button id="play">▶ 播放</button>
+ <label class="step"><input type="range" min="0" value="0" step="1" id="seek" aria-label="选择记录帧"><span id="pos"></span></label>
+ <div class="seek">
+ <button id="zero">起点</button><button id="begin">初始损伤</button><button id="crest">峰值附近</button><button id="cut">首次破坏</button><button id="through">单侧撕穿</button><button id="end">终点</button>
+ </div>
+</div>
+<footer><b>仅为数值情景</b><p id="warning"></p><span class="mono">1 kN = 1000 N</span></footer>
+</main>
+<script id="payload" type="application/json">/*DATA*/</script>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

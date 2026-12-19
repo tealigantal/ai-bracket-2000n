@@ -91,7 +91,7 @@ def checks(g):
     return dict(path_checks=report,rotation_135deg_max_face_force_N=peak)
 
 
-def contact_check(g):
+def contact_check(g,distributed=False):
     """Independent virtual work and wrench checks for the sliding interface."""
     from .press import Config, Press
     p=Press(g,Config(grid=2))
@@ -111,9 +111,19 @@ def contact_check(g):
     def energy(u):
         # For this constructed motion the slave nodes are between pin j and j+1.
         y=x+u
-        N=normalize(y[near]-y[far])
-        B=y[b]-y[c]
-        A=y[a]-y[c]
+        if distributed:
+            points=y[b].reshape(-1,nr,3)
+            phase=t.reshape(-1,nr,1)
+            mean=points.mean(axis=1)
+            B1=(points*np.cos(phase)).mean(axis=1)
+            B2=(points*np.sin(phase)).mean(axis=1)
+            N=np.repeat(normalize(np.cross(B1,B2)),nr,axis=0)
+            origin=np.repeat(mean,nr,axis=0)
+        else:
+            N=normalize(y[near]-y[far])
+            origin=y[c]
+        B=y[b]-origin
+        A=y[a]-origin
         def length(w):
             return np.linalg.norm(np.cross(w,N),axis=1)
         def cyclic(y):

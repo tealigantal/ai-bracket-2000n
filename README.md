@@ -8,6 +8,10 @@
 
 ## 压到开裂需要多大脚力
 
+[**下载断裂试验 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/record.mp4) · [**下载离线交互回放**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/replay.html) · [右偏 35 mm 截图](results/fracture/offset.png)
+
+![推杆销孔一侧撕穿的计算剖面及脚力曲线](results/fracture/centre.png)
+
 **在参考材料假设下，四只虚拟踏板正踩到局部撕裂前，脚下最大阻力约 15 kN。没有一只在本次行程内彻底断成两截。** 中网格中，四个裂口都从推杆销孔通到一侧外缘，另一侧仍有金属相连。表内力是压头作用在踏面的力，按压头行程后向 1 mm 平均。销孔一侧撕穿后，再压一段，10 mm 区间平均承载力均下降到各自峰值的一半以下。
 
 |中网格正踩|初始损伤部件|首次局部破坏前峰值|首次局部破坏前脚力|单侧撕穿时压头行程|
@@ -17,7 +21,9 @@
 |[DeepSeek](results/fracture/cases/deepseek-centre-main.csv)|踏板臂|15.18 kN|15.03 kN|89.9 mm|
 |[Kimi](results/fracture/cases/kimi-centre-main.csv)|踏板臂|14.88 kN|14.67 kN|66.0 mm|
 
-力峰值出现在第一次单元删除之前。表中保留两位小数便于复核，不能据此评出安全名次。压头行程含弹簧压缩量，踏面实际变形另记。真实断裂力未知，零件材料、工艺及接头没有实测标定。偏踩、网格、速度及材料敏感性继续核对中。
+力峰值出现在第一次单元删除之前。表中保留两位小数便于复核，不能据此评出安全名次。压头行程含弹簧压缩量，踏面实际变形另记。真实断裂力未知，零件材料、工艺及接头没有实测标定。
+
+**右偏 35 mm 时，四家都没有可靠的断裂力。** 豆包和 Qwen 推杆销局部网格发生严重畸变，计算中止，失效标记不能视为销轴断裂。DeepSeek 和 Kimi 走完 160 mm 压头行程，出现软化但没有单元退出承载，末段踏面已近乎侧转。网格、速度、材料与接触模型的进一步核对仍在进行。
 
 [断裂附加试验方法](FRACTURE.md) · [事件和峰值](results/fracture/summary.json) · [时程与单元记录](results/fracture/cases) · [低载荷和单元校验](results/fracture/validation.json) · [拉断验证](results/fracture/notch.json)
 

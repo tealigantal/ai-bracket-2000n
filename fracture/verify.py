@@ -40,6 +40,8 @@ def audit():
     keys={q['case'] for q in rows}
     assert {p.stem for p in directory.glob('*.csv')}==keys
     assert {key for key,cfg in cases()}<=keys
+    from .payload import verify_replay
+    verify_replay()
     print('Fracture evidence checked:',len(rows),'overload histories,',len(notch),'notch meshes,',
           len(proof['low']),'low-load comparisons.')
 
