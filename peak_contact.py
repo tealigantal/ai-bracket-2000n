@@ -122,7 +122,7 @@ def batch(root,names,levels,check):
                       v.get('contact',{}).get('plastic_parts',v.get('review')),
                       'iterations',v['iterations'],flush=True)
             del C
-    if set(names)==set(NAMES) and set(levels)=={1,2}:
+    if set(names)==set(NAMES) and set(levels)=={1,2,3}:
         file = root/'supplement'/'peak-contact.json'
         if check:
             if read(file)!=out:
@@ -134,7 +134,7 @@ def batch(root,names,levels,check):
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--names',nargs='+',choices=NAMES,default=NAMES)
-    p.add_argument('--levels',nargs='+',type=int,choices=[1,2],default=[1,2])
+    p.add_argument('--levels',nargs='+',type=int,choices=[1,2,3],default=[1,2,3])
     p.add_argument('--root',type=Path,default=ROOT/'work'/'replay')
     p.add_argument('--check',action='store_true')
     a = p.parse_args()
