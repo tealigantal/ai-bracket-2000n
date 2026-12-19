@@ -1,0 +1,211 @@
+{
+  "path_checks": [
+    {
+      "metal": "S",
+      "mode": "tension",
+      "L_mm": 2.0,
+      "force_error": 7.146746593391686e-06,
+      "expected_onset": 0.17000000178813934,
+      "measured_onset": 0.1701587342156304,
+      "expected_cut": 0.6250000149011612,
+      "measured_cut": 0.6250793799824185
+    },
+    {
+      "metal": "S",
+      "mode": "tension",
+      "L_mm": 4.0,
+      "force_error": 9.757516779126512e-06,
+      "expected_onset": 0.17000000178813934,
+      "measured_onset": 0.17000381309267076,
+      "expected_cut": 0.39750000834465027,
+      "measured_cut": 0.39755048453618613
+    },
+    {
+      "metal": "S",
+      "mode": "shear",
+      "L_mm": 2.0,
+      "force_error": 2.4629929527664897e-06,
+      "expected_onset": 0.28028261896716516,
+      "measured_onset": 0.2802944078101234,
+      "expected_cut": 0.7352826320801871,
+      "measured_cut": 0.7353760013033084
+    },
+    {
+      "metal": "S",
+      "mode": "shear",
+      "L_mm": 4.0,
+      "force_error": 4.876990552849297e-06,
+      "expected_onset": 0.28028261896716516,
+      "measured_onset": 0.28036048962246907,
+      "expected_cut": 0.5077826255236761,
+      "measured_cut": 0.5078471058570759
+    },
+    {
+      "metal": "Q",
+      "mode": "tension",
+      "L_mm": 2.0,
+      "force_error": 1.736646762779303e-05,
+      "expected_onset": 0.05999999865889549,
+      "measured_onset": 0.06004571425347102,
+      "expected_cut": 0.2774999998509884,
+      "measured_cut": 0.2775352379462076
+    },
+    {
+      "metal": "Q",
+      "mode": "tension",
+      "L_mm": 4.0,
+      "force_error": 9.86453492553761e-06,
+      "expected_onset": 0.05999999865889549,
+      "measured_onset": 0.059999999735090466,
+      "expected_cut": 0.16874999925494194,
+      "measured_cut": 0.16877142782627588
+    },
+    {
+      "metal": "Q",
+      "mode": "shear",
+      "L_mm": 2.0,
+      "force_error": 5.532663290040001e-06,
+      "expected_onset": 0.09892327403090016,
+      "measured_onset": 0.0989249655363821,
+      "expected_cut": 0.3164232752229931,
+      "measured_cut": 0.3164634559563547
+    },
+    {
+      "metal": "Q",
+      "mode": "shear",
+      "L_mm": 4.0,
+      "force_error": 1.2181834384582866e-06,
+      "expected_onset": 0.09892327403090016,
+      "measured_onset": 0.09894477795559413,
+      "expected_cut": 0.20767327462694662,
+      "measured_cut": 0.20769964583642306
+    },
+    {
+      "metal": "S",
+      "mode": "compression",
+      "L_mm": 4.0,
+      "force_error": 2.446217692846128e-05
+    }
+  ],
+  "rotation_135deg_max_face_force_N": 0.0028872843831777573,
+  "sliding": {
+    "force_imbalance": 5.544298152952629e-10,
+    "moment_imbalance": 3.5087378334510913e-10,
+    "virtual_work_error": 5.11481835197003e-06,
+    "open_force_N": 0.0
+  },
+  "low": [
+    {
+      "name": "doubao",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/doubao/bearing-centre-2.json",
+      "ccx_mm": 0.7313891,
+      "gpu_mm": 0.7328130901143126,
+      "relative_displacement": 0.0019469665521574253,
+      "body_N": 5990.96032003023,
+      "fork_N": -7986.538351036614,
+      "relative_fork": -0.0016826941406146156,
+      "balance_N": 4.421968993616247,
+      "max_ep": 0.0
+    },
+    {
+      "name": "doubao",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/doubao/bearing-right-2.json",
+      "ccx_mm": 1.1617,
+      "gpu_mm": 1.1679297159491178,
+      "relative_displacement": 0.005362585821742094,
+      "body_N": 5994.490358522354,
+      "fork_N": -7991.495534350538,
+      "relative_fork": -0.0010630578315814487,
+      "balance_N": 2.994824171815708,
+      "max_ep": 0.0
+    },
+    {
+      "name": "qwen",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/qwen/bearing-centre-2.json",
+      "ccx_mm": 0.7344051,
+      "gpu_mm": 0.7359964667334985,
+      "relative_displacement": 0.0021668786525290695,
+      "body_N": 5990.940432939556,
+      "fork_N": -7986.4990410475,
+      "relative_fork": -0.0016876033969078774,
+      "balance_N": 4.441391892055435,
+      "max_ep": 0.0
+    },
+    {
+      "name": "qwen",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/qwen/bearing-right-2.json",
+      "ccx_mm": 1.164726,
+      "gpu_mm": 1.1711215648703335,
+      "relative_displacement": 0.005491046709984682,
+      "body_N": 5994.4266924832655,
+      "fork_N": -7991.4070591337,
+      "relative_fork": -0.0010741192315425474,
+      "balance_N": 3.0196333495650833,
+      "max_ep": 0.0
+    },
+    {
+      "name": "deepseek",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/deepseek/bearing-centre-2.json",
+      "ccx_mm": 0.7916241,
+      "gpu_mm": 0.7937647673653031,
+      "relative_displacement": 0.0027041462801637994,
+      "body_N": 5990.9540076480935,
+      "fork_N": -7986.502562912777,
+      "relative_fork": -0.0016871856257795192,
+      "balance_N": 4.451444735316727,
+      "max_ep": 0.0
+    },
+    {
+      "name": "deepseek",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/deepseek/bearing-right-2.json",
+      "ccx_mm": 1.222424,
+      "gpu_mm": 1.229431104382717,
+      "relative_displacement": 0.0057321390799895955,
+      "body_N": 5994.2429948991585,
+      "fork_N": -7991.1134159752455,
+      "relative_fork": -0.0011108216296215057,
+      "balance_N": 3.129578923912959,
+      "max_ep": 0.0
+    },
+    {
+      "name": "kimi",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/kimi/bearing-centre-2.json",
+      "ccx_mm": 0.7458142,
+      "gpu_mm": 0.7475824867289432,
+      "relative_displacement": 0.0023709480577644992,
+      "body_N": 5990.975294644371,
+      "fork_N": -7986.565888913624,
+      "relative_fork": -0.001679269875721201,
+      "balance_N": 4.409405730747494,
+      "max_ep": 0.0
+    },
+    {
+      "name": "kimi",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/kimi/bearing-right-2.json",
+      "ccx_mm": 1.176218,
+      "gpu_mm": 1.1828227087848862,
+      "relative_displacement": 0.005615208052322185,
+      "body_N": 5994.428616426537,
+      "fork_N": -7991.41635913419,
+      "relative_fork": -0.0010729552330922543,
+      "balance_N": 3.012257292346476,
+      "max_ep": 0.0
+    }
+  ]
+}

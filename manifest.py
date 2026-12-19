@@ -5,12 +5,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FILE = ROOT/'SHA256SUMS'
-TEXT = {'.py','.js','.cjs','.html','.md','.txt','.obj','.csv','.json'}
+TEXT = {'.py','.js','.cjs','.html','.md','.txt','.obj','.csv','.json','.cu'}
 INCLUDED = TEXT | {'.png','.mp4'}
 
 
 def hashes():
-    dirs = [ROOT/'entries',ROOT/'results']
+    dirs = [ROOT/'entries',ROOT/'results',ROOT/'fracture']
     items = [p for p in ROOT.iterdir() if p.is_file() and (p.suffix in TEXT or p.name=='.gitignore')]
     for directory in dirs:
         items.extend(p for p in directory.rglob('*') if p.is_file() and p.suffix in INCLUDED)
