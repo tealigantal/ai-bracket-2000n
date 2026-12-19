@@ -19,11 +19,14 @@ def files(root,name):
 
 def row(name,case,file,root,z,i,s,d):
     # Displacements here are signed raw coordinates measured from the original geometry.
+    ref = next((v for v in z['states'] if v['phase']=='preload'),None)
+    delta = (s['patch_mm'][2]-ref['patch_mm'][2]
+             if ref is not None and s['time']>=ref['time'] else None)
     out = dict(design=name,case=case,mesh=z['level'],elements=z['elements'],step=i,
                phase=s['phase'],time_s=s['time'],duration_s=s['seconds'],
                normal_N=s['normal'],lateral_N=s['lateral'],torque_Nm=s['torque'],
                offset_y_mm=s['offset'],x_mm=s['patch_mm'][0],y_mm=s['patch_mm'][1],
-               z_mm=s['patch_mm'][2],pad_center_z_mm=s['center_mm'][2],
+               z_mm=s['patch_mm'][2],from_preload_z_mm=delta,pad_center_z_mm=s['center_mm'][2],
                left_mount_z_N=s['RF_N']['left'][2],right_mount_z_N=s['RF_N']['right'][2],
                fork_z_N=s['RF_N']['fork'][2],force_imbalance_N=s['force_error_N'],
                moment_imbalance_Nmm=s['moment_error_Nmm'],plastic_model=int(z['plastic']))

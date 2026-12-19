@@ -83,6 +83,7 @@ def sample(root,name,verdict):
     contact = read(folder/'contact-2.json')
     gap_study = [dict(gap=v['gap_mm'],play=v['reversal_mm'],
                       center=v['probes']['N2000']['center_mm'][2],
+                      preload=v['probes']['N15']['center_mm'][2],
                       edge=v['probes']['right']['patch_mm'][2])
                  for v in contact['cases'] if v['kn_N_mm3']==1.e5]
     tied = contact['tied']

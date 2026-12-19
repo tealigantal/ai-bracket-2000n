@@ -71,11 +71,6 @@ function controls(){
 function strip(label,value,ratio,accent){
  return '<div class="strip"><span>'+label+'</span><div><i style="width:'+Math.min(100,Math.max(0,100*ratio))+'%;background:'+(accent||'#157b70')+'"></i></div><strong>'+value+'</strong></div>'
 }
-function levelSummary(s,key='overload'){
- const levels=s.scores[key]?.levels||[];
- let first=levels.find(l=>l.peeq>1e-8);
- return !levels.length?'—':first?first.N+' N':'未检出'
-}
 function overloaded(s,l){
  return Math.abs(l.peak_mm)>15||l.peeq>.1||s.frames[overType+'_peak'+l.N].state.edges_mm.some(x=>Math.abs(x)>15)
 }
@@ -88,10 +83,12 @@ function finals(){
  table(['设计','正踩','左偏','右偏','最差值','结果'],rows.map(s=>{
    const r=s.verdict,U=r.loaded_mm;return [s.title,fmt(U.centre),fmt(U.left),fmt(U.right),'<strong>'+fmt(r.worst_mm)+'</strong>',status(s)]
  }),'bigtable')+'<p class="mini" style="margin-top:13px">先看装配、预算、变形门槛与数值复核。未通过者不进入刚度比较。</p></div>'+
- '<div class="panel"><h3>首次观察到局部塑性 · 中网格</h3>'+
- table(['设计','正踩过载','右偏补测'],rows.map(s=>{
-    return [s.title,levelSummary(s),levelSummary(s,'offset')]
- }),'bigtable')+'<p class="mini" style="margin-top:13px">2000 至 5000 N，间隔 500 N。各档卸载后再加载。局部塑性随网格而变，两组过载均不计名次。</p></div></div>'+
+ '<div class="panel"><h3>右偏补测 · 5000 N 卸载后</h3>'+
+ table(['设计','峰值塑性位置','零力位移 mm'],rows.map(s=>{
+    const fields=s.frames.offset_peak5000.state.fields;
+    const hot=Object.keys(fields).sort((a,b)=>fields[b].peeq-fields[a].peeq)[0];
+    return [s.title,fields[hot].peeq>1e-8?partname[hot]:'未检出',fmt(s.scores.offset.levels.at(-1).at_zero_mm,5)]
+ }),'bigtable')+'<p class="mini" style="margin-top:13px">中网格，零力位移相对初始位置。逐档过载继承塑性历史，结果不计名次。</p></div></div>'+
  '<div class="panel final-note grow"><h2 style="margin-bottom:11px">能说踏板被踩断了吗？</h2><p>这次能看到<b>受力变形、局部塑性和卸载残余</b>。要判断断裂，还需要材料与接头的损伤标定，以及真实样件的裂纹、损坏和承载检查。刚度名次不能用来评价实车安全。</p></div>'
 }
 function displayKey(){
@@ -159,9 +156,10 @@ function pressure(s){
  '<div class="footnote">色图按外层单元的积分点最大值显示。位移放大只改变画面。孔边局部峰值对网格敏感，不能单凭颜色判断断裂。</div>'
 }
 function gaps(s){
- return '<div class="panel hero">'+item('理想贴合 · 正踩',fmt(s.ideal.at(-1).U),'mm')+item('0.05 mm 间隙 · 正踩',fmt(s.gaps[2].center),'mm','accent')+'</div>'+
- '<div class="panel grow"><h3>把两处臂孔改为单侧接触</h3><p class="mini">独立线弹性计算 · 位移相对初始位置 · 单位 mm</p><div style="margin-top:17px">'+table(['径向间隙','±20 N 换向差','正踩 2000 N','右偏 2000 N'],s.gaps.map(r=>[fmt(r.gap,2),fmt(r.play),fmt(r.center),fmt(r.edge)]))+'</div><div class="keyline"></div><p class="note">脚下移动的距离，一部分用来消除间隙，另一部分来自零件变形。间隙越大，刚接触时的读数越容易变化。</p></div>'+
- '<div class="footnote">该组使用无摩擦、只压不拉的接触模型。它没有计算塑性历史，不能从表内数值推算卸载后还会弯多少。</div>'
+ const a=s.gaps[0],b=s.gaps[2],delta=b.center-a.center;
+ return '<div class="panel hero">'+item('间隙增至 0.05 mm · 多移',fmt(delta),'mm')+item('扣除 15 N 预载后 · 多移',fmt(delta-b.preload+a.preload),'mm','accent')+'</div>'+
+ '<div class="panel grow"><h3>正踩 2000 N · 销孔只压不拉</h3><p class="mini">独立弹性解 · 与零间隙比较 · 单位 mm</p><div style="margin-top:17px">'+table(['径向间隙','±20 N 换向差','总位移','扣除预载后'],s.gaps.map(r=>[fmt(r.gap,2),fmt(r.play),fmt(r.center),fmt(r.center-r.preload)]))+'</div><div class="keyline"></div><p class="note">刚开始踩时，销孔先贴合。预载到 15 N 再置零，大部分间隙运动已被扣除。</p></div>'+
+ '<div class="footnote">两处臂孔设置相同的径向间隙，未标定真实车辆。该组未计算塑性历史，不能据此推断卸载残余。</div>'
 }
 function overload(s){
  const l=s.scores[overType].levels,cur=l.find(x=>x.N===peak);
