@@ -119,5 +119,9 @@ blender -b --factory-startup --python-exit-code 1 -P blender_display.py -- resul
 ```powershell
 node capture.cjs results/report.html --preview
 node capture.cjs results/report.html
-ffmpeg -hide_banner -i work/capture/take.webm -c:v libx264 -crf 17 -preset fast -threads 3 -pix_fmt yuv420p -movflags +faststart -an work/replay.mp4
+ffmpeg -hide_banner -i work/capture/take.webm -ss 0.08 -c:v libx264 -crf 17 -preset fast -threads 3 -pix_fmt yuv420p -movflags +faststart -an work/replay.mp4
+ffmpeg -i work/replay.mp4 -f ffmetadata -i results/chapters.txt -map 0:v:0 -map_metadata 1 -map_chapters 1 -c copy -movflags +faststart work/chaptered.mp4
+ffmpeg -v error -xerror -i work/chaptered.mp4 -f null -
 ```
+
+本次先核查了 26 个视图、页签、交互和 43 步回放。录屏开头两帧处于视口调整阶段，裁掉 0.08 秒后共 4984 帧、199.36 秒。第二次封装只添加章节。新录制的打开速度、渲染耗时和视频长度可能不同。先检查开头，再按 `work/capture/timing.json` 和实际画面核对裁切量和章节时刻。`results/chapters.txt` 的 16 个时间点只对应发布版。

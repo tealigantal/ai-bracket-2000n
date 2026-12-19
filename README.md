@@ -1,10 +1,8 @@
 # 四家 AI，给同一辆虚拟 MPV 设计制动踏板总成
 
+[**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
+
 [920 行时程 CSV](results/history.csv) · [主试验和逐档补测核验](results/audit.json) · [原始题面](brief.txt) · [建模和计价方法](METHOD.md) · [完整复算步骤](REPRODUCE.md)
-
-[下载离线交互试验台](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [查看成绩截图](results/summary.png) · [下载整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
-
-将试验台链接另存为 `report.html` 后用浏览器打开，或解压整个仓库后打开 `results/report.html`。GitHub 在线预览可能会显示源码。可以旋转、分解六件总成，切换踩点、显示节点位移、比较材料和三档网格，也可以点击“依次回放”。在“过载复核”中点“复核最高规格”，可以看同一根销在不同接触条件下的读数。
 
 **2000 N 刚度赛，豆包、Qwen、Kimi 并列第一。** 四家都在 100 点预算内一次装配成功，均通过预先锁定的数值筛查。DeepSeek 最轻，比豆包少约 153 g，但最差踩点的加载位移比豆包多 5.34%。[完整判定](results/ranking.json)按三个踩点的最大挠度比较，距最小值 2% 以内并列。
 
@@ -24,6 +22,22 @@
 四家共 80 个主算例、680 个主试验输出时刻。计入右偏逐档过载与显式换向保载复核后，[时程表](results/history.csv)共 96 条载荷历史、920 行数据。每行 `source` 指向 `results` 下的原始文件。[离线核验](audit.py)重建输入，核对测点、受力、反力、加载时序、108 帧表面场数据和排名。主算例最大归一化平衡误差约为 3.84 × 10⁻⁷。间隙试算和 5000 N 单次加载对照另存，不混入这 920 行。
 
 ![四套踏板与各自的支架厚度、销轴材料、净金属质量和核价](results/overview.png)
+
+### 观看和操作
+
+录屏为 3 分 19 秒、1920 × 1080、25 帧每秒的无声 MP4，内含 [16 个章节](results/chapters.txt)。画面直接录自离线网页，展示 CalculiX 和独立弹性计算的已存结果。屏幕回放时间与试验加载时间分开。视频没有模拟实车或断裂画面。
+
+|视频位置|内容|视频位置|内容|
+|---|---|---|---|
+|00:07|试验标准与校验件|01:44|正踩、偏踩逐档过载|
+|00:25|1500 N 加卸载五次|02:02|四套总成的局部塑性位置|
+|00:33|豆包|02:26|推杆销升级对照|
+|00:47|Qwen|02:35|网格细化|
+|01:00|DeepSeek|02:44|单次 5000 N 接触复核|
+|01:13|Kimi|02:58|最高规格与接触刚度|
+|01:26|节点位移和销孔间隙|03:08|最终刚度成绩与断裂判断边界|
+
+将试验台链接另存为 `report.html` 后用浏览器打开，或解压整个仓库后打开 `results/report.html`。GitHub 在线预览可能会显示源码。可以旋转、分解六件总成，切换踩点、显示节点位移、比较材料和三档网格，也可以点击“依次回放”。在“过载复核”中点“复核最高规格”，可以看同一根销在不同接触条件下的读数。
 
 [查看 2000 N 右偏的节点位移，放大 30 倍](results/deflection.png) · [查看 5000 N 右偏的推杆销塑性应变](results/offset.png) · [五套总成的接触复核](results/peak.png) · [最高规格对照](results/premium.png) · [下载四套三维数据](results/geometry)
 
