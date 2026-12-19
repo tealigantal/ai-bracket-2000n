@@ -46,14 +46,16 @@ def records():
 def cues(rows):
     hero=rows[HERO]
     peak=hero['peak']['foot_N']*UNITS
+    first=hero['first_loss']['last_intact_sample']['foot_N']*UNITS
+    side=hero['paths']['negative_z']['last_intact_sample']['foot_N']*UNITS
     return [
         (.12,4.16,'四家 AI 设计的刹车踏板，能踩断吗？','相同的装车接口和受力位置，四份方案独立计算。'),
         (4.52,8.45,'从踏面正中加压','镜头跟随豆包方案。橙色区域宽 30 mm，高 20 mm。'),
         (8.84,12.7,'沿踏板臂，找到推杆销','橙色销轴连接输出端。靠近镜头一侧的夹具省略显示。'),
         (13.02,16.24,'销孔周围的金属开始变形','压头持续推进，脚下阻力还在上升。'),
         (16.50,18.50,f'{peak:.2f} kN　脚下阻力达到峰值','这个峰值出现在首次局部破坏之前。'),
-        (18.61,20.37,'孔边出现局部破坏','达到损伤条件的实体单元开始退出承载。'),
-        (20.52,23.37,'销孔一侧撕穿','从孔到外缘出现缺口，另一侧仍有金属相连。'),
+        (18.61,20.37,'孔边出现局部破坏',f'首个单元失效前，脚下阻力约 {first:.2f} kN。'),
+        (20.52,23.37,'销孔一侧撕穿',f'撕穿前约 {side:.2f} kN，另一侧仍有金属相连。'),
         (23.53,25.64,'超过原定的 160 mm 行程','继续推进只为观察模型中的分离过程。'),
         (25.79,30.41,'推杆销已脱开','推杆几乎不再受力，踏板臂仍连成一件。'),
     ]
@@ -71,6 +73,10 @@ def validate(rows):
     assert all(r['paths']['negative_z'] and not (r['paths']['arm_span'] or r['paths']['shoe_free'])
                for r in rows.values())
     assert len(evidence)==4 and all(q['certified_to_end'] for q in evidence)
+    fine=json.loads((PROJECT.parent/'ring'/'summary.json').read_text(encoding='utf8'))
+    counter=next(r for r in fine if r['case']=='deepseek-centre-fine')
+    assert counter['status']=='travel_limit' and counter['grid']==3
+    assert not counter['first_loss'] and counter['end_head_mm']==160.
     motion=np.array([stroke(i/FPS) for i in range(COUNT)])
     assert np.min(np.diff(motion))>=-1.e-10 and motion[0]==0 and abs(motion[-1]-300.2)<.01
     assert all(a[1]<b[0] for a,b in zip(titles,titles[1:]))
@@ -147,8 +153,8 @@ class Titles:
             self.text(149,1836+shift,title,92,'bold',WHITE,f)
             self.text(153,1952+shift,subtitle,50,'body',GREY,f)
         if final:
-            self.text(150,1443,'四家都撕穿一侧，踏板臂都没有断成两截',81,'bold',WHITE,final)
-            self.text(157,1542,'整圈分力模型  ·  中网格正踩   /   首次局部破坏前的最大脚力',48,'body',SEA,final)
+            self.text(150,1443,'中网格下，四家都撕穿一侧，踏板臂仍然相连',81,'bold',WHITE,final)
+            self.text(157,1542,'整圈分力模型  ·  正踩   /   首次局部破坏前的最大脚力',48,'body',SEA,final)
             for j,key in enumerate(NAMES):
                 px=155+899*j
                 f=fade(30.74+j*.12,36.35,t,.37)
@@ -156,7 +162,9 @@ class Titles:
                 self.text(px,1743,LABELS[j],58,'bold',WHITE,f)
                 self.text(px,1874,f"{self.rows[key]['peak']['foot_N']*UNITS:.2f} kN",102,'digits',WHITE,f)
         note='接触和材料为模拟假设，不能据此推断实车断裂力。'
-        self.text(151,2062,note,38,'body',GREY,.94)
+        if t>=30.77:
+            note='换用细网格后，DeepSeek 到 160 mm 未见局部破坏。以上峰值均不能当作实车断裂力。'
+        self.text(151,2062,note,43 if t>=30.77 else 38,'body',GREY,.98)
         self.text(3690,2062,'三维慢放    /    合成音效',38,'body',GREY,.94,'rm')
         return Image.alpha_composite(base,ink)
 

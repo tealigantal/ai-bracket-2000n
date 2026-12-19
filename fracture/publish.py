@@ -63,6 +63,8 @@ def publish(branches):
     (RESULT/'comparison.csv').write_text(table(),encoding='utf8',newline='\n')
     from .forces import page,FILE
     FILE.write_text(page(),encoding='utf8',newline='\n')
+    from .report import save
+    save()
 
 
 if __name__=='__main__':

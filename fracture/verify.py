@@ -95,6 +95,11 @@ def audit():
     assert table()==(RESULT/'comparison.csv').read_text(encoding='utf8')
     from .forces import verify as check_forces
     check_forces()
+    from .report import verify as check_guide
+    check_guide()
+    if (RESULT/'film'/'timeline.csv').is_file():
+        from .film import verify as check_film
+        check_film()
     from .check_gauge import review as gauge_review
     gauge_review(RESULT/'gauges.json')
     for path in (RESULT/'gauges').glob('*.json'):gauge_review(path)

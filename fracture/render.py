@@ -254,7 +254,7 @@ def cool(first=False):
                                              '--format=csv,noheader,nounits'],text=True,timeout=8)
             degrees,free=map(float,result.strip().split(','))
         except (ValueError,subprocess.SubprocessError,OSError):return 0.
-        if degrees<82.5 and (not first or free>=2600.):return degrees
+        if degrees<82.5 and free>=(3550. if first else 550.):return degrees
         print('Waiting for GPU',degrees,'C,',free,'MiB free',flush=True)
         time.sleep(15.)
 

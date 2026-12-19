@@ -1,0 +1,152 @@
+{
+  "surface_revision": "a7f5be1fad34333b4511cdc0b3e81c55fc7f9d709a34bbde02088a6ad10231e3",
+  "contact": [
+    {
+      "grid": 1,
+      "slaves": 96,
+      "outer_projections": 64,
+      "open_force_N": 0.0,
+      "initial_peak_node_N": 0.4300978807102238,
+      "field_error": 6.171055646641284e-06,
+      "virtual_work_error": 3.87315251404452e-06,
+      "force_imbalance": 1.1260724091039454e-09,
+      "moment_imbalance": 8.967066162132062e-10
+    },
+    {
+      "grid": 2,
+      "slaves": 240,
+      "outer_projections": 96,
+      "open_force_N": 0.0,
+      "initial_peak_node_N": 0.08601957563062142,
+      "field_error": 3.368918771190561e-06,
+      "virtual_work_error": 1.0315194705068365e-06,
+      "force_imbalance": 4.6522757350830085e-10,
+      "moment_imbalance": 2.1472850089437702e-10
+    },
+    {
+      "grid": 3,
+      "slaves": 448,
+      "outer_projections": 128,
+      "open_force_N": 0.0,
+      "initial_peak_node_N": 0.07782723478441511,
+      "field_error": 4.359296242103471e-06,
+      "virtual_work_error": 3.4087125417858744e-06,
+      "force_imbalance": 7.56288897100198e-10,
+      "moment_imbalance": 1.2408402979670319e-10
+    }
+  ],
+  "low": [
+    {
+      "name": "doubao",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/doubao/bearing-centre-2.json",
+      "ccx_mm": 0.7313891,
+      "gpu_mm": 0.7543929080102093,
+      "relative_displacement": 0.03145221607788429,
+      "body_N": 6197.844484481446,
+      "fork_N": -8193.474225476759,
+      "relative_fork": 0.024184290474807302,
+      "balance_N": 4.370259004686886,
+      "max_ep": 0.0
+    },
+    {
+      "name": "doubao",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/doubao/bearing-right-2.json",
+      "ccx_mm": 1.1617,
+      "gpu_mm": 1.1908226596025175,
+      "relative_displacement": 0.02506900198202433,
+      "body_N": 6204.8890053290015,
+      "fork_N": -8201.873105250655,
+      "relative_fork": 0.025234138540794593,
+      "balance_N": 3.0159000783460215,
+      "max_ep": 0.0
+    },
+    {
+      "name": "qwen",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/qwen/bearing-centre-2.json",
+      "ccx_mm": 0.7344051,
+      "gpu_mm": 0.7591420542930479,
+      "relative_displacement": 0.03368298272036485,
+      "body_N": 6217.767147020768,
+      "fork_N": -8213.393476337455,
+      "relative_fork": 0.02667420148230626,
+      "balance_N": 4.373670683313321,
+      "max_ep": 0.0
+    },
+    {
+      "name": "qwen",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/qwen/bearing-right-2.json",
+      "ccx_mm": 1.164726,
+      "gpu_mm": 1.1955599398907855,
+      "relative_displacement": 0.026473127491603687,
+      "body_N": 6224.504115711658,
+      "fork_N": -8221.433287170732,
+      "relative_fork": 0.027679159226362327,
+      "balance_N": 3.070828540925504,
+      "max_ep": 0.0
+    },
+    {
+      "name": "deepseek",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/deepseek/bearing-centre-2.json",
+      "ccx_mm": 0.7916241,
+      "gpu_mm": 0.8246010018902286,
+      "relative_displacement": 0.041657273812442774,
+      "body_N": 6215.19867543262,
+      "fork_N": -8210.663326825766,
+      "relative_fork": 0.026332909695223616,
+      "balance_N": 4.535348606854313,
+      "max_ep": 0.0
+    },
+    {
+      "name": "deepseek",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/deepseek/bearing-right-2.json",
+      "ccx_mm": 1.222424,
+      "gpu_mm": 1.2616256854734256,
+      "relative_displacement": 0.03206881202710821,
+      "body_N": 6221.500052081314,
+      "fork_N": -8218.328400581306,
+      "relative_fork": 0.027291051485188733,
+      "balance_N": 3.1716515000080108,
+      "max_ep": 0.0
+    },
+    {
+      "name": "kimi",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/kimi/bearing-centre-2.json",
+      "ccx_mm": 0.7458142,
+      "gpu_mm": 0.7728881331148604,
+      "relative_displacement": 0.03630117677413547,
+      "body_N": 6215.608128882916,
+      "fork_N": -8211.192757739647,
+      "relative_fork": 0.0263990885590617,
+      "balance_N": 4.415371143268203,
+      "max_ep": 0.0
+    },
+    {
+      "name": "kimi",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/kimi/bearing-right-2.json",
+      "ccx_mm": 1.176218,
+      "gpu_mm": 1.209446008322705,
+      "relative_displacement": 0.028249872321886693,
+      "body_N": 6222.40270467779,
+      "fork_N": -8219.334754762576,
+      "relative_fork": 0.02741684421689472,
+      "balance_N": 3.0679499152138305,
+      "max_ep": 0.0
+    }
+  ]
+}

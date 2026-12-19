@@ -118,7 +118,7 @@ class Set:
         self.curves={}
         self.font=None
         self.objects=[]
-        for path in ['C:/Windows/Fonts/bahnschrift.ttf','C:/Windows/Fonts/arialbd.ttf']:
+        for path in ['C:/Windows/Fonts/seguisb.ttf','C:/Windows/Fonts/arialbd.ttf']:
             if Path(path).is_file():
                 self.font=bpy.data.fonts.load(path)
                 break
@@ -280,7 +280,7 @@ def station(d,i):
     q('Obsidian',(x,0,174),(430,120,66),4)
     q('Milk',(x,-58,173),(343,24,71),4)
     q('Cobalt',(x,-71,173),(326,4,55),2)
-    d.text('0'+str(i+1)+'    /    '+name,(x-8,-74,174),42)
+    d.text('0'+str(i+1)+'    /    '+name,(x-8,-74,174),50)
     q('Cyan',(x+144,-74,173),(4,2,29))
     for a in (-1,1):
         for z in (149,197):d.screw((x+165*a,-70,z),2.9)

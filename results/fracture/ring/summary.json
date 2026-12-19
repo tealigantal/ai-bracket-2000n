@@ -86,6 +86,57 @@
     }
   },
   {
+    "case": "deepseek-centre-fine",
+    "name": "deepseek",
+    "grid": 3,
+    "offset": 0,
+    "peak": {
+      "head_mm": 70.7,
+      "shoe_mm": 69.149,
+      "foot_N": 15010.0
+    },
+    "onset": {
+      "step": 827750,
+      "trigger_head_mm": 45.8217,
+      "last_intact_sample": {
+        "head_mm": 45.8,
+        "shoe_mm": 44.329,
+        "foot_N": 14145.9
+      },
+      "max_to_event_N": 14165.2,
+      "element": 1405,
+      "part": "arm",
+      "xyz_mm": [
+        74.113,
+        3.0,
+        -9.403
+      ]
+    },
+    "first_loss": null,
+    "paths": {
+      "negative_z": null,
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": null,
+    "lowest_10mm": null,
+    "cut_count": 0,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.001851,
+      "work_error_max_after_5mm": 1.35e-05,
+      "support_imbalance_peak": 0.00105,
+      "max_gap_to_first_mm": 0.00801,
+      "max_axial_to_first_mm": 0.2046,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.73771
+    }
+  },
+  {
     "case": "deepseek-centre-main",
     "name": "deepseek",
     "grid": 2,
