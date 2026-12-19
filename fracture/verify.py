@@ -46,6 +46,20 @@ def audit():
         records=[review(f) for f in sorted((root/'cases').glob('*.json'))]
         assert records==load(root/'summary.json')
         assert {r['case'] for r in records}=={f.stem for f in (root/'cases').glob('*.csv')}
+        if branch=='ring' and (root/'proof.json').exists():
+            from .ring import revision
+            proof2=load(root/'proof.json')
+            assert proof2['ring_revision']==revision()
+            assert proof2['contact']['virtual_work_error']<.001
+            assert proof2['contact']['force_imbalance']<1.e-6
+            assert proof2['contact']['moment_imbalance']<1.e-6
+            assert proof2['contact']['open_force_N']==0
+            assert {(r['name'],r['offset']) for r in proof2['low']}=={
+                (name,side) for name in OFFICIAL for side in (0,35)}
+            for case in proof2['low']:
+                ref=load(RESULT.parents[1]/case['source'])['peak']
+                assert abs(case['gpu_mm']/ref['patch_mm'][2]-1)<.02
+                assert abs(case['fork_N']/ref['RF_N']['fork'][2]-1)<.02
         if branch=='extended':
             for r in records:
                 name=r['case']+'.csv'

@@ -49,6 +49,12 @@ def run(g,cfg,reference,out):
     p=Press(g,cfg)
     last=0
     prefix=False
+    shots=[]
+    reserved=-5.
+    def capture():
+        state=p.b.state.read()
+        level=np.max(state[:,:,8]+state[:,:,11],axis=1)
+        shots.append((p.count,p.latest[0],np.rint(10000*level).astype(np.uint16)))
     while p.advance():
         x=float(travel(p.time_ms,cfg))
         if x>=160 and not prefix:
@@ -60,6 +66,9 @@ def run(g,cfg,reference,out):
             assert np.array_equal(p.latest[1],initial)
             prefix=True
             print('prefix matched',key,flush=True)
+        if x>=160 and (x-reserved>=4. or p.cut!=last):
+            capture()
+            reserved=x
         if p.stop:break
         if p.cut!=last:
             gap=paths(cfg,p.latest[1][:,1])
@@ -75,6 +84,10 @@ def run(g,cfg,reference,out):
             break
     if not prefix:
         raise ValueError('Primary stroke was not reproduced')
+    if p.stop not in ('numerical_limit','contact_search') and shots[-1][0]!=p.count:capture()
+    np.savez_compressed(out/(key+'-frames.npz'),steps=[s[0] for s in shots],
+                        u=np.stack([s[1] for s in shots]),progress=np.stack([s[2] for s in shots]),
+                        digest=extended_digest(cfg))
     _,ev=p.latest
     cut=np.flatnonzero(ev[:,1])
     tmp=out/(key+'.tmp.npz')

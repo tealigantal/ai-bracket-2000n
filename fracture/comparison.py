@@ -35,7 +35,13 @@ def values(directory,row):
         return p['last_intact_sample']['foot_N'] if p else ''
     half=row['half_load_10mm']
     low=row['lowest_10mm']
+    paths=row['paths']
+    def earliest(*keys):
+        return min((paths[k] for k in keys if paths[k]),key=lambda q:q['step'],default=None)
+    side=earliest('negative_z','positive_z')
+    span=earliest('arm_span','shoe_free')
     return dict(solver='ring' if data['config']['sliding']==2 else 'axis',
+                travel_limit_mm=data.get('upper_mm',160.),
                 case=row['case'],grid=row['grid'],offset_mm=row['offset'],
                 stage=stage,stop=row['status'],max_before_first_or_observed_N=row['peak']['foot_N'],
                 at_head_mm=row['peak']['head_mm'],at_shoe_mm=row['peak']['shoe_mm'],
@@ -44,8 +50,12 @@ def values(directory,row):
                 last_before_loss_N=at(first),
                 negative_ligament_cut_mm=when(row['paths']['negative_z']),
                 positive_ligament_cut_mm=when(row['paths']['positive_z']),
+                before_ligament_cut_N=at(side),
+                max_until_ligament_cut_N=side['max_to_event_N'] if side else '',
                 arm_span_lost_mm=when(row['paths']['arm_span']),
                 shoe_free_mm=when(row['paths']['shoe_free']),
+                before_metal_path_lost_N=at(span),
+                max_until_metal_path_lost_N=span['max_to_event_N'] if span else '',
                 output_end_to_end_lost_mm=when(row['paths']['output_pin']),
                 pivot_end_to_end_lost_mm=when(row['paths']['pivot_pin']),
                 below_half_10mm_end=half['head_end_mm'] if half else '',

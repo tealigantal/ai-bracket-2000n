@@ -106,3 +106,38 @@ node fracture/capture.cjs
 初版角度搜索以销轴两个邻近轴心节点估计倾斜方向。轴心上出现高度局部化的畸变后，增加[整圈分力对照](fracture/ring.cu)。按同一轴向站位的表面节点计算平均中心与周向一阶傅里叶分量。两个分量的叉积给出截面法向，按接触势能对中心和法向求导，将广义力和力矩分到整圈。接触点仍可沿圆周滑动。若环面损失使截面拟合失去支撑，停止该次计算。两种连接近似的证据分开保存。
 
 [SSAB 的板材参考](https://www.ssab.com/en-gb/brands-and-products/ssab-domex/product-offer/355mc)给出 430 至 550 MPa 抗拉范围。[Ovako 的 42CrMo4 数据](https://www.ovako.com/en/services/steel-navigator/material-data-sheets/42crmo4)中，屈服下限 750 MPa 对应的 25 至 40 mm 级调质圆钢抗拉范围为 1000 至 1200 MPa。它不等于本次较细的成品销轴性能。按均匀单拉近似，参考曲线 S 与 Q 在末段起点的名义应力约 475 和 788 MPa。Q 的峰值偏低，因此为使用 Q 的两份答卷增加 [三种抗拉强度假设](fracture/variants.py)，以 1000、1100、1200 MPa 为名义目标，仅改变 Q 曲线的三处真应力节点，屈服、峰值塑性应变、末段硬化斜率、损伤和删除参数保持不变。不能据此认定强度与延性在真实热处理下可以独立变化。
+
+## 复核矩阵与延长行程
+
+初版使用轴心节点确定截面法向，对照版把相同的接触合力及力矩分配到销轴整圈。对照版使用单独的 [批次程序](fracture/suite.py) 和输出目录。所有算例从同一份未加载、未受损的几何开始。基础计算持续到压头走完 160 mm 或触发停止条件。
+
+|标识|改变的量|目的|
+|---|---|---|
+|main|8424 单元，压头最高 2 mm/ms|中网格基准|
+|coarse、fine|1848、22608 单元|检查峰值和破坏路径是否同样稳定|
+|half_speed|压头最高 1 mm/ms|观察惯性和振动影响|
+|small_step|时间步系数从 0.6 降至 0.4|检查积分时间步影响|
+|volume|局部体积权重从 5% 提到 15%|检查对体积锁死处理的敏感程度|
+|short、long|同时改变起始条件及临界塑性位移|检查延性假设|
+|soft、hard|改变屈服后硬化|检查塑性阶段承载差异|
+|qt1000、qt1100、qt1200|只调整 Q 的拉伸曲线|检查高强销轴可能带来的差异|
+
+[延长行程计算](fracture/overtravel.py)专门追踪在 160 mm 之后仍然相连的金属。沿同一路径从零重新计算，逐段比对头 160 mm 的时间步、踏面位移、脚力和全部单元事件。只有前段一致才接受延长段。若先前已经数值中止，不从异常状态续算。压头最多走到 300 mm，踏板臂的整段金属路径中断、踏面脱离两孔、加载面背转、加载区越过原输出销位置或数值异常会提前停算。超过 160 mm 后的行为仅用于检验数学模型中的分离判定。模型缺少实车止挡、滑脚和断面再次接触，不能把这段描述成车内可能实现的载荷或行程。
+
+[对照表](results/fracture/comparison.csv)按 axis、ring 区分算法。表内 max_before_first_or_observed_N 指首次删除之前的最大阻力，未发生删除时记已观察到的最大值。stage 中 ligament_cut 表示销孔一侧材料路径中断，metal_path_lost 表示踏板臂整体跨度或踏面至两个销孔的金属路径已消失，none_observed 表示没有单元退出承载，censored_numerics 表示程序先遇到计算限制。**数值中止的局部删除标记只供诊断，不作断裂结论。** 没有触发的事件留空。行程列指压头前进量，只有 shoe 列表示踏面位移。min_J、max_J 反映单元内部高斯点的局部体积变化。平均体积约束会使各点体积与平均值不同，局部畸变过大时应谨慎解读。
+
+以下命令复算批次，可能耗时很长。可用 --stages 只选其中一组，不需重新生成答卷。
+
+~~~powershell
+python -B -m fracture.shared --profiles main coarse fine --offsets 0 35
+python -B -m fracture.suite --stages main contact beyond coarse fine
+python -B -m fracture.suite --stages speed grades ductility hardening offset volume gauges step
+python -B -m fracture.publish
+python -B -m fracture.verify
+~~~
+
+旧记录的摘要不会自动改写。重算时建议使用独立的仓库副本。复算过程中压头的时间步完全由求解器决定。共享电脑模式只会在完成一批积分后让出显卡，读温度时不调整任何系统电源、时钟或风扇设置。
+
+对照表的 travel_limit_mm 区分原行程和延长行程。before_ligament_cut_N 取先撕穿一侧前的最后一段平均脚力，max_until_ligament_cut_N 是走到该事件前跨过的最大阻力。before_metal_path_lost_N 与 max_until_metal_path_lost_N 只在臂跨度或踏面金属路径中断时填写。一个已经撕开的薄弱截面可能在低阻力下继续变形或撕裂，最后一刻的力和此前峰值要分开读。
+
+[整圈分力低载荷校验](results/fracture/ring/proof.json)中，四家各做正踩与右偏 35 mm，按 2000 N 插值比较。相对原版单向承压 CalculiX 计算，加载点位移差为 +0.19% 到 +0.57%，推杆叉反力幅值约为 7.99 kN。分力算法接触势能导数与节点虚功的相对差约为 0.0000051。校验止于弹性范围。

@@ -1,0 +1,123 @@
+{
+  "ring_revision": "4a49b0a056299ad48c480b12f6c6ad23e7259e0b08910e498cca36bff2b5f378",
+  "contact": {
+    "force_imbalance": 5.855536747164357e-09,
+    "moment_imbalance": 1.4043323701522118e-09,
+    "virtual_work_error": 5.124927726418704e-06,
+    "open_force_N": 0.0
+  },
+  "low": [
+    {
+      "name": "doubao",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/doubao/bearing-centre-2.json",
+      "ccx_mm": 0.7313891,
+      "gpu_mm": 0.7328084357631471,
+      "relative_displacement": 0.0019406028380066775,
+      "body_N": 5990.960956850512,
+      "fork_N": -7986.535939092593,
+      "relative_fork": -0.001682995633620843,
+      "balance_N": 4.425017757918795,
+      "max_ep": 0.0
+    },
+    {
+      "name": "doubao",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/doubao/bearing-right-2.json",
+      "ccx_mm": 1.1617,
+      "gpu_mm": 1.1679159507673122,
+      "relative_displacement": 0.0053507366508671605,
+      "body_N": 5994.492451297395,
+      "fork_N": -7991.49935081326,
+      "relative_fork": -0.0010625807737409954,
+      "balance_N": 2.9931004841346294,
+      "max_ep": 0.0
+    },
+    {
+      "name": "qwen",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/qwen/bearing-centre-2.json",
+      "ccx_mm": 0.7344051,
+      "gpu_mm": 0.7359931540225982,
+      "relative_displacement": 0.002162367911930696,
+      "body_N": 5990.94101138673,
+      "fork_N": -7986.497711217129,
+      "relative_fork": -0.0016877696257070474,
+      "balance_N": 4.443300169600661,
+      "max_ep": 0.0
+    },
+    {
+      "name": "qwen",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/qwen/bearing-right-2.json",
+      "ccx_mm": 1.164726,
+      "gpu_mm": 1.1711081843007272,
+      "relative_displacement": 0.005479558540572915,
+      "body_N": 5994.427745599202,
+      "fork_N": -7991.408965195078,
+      "relative_fork": -0.0010738809738707333,
+      "balance_N": 3.0187804041243,
+      "max_ep": 0.0
+    },
+    {
+      "name": "deepseek",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/deepseek/bearing-centre-2.json",
+      "ccx_mm": 0.7916241,
+      "gpu_mm": 0.7937613661564769,
+      "relative_displacement": 0.002699849785367636,
+      "body_N": 5990.955973277873,
+      "fork_N": -7986.501079878544,
+      "relative_fork": -0.0016873710050574475,
+      "balance_N": 4.454893399329194,
+      "max_ep": 0.0
+    },
+    {
+      "name": "deepseek",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/deepseek/bearing-right-2.json",
+      "ccx_mm": 1.222424,
+      "gpu_mm": 1.2294174387968348,
+      "relative_displacement": 0.005720959991651675,
+      "body_N": 5994.245797394668,
+      "fork_N": -7991.11617170949,
+      "relative_fork": -0.0011104771628404064,
+      "balance_N": 3.1296256851783255,
+      "max_ep": 0.0
+    },
+    {
+      "name": "kimi",
+      "grid": 2,
+      "offset": 0,
+      "source": "results/kimi/bearing-centre-2.json",
+      "ccx_mm": 0.7458142,
+      "gpu_mm": 0.7475790316444871,
+      "relative_displacement": 0.0023663154234487838,
+      "body_N": 5990.977887530837,
+      "fork_N": -7986.563251734822,
+      "relative_fork": -0.0016795995230693972,
+      "balance_N": 4.414635796014409,
+      "max_ep": 0.0
+    },
+    {
+      "name": "kimi",
+      "grid": 2,
+      "offset": 35,
+      "source": "results/kimi/bearing-right-2.json",
+      "ccx_mm": 1.176218,
+      "gpu_mm": 1.1828086499517112,
+      "relative_displacement": 0.005603255477905744,
+      "body_N": 5994.430516050075,
+      "fork_N": -7991.418540593256,
+      "relative_fork": -0.0010726825507091364,
+      "balance_N": 3.0119754568195276,
+      "max_ep": 0.0
+    }
+  ]
+}
