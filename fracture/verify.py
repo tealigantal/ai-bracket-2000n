@@ -39,7 +39,26 @@ def audit():
     assert rows==load(RESULT/'summary.json')
     keys={q['case'] for q in rows}
     assert {p.stem for p in directory.glob('*.csv')}==keys
-    assert {key for key,cfg in cases()}<=keys
+    assert {key for key,cfg in cases(['main','coarse'],[0,35])}<=keys
+    for branch in ('ring','extended'):
+        root=RESULT/branch
+        if not (root/'summary.json').is_file():continue
+        records=[review(f) for f in sorted((root/'cases').glob('*.json'))]
+        assert records==load(root/'summary.json')
+        assert {r['case'] for r in records}=={f.stem for f in (root/'cases').glob('*.csv')}
+        if branch=='extended':
+            for r in records:
+                name=r['case']+'.csv'
+                a=np.loadtxt(RESULT/'ring'/'cases'/name,delimiter=',',skiprows=1)
+                b=np.loadtxt(root/'cases'/name,delimiter=',',skiprows=1)
+                assert len(b)>=len(a)
+                # Last bin can differ if its centre is at a stored cut-off.
+                np.testing.assert_allclose(a[:-1,:3],b[:len(a)-1,:3],rtol=1e-6,atol=.01)
+        print('Verified',branch,len(records),'cases')
+    from .comparison import table
+    assert table()==(RESULT/'comparison.csv').read_text(encoding='utf8')
+    from .check_gauge import review as gauge_review
+    gauge_review(RESULT/'gauges.json')
     from .payload import verify_replay
     verify_replay()
     print('Fracture evidence checked:',len(rows),'overload histories,',len(notch),'notch meshes,',

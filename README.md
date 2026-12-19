@@ -25,7 +25,7 @@
 
 **右偏 35 mm 时，四家都没有可靠的断裂力。** 豆包和 Qwen 推杆销局部网格发生严重畸变，计算中止，失效标记不能视为销轴断裂。DeepSeek 和 Kimi 走完 160 mm 压头行程，出现软化但没有单元退出承载，末段踏面已近乎侧转。网格、速度、材料与接触模型的进一步核对仍在进行。
 
-[断裂附加试验方法](FRACTURE.md) · [事件和峰值](results/fracture/summary.json) · [时程与单元记录](results/fracture/cases) · [低载荷和单元校验](results/fracture/validation.json) · [拉断验证](results/fracture/notch.json)
+[断裂附加试验方法](FRACTURE.md) · [逐案对照表](results/fracture/comparison.csv) · [论文试样回算](results/fracture/gauges.json) · [事件和峰值](results/fracture/summary.json) · [时程与单元记录](results/fracture/cases) · [低载荷和单元校验](results/fracture/validation.json) · [拉断验证](results/fracture/notch.json)
 
 ## 原刚度赛
 

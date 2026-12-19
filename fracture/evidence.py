@@ -29,13 +29,22 @@ def load(path):
     return json.loads(path.read_text(encoding='utf8'))
 
 
-def bins(trace,cfg,dt):
+def experiment_hash(cfg,upper_mm):
+    if upper_mm==LIMIT:
+        return source_digest(cfg)
+    from .overtravel import EXTRA_LIMIT,extended_digest
+    if upper_mm!=EXTRA_LIMIT or cfg.sliding!=2:
+        raise ValueError('unknown test stroke')
+    return extended_digest(cfg)
+
+
+def bins(trace,cfg,dt,upper_mm=LIMIT):
     # Each trace sample is a mean of 64 equal-duration steps. Integrate in
     # head displacement, even across the initial variable velocity ramp.
     x=travel(trace[:,0]*dt,cfg)
     assert np.all(np.diff(x)>0) and np.all(trace[:,2]>=0)
     xn=np.r_[0.,x]
-    edges=np.arange(int(np.floor(min(LIMIT,x[-1])/SIZE))+1)*SIZE
+    edges=np.arange(int(np.floor(min(upper_mm,x[-1])/SIZE))+1)*SIZE
     a=np.column_stack([trace[:,i] for i in (1,2,4,5)])
     c=cumulative_trapezoid(np.vstack([np.zeros(4),a]),xn,axis=0,initial=0.)
     vals=np.stack([np.diff(np.interp(edges,xn,f))/SIZE for f in c.T],axis=1)
@@ -47,7 +56,8 @@ def export(file,out=RESULT):
     with np.load(file,allow_pickle=False) as z:
         cfg=Config(**json.loads(z['config'].item()))
         digest=z['digest'].item()
-        if digest!=source_digest(cfg):
+        upper=z['upper_mm'].item() if 'upper_mm' in z.files else LIMIT
+        if digest!=experiment_hash(cfg,upper):
             raise ValueError('solver changed: '+key)
         dt=z['dt'].item()
         ev=z['event']
@@ -56,7 +66,7 @@ def export(file,out=RESULT):
         deleted=z['cut_state']
         if len(eroded):
             assert np.all(deleted[:,11]==1.)
-        curve=bins(z['trace'],cfg,dt)
+        curve=bins(z['trace'],cfg,dt,upper)
         data=dict(case=key,config=json.loads(z['config'].item()),inputs=digest,dt_ms=dt,
                   status=z['stop'].item(),issue=json.loads(z['issue'].item()),cells=len(ev),
                   onset_columns=['element_1based','step'],
@@ -65,6 +75,17 @@ def export(file,out=RESULT):
                   deleted=[[int(i+1),int(ev[i,1]),int(ev[i,2]+1),*map(float,s[[7,9,10]])]
                            for i,s in zip(eroded,deleted,strict=True)],
                   diagnostic_columns=DIAG,diagnostics=np.round(z['diagnostics'],7).tolist())
+        if upper!=LIMIT:data['upper_mm']=upper
+        if cfg.sliding==2:
+            from .ring import revision
+            if upper==LIMIT and (file.parent/'variant.txt').read_text().strip()!=revision():
+                raise ValueError('distributed version mismatch')
+            data['ring_revision']=revision()
+            from .variants import QT,MORE,signature
+            if cfg.case in QT or key.split('-')[-1] in MORE:
+                if (file.parent/'params.txt').read_text().strip()!=signature():
+                    raise ValueError('additional parameters changed')
+                data['params_hash']=signature()
     dest=out/'cases'
     dest.mkdir(exist_ok=True,parents=True)
     # Compact the rectangular arrays; single record per line.
@@ -93,7 +114,14 @@ def review(file):
     cfg=Config(**doc['config'])
     m,part,_=geometry(cfg.name,cfg.grid)
     assert file.stem==key and doc['cells']==len(part)
-    assert source_digest(cfg)==doc['inputs'], key
+    upper=doc.get('upper_mm',LIMIT)
+    assert experiment_hash(cfg,upper)==doc['inputs'], key
+    if cfg.sliding==2:
+        from .ring import revision
+        assert doc['ring_revision']==revision()
+        from .variants import QT,MORE,signature
+        if cfg.case in QT or key.split('-')[-1] in MORE:
+            assert doc['params_hash']==signature()
     dt=doc['dt_ms']
     dia=np.array(doc['diagnostics'])
     assert tuple(doc['diagnostic_columns'])==DIAG
@@ -104,9 +132,9 @@ def review(file):
     head,shoe,F,body,fork=curve.T
     assert np.allclose(head,np.arange(1,len(head)+1)*SIZE)
     assert np.isfinite(curve).all() and F.min()>=0
-    assert head[-1]<=LIMIT and travel(dia[-1,0]*dt,cfg)>=head[-1]-1.e-6
+    assert head[-1]<=upper and travel(dia[-1,0]*dt,cfg)>=head[-1]-1.e-6
     if doc['status']=='travel_limit':
-        assert travel(dia[-1,0]*dt,cfg)>=LIMIT and head[-1]>=LIMIT-SIZE
+        assert travel(dia[-1,0]*dt,cfg)>=upper and head[-1]>=upper-SIZE
     smo=rolling(F,BASELINE)
     dead=np.zeros(len(part),int)
     init=np.zeros(len(part),int)
@@ -118,7 +146,9 @@ def review(file):
         assert 0<init[el-1]<=step<=dia[-1,0] and eta>-(1/3)
         group=PARTS[part[el-1]]
         label=m.design['cheeks' if group in ('left','right') else group][0]
-        uf=metals(cfg.case)['SQ'.index(label),7]
+        from .variants import material
+        with material(cfg.case):
+            uf=metals(cfg.case)['SQ'.index(label),7]
         assert op>=uf-1e-6 and op<=ep*np.cbrt(m.vol[el-1])+.001
         dead[el-1]=step
     for steps,col in [(init,6),(dead,7)]:

@@ -56,6 +56,8 @@ def bundle(name,src=FOLDER,public=RESULT):
     for key,cfg in runs:
         row=data[key]
         meta=load(public/'cases'/(key+'.json'))
+        from .series import Config
+        cfg=Config(**meta['config'])
         curve=np.loadtxt(public/'cases'/(key+'.csv'),skiprows=1,delimiter=',')
         force=rolling(curve[:,2],10)
         force[:9]=np.cumsum(curve[:9,2])/np.arange(1,10)

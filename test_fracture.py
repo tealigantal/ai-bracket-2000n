@@ -68,6 +68,33 @@ class FractureTest(unittest.TestCase):
         a[140:,2]=1.e8
         self.assertEqual(f[139],rolling(a[:,2],10)[139])
 
+    def test_same_section_does_not_imply_same_assembly(self):
+        from fracture.section import section
+        dimensions=[section(name) for name in ('doubao','qwen','deepseek','kimi')]
+        self.assertTrue(all(row==dimensions[0] for row in dimensions))
+        self.assertAlmostEqual(dimensions[0]['plastic_modulus_mm3'],7507.08)
+
+    def test_qt_sensitivity_scope(self):
+        from fracture.variants import QT,material
+        from fracture.section import uniform_true_to_nominal
+        original=metals('base')
+        for option,target in QT.items():
+            with material(option):
+                table=metals(option)
+                np.testing.assert_array_equal(table[0],original[0])
+                self.assertEqual(table[1,0],original[1,0])
+                np.testing.assert_array_equal(table[1,4:],original[1,4:])
+                self.assertAlmostEqual(uniform_true_to_nominal(table[1]),target,places=3)
+            np.testing.assert_array_equal(metals('base'),original)
+
+    def test_gauge_plane_coordinates(self):
+        from fracture.gauge import PAPER,sample
+        for label,params in PAPER.items():
+            x,c,law,faces,z=sample(label,.001)
+            marker=params[3]/2
+            self.assertAlmostEqual(np.interp(marker,z,x[faces,2].mean(axis=(1,2,3))),marker)
+            self.assertGreater(law[4],.04)
+
     def test_only_specified_parameters_vary(self):
         b=metals('base')
         for case in ('short','long','soft','hard'):
