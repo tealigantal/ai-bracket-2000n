@@ -1,0 +1,48 @@
+"""Verify the supplied summaries, event histories and connectivity on CPU only."""
+import numpy as np
+
+from bench import OFFICIAL
+from .evidence import RESULT, load, review
+from .series import cases
+
+
+def audit():
+    if not __debug__:raise RuntimeError('Run without -O')
+    proof=load(RESULT/'validation.json')
+    tests=proof['path_checks']
+    assert len(tests)==9
+    for q in tests:
+        assert 0<=q['force_error']<.002
+        if q['mode']=='compression':continue
+        assert abs(q['measured_onset']-q['expected_onset'])<.001
+        assert abs(q['measured_cut']-q['expected_cut'])<.001
+    assert proof['rotation_135deg_max_face_force_N']<.1
+    contact=proof['sliding']
+    assert contact['force_imbalance']<1.e-6 and contact['moment_imbalance']<1.e-6
+    assert contact['virtual_work_error']<.001 and contact['open_force_N']==0.
+    assert {(q['name'],q['offset']) for q in proof['low']}=={(n,k) for n in OFFICIAL for k in (0,35)}
+    for q in proof['low']:
+        ref=load(RESULT.parents[1]/q['source'])['peak']
+        assert ref['patch_mm'][2]==q['ccx_mm'] and q['max_ep']==0.
+        assert abs(q['gpu_mm']/q['ccx_mm']-1-q['relative_displacement'])<1.e-9
+        assert abs(q['fork_N']/ref['RF_N']['fork'][2]-1-q['relative_fork'])<1.e-9
+        assert abs(q['relative_displacement'])<.02 and abs(q['relative_fork'])<.02
+    notch=load(RESULT/'notch.json')
+    for level,q in enumerate(notch,1):
+        a=np.array(q['history'])
+        assert q['grid']==level and 0<q['onset_ms']<q['first_loss_ms']<=q['split_by_ms']
+        assert (np.diff(a[:,4])>=0).all() and q['peak_N']==a[:,2].max()
+        assert a[-1,4]==q['lost']==12*level**2
+        assert a[a[:,0]>q['split_by_ms']+.7,2].mean()==q['post_mean_N']==0.
+    directory=RESULT/'cases'
+    rows=[review(f) for f in sorted(directory.glob('*.json'))]
+    assert rows==load(RESULT/'summary.json')
+    keys={q['case'] for q in rows}
+    assert {p.stem for p in directory.glob('*.csv')}==keys
+    assert {key for key,cfg in cases()}<=keys
+    print('Fracture evidence checked:',len(rows),'overload histories,',len(notch),'notch meshes,',
+          len(proof['low']),'low-load comparisons.')
+
+
+if __name__=='__main__':
+    audit()
