@@ -77,9 +77,14 @@ def audit():
                 assert abs(case['gpu_mm']/case['ccx_mm']-1-case['relative_displacement'])<1e-9
                 assert abs(case['fork_N']/ref['RF_N']['fork'][2]-1-case['relative_fork'])<1e-9
                 assert abs(2000+case['body_N']+case['fork_N']-case['balance_N'])<1e-6
-                if branch=='ring':
+                if branch in ('ring','hull'):
                     assert abs(case['relative_displacement'])<.02
                     assert abs(case['relative_fork'])<.02
+                if branch=='hull':
+                    ring=load(RESULT/'ring'/'proof.json')['low']
+                    peer=next(q for q in ring if (q['name'],q['offset'])==(case['name'],case['offset']))
+                    assert abs(case['gpu_mm']-peer['gpu_mm'])<1.e-6
+                    assert abs(case['fork_N']-peer['fork_N'])<.05 and case['max_ep']==0.
         if branch in ('surface','smooth','dense','hull'):
             from .surface_screen import verify as verify_screen
             from . import surface,smooth,dense,hull
@@ -108,6 +113,12 @@ def audit():
     check_forces()
     from .inclusion import verify as check_overlap
     check_overlap()
+    if (RESULT/'hull'/'summary.json').exists():
+        from .spacing import verify as check_clearances
+        check_clearances()
+    if (RESULT/'hull'/'checkpoints.json').exists():
+        from .hull_replay import verify as check_guard_states
+        check_guard_states()
     from .report import verify as check_guide
     check_guide()
     if (RESULT/'film'/'timeline.csv').is_file():

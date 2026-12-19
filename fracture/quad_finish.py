@@ -1,6 +1,5 @@
 """Compose four equal-travel, independently rendered cameras. Audio is omitted."""
 import argparse
-from pathlib import Path
 import subprocess
 
 import numpy as np
@@ -9,11 +8,13 @@ from PIL import Image, ImageDraw
 from .quad import CACHE, NAME, DIRECTORY, CSV, NAMES, DURATION, FPS, TOTAL, STATES
 from .quad import steps, ledger, verify, check_inputs
 from .titles import Titles, WHITE, SEA, GOLD, GREY, LABELS
+from .guarded import ROOT,OUTPUT
+from .evidence import load
 from .finish import validate
 
 DARK=(5,17,24)
 INK=(13,29,39)
-STATUS=('加载中','已到峰值','局部破坏','单侧撕穿','推杆销已脱开')
+STATUS=('加载中','加载中','局部破坏','单侧撕穿')
 
 
 class Compare(Titles):
@@ -24,9 +25,14 @@ class Compare(Titles):
         table=ledger()
         assert CSV.read_text(encoding='utf8')==table
         self.rows=steps(table)
-        p=self.px
+        self.events={q['name']:q for q in load(ROOT/'summary.json') if q['case']==q['name']+'-centre-main'}
+        assert set(self.events)==set(NAMES)
+        for case in self.events.values():
+            assert case['paths']['negative_z'] and not any(case['paths'][k] for k in
+                       ('positive_z','arm_span','shoe_free','output_pin','pivot_pin'))
         y=np.arange(self.h)/self.s
         alpha=.93*np.clip(1-np.minimum(y,np.abs(y-1142))/246,0,1)**1.18
+        alpha=np.maximum(alpha,.9*np.clip(1-np.minimum(abs(y-1016),abs(y-2160))/196,0,1)**1.35)
         self.shade=Image.new('RGBA',(self.w,self.h),(*DARK,0))
         mask=Image.fromarray(np.rint(alpha*255).astype(np.uint8).reshape(-1,1))
         self.shade.putalpha(mask.resize((self.w,self.h)))
@@ -54,16 +60,28 @@ class Compare(Titles):
             self.text(left+1848,top+85,val+' kN',74,'digits',WHITE,1,'rm')
             self.bar(left+1314,top+143,534,5,GREY,.45)
             self.bar(left+1314,top+142,534*float(val)/16,7,color)
-        tag='延长行程' if x>160 else '压头行程'
-        accent=GOLD if x>160 else SEA
+            if event==3:
+                record=self.events[name]
+                cut=record['paths']['negative_z']
+                until=cut['trigger_head_mm']
+                assert x>=until-.00001
+                scale=min(1.,max(0.,(x-until)/1.2))
+                peak=record['peak']['foot_N']/1.e3
+                before=cut['last_intact_sample']['foot_N']/1.e3
+                base=top+944+12*(1-scale)
+                for dx,label,numeric in [(72,'破坏前峰值',f'{peak:.2f} kN'),(742,'撕穿前',f'{before:.2f} kN'),
+                                         (1352,'撕穿行程',f'{until:.1f} mm')]:
+                    self.text(left+dx,base,label,44,'bold',GREY,scale)
+                    self.text(left+dx+len(label)*44+34,base+2,numeric,60,'digits',WHITE,scale)
+        tag='压头行程'
+        accent=SEA
         self.text(72,1078,tag,53,'bold',accent)
         self.text(706,1080,f'{x:.1f} mm',72,'digits',WHITE,1,'rm')
         self.bar(772,1077,702,6,GREY,.37)
-        self.bar(772,1075,702*min(1,x/300.2),10,accent)
-        self.bar(772+702*160/300.2,1061,4,38,WHITE)
-        note='正踩  /  中网格  ·  整圈分力  /  局部存在穿透，不能推断实车断裂力'
+        self.bar(772,1075,702*min(1,x/160.),10,accent)
+        note='正踩  /  中网格  ·  实体间距对照  /  材料未实测，不能推断实车断裂力'
         if all(row[k+'_state']==STATES[-1] for k in NAMES):
-            note='中网格下，四根踏板臂仍相连。局部存在穿透，不能推断实车断裂力'
+            note='中网格下，四家都单侧撕穿，踏板臂仍相连。不能推断实车断裂力'
         self.text(3765,1079,note,54,'bold',WHITE,1,'rm')
         return Image.alpha_composite(self.shade,pic)
 
@@ -114,7 +132,7 @@ if __name__=='__main__':
     ap.add_argument('--threads',type=int,default=5)
     options=ap.parse_args()
     if options.study:
-        for j in options.study:still(CACHE/'study',j,CACHE/f'study-{j:04}.png')
+        for j in options.study:still(OUTPUT/'study',j,OUTPUT/f'study-{j:04}.png')
     else:
         verify()
         encode(DIRECTORY,CACHE/NAME,options.threads)

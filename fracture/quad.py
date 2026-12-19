@@ -14,13 +14,14 @@ from .tracking import NAMES, PITCH
 CSV=FOLDER/'synchronized.csv'
 INFO=FOLDER/'synchronized.json'
 NAME='pedal-sync-4k.mp4'
-DIRECTORY=CACHE/'synchronized'
-STATES=('loading','peak_reached','local_loss','one_side_open','separation_certified')
+DIRECTORY=CACHE/'guarded'/'synchronized'
+STATES=('loading','peak_reached','local_loss','one_side_open')
 
 
 def ledger():
     check()
-    return timeline(TOTAL,stroke,lambda t:lane(0,t))
+    from .guarded import data
+    return timeline(TOTAL,stroke,lambda t:lane(0,t),guarded_data=data())
 
 
 def steps(table):
@@ -43,7 +44,7 @@ def steps(table):
 
 def camera_digest():
     code=sha256()
-    for src in ('matched.py','quad_render.py'):
+    for src in ('matched.py','quad_render.py','guarded.py'):
         code.update(Path(__file__).with_name(src).read_bytes().replace(b'\r\n',b'\n'))
     return code.hexdigest()
 
@@ -66,7 +67,7 @@ def sign(video,frames):
     CSV.write_text(table,encoding='utf8',newline='\n')
     dump(INFO,dict(asset=NAME,release=TAG,bytes=video.stat().st_size,sha256=stream(video),
                    width=3840,height=2160,fps=FPS,frames=TOTAL,seconds=DURATION,video='H.264 BT.709',
-                   audio=None,renderer='Blender 4.5.17 Cycles',camera='four matched 1920x1080 views',
+                   audio=None,solver='hull',grid=2,limit_mm=160,renderer='Blender 4.5.17 Cycles',camera='four matched 1920x1080 views',
                    frame_cache_signature=signature,matched_signature=camera_digest(),
                    timeline_sha256=sha256(table.encode('utf8')).hexdigest()))
 
@@ -78,6 +79,7 @@ def verify(video=None):
     if INFO.exists() or video is not None:
         meta=load(INFO)
         assert (meta['width'],meta['height'],meta['frames'],meta['fps'])==(3840,2160,TOTAL,FPS)
+        assert meta['solver']=='hull' and meta['limit_mm']==160 and meta['grid']==2
         assert TOTAL==FPS*meta['seconds'] and meta['matched_signature']==camera_digest()
         assert meta['asset']==NAME and meta['release']==TAG and meta['audio'] is None
         assert meta['timeline_sha256']==sha256(table.encode('utf8')).hexdigest()

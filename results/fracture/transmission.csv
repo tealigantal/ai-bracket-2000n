@@ -47,3 +47,7 @@ smooth,deepseek-centre-main,160.0,travel_limit,160.0,smooth/cases/deepseek-centr
 smooth,doubao-centre-main,160.0,contact_search,58.4,smooth/cases/doubao-centre-main.csv,,,,,,,
 smooth,kimi-centre-main,160.0,travel_limit,160.0,smooth/cases/kimi-centre-main.csv,58888.84,3606.69,6.1246,74.9,146.9,,
 smooth,qwen-centre-main,160.0,contact_search,58.4,smooth/cases/qwen-centre-main.csv,,,,,,,
+hull,deepseek-centre-main,160.0,travel_limit,160.0,hull/cases/deepseek-centre-main.csv,59998.78,6471.43,10.7859,102.5,,,
+hull,doubao-centre-main,160.0,travel_limit,160.0,hull/cases/doubao-centre-main.csv,58537.95,6002.48,10.2540,88.8,,,
+hull,kimi-centre-main,160.0,travel_limit,160.0,hull/cases/kimi-centre-main.csv,59204.74,4293.26,7.2516,76.6,,,
+hull,qwen-centre-main,160.0,travel_limit,160.0,hull/cases/qwen-centre-main.csv,58424.74,5891.81,10.0844,89.2,,,

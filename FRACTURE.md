@@ -296,15 +296,16 @@ python -B -m fracture.finish --folder director --threads 5 --clean
 
 ### 四家同程对比
 
-[四分屏的逐帧记录](results/fracture/film/synchronized.csv)沿用长镜头的四套计算数据。每一帧用同一个压头行程检索四套位置与反力。四台相机在各自工位使用[同一条轨迹](fracture/matched.py)，CSV 的相机和注视点坐标以第一个工位为准，后续工位沿 x 轴依次平移 580 mm。画面首次达到事件对应行程时才切换状态，夹具与压头的显示规则不变。横线上的白色短刻度标出原行程 160 mm。脚力条的满格为 16 kN，仅作显示刻度。
+[四分屏的逐帧记录](results/fracture/film/synchronized.csv)使用文末实体间距对照组的中网格正踩数据。与长镜头的整圈分力组分开读取，不能把两段视频的脚力相互替换。每一帧用同一个压头行程检索四套位置与脚力。四台相机在各自工位使用[同一条轨迹](fracture/matched.py)，CSV 的相机和注视点坐标以第一个工位为准，后续工位沿 x 轴依次平移 580 mm。画面首次达到事件对应行程时才切换状态，夹具与压头的显示规则不变。进度线走满表示压头走完 160 mm。每格上方的脚力条满格为 16 kN，仅作显示刻度。下方的破坏前峰值、撕穿前脚力和撕穿行程直接读取对应算例，未达到撕穿行程时不显示。
 
 ~~~powershell
+python -B -m fracture.guarded
 python -B -m fracture.quad --timeline
 blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P fracture/quad_render.py -- --output synchronized --width 1920 --device OPTIX --samples 16 --duty .47
 python -B -m fracture.quad_finish
 ~~~
 
-每组 384 张 1920 × 1080 图像，四组按原尺寸排入一张 3840 × 2160 画面。总时长 16 秒，24 帧每秒，无声。视频时长与原始求解时间不同。命令按顺序使用同一套渲染输入，只有四组原始帧都齐全且渲染摘要相同时才合成。
+每组 384 张 1920 × 1080 图像，四组按原尺寸排入一张 3840 × 2160 画面。总时长 16 秒，24 帧每秒，无声。视频时长与原始求解时间不同。[四分屏位置缓存](fracture/guarded.py)从公开的三轴位移快照还原，使用原定 160 mm 时程的损伤记录、脚力和快照，不加载后续延长段。只有四组原始帧都齐全且渲染摘要相同时才合成。
 
 ## 如何读推杆反力
 
@@ -330,7 +331,12 @@ python -B -m fracture.quad_finish
 
 ~~~powershell
 python -B -m fracture.hull_test
+python -B -m fracture.hull_replay --run
 python -B -m fracture.surface_series --kind hull --stages checks main
 python -B -m fracture.publish --branches hull
 python -B -m fracture.verify
 ~~~
+
+[已知状态复测](results/fracture/hull/checkpoints.json)另外固定原整圈分力的 12 张快照，只取推杆销与踏板的组合，以便对照上面的相交和脱开证据。每套总成各取尚未加载的初始帧、首个有内部相交证据的帧和最终隔开的帧。初始和末帧附加力为零，中间四帧都被距离算法拒绝。拒绝原因可能是距离过小，或无法在规定迭代内确认正间距。相交的独立证据来自三线性实体内部检查。该复测直接使用原数据中的舍入坐标，没有求解新的位移。
+
+[两根销轴的逐帧间距复核](results/fracture/hull/spacing.json)改用[独立的 CPU 投影程序](fracture/spacing.py)。对每一对存活的臂或踏面单元与销轴单元，任一单位方向出现正的投影空隙，就给出两个实体间距的下界。先用三个坐标轴排除空隙超过 0.045 mm 的组合，剩下的按各面两条对角线叉积确定方向。不足时继续检查顶点三元组的法向、边的叉积等方向。全体单元对取最小值，扣除 0.0175 mm 以覆盖三轴位移取整及初始坐标转换误差，再向下取五位小数。读数上限为 0.0275 mm，没有正余量时记零。这个下界只用于确认金属未互相穿透，和前面证明整根销从踏板中脱开的共同分离平面不同。

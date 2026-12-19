@@ -6,7 +6,26 @@
 
 **2000 N 刚度赛，豆包、Qwen、Kimi 并列第一。** 四家都在 100 点预算内一次装配成功，均通过预先锁定的数值筛查。DeepSeek 最轻，比豆包少约 153 g，但最差踩点的加载位移比豆包多 5.34%。[完整判定](results/ranking.json)按三个踩点的最大挠度比较，距最小值 2% 以内并列。
 
-## 踏板臂没断成两截，推杆销先脱开了
+## 多大的脚力能踩断
+
+**四套踏板都没有测出整臂断开的力。** 如果把“断”理解为推杆销孔一侧的金属撕穿，这组中网格正踩计算观察到了四次。撕穿瞬间的阻力比之前的峰值低。下表只回答这两个数值问题，不能当作实车踩断力或安全排名。
+
+|实体间距对照组|第一次局部破坏前峰值|局部破坏前脚力|单侧撕穿前脚力|单侧撕穿行程|整臂断开力|
+|---|---:|---:|---:|---:|---|
+|[豆包](results/fracture/hull/cases/doubao-centre-main.csv)|14.81 kN|14.81 kN|10.67 kN|79.8 mm|未测到|
+|[Qwen](results/fracture/hull/cases/qwen-centre-main.csv)|14.81 kN|14.81 kN|11.22 kN|80.4 mm|未测到|
+|[DeepSeek](results/fracture/hull/cases/deepseek-centre-main.csv)|15.26 kN|15.23 kN|8.81 kN|93.8 mm|未测到|
+|[Kimi](results/fracture/hull/cases/kimi-centre-main.csv)|14.93 kN|14.83 kN|4.25 kN|67.5 mm|未测到|
+
+每套总成用 8424 个八节点实体，压头正对踏面中心，沿同一路径持续推进至 160 mm。1 kN 等于 1000 N。脚力用行程后向 1 mm 平均，行程含压头弹簧压缩。初次局部失效后阻力仍有可能回升。以豆包为例，压到一侧撕穿前曾到过 14.85 kN。峰值和撕穿前的力都不能直接当作恒力加载的断裂门槛。
+
+四家在推杆孔处都用了 12 mm 厚、52 mm 高的 S 级钢臂，孔径同为 14.2 mm。它们在主轴、推杆销的材料和支架几何上有差异。[每家的原答卷](entries)与[初始截面估算](fracture/section.py)可以说明为什么峰值彼此接近。
+
+这组计算保留整圈分力，在销轴和踏板金属接近时增加短程斥力。相对原 CalculiX 单向承压测点，8 个 2000 N 对照的位移差为 +0.19% 至 +0.57%。[两根销的独立几何检查](results/fracture/hull/spacing.json)在原定行程内的 176 张快照里均未检出金属穿透。没有逐步之间的连续碰撞证明。材料损伤、断裂能、焊缝和真实车内边界没有实测标定。真实断裂力仍然未知。
+
+[全部工况和中止记录](results/fracture/RESULTS.md) · [四家同程逐帧读数](results/fracture/film/synchronized.csv) · [算法与复算](FRACTURE.md) · [几何对照](results/fracture/hull/checkpoints.json) · [载荷明细](results/fracture/comparison.csv)
+
+## 整圈分力延长段，推杆销脱开后踏板臂仍相连
 
 [**读完整工况表**](results/fracture/RESULTS.md) · [**下载承载曲线对比页**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/forces.html)　保存后用浏览器打开。拖动压头行程看同一时刻的脚力和推杆反力。选中名称可以单独突出一条曲线。切换比较对象，可查看同一设计在不同接触算法下的结果。
 

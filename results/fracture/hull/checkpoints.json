@@ -1,0 +1,145 @@
+{
+  "revision": "ee82d9642cdc2f923681e90b3cf71f74183dd44b5048500c46efb3cf91a6e3d3",
+  "snapshots": [
+    {
+      "name": "doubao",
+      "state": "unloaded",
+      "step": 0,
+      "head_mm": 0.0,
+      "removed": 0,
+      "failure_mask": 0,
+      "candidate_pairs": 1152,
+      "active_pairs": 0
+    },
+    {
+      "name": "doubao",
+      "state": "intersecting",
+      "step": 291840,
+      "head_mm": 16.774,
+      "removed": 0,
+      "cells": [
+        167,
+        7343
+      ],
+      "cube_edge_mm": 0.0038,
+      "failure_mask": 16,
+      "candidate_pairs": 1216,
+      "active_pairs": 10
+    },
+    {
+      "name": "doubao",
+      "state": "separated",
+      "step": 3166464,
+      "head_mm": 300.198,
+      "removed": 20,
+      "failure_mask": 0,
+      "candidate_pairs": 0,
+      "active_pairs": 0
+    },
+    {
+      "name": "qwen",
+      "state": "unloaded",
+      "step": 0,
+      "head_mm": 0.0,
+      "removed": 0,
+      "failure_mask": 0,
+      "candidate_pairs": 1152,
+      "active_pairs": 0
+    },
+    {
+      "name": "qwen",
+      "state": "intersecting",
+      "step": 291840,
+      "head_mm": 16.774,
+      "removed": 0,
+      "cells": [
+        167,
+        7343
+      ],
+      "cube_edge_mm": 0.004,
+      "failure_mask": 16,
+      "candidate_pairs": 1212,
+      "active_pairs": 10
+    },
+    {
+      "name": "qwen",
+      "state": "separated",
+      "step": 3166464,
+      "head_mm": 300.198,
+      "removed": 20,
+      "failure_mask": 0,
+      "candidate_pairs": 0,
+      "active_pairs": 0
+    },
+    {
+      "name": "deepseek",
+      "state": "unloaded",
+      "step": 0,
+      "head_mm": 0.0,
+      "removed": 0,
+      "failure_mask": 0,
+      "candidate_pairs": 1152,
+      "active_pairs": 0
+    },
+    {
+      "name": "deepseek",
+      "state": "intersecting",
+      "step": 1021440,
+      "head_mm": 88.709,
+      "removed": 8,
+      "cells": [
+        167,
+        7537
+      ],
+      "cube_edge_mm": 0.0002,
+      "failure_mask": 24,
+      "candidate_pairs": 552,
+      "active_pairs": 0
+    },
+    {
+      "name": "deepseek",
+      "state": "separated",
+      "step": 3166464,
+      "head_mm": 300.198,
+      "removed": 20,
+      "failure_mask": 0,
+      "candidate_pairs": 0,
+      "active_pairs": 0
+    },
+    {
+      "name": "kimi",
+      "state": "unloaded",
+      "step": 0,
+      "head_mm": 0.0,
+      "removed": 0,
+      "failure_mask": 0,
+      "candidate_pairs": 1152,
+      "active_pairs": 0
+    },
+    {
+      "name": "kimi",
+      "state": "intersecting",
+      "step": 695552,
+      "head_mm": 56.578,
+      "removed": 0,
+      "cells": [
+        796,
+        7558
+      ],
+      "cube_edge_mm": 0.0028,
+      "failure_mask": 24,
+      "candidate_pairs": 652,
+      "active_pairs": 24
+    },
+    {
+      "name": "kimi",
+      "state": "separated",
+      "step": 3166464,
+      "head_mm": 300.198,
+      "removed": 20,
+      "failure_mask": 0,
+      "candidate_pairs": 0,
+      "active_pairs": 0
+    }
+  ]
+}

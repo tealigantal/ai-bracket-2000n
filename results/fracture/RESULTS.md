@@ -2,7 +2,7 @@
 
 [回到项目](../../README.md) · [下载离线曲线](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/forces.html) · [逐案数据](comparison.csv) · [求解与判定方法](../../FRACTURE.md)
 
-合计 48 条过载时程，其中 11 条因数值问题中止。在其余 37 条中，8 条未见实体单元退出，0 条检测到踏板臂整体跨度或踏面到两孔的金属路径中断。延长段包含与基础行程相同的前段。不同设置的结果相关，不能用这些数字估计故障率。
+合计 52 条过载时程，其中 11 条因数值问题中止。在其余 41 条中，8 条未见实体单元退出，0 条检测到踏板臂整体跨度或踏面到两孔的金属路径中断。延长段包含与基础行程相同的前段。不同设置的结果相关，不能用这些数字估计故障率。
 
 **没有得到四家踏板臂断成两截的力。** 下表的脚力峰值指首次局部破坏前跨过的最大阻力。一个销孔撕穿一侧，或推杆销整体从孔中脱开，踏板臂都可能仍然相连。
 
@@ -37,6 +37,15 @@
 | [DeepSeek](smooth/cases/deepseek-centre-main.json) | 15.17 | 78.8 | 15.03 | 84.7 | 7.56 | 89.9 | 94.7 | 单侧撕穿 |
 | [Kimi](smooth/cases/kimi-centre-main.json) | 14.88 | 48.4 | 14.67 | 58.1 | 10.54 | 66.1 | 69.5 | 单侧撕穿 |
 
+### 实体间距对照
+
+| 答卷 | 峰值 kN | 峰值行程 mm | 局部破坏前 kN | 局部破坏 mm | 撕穿前 kN | 撕穿 mm | 降至半载 mm | 材料状态 |
+|---|---|---|---|---|---|---|---|---|
+| [豆包](hull/cases/doubao-centre-main.json) | 14.81 | 70.1 | 14.81 | 70.2 | 10.67 | 79.8 | 83.3 | 单侧撕穿 |
+| [Qwen](hull/cases/qwen-centre-main.json) | 14.81 | 70.3 | 14.81 | 70.4 | 11.22 | 80.4 | 83.8 | 单侧撕穿 |
+| [DeepSeek](hull/cases/deepseek-centre-main.json) | 15.26 | 85.5 | 15.23 | 88.9 | 8.81 | 93.8 | 98.8 | 单侧撕穿 |
+| [Kimi](hull/cases/kimi-centre-main.json) | 14.93 | 54.3 | 14.83 | 61.6 | 4.25 | 67.5 | 71.8 | 单侧撕穿 |
+
 ### 初版轴心
 
 | 答卷 | 峰值 kN | 峰值行程 mm | 局部破坏前 kN | 局部破坏 mm | 撕穿前 kN | 撕穿 mm | 降至半载 mm | 材料状态 |
@@ -61,6 +70,7 @@
 | 整圈分力 | 细网格 | [14.84 / 84.8](ring/cases/doubao-centre-fine.json) | [14.83 / 84.6](ring/cases/qwen-centre-fine.json) | [15.01 / 未见局部破坏](ring/cases/deepseek-centre-fine.json) | [14.87 / 72.1](ring/cases/kimi-centre-fine.json) |
 | 三维面搜索 | 中网格 | [中止 @ 55.6](surface/cases/doubao-centre-main.json) | [中止 @ 56.0](surface/cases/qwen-centre-main.json) | [15.21 / 84.8](surface/cases/deepseek-centre-main.json) | [14.93 / 67.6](surface/cases/kimi-centre-main.json) |
 | 三维曲面搜索 | 中网格 | [中止 @ 58.4](smooth/cases/doubao-centre-main.json) | [中止 @ 58.4](smooth/cases/qwen-centre-main.json) | [15.17 / 89.9](smooth/cases/deepseek-centre-main.json) | [14.88 / 66.1](smooth/cases/kimi-centre-main.json) |
+| 实体间距对照 | 中网格 | [14.81 / 79.8](hull/cases/doubao-centre-main.json) | [14.81 / 80.4](hull/cases/qwen-centre-main.json) | [15.26 / 93.8](hull/cases/deepseek-centre-main.json) | [14.93 / 67.5](hull/cases/kimi-centre-main.json) |
 | 初版轴心 | 粗网格 | [14.85 / 64.7](cases/doubao-centre-coarse.json) | [14.85 / 64.6](cases/qwen-centre-coarse.json) | [15.14 / 79.7](cases/deepseek-centre-coarse.json) | [14.91 / 54.2](cases/kimi-centre-coarse.json) |
 | 初版轴心 | 中网格 | [14.86 / 78.3](cases/doubao-centre-main.json) | [14.86 / 77.5](cases/qwen-centre-main.json) | [15.18 / 89.9](cases/deepseek-centre-main.json) | [14.88 / 66.0](cases/kimi-centre-main.json) |
 | 初版轴心 | 细网格 | [中止 @ 59.2](cases/doubao-centre-fine.json) | [中止 @ 59.2](cases/qwen-centre-fine.json) | [15.01 / 未见局部破坏](cases/deepseek-centre-fine.json) | [14.87 / 72.1](cases/kimi-centre-fine.json) |
@@ -113,12 +123,14 @@
 | [整圈分力](ring/proof.json) | +0.19% 至 +0.57% | -0.17% 至 -0.11% | 4.5 |
 | [三维面搜索](surface/proof.json) | +2.51% 至 +4.17% | +2.42% 至 +2.77% | 4.5 |
 | [三维曲面搜索](smooth/proof.json) | +0.18% 至 +0.56% | -0.17% 至 -0.10% | 4.5 |
+| [实体间距对照](hull/proof.json) | +0.19% 至 +0.57% | -0.17% 至 -0.11% | 4.5 |
 
 | 中网格正踩最大值 | 有效条数 | 峰值动能占内力功 | 峰值力不平衡 | 5 mm 后最大功差占比 |
 |---|---|---|---|---|
 | 整圈分力 | 4 | 0.233% | 1.038% | 0.002% |
 | 三维面搜索 | 2 | 0.215% | 2.064% | 0.002% |
 | 三维曲面搜索 | 2 | 0.233% | 1.042% | 0.002% |
+| 实体间距对照 | 4 | 0.256% | 0.960% | 0.014% |
 | 初版轴心 | 4 | 0.233% | 1.038% | 0.002% |
 
 显式动力计算会有惯性和振动。360° 孔壁一圈上的接触力平衡、整体支承反力平衡、功差和实体间是否重叠是不同的检查。凸包重叠指标取离散快照的最大值，不能当作实际穿透深度。对应重叠也可能发生在首次删除以前。
@@ -137,6 +149,10 @@
 | 三维曲面搜索 | 豆包 | 15 | 55.6 | 0.271 | — |
 | 三维曲面搜索 | Kimi | 44 | 160.2 | 0.044 | 0.032 |
 | 三维曲面搜索 | Qwen | 15 | 55.6 | 0.279 | — |
+| 实体间距对照 | DeepSeek | 43 | 160.2 | 0.000 | 0.000 |
+| 实体间距对照 | 豆包 | 43 | 160.2 | 0.000 | 0.000 |
+| 实体间距对照 | Kimi | 45 | 160.2 | 0.000 | 0.000 |
+| 实体间距对照 | Qwen | 45 | 160.2 | 0.000 | 0.000 |
 
 进一步用[三线性单元内部检查](inclusion.json)核实几何穿透。每帧只检查凸包重叠指标最大的那一对单元。下表给出两件金属同时占有的小立方体边长的可证下界，单位 mm。这个数值与侵入深度的定义不同。未找到立方体的帧也不能据此认定没有相交。
 
@@ -156,6 +172,30 @@
 | 三维曲面搜索 | Kimi | 5 | 1 | 1 | 56.6 | 0.0056 |
 
 最早确认帧只反映离散快照，不代表相交起点。相交违反理想不可穿透条件。结果只能说明相应数值假设下的响应。即使低载对照、功差和末帧分离证据通过，也不能消除中途的接触误差。
+
+### 两根销轴和踏板实体间的附加约束
+
+沿用整圈分力，另对存活的臂、踏面与两根销轴的实体凸包逐步检查。间距不足 0.04 mm 时增加短程斥力。该附加约束只用来检查接触近似对结果的影响。表内间距来自离散步的投影下界，未在步间进行连续碰撞检测。单对附加力是某一对单元的力，不能当成脚力。
+
+| 算例 | 行程上限 mm | 异常码 | 首个激活步 | 最小间距下界 mm | 单对附加力最大值向上取整 N | 结果 |
+|---|---|---|---|---|---|---|
+| [deepseek-centre-main](hull/cases/deepseek-centre-main.json) | 160 | 0 | 318425 | 0.031286 | 2923 | 单侧撕穿 |
+| [doubao-centre-main](hull/cases/doubao-centre-main.json) | 160 | 0 | 211155 | 0.026105 | 2031 | 单侧撕穿 |
+| [kimi-centre-main](hull/cases/kimi-centre-main.json) | 160 | 0 | 313869 | 0.031579 | 2789 | 单侧撕穿 |
+| [qwen-centre-main](hull/cases/qwen-centre-main.json) | 160 | 0 | 211201 | 0.025910 | 2024 | 单侧撕穿 |
+
+异常码为零只表示附加间距算法没有触发保护。原有网格和接触检查仍可中止计算。遇到中止时，诊断统计可能包含被拒绝的最后批次，不能作断裂判定。
+
+用 CPU 再检查[两根销轴与臂、踏面的空间间距](hull/spacing.json)。这里只对照中网格正踩的离散快照，包括初始状态和已发布的延长段。表内数值是扣除取整余量后的保守下界。大于零就能将两个集合分开，零表示不能确认。
+
+| 答卷 | 快照数 | 两根销均无金属穿透的快照 | 主轴间距下界最小值 mm | 推杆销间距下界最小值 mm |
+|---|---|---|---|---|
+| DeepSeek | 43 | 43 | 0.00336 | 0.00301 |
+| 豆包 | 43 | 43 | 0.00309 | 0.00302 |
+| Kimi | 45 | 45 | 0.01042 | 0.00301 |
+| Qwen | 45 | 45 | 0.00327 | 0.00302 |
+
+虚拟衬套仍可在金属表面隔开时传力。此项只检查金属有没有互相穿过。它不能确定推杆是否脱开、踏板是否断裂或实际刹车能否工作。
 
 ## 用公开拉伸试验检验材料假设
 

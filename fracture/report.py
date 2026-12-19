@@ -245,6 +245,16 @@ def markdown():
         table(['算例','行程上限 mm','异常码','首个激活步','最小间距下界 mm','单对附加力最大值向上取整 N','结果'],guards)
         line('异常码为零只表示附加间距算法没有触发保护。原有网格和接触检查仍可中止计算。遇到中止时，诊断统计可能包含被拒绝的最后批次，不能作断裂判定。')
         line()
+        rec=[]
+        for item in load(RESULT/'hull'/'spacing.json')['cases']:
+            name=item['case'].split('-')[0]
+            rec.append([NAMES[name],item['snapshots'],item['positive_both'],
+                        num(item['minimum_pivot_mm'],5),num(item['minimum_output_mm'],5)])
+        line('用 CPU 再检查[两根销轴与臂、踏面的空间间距](hull/spacing.json)。这里只对照中网格正踩的离散快照，包括初始状态和已发布的延长段。表内数值是扣除取整余量后的保守下界。大于零就能将两个集合分开，零表示不能确认。')
+        line()
+        table(['答卷','快照数','两根销均无金属穿透的快照','主轴间距下界最小值 mm','推杆销间距下界最小值 mm'],rec)
+        line('虚拟衬套仍可在金属表面隔开时传力。此项只检查金属有没有互相穿过。它不能确定推杆是否脱开、踏板是否断裂或实际刹车能否工作。')
+        line()
     supplements(out,table)
     return '\n'.join(out).rstrip()+'\n'
 

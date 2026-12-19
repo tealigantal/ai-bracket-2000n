@@ -60,9 +60,17 @@ def publish(branches):
             if (out/'extended'/'summary.json').is_file():
                 collect(out/'extended',folder/'extended')
             build({'surface':surface,'smooth':smooth,'dense':dense,'hull':hull}[branch])
+    if 'hull' in branches and (hull.RELEASE/'summary.json').is_file():
+        from .spacing import save as publish_spacing
+        publish_spacing()
     if 'extended' in branches and (RESULT/'extended'/'summary.json').is_file():
         from .terminal import collect
         collect()
+    if 'hull' in branches and (hull.WORK/'checkpoints.json').exists():
+        from .hull_replay import TRIAL,FILE as controls,verify
+        verify(TRIAL)
+        controls.parent.mkdir(exist_ok=True,parents=True)
+        dump(controls,load(TRIAL))
     coupons()
     (RESULT/'comparison.csv').write_text(table(),encoding='utf8',newline='\n')
     from .transmission import save as publish_transmission

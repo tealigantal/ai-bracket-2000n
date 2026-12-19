@@ -29,10 +29,14 @@ def stream(path):
     return h.hexdigest()
 
 
-def timeline(count=COUNT,travel=stroke,point_of_view=camera):
-    page=(TARGET/'extension.html').read_text(encoding='utf8')
-    table=json.loads(re.search(r'<script id="payload" type="application/json">(.*?)</script>',page).group(1))
-    evidence={q['case']:q for q in load(TARGET/'clearance.json')}
+def timeline(count=COUNT,travel=stroke,point_of_view=camera,guarded_data=None):
+    if guarded_data is None:
+        page=(TARGET/'extension.html').read_text(encoding='utf8')
+        table=json.loads(re.search(r'<script id="payload" type="application/json">(.*?)</script>',page).group(1))
+        evidence={q['case']:q for q in load(TARGET/'clearance.json')}
+    else:
+        table=guarded_data
+        evidence=None
     keys=['frame_zero_based','second','head_mm','camera_x','camera_y','camera_z',
           'aim_x','aim_y','aim_z','lens_mm','roll_deg','f_stop']
     phases={}
@@ -40,7 +44,7 @@ def timeline(count=COUNT,travel=stroke,point_of_view=camera):
         data=table[name]
         keys.extend([name+'_'+suffix for suffix in ('foot_kN','step_interpolated','removed','state')])
         marks=data['reference']
-        gap=evidence[marks['case']]['certificates'][0]['head_mm']
+        gap=evidence[marks['case']]['certificates'][0]['head_mm'] if evidence is not None else np.inf
         threshold=[0.,marks['peak']['head_mm'],marks['first_loss']['trigger_head_mm'],
                    marks['paths']['negative_z']['trigger_head_mm'],gap]
         assert np.min(np.diff(threshold))>0
