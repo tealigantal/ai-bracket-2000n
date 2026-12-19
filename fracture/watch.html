@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>逐帧观察 · 四家 AI 的刹车踏板</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b1219;--pane:#121e28;--edge:#2b3b48;--glow:#72efcf;--paper:#f3f7fc;--dim:#adbdca;--warm:#ffc47c;--red:#ff907d;--code:Consolas,"SFMono-Regular",monospace}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.5 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:2070px;padding:0 clamp(16px,3.5vw,66px);margin:0 auto}
+header,.flex,.line,.tools,.ctrl,.clock,footer,.end,.reader-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.line,.end,footer,.reader-top{justify-content:space-between}
+header{padding:22px 0 19px;border-bottom:1px solid var(--edge);gap:18px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,1.9vw,32px);font-weight:660;line-height:1.33}
+h2{font-size:clamp(19px,1.5vw,25px);line-height:1.4}h3{font-size:17px}
+.logo{display:flex;align-items:center;gap:16px}.logo svg{width:42px;height:44px;color:var(--glow);flex-shrink:0}
+.small,small,#origin,footer{font-size:14px;color:var(--dim)}
+.ind{font:600 13px/1.6 var(--code);letter-spacing:.1em;color:var(--glow)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+button,select{cursor:pointer;background:#182633;color:var(--paper);font-weight:600;font-family:inherit;font-size:15px;line-height:1.45;border:1px solid #344755;border-radius:6px;min-height:40px;padding:7px 14px;transition:background-color .13s}
+button:not(:disabled):hover,select:hover{background:#243c4c}button:disabled,select:disabled{opacity:.45;cursor:default}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+a{color:var(--glow);text-underline-offset:5px}button.primary{background:var(--glow);color:#032722;border-color:var(--glow);font-weight:bold}button.primary:not(:disabled):hover{background:#b2fbe8}
+#movie{display:none}.icon{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:42px;padding-inline:10px}.icon svg{width:18px;height:18px}
+.tools{justify-content:flex-end;gap:9px}.tools .small{max-width:35vw;overflow-wrap:anywhere}
+#tip{background:#35261a;color:#ffcea0;border:1px solid #6e4a32;padding:12px 16px;border-radius:6px;margin-top:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(412px,1fr);align-items:stretch;gap:clamp(18px,2.05vw,37px);margin-top:24px}
+#stage{position:relative;display:grid;place-items:center;background:#060b10;border-radius:9px;overflow:hidden;aspect-ratio:16/9;width:100%}
+#stage video{display:block;width:100%;height:100%;position:absolute;object-fit:contain}
+#stage:fullscreen{border-radius:0}#stage:fullscreen video{max-width:100%;max-height:100%}
+#blank{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;width:100%;height:100%;padding:6% 9%;background:radial-gradient(ellipse at 22% 8%,#1b3741,transparent 68%),#0e1c25}
+#blank h2{font-size:clamp(20px,2vw,32px);letter-spacing:.01em}
+#blank p{max-width:34em;color:#bdd2de;font-size:clamp(13px,1.01vw,17px)}
+#blank strong{font:700 clamp(25px,3.3vw,46px) var(--code);color:var(--glow)}
+[hidden]{display:none!important}
+.scrub{height:21px;position:relative;margin:12px 0}
+#seek{position:absolute;left:0;top:0;margin:0;width:100%;height:21px;cursor:pointer;accent-color:var(--glow)}
+.ctrl,.clock{gap:9px}.ctrl{flex-wrap:nowrap}.clock{margin-left:auto;color:var(--dim);font:600 17px/1 var(--code);white-space:nowrap}.clock b{color:var(--paper)}
+#speed{font:600 15px var(--code);min-height:40px;max-width:93px}#play{min-width:81px}
+#origin{font-size:13px;margin-top:12px;overflow-wrap:anywhere}
+aside{background:var(--pane);border:1px solid var(--edge);border-radius:10px;overflow:hidden;padding:21px 22px;display:flex;flex-direction:column}
+.reader-top{font:600 14px var(--code);color:var(--glow);letter-spacing:.045em;margin-bottom:13px}
+#frame{font-size:15px;color:#c4d5dd;letter-spacing:.01em}
+#measurement{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin:18px 0 12px}
+#metric{font:600 clamp(25px,2.5vw,46px)/1.3 var(--code);letter-spacing:-.04em;color:var(--glow)}
+#kind{font-size:15px;color:#c5d4de}
+#samples{width:100%;border-collapse:collapse;font-size:clamp(13px,1.04vw,16px);text-align:right}
+#samples tr{border-top:1px solid var(--edge)}
+#samples td,#samples th{padding:13px 0 13px 6px;font-weight:500;line-height:1.5}
+#samples th{color:var(--dim);font-size:14px;white-space:nowrap}
+#samples td{font-family:var(--code);font-size:1.04em}
+#samples td:first-child,#samples th:first-child{text-align:left;font-family:inherit;padding-left:0}
+#samples td:first-child{font-size:1em;font-weight:640}#samples td:last-child{font-family:inherit;font-size:.955em}
+#samples tr.focus{color:var(--glow)}#samples .damage{color:var(--warm)}#samples .loss{color:var(--red)}
+#samples tr.detail td{font-family:inherit;font-size:1em}
+#caption{padding:14px 0 13px;font-size:15px;color:#c3d4e0;line-height:1.67;border-top:1px solid var(--edge)}
+.end{margin-top:auto;align-items:flex-end;padding-top:8px;gap:12px}
+.end a{font-size:14px}.end button{font-size:14px;padding:5px 9px;min-height:33px}
+.line{margin:29px 0 13px}#chapters{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+#chapters button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;font-weight:550;min-height:80px;padding:13px 14px;border-color:#2c3c49;border-radius:6px;text-align:left;background:#13212c}
+#chapters b{font:600 15px/1 var(--code);color:var(--dim)}#chapters button[aria-current=true]{border-color:var(--glow);background:#153332;color:#99f8df}#chapters button[aria-current=true] b{color:var(--glow)}
+#chapters button:not(:disabled):hover{background:#224251}
+.chap{display:flex;align-items:center;justify-content:space-between;width:100%;gap:7px}
+.chap small{font-weight:400;font-size:13px}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px}nav span{color:var(--dim);font-size:14px;margin-right:10px}nav button{font-size:14px;background:transparent;border-color:#324658;min-height:36px}
+footer{margin:25px 0 24px;border-top:1px solid var(--edge);padding-top:17px;gap:8px 20px}
+footer p{max-width:72em}footer a{white-space:nowrap}
+@media(max-width:1300px){main{padding-inline:2.3vw}aside{padding:16px 17px}.grid{grid-template-columns:minmax(0,1.9fr) minmax(377px,1fr)}.ctrl{flex-wrap:wrap}.ctrl,.clock{gap:6px}.clock{font-size:15px}.ctrl button{padding-inline:9px}#play{min-width:64px}#chapters button{padding:12px 10px}#samples td,#samples th{padding-block:10px}#caption{font-size:14px}.tools .small{max-width:25vw}}
+@media(max-width:1020px){main{padding:0 3.6vw}.grid{grid-template-columns:1fr}aside{gap:0}#samples td,#samples th{font-size:16px}#chapters{grid-template-columns:repeat(4,1fr)}#metric{font-size:33px}.tools .small{max-width:45vw}.clock{font-size:16px}#samples tr.detail td{font-size:16px}.line{margin-top:22px}#measurement{margin:8px 0 11px}}
+@media(max-width:690px){.grid{margin-top:15px}header{padding:15px 0 13px;gap:12px}.tools{justify-content:flex-start}.tools .small{max-width:100%;order:2;width:100%}.logo svg{width:31px;height:33px}.logo{gap:10px}#chapters{grid-template-columns:repeat(2,1fr);gap:7px}#chapters button{min-height:70px}.clock{margin-left:0;order:5;justify-content:flex-end;flex:1;font-size:15px}.ctrl{gap:6px}#origin{margin-top:8px}.scrub{margin:7px 0}#blank{padding:5% 7%;gap:6px}#blank h2{font-size:17px}#blank p{font-size:13px}#blank strong{font-size:23px}#samples th{font-size:12px}#samples td,#samples tr.detail td{font-size:14px}#samples td:last-child{font-size:13px}.end{gap:8px}#caption{font-size:14px}aside{padding:14px 12px}.small{font-size:13px}#speed,.ctrl button{min-height:36px;min-width:36px;font-size:13px;padding:6px 7px}#play{min-width:57px}#kind{font-size:14px}.reader-top{font-size:13px}#frame{font-size:13px}.line{gap:4px}nav button{font-size:13px;padding:6px 8px}.ind{font-size:12px}}
+@media(max-width:380px){#samples th{font-size:11px}#samples td,#samples tr.detail td{font-size:12px}#samples td:last-child{font-size:11px}.ctrl{gap:4px}#blank p{font-size:12px}.logo{gap:8px}#chapters button{font-size:14px}.clock{font-size:14px}#metric{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">
+<svg viewBox="0 0 43 45" aria-hidden="true"><path fill="currentColor" d="M2 5h17l3 8H2zm5 13h17l3 8H7zm5 13h17l3 8H12zM23 5h6l12 34h-6z"/></svg>
+<div><p class="ind">MPV　/　虚拟试验台</p><h1>四家 AI 的踏板，哪里先断？</h1></div>
+</div>
+<div class="tools">
+<span class="small" id="status" role="status">正在读取帧表</span>
+<button id="data">只看数据</button><button class="primary" id="browse">选择本地视频</button>
+<input tabindex="-1" id="movie" type="file" accept=".mp4,video/mp4" aria-label="选择本地发布视频">
+</div>
+</header>
+<div id="tip" role="alert" hidden></div>
+<section class="grid">
+<div>
+<div id="stage">
+<video id="screen" playsinline preload="metadata" aria-label="数值试验回放"></video>
+<div id="blank"><span class="ind">逐帧数据　/　无视频</span><h2 id="headline"></h2><strong id="big"></strong><p id="help">选择本地试验视频，或直接拖动进度条查看数据。文件只在本机读取。</p></div>
+</div>
+<div class="scrub"><input id="seek" aria-label="移动到指定帧" type="range" min="0" max="3599" step="1" value="0"></div>
+<div class="ctrl">
+<button class="icon primary" id="play">播放</button>
+<button class="icon" id="prev" title="上一帧，左方向键" aria-label="上一帧"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h2v16H5zm14 0v16L8 12z"/></svg></button>
+<button class="icon" id="next" title="下一帧，右方向键" aria-label="下一帧"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 4h2v16h-2zM5 4v16l11-8z"/></svg></button>
+<select id="speed" aria-label="回放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="mute">静音</button><button class="icon" id="expand" title="全屏播放" aria-label="全屏播放"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6"/></svg></button>
+<div class="clock"><b id="time">00:00</b><span>/</span><span>02:30</span></div>
+</div>
+<p id="origin"></p>
+</div>
+<aside aria-labelledby="subheading">
+<div class="reader-top"><span id="chapter"></span><span id="frame"></span></div>
+<h2 id="subheading"></h2>
+<div id="measurement"><span id="kind"></span><b id="metric"></b></div>
+<table id="samples" aria-label="当前帧的测量与判定"></table>
+<p id="caption"></p>
+<div class="end"><a id="evidence" target="_blank" rel="noopener noreferrer">查看原始数据 ↗</a><button id="tsv">导出当前帧</button></div>
+</aside>
+</section>
+<div class="line"><h3>七段试验与读数</h3><span class="small">按空格播放或暂停，用左右键逐帧查看。时间和帧号以完整回放为准。</span></div>
+<div id="chapters" role="group" aria-label="章节"></div>
+<nav id="tags" aria-label="关键时刻"><span>跳到关键帧</span></nav>
+<footer>
+<p>力控与行程控制分别计算。画面变速，节点位置在快照之间插值。金属断裂参数未经实测标定，不能据此推断实车踩断力。</p>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/tealigantal/ai-bracket-2000n">实验方法与原稿 ↗</a>
+</footer>
+</main>
+<script id="records" type="application/json">__JSON__</script>
+<script>__MONITOR__</script>
+</body></html>

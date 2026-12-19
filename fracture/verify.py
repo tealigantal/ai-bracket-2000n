@@ -160,6 +160,9 @@ def audit():
         from .transfer_titles import verify as check_gauges_cues
         check_gauges_film()
         check_gauges_cues()
+    if (RESULT/'film'/'pedal-study.html').is_file():
+        from .watch import verify as check_monitor
+        check_monitor()
     if (RESULT/'film'/'study.csv').is_file():
         from .study import verify as check_study
         check_study()

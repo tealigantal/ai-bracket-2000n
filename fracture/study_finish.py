@@ -129,11 +129,11 @@ def preflight():
         content.extend(['[CHAPTER]','TIMEBASE=1/1000',f'START={off*1000}',f'END={(off+d)*1000}','title='+label])
         off+=d
     profile.write_text('\n'.join(content)+'\n',encoding='utf8',newline='\n')
-    temp=OUT/'panels.mp4'
+    temp=OUT/'panel-test-4k.mp4'
     compose(playlist,sound,profile,temp)
     probe(temp,3840,selected)
     match(paths,selected,temp)
-    small=OUT/'panels-1080p.mp4'
+    small=OUT/'panel-test-1080p.mp4'
     downsample(temp,small)
     probe(small,1920,selected)
     excerpt(small,sound)
