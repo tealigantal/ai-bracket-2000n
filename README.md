@@ -33,6 +33,19 @@
 
 下载 HTML 后在浏览器打开。选 500 N、1500 N 或 2 kN 查看踏面位移。选某一家的“孔边撕穿”可定格四个工位，切到“整套总成”看变形。**力和破坏读自积分步，几何在相邻快照之间插值**，不同工位到行程后分别停止。数值模型没有实测标定的断裂参数、真实焊缝、鞋底和车辆止挡。
 
+### 脚力保持在 15 kN 会怎样
+
+**四套都在停止加力后撕穿了孔边。** 持续升力时看到的 15.85 至 16.13 kN 不能当作最低撕穿力。这次按相同速率从零升到 15 kN，随后保持 15 kN 不变。踏面仍在运动。下表从到达设定力的 81 ms 开始重新计时。
+
+|15 kN 保持|达到设定力时的位移|多久出现局部破坏|多久出现单侧撕穿|多久到达 160 mm|
+|---|---:|---:|---:|---:|
+|[豆包](results/fracture/ramp/cases/doubao-hold15.csv)|50.01 mm|3.52 ms|4.83 ms|7.48 ms|
+|[Qwen](results/fracture/ramp/cases/qwen-hold15.csv)|50.04 mm|3.46 ms|4.80 ms|7.44 ms|
+|[DeepSeek](results/fracture/ramp/cases/deepseek-hold15.csv)|57.13 mm|6.44 ms|7.50 ms|10.04 ms|
+|[Kimi](results/fracture/ramp/cases/kimi-hold15.csv)|35.46 mm|5.06 ms|6.12 ms|9.04 ms|
+
+[逐批对照](results/fracture/ramp/TRIALS.md#保压前和持续加力组能否重合)核对了四套各自保压前的 337 个完整批次。与持续升力组相比，脚力、位移、能量等 24 列完全一致，支座反力的最大差小于 0.001 N。四套都因达到 160 mm 行程提前结束，整臂仍相连。保压期间仍有动能，不能从这些毫秒数推断材料的长期寿命。
+
 ### 改用压头控制行程
 
 [**四家三维观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/inspect.html) · [**45 秒录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/observe.mp4) · [快照与插值说明](FRACTURE.md#四家同步三维观察台)

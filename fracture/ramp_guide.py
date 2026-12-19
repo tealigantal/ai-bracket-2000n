@@ -229,6 +229,18 @@ def render():
                           '—' if disp is None else f'{disp:.4f}',f"{100*r['kinetic_over_internal']:.3f}%",
                           f"{100*r['end_energy_error_over_work']:+.4f}%",str(ok)+' / '+str(len(q)),r['deleted']])
     table(['工况','答卷','2000 N 时位移 mm','动能 / 内力功','末批功差','快照复核','退出单元数'],items)
+    pairs=[(r,r.get('common_ramp')) for r in rows if r.get('common_ramp')]
+    if pairs:
+        line('## 保压前和持续加力组能否重合')
+        line()
+        line('各次保压从零重新求解。到首次达到上限之前的完整批次，与同一答卷持续加力组逐列核对。'
+             '两列支座反力的浮点求和顺序可能变动，单列最大绝对差。'
+             '其余 24 列、已发生的损伤起始及退出记录要求完全相同。核对时不跨越加载曲线分叉的批次。')
+        line()
+        table(['工况','答卷','完整批次','核对至 ms','吊耳最大差 N','推杆最大差 N'],
+              [[MODE[r['profile']],link(r),c['batches'],f"{c['through_ms']:.4f}",
+                f"{c['max_body_difference_N']:.6f}",f"{c['max_fork_difference_N']:.6f}"]
+                for r,c in sorted(pairs,key=lambda pair:(pair[0]['cap_N'],NAMES.index(pair[0]['name'])))])
     line('## 支座反力和总成运动是否相符')
     line()
     line('把踏面脚力、两端吊耳对总成的约束力、推杆约束力按正负号相加，结合质量和阻尼重算可沿加载方向运动的节点的质心。'

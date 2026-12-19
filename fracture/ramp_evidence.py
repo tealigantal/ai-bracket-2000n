@@ -114,6 +114,35 @@ def accepted_forces(prg,dt,rows):
     assert np.all(a<=np.cumsum(rows[:,24]*change)+2.)
 
 
+def same_ramp(path,d,rows,prg):
+    """Check the *recorded* common history up to, but not beyond, the plateau."""
+    if prg.hold!=60:return None
+    base=path.with_name(d['name']+'-rise.json')
+    if not base.is_file():return None
+    before=load(base)
+    assert before['name']==d['name'] and before['profile']=='rise'
+    assert prg.rate==PROFILES['rise'].rate and prg.config(d['name'])==PROFILES['rise'].config(d['name'])
+    assert before['dt_ms']==d['dt_ms']
+    curve=np.loadtxt(base.with_suffix('.csv'),delimiter=',',skiprows=1,ndmin=2)
+    n=min(len(curve),int(np.sum(rows[:,25]<=prg.end()-prg.hold)))
+    assert n>0
+    common=rows[:n]
+    reference=curve[:n]
+    deterministic=np.r_[0:21,23:26]
+    # Support reactions are reduced by atomic floating-point summation.
+    # They are diagnostic only. Measure any resulting roundoff separately.
+    np.testing.assert_array_equal(common[:,deterministic],reference[:,deterministic])
+    maximum=np.max(np.abs(common[:,21:23]-reference[:,21:23]),axis=0)
+    end=int(common[-1,0])
+    for v in ('onset','losses'):
+        sub=lambda a:[e for e in a[v] if e[1]<=end]
+        assert sub(d)==sub(before)
+    return dict(reference=before['case'],batches=n,through_ms=float(common[-1,25]),
+                through_step=end,matched_columns=len(deterministic),
+                max_body_difference_N=round(float(maximum[0]),9),
+                max_fork_difference_N=round(float(maximum[1]),9))
+
+
 def review(path):
     d=load(path)
     assert d['name'] in OFFICIAL and path.stem==d['case']==d['name']+'-'+d['profile']
@@ -236,7 +265,8 @@ def review(path):
        accepted_until_ms=round(tstop,8),last_complete=kinematics(completed[-1]),
        max_batch_speed_m_s=round(float(np.max(speed[completed])),5),
        raw_last_batch_shoe_mm=round(float(rows[-1,1]),4),raw_last_batch_ms=round(last*dt,6),
-       spacing_columns=['step','pivot_lower_mm','output_lower_mm'],spacing_mm=proof,momentum=mechanics)
+       spacing_columns=['step','pivot_lower_mm','output_lower_mm'],spacing_mm=proof,momentum=mechanics,
+       common_ramp=same_ramp(path,d,rows,prg))
 
 
 def summary(records):
