@@ -1,12 +1,14 @@
 """A separate reading guide for externally imposed pedal force, in solver time."""
-from .force_ramp import ROOT,PROFILES
+from .force_ramp import ROOT
+from .force_levels import PROFILES,HOLDS,ORDER
 from .evidence import load
 from .tracking import NAMES
 
 PAGE=ROOT/'TRIALS.md'
 LABEL=dict(zip(NAMES,['豆包','Qwen','DeepSeek','Kimi'],strict=True))
-MODE={'rise':'标准速率','slow':'速率减半','slower':'四分之一速率','coarse':'粗网格','fine':'细网格',
+MODE={'rise':'基准速率','slow':'速率减半','slower':'四分之一速率','coarse':'粗网格','fine':'细网格',
       'step':'时间步缩短','right':'右偏 35 mm','hold14':'14 kN 保压','hold15':'15 kN 保压'}
+MODE.update({k:f'{n/1000:g} kN 保压' for n,k in HOLDS.items()})
 STOPS={'time':'程序到时','stroke':'踏面到行程','arm_span':'整臂路径中断','shoe_free':'踏面路径中断',
        'face_turned':'踏面背转','patch_lost':'加载面脱离','crossed_fork':'越过推杆',
        'numerical_limit':'数值中止','contact_search':'接触中止'}
@@ -109,6 +111,31 @@ def render():
                     location(r['first_parts']),fmt(tear(r))]
         table(['答卷','触发损伤 kN','最早软化的零件','首个单元退出 kN','最早退出的零件','孔边撕穿 kN'],
               [stages(r) for r in primary])
+    plateau=[n for n in ORDER if any(k+'-'+HOLDS[n] in index for k in NAMES)]
+    if plateau:
+        line('## 不再增加脚力，裂口还会继续吗')
+        line()
+        line('每次从零开始，按前述速率升到目标力后保持不变，最多 60 ms。下表列出到达目标力后多久发生孔边单侧撕穿。'
+             '“未见”要求保压记录满 60 ms。提前停止列出原因。若发生在升力途中，则单列当时的施加力。'
+             '本测试为动态加载，保压时仍可能有显著运动，不能据此认定材料发生蠕变。')
+        line()
+        def at_plateau(n,k):
+            r=index.get(k+'-'+HOLDS[n])
+            if r is None:return '—'
+            if r['numerically_censored']:return '数值中止'
+            x=tear(r)
+            if x is None:
+                if r['status']=='time':
+                    assert abs(r['accepted_until_ms']-PROFILES[HOLDS[n]].end())<.00001
+                    return '未见'
+                return STOPS[r['status']]
+            delay=x['time_ms']-n/200-6.
+            return f'{delay:.2f} ms' if delay>=0 else '升力中 '+fmt(x)+' kN'
+        table(['目标力',*LABEL.values()],
+              [[f'{n/1000:g} kN',*[at_plateau(n,k) for k in NAMES]] for n in plateau])
+        line('同一列只给出已计算的离散工况。没有在两个目标力之间插值，也没有假设破坏随保压力单调。'
+             '能保持 60 ms 不撕穿的方案仍可能有损伤或明显变形。')
+        line()
     for profile,prg in PROFILES.items():
         current=list(group(profile))
         if not current:continue
@@ -139,9 +166,13 @@ def render():
                 max_t=r['accepted_until_ms']
                 hold=min(prg.hold,max(0.,max_t-(prg.cap/prg.rate+6)))
                 if r['observed_N']<prg.cap-.001:hold=0.
-                details.append([link(r),f'{hold:.2f}',elapsed(r['first_loss']),elapsed(tear(r))])
+                start=next((v for v in r['levels'] if v['force_N']==prg.cap),None)
+                position=f"{start['shoe_mm']:.2f}" if start else '—'
+                details.append([link(r),f'{hold:.2f}',position,elapsed(r['first_loss']),elapsed(tear(r)),
+                                f"{r['last_complete']['shoe_mm']:.2f}"])
             if details:
-                table(['答卷','保压记录约 ms','达到设定力后多久首次局部破坏','达到设定力后多久撕穿'],details)
+                table(['答卷','保压记录约 ms','达到设定力时位移 mm','保压后多久首次局部破坏',
+                       '保压后多久撕穿','停止前末个完整批次位移 mm'],details)
     assert seen==set(index)
     line('## 这些力对网格和加力速度有多敏感')
     line()

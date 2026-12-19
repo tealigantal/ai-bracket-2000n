@@ -1,0 +1,96 @@
+{
+  "time_ms": 85.69857400000001,
+  "force_N": 15939.714800000002,
+  "width": 3840,
+  "height": 2160,
+  "steady_camera": true,
+  "code": "10359f18ea6f45595a1711e02e95cd25fdb238b4304ff6fc2cdb774e74a4288b",
+  "cells": [
+    {
+      "name": "doubao",
+      "status": "one_side_open",
+      "removed": 12,
+      "shoe_mm": 83.7048,
+      "camera_mm": [
+        109.0,
+        -9.0,
+        -80.0
+      ],
+      "aim_mm": [
+        0.0,
+        -2.0,
+        -76.0
+      ],
+      "lens_mm": 53.0,
+      "bank_deg": 0.0,
+      "f_stop": 9.5
+    },
+    {
+      "name": "qwen",
+      "status": "one_side_open",
+      "removed": 12,
+      "shoe_mm": 83.93138,
+      "camera_mm": [
+        689.0,
+        -9.0,
+        -80.0
+      ],
+      "aim_mm": [
+        580.0,
+        -2.0,
+        -76.0
+      ],
+      "lens_mm": 53.0,
+      "bank_deg": 0.0,
+      "f_stop": 9.5
+    },
+    {
+      "name": "deepseek",
+      "status": "damage_onset",
+      "removed": 0,
+      "shoe_mm": 85.59375,
+      "camera_mm": [
+        1269.0,
+        -9.0,
+        -80.0
+      ],
+      "aim_mm": [
+        1160.0,
+        -2.0,
+        -76.0
+      ],
+      "lens_mm": 53.0,
+      "bank_deg": 0.0,
+      "f_stop": 9.5
+    },
+    {
+      "name": "kimi",
+      "status": "local_loss",
+      "removed": 4,
+      "shoe_mm": 62.34707,
+      "camera_mm": [
+        1849.0,
+        -9.0,
+        -80.0
+      ],
+      "aim_mm": [
+        1740.0,
+        -2.0,
+        -76.0
+      ],
+      "lens_mm": 53.0,
+      "bank_deg": 0.0,
+      "f_stop": 9.5
+    }
+  ],
+  "sources": [
+    "7e950b7e22a7a4fb16e518af88338b8c2131f84e325d3d1a84b367a0ddd68c48",
+    "b4cc9df89514eb8e2dc2ddede3db41cb733422103cedbb958dc390c7ec15fe2e",
+    "133616df4d35d5f40d8ebf83dfa82e89df952c4129e2ebf970dacbbb5b46c406",
+    "c8c702b604585f53f68fce877e059329cda90836dd6d05985456b7159545421e"
+  ],
+  "renderer": "e6b1f3354c3ac1f8bafdf27a746bc6bc7af035e9a35a4eb9e4dc296b846ada40",
+  "asset": "same-force.png",
+  "bytes": 6806554,
+  "sha256": "fc07d267ca860648105e5f839d6dfaf871bb92361ec80109e77a3765e6d6c4be"
+}

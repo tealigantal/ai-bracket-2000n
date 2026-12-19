@@ -12,7 +12,8 @@ from . import hull
 from .cinema import array
 from .evidence import DIAG,load,dump
 from .faces import separate
-from .force_ramp import PROFILES,WORK,ROOT,signature,LIMIT
+from .force_ramp import WORK,ROOT,signature,LIMIT
+from .force_levels import PROFILES
 from .model import PARTS
 from .payload import pack
 from .ramp_balance import balance,validate_centroid
@@ -205,7 +206,8 @@ def review(path):
     # Invert the analytical command so a plateau never picks the final state.
     levels=[]
     disp2=None
-    for value in LEVELS:
+    ordered=sorted(set(LEVELS)|({prg.cap} if prg.hold==60 else set()))
+    for value in ordered:
         if value>threshold+1.e-6:continue
         lo,hi=0.,tstop
         for _ in range(50):

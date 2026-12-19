@@ -129,7 +129,9 @@ def audit():
         from .force_check import verify as check_force_device
         check_force_device()
     if (RESULT/'ramp'/'summary.json').is_file():
+        from .force_levels import check as check_plateaus
         from .ramp_evidence import verify as check_applied
+        check_plateaus()
         check_applied()
     if (RESULT/'ramp'/'motion').is_dir():
         from .ramp_motion import verify as check_ramp_motion
@@ -148,6 +150,9 @@ def audit():
     if (RESULT/'film'/'prescribed.csv').is_file():
         from .force_film import verify as check_direct
         check_direct()
+    if (RESULT/'film'/'same-force.json').is_file():
+        from .force_plate import verify as check_plate
+        check_plate()
     from .check_gauge import review as gauge_review
     gauge_review(RESULT/'gauges.json')
     for path in (RESULT/'gauges').glob('*.json'):gauge_review(path)
