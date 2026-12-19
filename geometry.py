@@ -10,7 +10,7 @@ from bench import Assembly, entry, ROOT, write
 FACES = [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
 
 
-def boundary(m):
+def boundary(m,with_nodes=False):
     vertices,quads,owners,parts = [],[],[],[]
     for name,ids in m.group.items():
         skin = {}
@@ -36,7 +36,10 @@ def boundary(m):
         for q,i in skin.values():
             quads.append([loc[v] for v in q])
             owners.append(i)
-    return dict(xyz=m.xyz[vertices].round(5).tolist(),faces=quads,parts=parts),np.asarray(owners)
+    result = (dict(xyz=m.xyz[vertices].round(5).tolist(),faces=quads,parts=parts),np.asarray(owners))
+    if with_nodes:
+        return (*result,np.asarray(vertices))
+    return result
 
 
 def export(m,file):
