@@ -30,6 +30,8 @@ Qwen 首次流在 12:13:44 UTC 结束，收到模型标识，未收到任何可�
 
 ## 当前进度
 
+[DeepSeek 原稿](entries/deepseek.json)的五项配置已锁定。普通钢厚臂配调质钢销，核价 99.18 点，[预算与装配记录](results/deepseek/design.json)可复核。其余稿件仍在接收，尚无最终排名。
+
 已公开[结构和计价方案](METHOD.md)、[预算分布](results/budget.json)及[参考总成三档网格数据](results/checks/reference)。在中行程锁住输出端，踏面中心施力 2000 N。粗、中、细网格位移依次为 1.318061、1.324335、1.326355 mm。中细差约 0.15%。三档推杆反力幅值均为 8000 N 左右。这里只核验了静力参考件，未评定参赛作品。
 
 在 Python 3.12、NumPy、SciPy 环境运行 `python -m unittest -v` 和 `python budget.py` 可复核基础测试与计价。将环境变量 `CCX` 指向 CalculiX 2.24 可执行程序后，运行 `python bench.py reference --cases reference --levels 1 2 3`，记录写入 `work/replay`。离线复算不会调用任何模型。
@@ -50,6 +52,8 @@ Qwen 首次流在 12:13:44 UTC 结束，收到模型标识，未收到任何可�
 |[局部塑性](results/checks/pliant)|2.5179|3.0346|3.0761|
 |[超限对照](results/checks/weak)|5.1270|6.3832|6.4294|
 
-弹性参考的微小负值来自卸去 15 N 预载。两个塑性算例的结果随网格明显变化，只验证能区分阈值两侧。独立复核参考件 2000 N，理想轴套得到 1.3243 mm，换成只压不拉接触并留 0.05 mm 径向间隙后得到 1.7479 mm。变化包含了消除空隙所需的运动。具体记录见[接触敏感性](results/checks/reference/contact-2.json)。
+弹性参考的微小负值来自卸去 15 N 预载。两个塑性算例的结果随网格明显变化，只验证能区分阈值两侧。细网格单次 1500 N 加卸载另得到 [3.323 mm](results/checks/pliant/refine-3.json) 和 [7.020 mm](results/checks/weak/refine-3.json)，相对原始位置测量，无预载或五次历史。独立复核参考件 2000 N，理想轴套得到 1.3243 mm，换成只压不拉接触并留 0.05 mm 径向间隙后得到 1.7479 mm。变化包含了消除空隙所需的运动。具体记录见[接触敏感性](results/checks/reference/contact-2.json)。
+
+换向项的原始 basic 输入使用 5 s 斜坡端点。另用[复核脚本](reverse_hold.py)分开 1 s 加载和 5 s 保载，参考件[换向读数](results/checks/reference/hold20-1.json)一致。评分沿用冻结流程。500 N、1500 N 和 2000 N 各次峰值均已包含独立 5 s 平台。
 
 仅用于虚拟教学。没有真实车型图纸或样件，也不涉及供应商报价、实车、制造、采购、认证及安全建议。

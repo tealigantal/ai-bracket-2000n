@@ -1,0 +1,37 @@
+{
+  "version": "4.5.17 LTS",
+  "objects": {
+    "reference": {
+      "arm": {
+        "vertices": 2242,
+        "faces": 2244,
+        "volume_mm3": 119146.58733665726
+      },
+      "left": {
+        "vertices": 672,
+        "faces": 672,
+        "volume_mm3": 25476.132926796898
+      },
+      "output": {
+        "vertices": 602,
+        "faces": 600,
+        "volume_mm3": 3354.291122377583
+      },
+      "pad": {
+        "vertices": 1274,
+        "faces": 1272,
+        "volume_mm3": 33000.0
+      },
+      "pivot": {
+        "vertices": 698,
+        "faces": 696,
+        "volume_mm3": 9541.102414565112
+      },
+      "right": {
+        "vertices": 672,
+        "faces": 672,
+        "volume_mm3": 25476.132926796876
+      }
+    }
+  }
+}
