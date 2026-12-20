@@ -1,0 +1,21 @@
+{
+  "asset": "pedal-sync-4k.mp4",
+  "release": "fracture-1",
+  "bytes": 86419269,
+  "sha256": "3238d5521bd59bfe3e88b07a8c853b10299f41b37be5750425b3d3c2142d9c92",
+  "width": 3840,
+  "height": 2160,
+  "fps": 24,
+  "frames": 384,
+  "seconds": 16,
+  "video": "H.264 BT.709",
+  "audio": null,
+  "solver": "hull",
+  "grid": 2,
+  "limit_mm": 160,
+  "renderer": "Blender 4.5.17 Cycles",
+  "camera": "four matched 1920x1080 views",
+  "frame_cache_signature": "f8b3b4d37ef3539f354e7119db7291c645bf8dfaa9b2efa68a7ea2cf7c6c45c7",
+  "matched_signature": "2a9e3e34bcb162bd772851b10c8441453056401ec0b5d232e500a40b852aac15",
+  "timeline_sha256": "ccf62a8f246ca6e3cf587f03fa4bd7d0dafb72618e5b7d1a3c9e31ce5b2c0df3"
+}

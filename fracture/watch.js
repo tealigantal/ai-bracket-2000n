@@ -4,7 +4,7 @@ const {fps,frames,names,keys,chapters,files}=source;
 const video=$('screen'),last=frames.length-1;
 const short=['同力巡视','四家原稿','保持脚力','同程对比','推杆脱开','网格对照','试验结论'];
 const marks=[['15.94 kN 同力',408],['原稿和预算',48*fps],['保持 7.10 ms',75*fps],
-             ['压头 80.10 mm',2141],['确认销臂分开',96*fps+495],['三种网格 94 mm',135*fps]];
+             ['压头 80.10 mm',2141],['Qwen 只剩表层',2142],['确认销臂分开',96*fps+495],['三种网格 94 mm',135*fps]];
 const phases={loading:'加载中',no_onset:'未触发损伤',peak_reached:'已到峰值',damage:'已触发软化',
  damage_onset:'已触发软化',local_loss:'局部破坏',loss:'局部破坏',one_side_open:'单侧撕穿',
  tear:'单侧撕穿',split:'路径中断',arm_span:'整臂断开',shoe_free:'踏面脱开',
@@ -62,7 +62,8 @@ function getView(i){
     const [h,a]=d;tag='压头行程';number=fixed(h)+' mm';head=['设计','阻力 kN','退出个数','状态'];
     lines=a.map(([f,n,s],k)=>[names[k],fixed(f),String(n),phases[s]]);
     tones=a.map(r=>keyState(r[2]));
-    note='四套踏板按相同的压头行程对齐。阻力按向前回看 1 mm 的均值显示。退出个数指失去承载能力的实体单元。';
+    note=i===2142?'Qwen 外缘一列的中间两层已经退出，两面各剩一层。按右方向键看下一帧。':
+        '阻力取此前 1 mm 的均值。表格统计全件，色块只标一侧的 12 个单元。撕穿另按三维连通性判断。';
     break;
   }
   case 'transfer':{
@@ -265,6 +266,7 @@ $('tsv').onclick=()=>{
  const v=getView(ui.i);
  const list=[['总片帧号','秒','章节',v.tag],[''+ui.i,(ui.i/fps).toFixed(6),v.ch.title,v.number],[],v.head,...v.lines,[],[v.note],[v.ch.link]];
  if(v.ch.id==='force')list.push([],...instrumentCSV(ui.i));
+ if(v.ch.id==='compare')list.push([],...sectionCSV(ui.i));
  const csv='\ufeff'+list.map(a=>a.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
  const link=node('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
  link.download='pedal-frame-'+z(ui.i,4)+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);

@@ -53,6 +53,7 @@ def frames():
          for grid in basis['mesh']['deepseek']]
     force=rows(FOLDER/'prescribed.csv')
     common=rows(FOLDER/'synchronized.csv')
+    strips=instruments.ligament(basis,NAMES)
     transfer=rows(FOLDER/'transfer.csv')
     parts=[]
     for j,r in enumerate(index):
@@ -74,7 +75,7 @@ def frames():
         elif key=='compare':
             v=common[i]
             assert r['head_mm']==v['head_mm']
-            d=[float(v['head_mm']),[[float(v[n+'_foot_kN']),int(v[n+'_removed']),v[n+'_state']] for n in NAMES]]
+            d=[float(v['head_mm']),[instruments.section(v,n,strips[n]) for n in NAMES]]
         elif key=='transfer':
             v=transfer[i]
             assert r['head_mm']==v['head_mm']
@@ -102,6 +103,8 @@ def frames():
     assert len(parts)==FRAMES
     assert parts[408][1]==1 and parts[408][2]=='kimi'
     assert parts[75*FPS][1]==7.1 and parts[75*FPS][2][2][2]=='loss'
+    assert [parts[i][1][1][3].bit_count() for i in (2141,2142,2143)]==[8,10,12]
+    assert 4095^parts[2142][1][1][3]==(1<<2)+(1<<11)
     assert parts[96*FPS+495][4]=='separation_certified'
     return parts
 

@@ -42,11 +42,11 @@ async function main(){
     await p.setViewportSize({width:w,height:w>1000?974:845});
     const issues=await p.evaluate(()=>{
        const issues=[];
-       for(const i of [0,408,1007,1008,1392,1800,1919,2141,2304,2799,2976,3240,3599]){
+       for(const i of [0,408,1007,1008,1392,1800,1919,2141,2142,2143,2304,2799,2976,3240,3599]){
          seek(i);
          if(ui.i!==i||+$('seek').value!==i||!$('frame').textContent.includes(('0000'+i).slice(-4)))issues.push('seek '+i);
          if(document.documentElement.scrollWidth>innerWidth)issues.push('root '+i);
-         for(const el of document.querySelectorAll('main,aside,header,#samples,.ctrl,.line,.end,#blank,.tools,.reader-top,td,th,#chapters button,#meter,#loadCells')){
+         for(const el of document.querySelectorAll('main,aside,header,#samples,.ctrl,.line,.end,#blank,.tools,.reader-top,td,th,#chapters button,#meter,#loadCells,#sections,#ligament')){
             if(el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2)issues.push(el.tagName+' '+(el.className||el.id)+' '+i);
          }
        }
@@ -62,6 +62,13 @@ async function main(){
       if(/undefined|null|NaN|Infinity/.test(d))throw Error('plot '+i);
       if(!$('meter').hidden!==(v.ch.id==='force'))throw Error('averages at '+i);
       seen.add(v.ch.id);
+      if(!$('ligament').hidden!==(v.ch.id==='compare'))throw Error('section '+i);
+      if(v.ch.id==='compare')for(let k=0;k<4;k++){
+        const bits=layersAt(i,k);
+        if((bits.every(Boolean))!==(frames[i][1][k][2]==='one_side_open'))throw Error('tear '+i);
+        const sel=$('sections').children[k].querySelectorAll('.slots>i');
+        if(sel.length!==12||[...sel].some((el,j)=>el.classList.contains('gone')!==!!bits[j]))throw Error('layers '+i);
+      }
       if(i<1008)for(let k=0;k<4;k++){
         const q=cellAt(i,k),t=frames[i][3][k][4];
         if(q.end>t||(q.n<q.a.length-1&&q.a[q.n+1][0]<=t))throw Error('source frame '+i);
@@ -82,7 +89,7 @@ async function main(){
   await csv.delete();
   for(const w of [1520,390]){
     await p.setViewportSize({width:w,height:w>1000?960:850});
-    for(const frame of [408,1152,1800,2141,2799,3240,3599]){
+    for(const frame of [408,1152,1800,2141,2142,2799,3240,3599]){
       await p.evaluate(n=>{seek(n);document.activeElement.blur();scrollTo(0,0)},frame);
       const bad=await p.evaluate(()=>[...document.querySelectorAll('#plot text')].filter(q=>{
          const t=q.getBBox();return t.x<0||t.x+t.width>720||t.y<0||t.y+t.height>405;
@@ -93,6 +100,11 @@ async function main(){
         await p.screenshot({path:path.join(published,'monitor.png'),fullPage:true});
       }
     }
+  }
+  for(let j=0;j<3;j++){
+    await p.evaluate(n=>seek(n),2141+j);
+    const val=await p.evaluate(()=>[...$('sections').children[1].lastChild.children].map(e=>+e.classList.contains('gone')).join(''));
+    assert.equal(val,['110110110110','110111111110','111111111111'][j]);
   }
   console.log('Compared',unique.reduce((x,y)=>x+y),'frame records at',sized.length,'widths');
   await p.locator('[data-jump="408"]').press('Enter');
@@ -112,9 +124,9 @@ async function main(){
     const all=await p.evaluate(()=>files.map(q=>q.id));
     for(const item of [
        {key:'force',file:path.resolve(lab,'../force/pedal-force-4k.mp4'),ids:[0,408,1007]},
-       {key:'compare',file:path.resolve(lab,'../pedal-sync-4k.mp4'),ids:[1920,2141,2303]},
+       {key:'compare',file:path.resolve(lab,'../pedal-sync-4k.mp4'),ids:[1920,2141,2142,2143,2303]},
        {key:'transfer',file:path.resolve(lab,'../transfer/pedal-transfer-4k.mp4'),ids:[2304,2799,2975]},
-       {key:'full',file:path.join(lab,'pedal-study-4k.mp4'),ids:[0,408,1800,2141,2799,3240,3599]}]){
+       {key:'full',file:path.join(lab,'pedal-study-4k.mp4'),ids:[0,408,1800,2141,2142,2799,3240,3599]}]){
        if(all.includes(item.key))playlist.push(item);
     }
   }
@@ -127,11 +139,14 @@ async function main(){
      for(const i of item.ids){
        await p.evaluate(n=>seek(n),i);
        await p.waitForFunction(n=>ui.i===n&&!video.seeking&&video.readyState>=2&&Math.floor(video.currentTime*fps)===n-lower(),i);
-       if([408,1800,2141,2799].includes(i)){
+       if([408,1800,2141,2142,2799].includes(i)){
          for(const width of [1520,390]){
            await p.setViewportSize({width,height:width===390?835:960});
            await p.evaluate(()=>{document.activeElement.blur();scrollTo(0,0)});
            await p.screenshot({path:path.join(tmp,item.key+'-'+i+'-'+width+'.png'),fullPage:true});
+           if(checkCuts&&item.key==='compare'&&i===2142&&width===1520&&process.argv.includes('--poster')){
+             await p.screenshot({path:path.join(published,'section-2142.png'),fullPage:true});
+           }
          }
        }
      }

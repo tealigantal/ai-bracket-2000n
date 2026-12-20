@@ -39,10 +39,54 @@ function meter(frame){
   text('interval',times.size===1?[...times][0]+'　/　'+$('windowSize').value+' 批平均':
        '各工位按停止时刻取样，导出可查看各自时间。');
 }
+function layersAt(i,k){
+  const bits=frames[i][1][k][3];
+  return Array.from({length:12},(_,b)=>(bits>>b)&1);
+}
+function sectionCSV(frame){
+  const out=[['销孔一侧，0 表示保留，1 表示退出'],['设计','厚度原始坐标 mm','孔内侧列','中间列','外缘列']];
+  names.forEach((key,k)=>{
+    const bits=layersAt(frame,k);
+    for(let layer=0;layer<4;layer++){
+       out.push([key,(-6+3*layer)+' 至 '+(-3+3*layer),...bits.slice(3*layer,3*layer+3)]);
+    }
+  });
+  out.push(['这里只观察 12 个单元，撕穿状态另按整个三维模型判断。']);
+  return out;
+}
+function stripDiagram(i){
+  const wrap=$('sections');
+  if(!wrap.children.length){
+    names.forEach((key,k)=>{
+      const cell=node('div'),tag=node('span',key);
+      tag.style.color=ink[k];cell.append(tag);
+      const group=node('div');group.className='slots';group.setAttribute('role','img');
+      for(let j=0;j<12;j++)group.append(node('i'));
+      cell.append(group);wrap.append(cell);
+    });
+  }
+  names.forEach((key,k)=>{
+    const bits=layersAt(i,k),group=wrap.children[k].lastChild;
+    if(group.dataset.bits===bits.join(''))return;
+    group.dataset.bits=bits.join('');
+    let detail=[key+'　从孔边到外缘'];
+    bits.forEach((lost,j)=>{
+      const el=group.children[j];
+      el.classList.toggle('gone',!!lost);
+      const layer=Math.floor(j/3)+1,col=j%3+1;
+      const status=lost?'退出':'保留';
+      el.title='第 '+layer+' 层，第 '+col+' 列，'+status;
+      detail.push(el.title);
+    });
+    group.setAttribute('aria-label',detail.join('。'));
+  });
+}
 function updatePanel(i,v){
   const isForce=v.ch.id==='force';
   $('meter').hidden=!isForce;
   if(isForce)meter(i);
+  $('ligament').hidden=v.ch.id!=='compare';
+  if(!$('ligament').hidden)stripDiagram(i);
   if(ui.clip)return;
   drawPlot(i,v);
 }

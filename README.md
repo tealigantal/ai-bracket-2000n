@@ -113,6 +113,10 @@
 
 [**四家三维观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/inspect.html) · [**45 秒录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/observe.mp4) · [快照与插值说明](FRACTURE.md#四家同步三维观察台)
 
+**只差一帧，Qwen 的销孔就从内部开到了表面。** 打开[离线播放器](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-study.html)，点“只看数据”和「Qwen 只剩表层」。用左右键查第 2141 至 2143 帧。由孔边通往外缘的 12 个单元依次退出 8 个、10 个、12 个。在中间一帧，两侧表面还连着，中间两层已经失去承载能力。四家用同一条压头行程，脚下阻力不同。
+
+[4K 四分屏定格](results/fracture/film/sync-221.png) · [逐层看第 2142 帧](results/fracture/film/section-2142.png) · [判读方法和四路画面校验](FRACTURE.md#四家同程对比)
+
 下载 HTML 后用浏览器打开。试试选豆包，点“单侧撕穿前”，再点“隐藏推杆销”和“网格”。压头走到 80.08 mm 时，豆包和 Kimi 的孔边已经撕穿，Qwen 尚有一小段金属相连，DeepSeek 还没有单元退出。切回整套总成可以对照变形。
 
 ![四套踏板在同一压头行程下的推杆孔，红色表示失效后新露出的材料面](results/fracture/hull/inspect.png)

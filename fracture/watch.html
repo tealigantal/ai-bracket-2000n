@@ -76,9 +76,16 @@ footer p{max-width:72em}footer a{white-space:nowrap}
 #loadCells{margin:8px 0 4px;font-size:13px;gap:4px}
 #loadCells b{display:block;font:600 clamp(17px,1.5vw,22px)/1.45 var(--code)}
 #interval{color:var(--dim);font:13px/1.55 var(--code)}
-#meter:not([hidden])~#caption{font-size:14px;padding:9px 0 6px}
-aside:has(#meter:not([hidden])) #measurement{margin:6px 0 7px}
-aside:has(#meter:not([hidden])) #samples td,aside:has(#meter:not([hidden])) #samples th{padding-block:8px}
+#ligament{padding:11px 0 13px;border-top:1px solid var(--edge)}
+#ligament small{font-size:13px}
+#sections{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:13px;text-align:center;padding-top:9px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:6px auto 0;max-width:76px}
+.slots i{height:11px;background:#54717f;border-radius:1px}
+.slots .gone{background:repeating-linear-gradient(130deg,#ff907d,#ff907d 4px,#84382b 4px,#84382b 6px)}
+@media(max-width:410px){#sections{gap:6px;font-size:12px}#ligament small{font-size:12px}}
+#meter:not([hidden])~#caption,#ligament:not([hidden])~#caption{font-size:14px;padding:9px 0 6px}
+aside:has(:is(#meter,#ligament):not([hidden])) #measurement{margin:6px 0 7px}
+aside:has(:is(#meter,#ligament):not([hidden])) #samples td,aside:has(:is(#meter,#ligament):not([hidden])) #samples th{padding-block:8px}
 @media(max-width:420px){#loadCells,#interval{font-size:12px}.meter-head,#windowSize{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -126,6 +133,10 @@ aside:has(#meter:not([hidden])) #samples td,aside:has(#meter:not([hidden])) #sam
  </select></div>
  <div id="loadCells"></div>
  <p id="interval"></p>
+</section>
+<section id="ligament" hidden>
+ <div class="meter-head"><span>孔边 → 外缘</span><small>4 层　·　红色表示退出</small></div>
+ <div id="sections"></div>
 </section>
 <p id="caption"></p>
 <div class="end"><a id="evidence" target="_blank" rel="noopener noreferrer">查看原始数据 ↗</a><button id="tsv">导出当前帧</button></div>

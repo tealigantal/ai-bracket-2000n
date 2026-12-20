@@ -73,6 +73,47 @@ def channels(force,names):
     return dict(windows=list(WINDOWS),series=records,indices=indexes,first=losses),out.getvalue()
 
 
+def ligament(basis,names):
+    """Three columns by four thickness layers, one strip on the -z side.
+
+    Locate the strip by its reference geometry, on the y <= 75 side of the
+    radial line at y = 75 mm. Keep neighboring columns out of its count.
+    """
+    out={}
+    for n in names:
+        mesh=basis['mesh'][n][1]
+        events=basis['runs']['stroke'][n][1]
+        targets=[]
+        for part,outline,column in mesh['columns']:
+            axis=sorted(-z for y,z in outline if y==75. and z<0.)
+            if part==0 and len(axis)==2 and all(y<=75. for y,z in outline):
+                targets.append((axis,column))
+        targets.sort()
+        assert [edge for edge,_ in targets]==[[7.1,13.4],[13.4,19.7],[19.7,26.]]
+        assert all([(low,high) for _,low,high in group]==[(-6,-3),(-3,0),(0,3),(3,6)]
+                   for _,group in targets)
+        sequence=[group[j][0] for j in range(4) for _,group in targets]
+        assert len(set(sequence))==12
+        times={i:at for i,at,*_ in events['events']}
+        assert len(times)==len(events['events'])
+        # Test this observation against the independent full connectivity check.
+        assert max(times[e] for e in sequence)==events['cut']
+        out[n]=(sequence,times)
+    assert len({tuple(v[0]) for v in out.values()})==1
+    return out
+
+
+def section(row,station,strip):
+    ids,times=strip
+    head=float(row['head_mm'])
+    removed=sum(t<=head for t in times.values())
+    assert removed==int(row[station+'_removed'])
+    mask=sum(1<<i for i,e in enumerate(ids) if times[e]<=head)
+    state=row[station+'_state']
+    assert (mask==4095)==(state=='one_side_open')
+    return [float(row[station+'_foot_kN']),removed,state,mask]
+
+
 def extract():
     from .study import NAMES
     rows=csv.DictReader((FOLDER/'prescribed.csv').read_text(encoding='utf8').splitlines())
