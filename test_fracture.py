@@ -10,6 +10,23 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_snapshot_residuals_round_in_both_directions(self):
+        from fracture.dense_spacing import residual,FINE,ROUNDING
+        from fracture.spacing import separation
+        from fracture.hull_test import BOX
+        raw=np.array([.00499,-.00499,1.00715,-.00002,.09501,-101.62345],dtype='f4')
+        coarse=np.rint(raw.astype(float)*100).astype(np.int64)
+        extra=residual(raw,coarse)
+        self.assertEqual(extra.dtype,np.dtype('i1'))
+        self.assertEqual(list(extra[:2]),[50,-50])
+        np.testing.assert_allclose(FINE*(coarse*100+extra),raw,atol=.0000501,rtol=0.)
+        with self.assertRaises(AssertionError):residual(raw,coarse+1)
+        a=BOX[None]
+        self.assertEqual(separation(a,a+[1.001,0,0]),0)
+        self.assertTrue(.00080<separation(a,a+[1.001,0,0],ROUNDING)<=.00082)
+        self.assertEqual(separation(a,a+[1.0001,0,0],ROUNDING),0)
+        with self.assertRaises(AssertionError):separation(a,a,0)
+
     def test_pin_certificate_requires_an_unbroken_terminal_run(self):
         from fracture.gap_history import final_run
         proof={'lower_mm':.1}

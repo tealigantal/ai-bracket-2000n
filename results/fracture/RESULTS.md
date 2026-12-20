@@ -4,7 +4,7 @@
 
 直接规定脚力的另一套试验见 [逐步加力与保压](ramp/TRIALS.md)。两种加载程序分别统计。
 
-合计 96 条按行程驱动的过载时程，其中 11 条因数值问题中止。在其余 85 条中，15 条未见实体单元退出，0 条检测到踏板臂整体跨度或踏面到两孔的金属路径中断。延长段包含与基础行程相同的前段。不同设置的结果相关，不能用这些数字估计故障率。
+合计 100 条按行程驱动的过载时程，其中 11 条因数值问题中止。在其余 89 条中，16 条未见实体单元退出，0 条检测到踏板臂整体跨度或踏面到两孔的金属路径中断。延长段包含与基础行程相同的前段。不同设置的结果相关，不能用这些数字估计故障率。
 
 **没有得到四家踏板臂断成两截的力。** 下表的脚力峰值指首次局部破坏前跨过的最大阻力。一个销孔撕穿一侧，或推杆销整体从孔中脱开，踏板臂都可能仍然相连。
 
@@ -48,6 +48,15 @@
 | [DeepSeek](smooth/cases/deepseek-centre-main.json) | 15.17 | 78.8 | 15.03 | 84.7 | 7.56 | 89.9 | 94.7 | 单侧撕穿 |
 | [Kimi](smooth/cases/kimi-centre-main.json) | 14.88 | 48.4 | 14.67 | 58.1 | 10.54 | 66.1 | 69.5 | 单侧撕穿 |
 
+### 加密孔壁取样
+
+| 答卷 | 峰值 kN | 峰值行程 mm | 局部破坏前 kN | 局部破坏 mm | 撕穿前 kN | 撕穿 mm | 降至半载 mm | 材料状态 |
+|---|---|---|---|---|---|---|---|---|
+| [豆包](dense/cases/doubao-centre-main.json) | 14.95 | 64.1 | 14.88 | 68.0 | 10.25 | 77.0 | 80.4 | 单侧撕穿 |
+| [Qwen](dense/cases/qwen-centre-main.json) | 14.94 | 60.8 | 14.86 | 67.8 | 9.86 | 76.9 | 80.4 | 单侧撕穿 |
+| [DeepSeek](dense/cases/deepseek-centre-main.json) | 15.37 | 82.3 | — | — | — | — | — | 未见局部破坏 |
+| [Kimi](dense/cases/kimi-centre-main.json) | 14.98 | 48.8 | 14.81 | 58.6 | 10.66 | 66.5 | 69.9 | 单侧撕穿 |
+
 ### 初版轴心
 
 | 答卷 | 峰值 kN | 峰值行程 mm | 局部破坏前 kN | 局部破坏 mm | 撕穿前 kN | 撕穿 mm | 降至半载 mm | 材料状态 |
@@ -81,6 +90,7 @@
 | 整圈分力 | 细网格 | [14.84 / 84.8](ring/cases/doubao-centre-fine.json) | [14.83 / 84.6](ring/cases/qwen-centre-fine.json) | [15.01 / 未见局部破坏](ring/cases/deepseek-centre-fine.json) | [14.87 / 72.1](ring/cases/kimi-centre-fine.json) |
 | 三维面搜索 | 中网格 | [中止 @ 55.6](surface/cases/doubao-centre-main.json) | [中止 @ 56.0](surface/cases/qwen-centre-main.json) | [15.21 / 84.8](surface/cases/deepseek-centre-main.json) | [14.93 / 67.6](surface/cases/kimi-centre-main.json) |
 | 三维曲面搜索 | 中网格 | [中止 @ 58.4](smooth/cases/doubao-centre-main.json) | [中止 @ 58.4](smooth/cases/qwen-centre-main.json) | [15.17 / 89.9](smooth/cases/deepseek-centre-main.json) | [14.88 / 66.1](smooth/cases/kimi-centre-main.json) |
+| 加密孔壁取样 | 中网格 | [14.95 / 77.0](dense/cases/doubao-centre-main.json) | [14.94 / 76.9](dense/cases/qwen-centre-main.json) | [15.37 / 未见局部破坏](dense/cases/deepseek-centre-main.json) | [14.98 / 66.5](dense/cases/kimi-centre-main.json) |
 | 初版轴心 | 粗网格 | [14.85 / 64.7](cases/doubao-centre-coarse.json) | [14.85 / 64.6](cases/qwen-centre-coarse.json) | [15.14 / 79.7](cases/deepseek-centre-coarse.json) | [14.91 / 54.2](cases/kimi-centre-coarse.json) |
 | 初版轴心 | 中网格 | [14.86 / 78.3](cases/doubao-centre-main.json) | [14.86 / 77.5](cases/qwen-centre-main.json) | [15.18 / 89.9](cases/deepseek-centre-main.json) | [14.88 / 66.0](cases/kimi-centre-main.json) |
 | 初版轴心 | 细网格 | [中止 @ 59.2](cases/doubao-centre-fine.json) | [中止 @ 59.2](cases/qwen-centre-fine.json) | [15.01 / 未见局部破坏](cases/deepseek-centre-fine.json) | [14.87 / 72.1](cases/kimi-centre-fine.json) |
@@ -183,6 +193,7 @@
 | [整圈分力](ring/proof.json) | +0.19% 至 +0.57% | -0.17% 至 -0.11% | 4.5 |
 | [三维面搜索](surface/proof.json) | +2.51% 至 +4.17% | +2.42% 至 +2.77% | 4.5 |
 | [三维曲面搜索](smooth/proof.json) | +0.18% 至 +0.56% | -0.17% 至 -0.10% | 4.5 |
+| [加密孔壁取样](dense/proof.json) | +0.19% 至 +0.58% | -0.17% 至 -0.11% | 4.5 |
 | [实体间距对照](hull/proof.json) | +0.19% 至 +0.57% | -0.17% 至 -0.11% | 4.5 |
 
 | 中网格正踩最大值 | 有效条数 | 峰值动能占内力功 | 峰值力不平衡 | 5 mm 后最大功差占比 |
@@ -191,6 +202,7 @@
 | 整圈分力 | 4 | 0.233% | 1.038% | 0.002% |
 | 三维面搜索 | 2 | 0.215% | 2.064% | 0.002% |
 | 三维曲面搜索 | 2 | 0.233% | 1.042% | 0.002% |
+| 加密孔壁取样 | 4 | 0.229% | 1.475% | 0.002% |
 | 初版轴心 | 4 | 0.233% | 1.038% | 0.002% |
 
 显式动力计算会有惯性和振动。360° 孔壁一圈上的接触力平衡、整体支承反力平衡、功差和实体间是否重叠是不同的检查。凸包重叠指标取离散快照的最大值，不能当作实际穿透深度。对应重叠也可能发生在首次删除以前。
@@ -209,6 +221,10 @@
 | 三维曲面搜索 | 豆包 | 15 | 55.6 | 0.271 | — |
 | 三维曲面搜索 | Kimi | 44 | 160.2 | 0.044 | 0.032 |
 | 三维曲面搜索 | Qwen | 15 | 55.6 | 0.279 | — |
+| 加密孔壁取样 | DeepSeek | 40 | 160.2 | 0.000 | — |
+| 加密孔壁取样 | 豆包 | 44 | 160.2 | 0.000 | 0.000 |
+| 加密孔壁取样 | Kimi | 44 | 160.2 | 0.000 | 0.000 |
+| 加密孔壁取样 | Qwen | 42 | 160.2 | 0.000 | 0.000 |
 | 实体间距对照 | DeepSeek | 77 | 300.2 | 0.000 | 0.000 |
 | 实体间距对照 | 豆包 | 78 | 300.2 | 0.000 | 0.000 |
 | 实体间距对照 | Kimi | 78 | 300.2 | 0.000 | 0.000 |

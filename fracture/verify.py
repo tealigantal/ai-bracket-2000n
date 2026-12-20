@@ -113,6 +113,9 @@ def audit():
     check_forces()
     from .inclusion import verify as check_overlap
     check_overlap()
+    if (RESULT/'dense'/'spacing.json').is_file():
+        from .dense_spacing import verify as check_precise_spacing
+        check_precise_spacing()
     if (RESULT/'hull'/'summary.json').exists():
         from .spacing import verify as check_clearances
         check_clearances()

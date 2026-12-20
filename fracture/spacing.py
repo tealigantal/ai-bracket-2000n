@@ -27,7 +27,8 @@ def simple(a,b):
     return np.maximum(s.min(2)-t.max(2),t.min(2)-s.max(2)).max(1)
 
 
-def separation(a,b):
+def separation(a,b,rounding=UNCERTAINTY):
+    assert 0<rounding<=UNCERTAINTY
     # Cap reported separations to allow early exclusion on x/y/z.
     assert len(a)>0 and len(b)>0
     amin,amax=a.min(1),a.max(1)
@@ -45,7 +46,7 @@ def separation(a,b):
         if missing.any():
             bound[missing]=np.maximum(bound[missing],gaps(aa[missing],bb[missing]))
         low=min(low,float(np.min(bound)))
-    return max(0,floor((low-UNCERTAINTY)*1.e5))/1.e5
+    return max(0,floor((low-rounding)*1.e5))/1.e5
 
 
 def controls():

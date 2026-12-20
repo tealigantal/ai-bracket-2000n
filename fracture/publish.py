@@ -60,6 +60,11 @@ def publish(branches):
             if (out/'extended'/'summary.json').is_file():
                 collect(out/'extended',folder/'extended')
             build({'surface':surface,'smooth':smooth,'dense':dense,'hull':hull}[branch])
+    if 'dense' in branches and (dense.RELEASE/'summary.json').is_file():
+        from .dense_spacing import save as precise_spacing,NAMES
+        if all((dense.RELEASE/'snapshots'/(n+'-centre-main.json')).exists() and
+               (hull.RELEASE/'cases'/(n+'-centre-main.json')).exists() for n in NAMES):
+            precise_spacing()
     if 'hull' in branches and (hull.RELEASE/'summary.json').is_file():
         from .spacing import save as publish_spacing
         publish_spacing()
