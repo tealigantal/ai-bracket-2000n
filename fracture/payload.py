@@ -17,7 +17,7 @@ def pack(a):
     return base64.b64encode(data).decode('ascii')
 
 
-def skin(m,part,eroded):
+def skin(m,part,eroded,*,wide=False):
     # The exposed surface plus both potential new sides on deleted faces.
     # A face is shown iff the owner is live and its optional neighbour has gone.
     pending={}
@@ -40,6 +40,9 @@ def skin(m,part,eroded):
     faces=np.array(faces,np.int32)
     nodes,inverse=np.unique(faces[:,:4],return_inverse=True)
     faces[:,:4]=inverse.reshape(-1,4)
+    # A fourth-grid owner label can exceed signed 16-bit capacity even if
+    # the surface is small. Only the extended multi-grid viewer opts in.
+    if wide:return nodes,faces.astype('<i4')
     assert len(nodes)<32767 and len(m.cells)<32767
     return nodes,faces.astype('<i2')
 

@@ -10,6 +10,35 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_comparison_surface_preserves_fourth_mesh_owner_ids(self):
+        from fracture.payload import skin
+        m,p,_=geometry('deepseek',4)
+        ids,faces=skin(m,p,set(),wide=True)
+        self.assertEqual(faces.dtype,np.dtype('<i4'))
+        self.assertEqual(int(faces[:,4].max()),len(p)-1)
+        self.assertGreater(int(faces[:,4].max()),32767)
+        self.assertTrue((faces[:,:4]>=0).all() and (faces[:,:4]<len(ids)).all())
+        self.assertTrue((faces[:,5]>=-3).all())
+
+    def test_last_frames_wait_until_evidence_and_exclude_limit_batch(self):
+        import copy
+        from fracture import last_frames as f
+        rows=f.load(f.reach.ROOT/'summary.json')
+        row=next(r for r in rows if r['case']=='doubao-beyondRise')
+        d=f.valid_source(row,f.reach.ROOT)
+        m,p,_=geometry(row['name'],2)
+        frames,_,u=f.clock_samples(row,d,m,p)
+        self.assertEqual(len(u),len(row['frames']))
+        self.assertEqual(frames[-1]['step'],row['events']['last_complete']['step'])
+        self.assertLess(frames[-1]['step'],d['first_300_step'])
+        first=next(x for x in frames if x['plane'])
+        self.assertEqual(first['clock'],f.clock_tick(row['first_sustained']['time_ms']))
+        self.assertFalse(any(x['plane'] for x in frames if x['step']<first['step']))
+        self.assertIsNone(f.valid_source(dict(row,eligible=False),f.reach.ROOT))
+        fake=copy.deepcopy(row)
+        fake['frames'][-1]['step']=d['first_300_step']
+        with self.assertRaises(AssertionError):f.clock_samples(fake,d,m,p)
+
     def test_both_support_criteria_ignore_an_intact_but_detached_root(self):
         from fracture.supports import features,inspect,check_side
         for g in (1,2,3,4):

@@ -2,7 +2,9 @@
 
 [**直接看四家脚力与断裂读数**](#多大的脚力能踩断) · [**到 15 kN 后的两种结果**](#到-15-kn-后保持脚力销也会脱出吗) · [**每家交了什么**](#原稿成本与强度对照) · [**试验依据**](#试验依据及边界)
 
-**四家都在 100 点预算内完成了装配，2000 N 筛查全部通过。** 把脚力继续加大，中网格正踩的四个推杆销孔都先从一侧撕穿，随后整根销脱出。到 300 mm 行程上限，四条踏板臂仍然连着。首次有持续分离证据的快照对应 16.69 至 16.98 kN。把脚力升到 15 kN 后保持不变，四根销也都能脱出。这些是未做实物标定的动态过载结果，不能外推实车断裂力。
+**四家都在 100 点预算内完成装配，2000 N 筛查全部通过。** 中网格正踩时，四家的推杆销孔都从一侧撕穿，随后整根销脱出。持续加力的首次确认读数为 16.69 至 16.98 kN。改为升至 15 kN 后保持，四根销也能脱出。到 300 mm 行程上限，四条踏板臂仍然相连。
+
+**换成细网格，DeepSeek 先坏在两侧支架。** 在相同的两种施力程序下，停算前都没有确认销孔撕穿或整销脱出。[两种网格在同一时刻的结果](#加密网格后销还会脱出吗)显示，破坏路径会随网格改变。试验没有实物标定，不能用这些结果预测实车断裂力。
 
 [**150 秒 4K 一镜到底**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage-4k.mp4) · [**手机看 1080p**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage-1080p.mp4) · [同步销孔观察台](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage.html) · [字幕时间轴](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage.srt)
 
@@ -92,6 +94,27 @@
 [![达到 15 kN 后 8.439 毫秒，上组继续加力到 16.69 kN，豆包、Qwen 的推杆销均可与踏板分隔。下组保持 15 kN，此时没有一根得到确认](results/fracture/reach/compare.png)](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/reach/pair.html)
 
 到第 **8.439 ms**，上排有两根销已确认脱出。下排此时还没有。点「+1 批」三次走到 **9.158 ms**，下排的豆包和 Qwen 也出现了分离平面。点「全部脱出」，能看到另一侧金属仍然相连。页面只用实际保存的批末切面。某工位停止时，读数停在该工位最后一个未超限的批末。
+
+### 加密网格后，销还会脱出吗
+
+**同一份 DeepSeek 原稿，维持同样的 15 kN，推杆反力相差约 45 kN。** 看下面截图的下排。保持约 12.04 毫秒时，G2 的推杆销已经脱出，推杆反力接近零。G3 的推杆反力还有 45.05 kN，此时还没有单元失效。两张快照只相差约 5.4 微秒。这里的 45.05 kN 是推杆上的反力，脚下仍是 15 kN。
+
+[**换网格看最后几毫秒**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/reach/grids/bench.html) · [每一张三维快照的读数](results/fracture/reach/grids/frames.csv) · [时间和间隙怎样核对](FRACTURE.md#同一时刻看不同网格的整根销)
+
+[![上排继续加力，下排保持脚力。同一份 DeepSeek 原稿，各栏使用查询时刻之前或当时的三维快照](results/fracture/reach/grids/bench.png)](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/reach/grids/bench.html)
+
+进入观察台，点「定位脱开」就能跳到该栏**首次持续分离**的批末。青线两边分别是销和踏板。点「支架」看安装端，或点「末态」看各组最后一次有效记录。时间从到达 15 kN 起算。网格不同，每批的截止时间也略有差别，各格列出了快照时刻。
+
+|原稿|G2 持续加力|G3 持续加力|G2 保持 15 kN|G3 保持 15 kN|
+|---|---:|---:|---:|---:|
+|豆包|16.69 kN|16.83 kN|9.16 ms|10.37 ms|
+|Qwen|16.69 kN|16.83 kN|9.16 ms|10.37 ms|
+|DeepSeek|16.98 kN|未确认|12.04 ms|未确认|
+|Kimi|16.88 kN|16.93 kN|10.60 ms|11.08 ms|
+
+数字都取首次可以持续确认整根销离开踏板的快照。前两列取当时的脚力，后两列从达到 15 kN 起计时。[各组的撕穿、确认脱出和停止记录](results/fracture/reach/fine/COMPARISON.md) · [保持脚力时的四种反力读法](results/fracture/reach/grids/hold.csv)
+
+DeepSeek 在 G3 持续加力到 **17.39 kN** 时，支架开始有单元失效。最后一个有效批末为 **17.93 kN**，踏面位移 237.12 mm。保持 15 kN 时，支架在 **13.68 ms** 首次失效，最后一个有效批末为 **17.30 ms**。两组都因踏面受力区到达推杆站位而停止。两侧仍有材料相连，无法据此判断支架剩余强度，也不能把 17.93 kN 记成踩断力。
 
 **再把保持力调低。** 每档从零独立加力，以下读数从达到该档脚力起算。只列[首次有持续整销脱出证据的批末](results/fracture/reach/PULLOUT.md)。
 

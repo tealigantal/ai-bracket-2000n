@@ -165,6 +165,9 @@ def audit():
     if (RESULT/'supports'/'sides.csv').is_file():
         from .supports import verify as check_supports
         check_supports()
+    if (RESULT/'reach'/'grids'/'bench.html').is_file():
+        from .last_frames import verify as check_recent_frames
+        check_recent_frames()
     if (RESULT/'ramp'/'wide.json').is_file():
         from .wide_check import verify as check_wide_ring
         check_wide_ring()

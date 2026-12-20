@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>达到 15 kN 后，推杆销还在孔里吗？</title>
+<style>
+:root{color-scheme:dark;--ink:#eef3f7;--muted:#a7bbcc;--edge:#293a49;--a:#91c9ff;--b:#ffbe72;--mint:#72ead2;--red:#ff917b;--panel:#111c27}
+*{box-sizing:border-box}
+body{margin:0;background:#091019;color:var(--ink);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;padding:20px clamp(16px,2.9vw,56px) 28px;max-width:2050px}
+button,input{font-family:inherit;font-size:14px;line-height:1.35}
+button{border:1px solid var(--edge);border-radius:5px;padding:7px 13px;white-space:nowrap;background:#131f2b;color:#cfdae3;cursor:pointer}
+button:hover{color:white;border-color:#8294a6}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{color:#fff;background:#243746;border-color:#8eaabe}
+input:focus-visible,button:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+p,h1,h2,dl,dd{margin:0}
+header,.pair,nav,.clock,.buttons,.readout,.top,.column,.switches,.key,.copy,footer,.help{display:flex;align-items:center;gap:10px}
+header,.pair,.top,.column,.copy,footer,.help{justify-content:space-between}
+header{margin-bottom:15px}
+h1{font-size:clamp(21px,2vw,36px);line-height:1.35;letter-spacing:.015em;font-weight:700}
+.kicker{color:var(--mint);font:600 12px/1.8 Consolas,monospace;letter-spacing:.16em}
+nav{padding:4px;border-radius:8px;border:1px solid var(--edge);background:#0e1924;gap:4px}
+nav button{background:none;border:0;min-width:84px;font-weight:600}
+nav button[aria-pressed=true],#play{color:#0c2727;background:var(--mint)}
+.clock{background:var(--panel);padding:12px 18px;gap:22px;border:1px solid var(--edge);border-radius:8px}
+.readout{align-items:flex-end;gap:6px;min-width:164px}
+.readout p{font-size:13px;color:var(--muted)}
+.readout strong{font:600 29px/1.12 Consolas,monospace}
+.ticks{flex:1;position:relative;padding:6px 0}
+.ruler{display:flex;justify-content:space-between;color:var(--muted);font:12px/1.2 Consolas,monospace}
+#time{accent-color:var(--mint);width:100%;margin:3px 0 5px;display:block;cursor:pointer}
+#play{min-width:68px;font-weight:600}
+.buttons{gap:6px}
+#zoom{width:84px;accent-color:var(--mint);margin:0 3px}
+.pair{margin:13px 0 10px;flex-wrap:wrap}
+.switches{gap:6px;flex-wrap:wrap}
+.switches button{padding:5px 12px}
+small,.muted,.key{font-size:13px;color:var(--muted)}
+.key{gap:14px}
+.key span:before{content:"";display:inline-block;width:9px;height:9px;background:currentColor;border-radius:2px;margin-right:6px}
+.pin{color:var(--b)}.cut{color:var(--red)}.sep{color:var(--mint)}
+h2{font-size:16px;letter-spacing:.025em}
+.row{--color:var(--a)}.row+.row{--color:var(--b);margin-top:14px}
+.top{margin:0 0 7px;padding:0 2px}
+.top h2{color:var(--color)}
+.top small{font:14px Consolas,monospace;color:#d8e1eb}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(var(--grids),minmax(0,1fr))}
+article{border-radius:8px;border:1px solid var(--edge);background:var(--panel);overflow:hidden}
+.column{padding:9px 14px;gap:4px;border-bottom:1px solid #223442;line-height:1.35}
+.column b{font:600 16px Consolas,monospace;color:var(--color)}
+.column small{margin-left:7px}
+.column time{font:14px Consolas,monospace}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(144px,36%);min-height:202px}
+.scene{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,#293d50,#182838 69%,#111e2a)}
+.scene canvas{display:block;height:100%;width:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+.scene canvas:active{cursor:grabbing}
+.scene .tag{position:absolute;bottom:7px;left:9px;color:#e0e7ee;padding:3px 7px;background:rgba(9,16,25,.77);font-size:12px;border-radius:4px;max-width:calc(100% - 18px);pointer-events:none}
+.scene .tag:empty{display:none}
+.results{display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly;gap:4px;padding:10px 14px}
+.state{font-size:15px;font-weight:650;color:#c3d1dc;white-space:nowrap}
+.state.tearing{color:var(--red)}.state.free{color:var(--mint)}
+.results dt{font-size:12px;color:var(--muted);margin-bottom:-2px}
+.results dd{font:600 clamp(18px,1.43vw,28px)/1.26 Consolas,monospace}
+.results .foot{color:var(--color)}
+.results button{font-size:12px;align-self:start;padding:3px 8px;background:none;color:var(--mint);border-color:#36665f}
+.results button:disabled{color:#b0c4d6;opacity:1;border-color:var(--edge)}
+.card-off canvas{visibility:hidden}
+.card-off .scene:before{content:"暂无可比快照";display:grid;place-content:center;color:var(--muted);position:absolute;inset:0}
+.help{margin-top:14px;gap:12px;color:#c7d4dd;font-size:14px}
+.help p{border-left:2px solid var(--mint);padding-left:11px}
+#hint{text-align:right;max-width:55%}
+footer{margin-top:13px;color:var(--muted);font-size:13px;align-items:start}
+details{border-top:1px solid var(--edge);padding-top:12px;margin-top:12px;color:#bfd0df;font-size:14px}
+details p{margin:10px 0;max-width:115ch}
+summary{cursor:pointer}
+#issue{color:var(--b)}
+@media(min-height:1000px) and (min-width:1200px){.body{min-height:clamp(249px,24vh,395px)}}
+@media(min-width:1600px){.results{padding-inline:20px}.state{font-size:17px}.column{padding:10px 18px}.results dt{font-size:13px}}
+@media(max-width:1200px){.grid{gap:8px}main{padding:14px}.clock{gap:12px}.column small{font-size:11px}.body{grid-template-columns:minmax(0,1fr) 123px;min-height:190px}.results{padding:7px 9px}.state{font-size:14px}.column{padding-inline:10px}.column time{font-size:12px}.key{font-size:12px}.buttons button{padding:7px 10px}.buttons{gap:4px}.scene .tag{font-size:11px}.readout{min-width:125px}.readout strong{font-size:24px}}
+@media(max-width:1000px){.key{display:none}.clock{flex-wrap:wrap;padding:9px 12px}.clock .ticks{order:3;min-width:100%}header{flex-wrap:wrap}nav button{min-width:60px}.body{display:block}.scene{height:215px}.results{display:grid;grid-template-columns:auto auto;gap:5px 9px}.state{grid-column:1/3}.column small{display:none}.results button{margin-top:4px}.help,footer{flex-wrap:wrap}#hint{text-align:left;max-width:none}}
+@media(max-width:725px){.grid{grid-template-columns:1fr}.body{display:grid;grid-template-columns:1fr 121px}.results{display:flex}.scene{height:225px}.column small{display:inline}.top{align-items:baseline;flex-wrap:wrap;gap:3px}nav{width:100%}nav button{min-width:0;flex:1;padding:7px 6px}.clock{position:sticky;top:0;z-index:4;gap:7px}.readout strong{font-size:20px}.readout p{font-size:11px}.readout{min-width:90px}.buttons button{font-size:12px;padding:6px 7px}#play{min-width:45px}#first,#all{display:none}.pair{margin-bottom:12px}main{padding:12px}.switches button{font-size:13px;padding:6px 9px}.scene .tag{font-size:11px}#zoom{width:65px}.results dd{font-size:20px}.ruler{font-size:11px}h2{font-size:14px}.top small{font-size:12px}}
+</style></head>
+<body>
+<main>
+<header><div><p class="kicker">制动踏板 &nbsp; / &nbsp; 同一时间轴</p><h1>达到 15 kN 后，推杆销还在孔里吗？</h1></div>
+<nav aria-label="原稿"></nav></header>
+<div class="clock">
+<div class="readout"><div><p>达到 15 kN 后</p><strong id="stamp">—</strong></div><small>ms</small></div>
+<div class="ticks"><input id="time" type="range" aria-label="观察时刻" step="1"><div class="ruler"></div></div>
+<div class="buttons"><button id="play">播放</button><button id="first">起点</button><button id="prev">上一批</button><button id="next">下一批</button><button id="all">末态</button></div>
+</div>
+<div class="pair">
+<div class="switches">
+<button id="bore">推杆孔</button><button id="arm">总成</button><button id="root">支架</button>
+<button id="line">分离线</button><button id="mesh">网格</button><button id="hide">隐藏销</button>
+<input type="range" id="zoom" aria-label="放大倍数" min="60" max="300" value="100" step="5">
+<button id="reset">复位</button></div>
+<div class="key"><span class="pin">推杆销</span><span class="cut">新露表面</span><span class="sep">持续分离证据</span></div>
+</div>
+<p id="issue" role="status">正在解压离线快照…</p>
+<div id="panels">
+<section class="row"><div class="top"><h2>继续加力</h2><small>+200 N / ms</small></div><div class="grid"></div></section>
+<section class="row"><div class="top"><h2>保持脚力</h2><small>15.00 kN</small></div><div class="grid"></div></section>
+</div>
+<div class="help"><p id="count"></p><small id="hint">各栏只用观察时刻之前或当时的完整快照，超出范围后停在各自末帧。</small></div>
+<footer><span>拖动或用方向键旋转 · 双击恢复视角 · 点「分离线」核对间隙下界</span><span>动态数值过载 · 断裂参数未作实物标定 · 无法据此评定实车安全</span></footer>
+<details><summary>为什么同一列的时刻有细微差别？</summary>
+<p>每套试验从零用 81 毫秒升至 15 kN。以这一刻为时间零点。上排随后每毫秒再加 200 N，下排保持不变。观察台从踏面位移进入 100 mm 后的存档阶段开始。各工位的开始和停止时刻不同。DeepSeek 的默认观察时刻为保持 15 kN 后 12.05 ms，是看到两档网格结果后选的对照画面，不用于打分。</p>
+<p>顶部是共同的观察时刻。每一栏只显示不晚于它的最后一个有效完整批次。网格不同会改变步长，哪怕顶部时间相同，实际快照时刻和对应脚力也会相差少许。按「上一批」或「下一批」可走到任一工位的相邻记录。末帧后不外推，早于首帧时留空。数值保护中止或没有延长的工位不作判读。</p>
+<p>脚力是该批末的加载指令。推杆反力是截至该批、最近四批的压缩反力均值。红色表示单元退出后露出的内部表面。孔边单侧撕穿和整臂断开分别检查材料是否还相连。支架发生局部破坏时也可能没有销孔单侧撕穿。</p>
+<p>点每栏的「定位脱开」跳到持续分离记录的第一张。点「分离线」转到正交投影，青线和间隙下界只在已有连续证据时绘制。平面须把推杆销与仍承载的踏板臂、踏面所有节点分到两侧，间隙已扣除位移量化误差。若销发生局部材料失效，检查的是余下部分。没有分离证据无法证明仍在传力。</p>
+</details>
+</main>
+<template id="card">
+<article><div class="column"><div><b></b><small></small></div><time></time></div>
+<div class="body"><div class="scene"><canvas tabindex="0"></canvas><span class="tag"></span></div>
+<div class="results"><div class="state"></div><dl><dt>脚力 kN</dt><dd class="foot"></dd></dl><dl><dt>推杆反力 kN</dt><dd class="fork"></dd></dl><dl><dt>踏面位移 mm</dt><dd class="travel"></dd></dl><button>定位脱开</button></div></div>
+</article></template>
+<script id="roll" type="application/json">@@DATA@@</script>
+<script>
+@@CODE@@
+</script>
+</body>
+</html>
