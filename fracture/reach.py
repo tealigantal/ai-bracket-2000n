@@ -72,12 +72,17 @@ def sustained(frames):
 
 
 def assess(path):
+    return assess_with(path,PROFILES,common)
+
+
+def assess_with(path,programs,prefix_check):
+    """The sustained separation rule is independent of which earlier run supplies the prefix."""
     d=load(path)
-    p=PROFILES[d['profile']]
-    r=evidence.review(path,PROFILES)
+    p=programs[d['profile']]
+    r=evidence.review(path,programs)
     rows=np.loadtxt(path.with_suffix('.csv'),delimiter=',',skiprows=1,ndmin=2)
     u=coordinates(d)
-    matched=common(d,rows,p,u)
+    matched=prefix_check(d,rows,p,u)
     m,part,_=geometry(d['name'],p.grid)
     dead=np.zeros(len(m.cells),int)
     for cell,k,*_ in d['losses']:dead[cell-1]=k

@@ -163,7 +163,7 @@ def force(folder):
 
 def outputs():
     rows=list(pressing())
-    for base in (reach.ROOT,reach.ROOT/'fine',reach.ROOT/'fourth'):
+    for base in (reach.ROOT,reach.ROOT/'fine',reach.ROOT/'fourth',reach.ROOT/'levels'):
         if (base/'summary.json').is_file():rows+=list(force(base))
     index={(r['case'],r['moment'],r['side']):r for r in rows}
     assert len(index)==len(rows)

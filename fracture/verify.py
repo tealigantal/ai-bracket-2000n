@@ -162,6 +162,9 @@ def audit():
     if (RESULT/'reach'/'fourth'/'summary.json').is_file():
         from .fourth_reach import build as check_fourth_overtravel
         check_fourth_overtravel()
+    if (RESULT/'reach'/'levels'/'summary.json').is_file():
+        from .near import build as check_levels
+        check_levels()
     if (RESULT/'supports'/'sides.csv').is_file():
         from .supports import verify as check_supports
         check_supports()

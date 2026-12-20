@@ -10,6 +10,79 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_level_programs_share_history_and_restore_after_failure(self):
+        from fracture import near_driver as n
+        n.check()
+        self.assertEqual(set(n.LAWS),{'level14500G3','level14750G3','level14500G4','level14750G4'})
+        before=n.drive.PROFILES.copy()
+        for g in n.GRIDS:
+            n.prerequisites(g)
+            with self.assertRaisesRegex(RuntimeError,'intentional'):
+                with n.registered(g):
+                    self.assertEqual(n.rig.ForceDevice is n.WideDevice,g==4)
+                    for force in n.CAPS:
+                        law=n.LAWS[n.label(g,force)]
+                        self.assertEqual(law.end(),force/200+66)
+                        self.assertAlmostEqual(law.target(law.end()-60.25),force-50)
+                        self.assertAlmostEqual(law.target(law.end()-59.75),force)
+                    with n.drive.registered(n.label(g,14500),{}):
+                        raise RuntimeError('intentional')
+            self.assertEqual(before,n.drive.PROFILES)
+            self.assertEqual(n.rig.PROFILES,n.drive.BASE)
+            self.assertEqual(n.rig.LIMIT,160)
+            self.assertIs(n.rig.ForceDevice,n.WideDevice.__bases__[0])
+        for pair in [(1,14500),(3,15000),(4,14000)]:
+            with self.assertRaises(ValueError):n.label(*pair)
+
+    def test_level_alignment_checks_batches_events_and_snapshots(self):
+        from dataclasses import replace
+        from fracture import near as q, fine_driver
+        path=q.reach.ROOT/'fine'/'cases'/'deepseek-waitG3.json'
+        d=q.load(path)
+        rows=np.loadtxt(path.with_suffix('.csv'),delimiter=',',skiprows=1)
+        u=q.reach.coordinates(d)
+        p=replace(fine_driver.LAWS['waitG3'],reference='fine')
+        checked=q.alignment(d,rows,p,u)
+        self.assertGreater(checked['identical_snapshots'],0)
+        self.assertEqual(checked['columns'],24)
+        self.assertEqual(checked['plateau_ms'],81.)
+        j=checked['batches']
+        self.assertLessEqual(rows[j-1,25],81.)
+        self.assertGreater(rows[j,25],81.)
+        bad=rows.copy()
+        bad[j,1]+=1.
+        self.assertEqual(q.alignment(d,bad,p,u),checked)
+        bad[j-1,1]+=1.
+        with self.assertRaises(AssertionError):q.alignment(d,bad,p,u)
+        with self.assertRaises(AssertionError):q.alignment(d,rows[:j-1],p,u)
+        with self.assertRaises(AssertionError):q.alignment(dict(d,changes=[[1,0,0]]+d['changes']),rows,p,u)
+        moved=u.copy()
+        moved[:,:,0]+=1
+        with self.assertRaises(AssertionError):q.alignment(d,rows,p,moved)
+
+    def test_level_readings_do_not_extrapolate_or_backdate_separation(self):
+        from fracture import near as q
+        base=q.load(q.reach.ROOT/'summary.json')
+        for cap in (14500,14750):
+            sample=q.existing(cap,2,'doubao',base)
+            path=q.reach.ROOT/'cases'/(sample['case']+'.csv')
+            v=q.point(sample,path)
+            self.assertTrue(v['release_ms']>v['tear_ms']>v['first_loss_ms']>0)
+            if cap==14500:
+                self.assertTrue(v['tear_ms']<v['batch_ms']<=16<v['release_ms'])
+                self.assertEqual((v['torn_at_clock'],v['certified_at_clock']),(1,0))
+                self.assertAlmostEqual(v['fork_4_N'],7461.0664,places=3)
+            else:
+                self.assertLess(v['observed_ms'],16)
+                self.assertEqual(v['fork_4_N'],'')
+            censored=q.point(dict(sample,eligible=False),path)
+            self.assertEqual(censored['used'],0)
+            self.assertTrue(all(censored[k]=='' for k in ('tear_ms','fork_1_N','release_ms','arm_break_ms')))
+        raw,doc=q.report([],[])
+        self.assertEqual(len(raw.splitlines()),13)
+        self.assertIn('../../ramp/cases/deepseek-hold14500N.csv',doc)
+        self.assertIn('../../reach/cases/doubao-beyond14500.csv',doc)
+
     def test_comparison_surface_preserves_fourth_mesh_owner_ids(self):
         from fracture.payload import skin
         m,p,_=geometry('deepseek',4)
