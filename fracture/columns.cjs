@@ -99,6 +99,18 @@ async function test(){
            });
            await p.screenshot({path:path.join(root,'hull/columns-keep.png'),fullPage:true});
          }
+         if(await p.locator('#test option[value="rise4"]').count()){
+           await p.locator('#test').selectOption('rise4');
+           await p.locator('[data-key="doubao"]').press('Enter');
+           await p.evaluate(()=>{
+             go(16.08);select(2);document.activeElement.blur();
+             if(design!=='doubao'||scene.some(s=>s.record.stopped||s.record.end<at)||
+                !scene.slice(0,2).every(s=>s.record.cut!==null&&s.record.cut<=at)||
+                !(scene[2].record.first<=at&&scene[2].record.cut>at))throw Error('G4 rise states');
+           });
+           await p.screenshot({path:path.join(root,'hull/columns-rise4.png'),fullPage:true});
+           await p.locator('[data-key="deepseek"]').press('Enter');
+         }
          await p.locator('#test').selectOption('stroke');
        }
      }

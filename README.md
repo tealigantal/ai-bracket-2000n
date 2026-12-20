@@ -136,18 +136,24 @@ DeepSeek 在 G3 持续加力到 **17.39 kN** 时，支架开始有单元失效�
 
 ### 同一份 DeepSeek 设计，换网格还会撕穿吗
 
-**正踩持续加力，DeepSeek 只有中网格观察到单侧撕穿。** 粗、细网格都达到 160 mm 的行程上限，期间出现软化，没有单元退出。这个差异直接影响能否报出撕穿力。豆包、Qwen 和 Kimi 在中、细网格都撕穿了，具体载荷也有变化。
+**同一份 DeepSeek 原稿在四档网格里，只有 G2 在 160 mm 以内观察到孔边单侧撕穿。** G1、G3、G4 都出现材料软化，到行程上限还没有单元退出。豆包、Qwen、Kimi 在 G2 至 G4 里都出现撕穿。网格加密改变了撕穿读数。粗网格遇到数值保护的工位保留中止标记。
 
-|孔边单侧撕穿|G1 · 1,848 个实体|G2 · 8,424 个实体|G3 · 22,608 个实体|
-|---|---:|---:|---:|
-|豆包|数值中止|[15.85 kN](results/fracture/ramp/cases/doubao-rise.csv)|[16.02 kN](results/fracture/ramp/cases/doubao-fine.csv)|
-|Qwen|数值中止|[15.86 kN](results/fracture/ramp/cases/qwen-rise.csv)|[16.02 kN](results/fracture/ramp/cases/qwen-fine.csv)|
-|DeepSeek|[至 16.91 kN 未见](results/fracture/ramp/cases/deepseek-coarse.csv)|[16.13 kN](results/fracture/ramp/cases/deepseek-rise.csv)|[至 17.00 kN 未见](results/fracture/ramp/cases/deepseek-fine.csv)|
-|Kimi|数值中止|[16.02 kN](results/fracture/ramp/cases/kimi-rise.csv)|[16.11 kN](results/fracture/ramp/cases/kimi-fine.csv)|
+|孔边单侧撕穿|G1 · 1,848 个实体|G2 · 8,424 个实体|G3 · 22,608 个实体|G4 · 47,280 个实体|
+|---|---:|---:|---:|---:|
+|豆包|数值中止|[15.85 kN](results/fracture/ramp/cases/doubao-rise.csv)|[16.02 kN](results/fracture/ramp/cases/doubao-fine.csv)|[16.15 kN](results/fracture/ramp/cases/doubao-g4.csv)|
+|Qwen|数值中止|[15.86 kN](results/fracture/ramp/cases/qwen-rise.csv)|[16.02 kN](results/fracture/ramp/cases/qwen-fine.csv)|[16.15 kN](results/fracture/ramp/cases/qwen-g4.csv)|
+|DeepSeek|[至 16.91 kN 未见](results/fracture/ramp/cases/deepseek-coarse.csv)|[16.13 kN](results/fracture/ramp/cases/deepseek-rise.csv)|[至 17.00 kN 未见](results/fracture/ramp/cases/deepseek-fine.csv)|[至 16.76 kN 未见](results/fracture/ramp/cases/deepseek-g4.csv)|
+|Kimi|数值中止|[16.02 kN](results/fracture/ramp/cases/kimi-rise.csv)|[16.11 kN](results/fracture/ramp/cases/kimi-fine.csv)|[16.21 kN](results/fracture/ramp/cases/kimi-g4.csv)|
 
 打开[离线网格对照图](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/columns.html)，选「持续加力」和 DeepSeek，拖到 **16.20 kN**。下图中间的红色带表示这些位置沿厚度的所有单元都已退出，左、右两栏均为 0 个退出。颜色叠在原形上，实际变形请看三维观察台。
 
 ![同一份 DeepSeek 原稿在相同的 16.20 kN 脚力下，只有中间一格出现贯穿孔边的退出带](results/fracture/hull/columns-rise.png)
+
+**只看豆包，同一脚 16.08 kN，三档网格有两种结果。** G2 和 G3 已经从孔边撕穿到外缘。G4 只有局部单元失效，图中选中的一列有 8 层，其中 2 层退出。打开上面的对照图，选「持续加力 · G2 至 G4」和豆包可复看。
+
+![豆包承受 16.08 kN 脚力，G2 和 G3 的红色带贯通，G4 只有局部单元退出](results/fracture/hull/columns-rise4.png)
+
+2000 N 时，豆包这三档的踏面位移依次为 **0.734、0.735、0.736 mm**。孔边撕穿时的位移则是 **76.71、84.63、91.67 mm**。两次细化都改变了破坏时刻，小位移接近不能证明断裂结果也收敛。表中「至某脚力未见」只说明到 160 mm 时还没看到孔边撕穿。[第四档各组记录](results/fracture/ramp/TRIALS.md#加密网格-g4)
 
 G1 的三条数值中止记录均因接触搜索保护而停止，整个工位都不参与比较。[中止原因和独立复核](FRACTURE.md#粗网格为什么会停算) · [第四档网格方案](FRACTURE.md#网格加到第四档) · [不同控制方式下的破坏位置](#换网格会改变最先坏的零件吗)
 
