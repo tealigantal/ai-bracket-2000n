@@ -6,7 +6,9 @@
 
 [播放器的仓库副本](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-study.html) · [使用方法和关键帧](FRACTURE.md#逐帧查脚力和破坏位置) · [3600 帧读数表](results/fracture/film/study.csv) · [定格截图](results/fracture/film/monitor.png)
 
-[**连续穿孔镜头的 12 张选帧**](results/fracture/film/passage.png) · [3600 帧相机与四组读数](results/fracture/film/passage.csv) · [怎样核对穿孔位置](FRACTURE.md#镜头能从销孔穿过去吗)
+[**离线销孔观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-passage.html) · [四格画面](results/fracture/film/passage-view.png) · [**连续穿孔镜头的 12 张选帧**](results/fracture/film/passage.png) · [3600 帧相机与四组读数](results/fracture/film/passage.csv) · [怎样核对穿孔位置](FRACTURE.md#镜头能从销孔穿过去吗)
+
+用桌面浏览器打开观察台，默认停在第 1871 帧。此时四个销孔都出现单侧裂口，还没有一组能从三维快照确认整根销已经离开。点选任一工位，再点「整销脱开」「看整根销的分离平面」，就能对照销和孔的位置。
 
 [**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 

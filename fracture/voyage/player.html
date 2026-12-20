@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob: file:; img-src data:; connect-src 'none'">
+<title>销孔观察台 · 四套踏板同步回放</title>
+<style>
+*{box-sizing:border-box}
+:root{--b:#081016;--panel:#0e1921;--steel:#1c303d;--line:#2a404f;--ink:#eff6f9;--gray:#a2b5c1;--dim:#85a1b1;--hot:#ffb360;--cool:#6de1ca;--rose:#ff976e;--mono:'Cascadia Mono','Consolas',monospace}
+body{margin:0;background:var(--b);color:var(--ink);font:14px/1.52 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+main{margin:auto;width:min(1570px,96%);padding:19px 0 34px}
+button,select,.pick{font:inherit;cursor:pointer;color:inherit;background:#12232e;padding:9px 14px;border-radius:6px;border:1px solid var(--line);font-weight:600;transition:background .15s}
+button:hover,.pick:hover,select:hover{background:#213a48}
+button:disabled,.disabled{cursor:default;opacity:.48}
+button:focus-visible,.pick:focus-within,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+a{color:var(--cool);text-decoration:none}
+h1,h2,p{padding:0;margin:0}
+h1{font-size:22px;letter-spacing:.05em}
+h2{font-size:16px;letter-spacing:.03em}
+header,.row,.read,.brand,.cluster,.band,.bar,.controls,.tools,.badge,.trace-title,.clocks{display:flex;align-items:center;gap:10px}
+header,.row,.band,.bar,.read,.trace-title{justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid var(--steel)}
+.brand svg{width:40px;height:40px;flex:none}
+.brand p{color:var(--gray);font-size:12px;letter-spacing:.08em}
+.tools{flex-wrap:wrap;justify-content:flex-end}
+.pick{position:relative;overflow:hidden}
+.pick input{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.small,.note{font-size:12px;line-height:1.65;color:var(--gray)}
+.band{padding:14px 0}
+.badge{color:var(--cool);font-weight:600}
+.badge i{display:block;width:8px;height:8px;border-radius:50%;background:var(--cool);box-shadow:0 0 13px #6de1ca59}
+.band .cluster{gap:23px}
+.band strong{font:700 26px var(--mono);color:var(--ink)}
+.switch{padding:7px 12px;background:transparent;font-size:13px}
+.switch[aria-pressed=true]{color:var(--cool);border-color:#3b746b;background:#0e2b2a}
+.layout{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) clamp(310px,26%,367px);align-items:stretch;grid-template-areas:'lab info' 'time time'}
+#lab{grid-area:lab;min-width:0;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.station{overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:0;border:1px solid var(--line);border-radius:9px;background:#0d1b24;position:relative;text-align:left;font-weight:400}
+.station:hover{background:#152935}
+.station[aria-pressed=true]{border-color:var(--cool);box-shadow:inset 0 0 0 1px #6de1ca42}
+.station[aria-pressed=true] .index{color:var(--cool)}
+.bar{padding:12px 15px 8px;gap:6px}
+.index{font:600 12px var(--mono);color:var(--dim)}
+.name{font-size:17px;letter-spacing:.01em;font-weight:700}
+.flag{padding:3px 8px;color:#c7d9e3;font-size:12px;border-radius:4px;background:#1a2d3a;white-space:nowrap;letter-spacing:.02em}
+.flag[data-k="2"],.flag[data-k="3"]{color:#ffaf82;background:#47271e}
+.flag[data-k="4"]{color:#93e5d9;background:#103530}
+.drawing{position:relative;flex:1 1 auto;min-height:clamp(154px,22vh,292px);width:100%;background:radial-gradient(ellipse at 49% 57%,#182d3b,#0b151e 70%);overflow:hidden}
+canvas{display:block;width:100%}
+.drawing canvas{position:absolute;inset:0;height:100%}
+.read{gap:7px;padding:10px 16px;background:#101e28;position:relative}
+.num{font:600 21px var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.gold{color:var(--hot)}
+.sea{color:var(--cool)}
+.meter{display:flex;gap:8px;align-items:baseline;white-space:nowrap;font-size:12px;color:#c1d2db}
+.unit{color:#9db4c3;font:12px var(--mono)}
+#info,.transport,.screen,dialog{border:1px solid var(--line);background:var(--panel);border-radius:9px;min-width:0}
+#info{grid-area:info;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#focus{font-size:19px}
+#detail{padding-bottom:12px;border-bottom:1px solid var(--line)}
+#detail p{font-size:13px;margin-top:6px;color:#bcd0db}
+#graph{height:128px;cursor:crosshair;margin-top:5px}
+.legend{font-size:12px;display:flex;align-items:center;gap:14px}
+.legend span:before{content:'';display:inline-block;height:3px;width:11px;margin-right:5px;vertical-align:middle;background:currentColor}
+#milestones{display:grid;gap:5px;margin-top:8px}
+.jump{display:grid;align-items:center;grid-template-columns:1.05fr 1fr .78fr;gap:5px;text-align:left;font-size:13px;padding:8px 10px;border-radius:5px;background:transparent;border:1px solid var(--steel);font-weight:400}
+.jump:hover{background:#182c38}
+.jump[aria-current=true]{background:#162e33;border-color:#245951}
+.jump b{font:600 13px var(--mono);color:var(--cool);text-align:right}
+.jump em{font:13px var(--mono);text-align:right;color:var(--gray)}
+.proof{padding-top:12px;border-top:1px solid var(--line)}
+.cite{padding:10px 0 0 0}
+#evidence{width:100%;text-align:center;background:#182f39;color:#b7ece6}
+#evidence:disabled{color:#b9cad4;background:#15232e}
+.transport{grid-area:time;padding:16px 18px}
+.time{font:600 21px var(--mono);font-variant-numeric:tabular-nums}
+.track{position:relative;display:flex;align-items:center;margin:7px 0}
+input[type=range]{cursor:pointer;width:100%;margin:0;accent-color:var(--cool)}
+#seek{height:26px}
+#ticks{inset:0 8px;position:absolute;pointer-events:none}
+#ticks i{position:absolute;top:-3px;height:6px;border-left:2px solid var(--hot)}
+.controls{gap:6px;flex-wrap:wrap}
+.controls button,.controls select{height:38px;padding:0 13px;min-width:42px}
+.primary{color:#061917;background:var(--cool);border-color:transparent}
+.primary:hover{background:#97efdf}
+.control-strip{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#play{min-width:80px}
+.named{font-size:13px}
+.named button{padding:0 9px;border-color:transparent;background:#142631}
+.named button:hover{background:#223b49}
+.notice{margin-top:13px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:#9db5c4}
+.notice a{flex:none}
+#origin{max-width:97%;overflow-wrap:anywhere}
+details{margin-top:13px;color:var(--gray);line-height:1.8}
+summary{cursor:pointer;color:var(--ink)}
+details p{margin:6px 0 0;max-width:95em}
+.screen{display:none;grid-area:movie;background:black;overflow:hidden}
+video{width:100%;height:100%;object-fit:contain;display:block}
+.hasMovie .layout{grid-template-areas:'movie lab' 'time time' 'info info';grid-template-columns:minmax(0,1.75fr) minmax(414px,1fr)}
+.hasMovie .screen{display:block;aspect-ratio:16/9;margin:auto 0}
+.hasMovie #info{display:grid;grid-template-columns:1fr 1.25fr 1.15fr;align-items:start}
+.hasMovie #detail{border:0}
+.hasMovie .proof{grid-column:1;grid-row:2;border:0}
+.hasMovie .curve,.hasMovie .events{grid-row:1/3}
+.hasMovie .curve{grid-column:2}
+.hasMovie .events{grid-column:3}
+.hasMovie #graph{height:182px}
+.hasMovie .drawing{min-height:108px}
+.hasMovie .name{font-size:14px}
+.hasMovie .bar{padding:9px 8px 7px}
+.hasMovie .bar .cluster{gap:4px}
+.hasMovie .flag{font-size:11px;padding:2px 5px}
+.hasMovie .read{padding:8px}
+.hasMovie .meter{font-size:11px;flex-wrap:wrap;gap:3px}
+.hasMovie .num{font-size:16px}
+.hasMovie .station .unit{display:none}
+.hasMovie .meter{display:grid;grid-template-columns:1fr;gap:0}
+.hasMovie .measure:after{content:' kN';color:#9db4c3;font-size:10px}
+dialog{width:min(700px,96%);color:var(--ink);padding:18px}
+dialog::backdrop{background:rgba(0,6,11,.82)}
+dialog .drawing{height:min(48vh,400px);margin:14px 0;border-radius:6px}
+dialog h2{font-size:19px}
+dialog .read{border-radius:5px}
+dialog .note{margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:1230px){
+ .read{padding:9px 10px}.meter{gap:5px}.num{font-size:19px}
+ .hasMovie .layout{grid-template-columns:minmax(0,1.5fr) minmax(410px,1fr)}
+ .hasMovie .drawing{min-height:86px}.hasMovie .station{min-height:154px}
+}
+@media(max-width:1060px){
+ .layout,.hasMovie .layout{grid-template-columns:1fr;grid-template-areas:'lab' 'time' 'info'}
+ .hasMovie .layout{grid-template-areas:'movie' 'time' 'lab' 'info'}
+ .hasMovie .screen{width:100%}
+ .hasMovie #lab{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hasMovie .drawing{min-height:130px}
+ #info,.hasMovie #info{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .curve,.hasMovie .curve{grid-area:1/1}.events,.hasMovie .events{grid-area:1/2/3/3}
+ #detail,.hasMovie #detail{grid-area:2/1;border:none}
+ .proof,.hasMovie .proof{grid-area:3/1/4/3}
+ #graph,.hasMovie #graph{height:150px}
+ .control-strip{gap:10px}.named{flex-wrap:wrap}
+}
+@media(max-width:835px){
+ main{width:95%}
+ .brand p{display:none}h1{font-size:19px}.brand svg{width:32px;height:32px}
+ .tools{gap:7px}.hasMovie #lab{grid-template-columns:1fr 1fr}
+ .hasMovie .drawing{min-height:146px}
+ .band .cluster{gap:9px}.badge{display:none}
+}
+@media(max-width:660px){
+ main{padding-top:10px;width:calc(100% - 20px)}
+ header{padding-bottom:10px;flex-wrap:wrap;gap:8px}.brand{gap:6px}.brand svg{width:27px;height:27px}
+ h1{font-size:17px}.tools{gap:6px}.tools button,.pick,.switch{font-size:12px;padding:6px 8px}
+ .band{gap:6px;padding:10px 0}.band .cluster{gap:5px}.band span.small{font-size:11px}.band strong{font-size:19px}.band .unit{font-size:11px}
+ #lab,.layout,.hasMovie .layout{gap:6px}
+ .drawing,.hasMovie .drawing{min-height:clamp(96px,31vw,165px)}
+ .station .index{display:none}
+ .bar,.hasMovie .bar{padding:6px 6px;gap:2px}
+ .name,.hasMovie .name{font-size:13px}.flag,.hasMovie .flag{font-size:10px;padding:2px 3px}
+ .read,.hasMovie .read{gap:4px;padding:5px 6px;display:grid;grid-template-columns:auto auto}
+ .meter,.hasMovie .meter{font-size:10px;display:grid;grid-template-columns:auto;gap:0}
+ .num,.hasMovie .num{font-size:16px}.station .unit{display:none}.measure:after{content:' kN';color:#9db4c3;font-size:10px}
+ .transport{padding:12px 10px}.time{font-size:17px}.clocks .small{font-size:11px}
+ .controls button,.controls select{padding:0 9px;font-size:12px;min-width:36px;height:35px}
+ #play{min-width:62px}.named{gap:4px}.named button{padding:0 6px;font-size:11px;min-width:0;height:31px}
+ .notice{flex-wrap:wrap;gap:4px}.notice span{max-width:100%}
+ #info,.hasMovie #info{display:flex;padding:12px;gap:12px}
+ #info>div,#info>section{width:100%}
+ #detail,.hasMovie #detail{padding-bottom:0}
+ #focus{font-size:17px}
+ #graph,.hasMovie #graph{height:135px}
+ #evidence{font-size:13px}
+ dialog{padding:12px}dialog h2{font-size:16px}
+}
+@media(max-width:392px){.name,.hasMovie .name{font-size:12px}.flag,.hasMovie .flag{font-size:10px;padding:2px}.bar,.hasMovie .bar{padding:5px}.cluster{gap:4px}.switch{padding:5px 7px}#lab .name{letter-spacing:-.04em}.num,.hasMovie .num{font-size:15px}.brand{width:100%}.tools{width:100%;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M2 20A22 22 0 1 1 2 28h11a12 12 0 1 0 0-8Z" fill="#7edcc7"/><circle cx="24" cy="24" r="7" fill="#ffb360"/><path d="M24 1v6m0 34v6M41 24h6" stroke="#081016" stroke-width="2"/></svg><div><h1>销孔观察台</h1><p>四套制动踏板　/　正踩 · 中网格 · 同行程</p></div></div>
+<div class="tools">
+<label class="pick" id="choose">载入连续镜头<input id="input" type="file" accept="video/mp4" aria-label="载入连续镜头"></label>
+<button id="noVideo" hidden>只看切面</button><button id="save">导出本帧</button>
+</div>
+</header>
+<div class="band">
+<div class="cluster"><span class="badge"><i></i> 同步观察</span><span class="small">压头行程</span><strong id="head">0.00</strong><span class="unit">mm</span></div>
+<div class="cluster"><button class="switch" id="all" aria-pressed="false">全臂</button><button class="switch" id="mesh" aria-pressed="true">网格</button><button class="switch" id="follow" aria-pressed="true">跟随镜头</button></div>
+</div>
+<div class="layout">
+<section class="screen" id="screen"><video id="video" playsinline preload="metadata" aria-label="150 秒连续穿孔镜头"></video></section>
+<section id="lab" aria-label="四套方案的同步切面"></section>
+<section class="transport">
+<div class="row"><div class="clocks"><span class="time" id="time" title="分、秒、帧，24 帧每秒">00:00:00</span><span class="small"> / 02:30</span></div><span id="frames" class="small">第 0 帧</span></div>
+<div class="track"><div id="ticks" aria-hidden="true"></div><input id="seek" aria-label="连续镜头时间" type="range" min="0" max="3599" step="1" value="0"></div>
+<div class="control-strip">
+<div class="controls"><button class="primary" id="play">播放</button><button id="back" aria-label="上一帧" title="上一帧">−1 帧</button><button id="next" aria-label="下一帧" title="下一帧">+1 帧</button><select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="mute" hidden>静音</button></div>
+<div class="controls named" id="keys"></div>
+</div>
+</section>
+<aside id="info">
+<section id="detail"><div class="row"><h2 id="focus">当前工位</h2><span id="loss" class="small"></span></div><p id="explain"></p></section>
+<div class="curve"><div class="trace-title"><h2>两路力 · kN</h2><div class="legend"><span class="gold">脚下</span><span class="sea">推杆</span></div></div><canvas id="graph" role="img" aria-label="该工位的力与回放时间关系"></canvas></div>
+<div class="events"><div class="row"><h2>关键帧</h2><span class="small">压头行程 · 回放时间</span></div><div id="milestones"></div></div>
+<div class="proof"><button id="evidence">看整根销的分离平面</button><p id="proofText" class="note cite"></p></div>
+</aside>
+</div>
+<div class="notice small"><span id="origin" role="status"></span><a target="_blank" rel="noreferrer" href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/results/fracture/film/passage.csv">逐帧数据 ↗</a></div>
+<details><summary>怎样看切面、脚力和脱开</summary>
+<p>金色为推杆销，银蓝为踏板臂。四格统一从同一方向看初始厚度中面朝正 y 一侧的那层材料，截面图的左右可能与绕到另一面的摄像机相反。切面只显示相邻这一层。状态标签看全部实体的损伤及连通性，不能只看一层判定整臂断开。</p>
+<p>正中压头同步推进，前 12 毫秒平滑起步，随后每毫秒前进 2 mm。脚下阻力和推杆反力均用 kN 表示，取最近 1 mm 行程平均，起步时取已有区间。压头只推不拉，机构还会振动。脚下读数为零时，推杆仍可能有反力。反力变负表示方向反转。在相邻快照之间插值显示几何，单元退出时间从求解器记录读取。脱开另需在实存快照上确认推杆销与剩余踏板材料有间隔。</p>
+<p>点击工位切换曲线，选择关键帧或点击曲线定位。在页面空白处用空格播放和暂停，左右方向键逐帧移动。时码依次是分、秒、帧，按连续镜头计时。第 0 帧开始，24 帧每秒。与七章版的时钟不同。全片为虚拟过载试验，材料破坏参数未作实物标定，不能用来评价量产车安全。</p>
+<p><a target="_blank" rel="noreferrer" href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/FRACTURE.md">计算方法与适用范围 ↗</a></p>
+</details>
+</main>
+<dialog id="proofDialog"><div class="row"><h2 id="proofTitle">分离平面</h2><button id="close">关闭</button></div>
+<p class="note">虚线是三维分离平面与图面的交线。这里显示实际保存的几何快照。</p>
+<div class="drawing"><canvas id="proofImage" aria-label="分离平面几何快照"></canvas></div>
+<div class="read"><span id="proofHead"></span><strong class="sea" id="proofValue"></strong></div>
+<p class="note" id="proofNote"></p>
+</dialog>
+<script id="payload" type="application/json">@@BUNDLE@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
