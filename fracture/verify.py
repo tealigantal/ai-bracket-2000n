@@ -119,6 +119,9 @@ def audit():
         if (RESULT/'hull'/'extended'/'summary.json').exists():
             from .hull_clearance import verify as check_whole_pins
             check_whole_pins()
+            if (RESULT/'hull'/'extended'/'pin-travel'/'history.json').is_file():
+                from .gap_history import build as check_travel
+                check_travel()
     if (RESULT/'hull'/'checkpoints.json').exists():
         from .hull_replay import verify as check_guard_states
         check_guard_states()

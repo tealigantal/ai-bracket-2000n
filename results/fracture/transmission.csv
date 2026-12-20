@@ -87,7 +87,11 @@ hull,qwen-centre-short,160.0,travel_limit,160.0,hull/cases/qwen-centre-short.csv
 hull,qwen-centre-small_step,160.0,travel_limit,160.0,hull/cases/qwen-centre-small_step.csv,58599.74,5655.69,9.6514,87.3,,,
 hull,qwen-centre-soft,160.0,travel_limit,160.0,hull/cases/qwen-centre-soft.csv,52019.18,3803.03,7.3108,79.7,146.6,,
 hull,qwen-right-main,160.0,travel_limit,160.0,hull/cases/qwen-right-main.csv,43939.03,33253.62,75.6813,,,,
+hull,deepseek-centre-coarse,300.0,crossed_fork,237.9,hull/extended/cases/deepseek-centre-coarse.csv,56710.50,34771.73,61.3144,,,,
 hull,deepseek-centre-main,300.0,travel_limit,300.0,hull/extended/cases/deepseek-centre-main.csv,59998.78,21.55,0.0359,102.5,174.0,187.9,196.3
+hull,doubao-centre-coarse,300.0,travel_limit,300.0,hull/extended/cases/doubao-centre-coarse.csv,58569.60,13.87,0.0237,77.4,119.2,122.4,165.8
 hull,doubao-centre-main,300.0,travel_limit,300.0,hull/extended/cases/doubao-centre-main.csv,58537.95,3.20,0.0055,88.8,161.0,173.5,183.0
+hull,kimi-centre-coarse,300.0,travel_limit,300.0,hull/extended/cases/kimi-centre-coarse.csv,58808.26,29.07,0.0494,72.4,113.5,116.8,157.8
 hull,kimi-centre-main,300.0,travel_limit,300.0,hull/extended/cases/kimi-centre-main.csv,59204.74,6.60,0.0111,76.6,150.6,164.5,175.8
+hull,qwen-centre-coarse,300.0,travel_limit,300.0,hull/extended/cases/qwen-centre-coarse.csv,58274.67,39.85,0.0684,77.3,119.0,122.2,163.5
 hull,qwen-centre-main,300.0,travel_limit,300.0,hull/extended/cases/qwen-centre-main.csv,58424.74,7.32,0.0125,89.2,160.4,173.2,183.4

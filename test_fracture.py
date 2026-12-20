@@ -10,6 +10,24 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_pin_certificate_requires_an_unbroken_terminal_run(self):
+        from fracture.gap_history import final_run
+        proof={'lower_mm':.1}
+        for items in ([],[None],[proof],[proof,None],[proof,proof,None,proof]):
+            self.assertIsNone(final_run(items))
+        self.assertEqual(final_run([proof,proof]),0)
+        self.assertEqual(final_run([proof,None,proof,proof,proof]),2)
+
+    def test_pin_plane_is_conservative_about_rounding_and_all_material(self):
+        from fracture.clearance import plane
+        left=np.array([[0.,0.],[1.,0.],[1.,1.],[0.,1.]])
+        self.assertIsNone(plane(left,left+[1.012,0.]))
+        right=left+[1.1,0.]
+        cert=plane(left,right)
+        self.assertGreater(cert['lower_mm'],0)
+        self.assertLess(cert['lower_mm'],.1)
+        self.assertIsNone(plane(np.vstack([left,[1.2,.5]]),right))
+
     def test_gallery_stops_before_traversal(self):
         from fracture.voyage.flight import COUNT,FPS,RAIL,C,drive,pose
         from fracture.voyage.gallery import PITCH,TRANSFORM
