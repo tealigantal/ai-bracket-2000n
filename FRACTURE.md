@@ -589,6 +589,22 @@ python -B -m fracture.last_frames
 node fracture/last_frames.cjs --poster
 ~~~
 
+### 怎样把四家结果放在同一张图上
+
+[事件图](results/fracture/reach/limits/chart.html)从已核查的延长记录和先前跑满 60 ms 的记录生成。每种试验只显示四份原稿都已收齐的网格。持续升力用脚力作横轴，定力保持用达到目标后经过的时间作横轴。两种横轴禁止混读。每条横线只标记事件先后，颜色在两次事件之间维持不变。它不表示这段时间始终处于接触、反力始终不变或有同样的承载能力。
+
+[事件与步号](results/fracture/reach/limits/events.csv)保留原始力、时间、踏面位移和分离间隙下界。事件列 `release` 给出最后一串连续分离证据的首帧，`confirm` 给出下一帧。两帧之间隔一个存档批次。没有两帧就不报告脱开。整臂断开独立检查。若没有存到足够的三维快照，缺少分离记录也不证明销还在孔里。
+
+观察终点按有效时间上限计算，可能落在两个批末之间。持续加力组在平滑起步完成后，时间为 t 毫秒时，目标脚力为 0.2(t−6) kN，最高 20 kN。图上只用这个公式画终点。末次有效踏面位移取最后一个完整批末。行程到限和触发几何保护的时间不计为断裂。
+
+~~~powershell
+python -B -m fracture.event_chart --write
+python -B -m fracture.event_chart
+node fracture/event_chart.cjs --poster
+~~~
+
+[导出程序](fracture/event_chart.py)和[浏览器检查](fracture/event_chart.cjs)分别核对来源与呈现。离线浏览器会逐行比对 CSV 数字和每个图标的横坐标，切换两种时间范围，并在 15 种窗口宽度下检查排版。
+
 ## 从支座反力复核运动
 
 [直接加力记录](results/fracture/ramp/TRIALS.md)列出每个工况的两项独立核对。这里的“独立”指通过公开的三列力、质量和快照重算。反力和位移仍来自同一次求解。没有外部仪器数据。

@@ -36,6 +36,12 @@
 
 **四套都撕穿了推杆销孔的一侧，随后推杆销脱出。到 300 mm 行程上限，四条踏板臂都还连着。** 在中网格、正踩、持续加力这组试验里，孔边单侧撕穿的读数为 **15.85 至 16.13 kN**。第一次能确认整根销已脱开的快照对应 **16.69 至 16.98 kN**。这两组数都不能当作整臂断开力。销脱出后，原来的传力路径已经丢失。
 
+[**在一张图里看四家什么时候撕穿、什么时候脱销**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/reach/limits/chart.html) · [事件和步号](results/fracture/reach/limits/events.csv) · [图上各标记的含义](FRACTURE.md#怎样把四家结果放在同一张图上)
+
+[![持续加力时四套踏板的试验记录，圆点表示首个单元失效，菱形表示孔边单侧撕穿，青色竖条表示开始有持续脱销证据](results/fracture/reach/limits/chart.png)](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/reach/limits/chart.html)
+
+下载网页后可离线打开。点任一行，查看该次试验最先失效的零件、前两帧分离间隙和停止原因。切换到 14.50、14.75 或 15.00 kN 时，横轴改为达到目标脚力后的毫秒数。未确认只描述这次观察的结果。
+
 ### 直接加大脚力
 
 [**下载同力三维观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/inspect.html) · [**55 秒 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/observe.mp4) · [**各档脚力下的位移和破坏**](results/fracture/ramp/TRIALS.md) · [逐步事件 CSV](results/fracture/ramp/events.csv) · [计算和复核方法](FRACTURE.md#直接加力的独立对照)

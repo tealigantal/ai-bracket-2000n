@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>四套制动踏板 · 破坏与分离读数</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0a121c;--deep:#101d2a;--line:#2c3f50;--muted:#b0c3d3;--quiet:#92abbd;--sun:#ffca76;--mint:#63e0cf;--heat:#ff937a;--light:#f5f9fd;--num:"Cascadia Mono",Consolas,monospace;--cols:112px 54px minmax(100px,1fr) 124px 108px 112px 88px 94px}
+body{margin:0;color:var(--light);background:var(--bg);font:15px/1.45 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+main{max-width:1840px;margin:auto;padding:24px clamp(18px,3.2vw,64px)}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.1vw,36px);line-height:1.3;letter-spacing:.015em}
+em{font-style:normal;color:var(--mint)}
+header,nav,.key,.selectors,.actions,.cap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;gap:18px}
+.kicker{color:var(--mint);font-size:13px;letter-spacing:.12em;margin-bottom:5px;font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;border-radius:0}
+button:focus-visible{outline:2px solid #d3ff71;outline-offset:3px;position:relative;z-index:2}
+button[hidden]{display:none}
+nav{gap:8px}
+nav button,#scale{font-weight:600;border-radius:6px;background-color:#162839;border:1px solid #354f62;min-height:39px;min-width:104px;padding:7px 13px;font-size:14px}
+nav span{color:var(--muted);font-size:14px;margin-inline:8px 0}
+nav button:hover,#scale:hover{background:#254355}
+nav button[aria-pressed=true]{color:#061c20;background:var(--mint);border-color:var(--mint)}
+.actions{margin:20px 0 10px;justify-content:space-between;color:var(--muted);font-size:14px}
+.key{gap:20px}.key span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.symbol{display:inline-block;height:11px;width:11px;flex:none}
+.loss{background:var(--sun);border-radius:50%}.tear{background:var(--heat);transform:rotate(45deg);height:10px;width:10px}
+.release{background:var(--mint);width:6px;height:16px}.stop{width:2px;height:15px;background:#b1c4d4}
+#scale{font-size:13px;min-height:31px;padding:3px 10px}
+.cap{gap:10px}
+.chart{background:var(--deep);border-radius:10px;border:1px solid var(--line);padding:4px 20px 5px}
+.line{display:grid;grid-template-columns:var(--cols);align-items:center;text-align:right;width:100%;min-height:40px;gap:0}
+.head{font-size:13px;color:var(--muted);min-height:43px}
+.line>:nth-child(1),.line>:nth-child(2){text-align:left}
+#rows button{font:600 17px/1.3 var(--num);border-top:1px solid #203344}
+#rows button.group{border-top:1px solid #43586c}
+#rows button:hover{background-color:#182f40}
+#rows button[aria-pressed=true]{background-color:#193748;box-shadow:-3px 0 0 var(--mint)}
+#rows .who{font:700 16px system-ui,"Microsoft YaHei UI",sans-serif;padding-left:8px}
+#rows .who.repeat{color:transparent}
+#rows .grid{font-size:15px;color:var(--muted);font-weight:500}
+.track{margin:0 19px 0 10px;position:relative;height:100%}
+.axis span{position:absolute;top:50%;transform:translate(-50%,-50%);font-family:var(--num);font-size:13px}
+.track i{position:absolute;display:block;pointer-events:none}
+.tick{width:1px;top:0;height:100%;background:#33495b}
+.bar{height:4px;top:calc(50% - 2px);background:#566e83}
+.bar.warn{background:#b78947}.bar.red{background:#d07864}.bar.out{background:#43a696}
+.track .symbol{top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--deep)}
+.track .tear{transform:translate(-50%,-50%) rotate(45deg)}
+.track .more{height:0;width:0;border:6px solid transparent;border-left:8px solid #a9bccb;top:calc(50% - 6px)}
+.value{font-variant-numeric:tabular-nums}.value small{display:inline-block;font-size:12px;color:inherit;margin-right:6px;font-family:"Microsoft YaHei UI",sans-serif;font-weight:400}
+#rows .a{color:var(--sun)}#rows .b{color:var(--heat)}#rows .c{color:var(--mint)}
+#rows .none{color:var(--quiet);font:13px "Microsoft YaHei UI",sans-serif}
+#rows .ending{font-size:15px;color:var(--muted);font-weight:500;padding-right:6px}
+.hint{display:flex;justify-content:space-between;gap:12px;padding:10px 0;color:var(--muted);font-size:13px}
+.detail{border-top:1px solid #465c70;border-bottom:1px solid var(--line);padding:13px 0 15px;display:grid;grid-template-columns:170px repeat(3,1fr);gap:15px}
+.detail h2{font-size:18px;color:var(--mint)}.detail strong{font-size:15px}
+.detail p,h2 small{font-size:13px;line-height:1.55;color:var(--muted);font-weight:400;display:block;margin-top:3px}
+footer{margin-top:12px;font-size:13px;color:var(--muted)}
+footer p+p{margin-top:5px}
+summary{cursor:pointer;color:#c7dbe9;padding-bottom:6px}
+@media(max-width:1350px){:root{--cols:102px 42px minmax(100px,1fr) 112px 97px 99px 80px 83px}.chart{padding-inline:14px}main{padding-inline:24px}#rows .who{font-size:15px}.detail{grid-template-columns:150px repeat(3,1fr)}}
+@media(max-width:1100px){:root{--cols:95px 32px minmax(100px,1fr) 105px 80px 88px 74px 80px}#rows button{font-size:16px}.actions{gap:7px}.key{gap:15px}.head{font-size:12px}.detail{grid-template-columns:1fr 1fr;gap:14px}main{padding-inline:18px}}
+@media(max-width:918px){:root{--cols:100px 40px 1fr 1fr 1fr .85fr .85fr}.track{display:none}.hint{flex-wrap:wrap;gap:5px}.line{min-height:43px}.actions{margin-top:12px}#scale{display:none}.key{display:none}.head>span:nth-child(4){color:var(--sun)}.head>span:nth-child(5){color:var(--heat)}.head>span:nth-child(6){color:var(--mint)}.chart{padding-inline:10px}}
+@media(max-width:689px){:root{--cols:39px 1.28fr 1fr 1fr 1fr 1fr}main{padding:18px 14px}.chart{padding-inline:8px}.line{position:relative}.line>:first-child{display:none}.line.group{padding-top:27px;min-height:70px}.line.group>:first-child{display:block;position:absolute;top:6px;left:0}.head{min-height:33px}#rows button{font-size:14px}#rows .grid{font-size:13px;padding-left:5px}#rows .ending{font-size:14px;padding-right:0}.value small{display:none}nav{gap:6px}nav button{min-width:0;min-height:38px;font-size:13px;padding:8px 10px}nav span{display:none}.detail{grid-template-columns:1fr;gap:10px}.head{font-size:12px}#rows .none{font-size:12px}}
+@media(max-width:470px){:root{--cols:30px 1.1fr 1fr 1fr 1fr 1fr}#rows button{font-size:13px}.head{font-size:11px}.chart{padding-inline:5px}main{padding-inline:9px}nav{display:grid;grid-template-columns:1fr 1fr;width:100%}#rows .none{font-size:11px}#rows .ending{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="kicker">虚拟制动踏板　/　正踩　·　200 N/ms</p><h1 id="title">脚力多大，推杆销会脱开？</h1></div>
+<nav aria-label="试验程序">
+<button data-cap="0">持续加力</button><span>升到并保持</span>
+<button data-cap="14500">14.50 kN</button><button data-cap="14750">14.75 kN</button><button data-cap="15000">15.00 kN</button>
+</nav>
+</header>
+<div class="actions">
+<div class="key"><span><i class="symbol loss"></i>首个单元失效</span><span><i class="symbol tear"></i>孔边单侧撕穿</span><span><i class="symbol release"></i>确认销脱开</span><span><i class="symbol stop"></i>观察终点</span></div>
+<div class="cap"><span id="scaleLabel"></span><button id="scale" hidden>显示 60 ms</button></div>
+</div>
+<section class="chart" aria-label="各工位的破坏次序">
+<div class="line head"><span>原稿</span><span>网格</span><div class="track axis"></div><span>首失效</span><span>单侧撕穿</span><span>销脱开</span><span>整臂断开</span><span>观察至</span></div>
+<div id="rows"></div>
+</section>
+<div class="hint"><span id="info"></span><span>选中任一行，查看该次试验的证据。</span></div>
+<section class="detail" aria-live="polite" aria-label="选中工位的记录"></section>
+<footer>
+<details><summary>怎样读这张表</summary>
+<p>每条轨迹从零加力，平滑起步 12 ms 后每毫秒增加 200 N。持续加力页按踏面脚力排列事件。三档保持力页改为从达到目标脚力起计时，最多保持 60 ms。所有工位有相同的几何保护，最大行程为 300 mm。中网格较低保持力的部分记录在 160 mm 以内已算满 60 ms。</p>
+<p>首失效是首个单元退出承载。撕穿按剩余单元的连通性判定。踏面达到 100 mm 后，在每个完整批末检查销与踏板能否被平面完全分开。至少连续两帧且此后无反例才标为确认脱开，表中取这段记录的第一帧。失效位置、推杆销脱开和整臂断成两段分别记录。未确认或未见只涵盖有效记录。数值保护中止的轨迹不作判断。</p>
+<p>观察终点取有效时段上限，可落在两个批次之间。终点的指令力按原加载程序求值。末个完整批次的踏面位移另列。数字按展示精度四舍五入，不能用末位差异排名。</p>
+</details>
+<p>动态数值过载试验　·　材料损伤参数未经实物标定　·　不能据此推断量产车的断裂力或安全性</p>
+</footer>
+</main>
+<script id="source" type="application/json">{"rows":[{"case":"doubao-beyondRise","name":"doubao","grid":2,"cap_N":0,"unit":"kN","used":1,"stop":"stroke","end":16.9196018,"end_ms":90.59800891,"last_batch_ms":90.398255,"last_shoe_mm":291.77078,"parts":"arm","lost_pin_cells":0,"first_gap_mm":0.62,"next_gap_mm":5.47,"batch_ms":0.239783,"snapshots":17,"loss":15.644314,"loss_step":1708435,"loss_time_ms":84.221571,"loss_force_N":15644.314,"loss_shoe_mm":67.53976,"tear":15.854706,"tear_step":1729774,"tear_time_ms":85.273531,"tear_force_N":15854.706,"tear_shoe_mm":76.71426,"release":16.6878245,"release_step":1814272,"release_time_ms":89.439123,"release_force_N":16687.8245,"release_shoe_mm":245.16541,"confirm":16.7357812,"confirm_step":1819136,"confirm_time_ms":89.678906,"confirm_force_N":16735.7812,"confirm_shoe_mm":257.60468,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"doubao-throughG3","name":"doubao","grid":3,"cap_N":0,"unit":"kN","used":1,"stop":"stroke","end":17.068935,"end_ms":91.34467501,"last_batch_ms":91.127848,"last_shoe_mm":291.24015,"parts":"arm","lost_pin_cells":0,"first_gap_mm":2.2,"next_gap_mm":6.63,"batch_ms":0.239181,"snapshots":18,"loss":15.882686,"loss_step":2445479,"loss_time_ms":85.413427,"loss_force_N":15882.686,"loss_shoe_mm":77.62869,"tear":16.022023,"tear_step":2465426,"tear_time_ms":86.110117,"tear_force_N":16022.023,"tear_shoe_mm":84.62924,"release":16.834225,"release_step":2581696,"release_time_ms":90.171125,"release_force_N":16834.225,"release_shoe_mm":245.70489,"confirm":16.8820611,"confirm_step":2588544,"confirm_time_ms":90.410306,"confirm_force_N":16882.0611,"confirm_shoe_mm":257.87639,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"qwen-beyondRise","name":"qwen","grid":2,"cap_N":0,"unit":"kN","used":1,"stop":"stroke","end":16.9177975,"end_ms":90.58898746,"last_batch_ms":90.398255,"last_shoe_mm":292.13699,"parts":"arm","lost_pin_cells":0,"first_gap_mm":1.58,"next_gap_mm":6.41,"batch_ms":0.239783,"snapshots":17,"loss":15.637077,"loss_step":1707701,"loss_time_ms":84.185387,"loss_force_N":15637.077,"loss_shoe_mm":67.32881,"tear":15.856846,"tear_step":1729991,"tear_time_ms":85.284228,"tear_force_N":15856.846,"tear_shoe_mm":77.02991,"release":16.6878245,"release_step":1814272,"release_time_ms":89.439123,"release_force_N":16687.8245,"release_shoe_mm":245.59727,"confirm":16.7357812,"confirm_step":1819136,"confirm_time_ms":89.678906,"confirm_force_N":16735.7812,"confirm_shoe_mm":257.99954,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"qwen-throughG3","name":"qwen","grid":3,"cap_N":0,"unit":"kN","used":1,"stop":"stroke","end":17.0665669,"end_ms":91.33283473,"last_batch_ms":91.127848,"last_shoe_mm":291.71482,"parts":"arm","lost_pin_cells":0,"first_gap_mm":2.34,"next_gap_mm":6.7,"batch_ms":0.239181,"snapshots":18,"loss":15.87841,"loss_step":2444867,"loss_time_ms":85.392051,"loss_force_N":15878.41,"loss_shoe_mm":77.55036,"tear":16.020172,"tear_step":2465161,"tear_time_ms":86.100862,"tear_force_N":16020.172,"tear_shoe_mm":84.67721,"release":16.834225,"release_step":2581696,"release_time_ms":90.171125,"release_force_N":16834.225,"release_shoe_mm":246.28739,"confirm":16.8820611,"confirm_step":2588544,"confirm_time_ms":90.410306,"confirm_force_N":16882.0611,"confirm_shoe_mm":258.43135,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"deepseek-beyondRise","name":"deepseek","grid":2,"cap_N":0,"unit":"kN","used":1,"stop":"stroke","end":17.2068979,"end_ms":92.03448954,"last_batch_ms":91.836954,"last_shoe_mm":293.16412,"parts":"arm","lost_pin_cells":0,"first_gap_mm":1.84,"next_gap_mm":6.59,"batch_ms":0.239783,"snapshots":20,"loss":16.000834,"loss_step":1744595,"loss_time_ms":86.00417,"loss_force_N":16000.834,"loss_shoe_mm":87.7418,"tear":16.132498,"tear_step":1757949,"tear_time_ms":86.662489,"tear_force_N":16132.498,"tear_shoe_mm":93.44958,"release":16.9755643,"release_step":1843456,"release_time_ms":90.877822,"release_force_N":16975.5643,"release_shoe_mm":252.54563,"confirm":17.023521,"confirm_step":1848320,"confirm_time_ms":91.117605,"confirm_force_N":17023.521,"confirm_shoe_mm":263.61348,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"deepseek-throughG3","name":"deepseek","grid":3,"cap_N":0,"unit":"kN","used":1,"stop":"crossed_fork","end":17.9344562,"end_ms":95.67228099,"last_batch_ms":95.672281,"last_shoe_mm":237.12383,"parts":"right","lost_pin_cells":"","first_gap_mm":"","next_gap_mm":"","batch_ms":"","snapshots":35,"loss":17.393449,"loss_step":2661753,"loss_time_ms":92.967248,"loss_force_N":17393.449,"loss_shoe_mm":198.03145,"tear":"","tear_step":"","tear_time_ms":"","tear_force_N":"","tear_shoe_mm":"","release":"","release_step":"","release_time_ms":"","release_force_N":"","release_shoe_mm":"","confirm":"","confirm_step":"","confirm_time_ms":"","confirm_force_N":"","confirm_shoe_mm":"","arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"kimi-beyondRise","name":"kimi","grid":2,"cap_N":0,"unit":"kN","used":1,"stop":"stroke","end":17.1058676,"end_ms":91.52933778,"last_batch_ms":91.357388,"last_shoe_mm":292.8501,"parts":"arm","lost_pin_cells":0,"first_gap_mm":3.99,"next_gap_mm":8.76,"batch_ms":0.239783,"snapshots":17,"loss":15.864358,"loss_step":1730753,"loss_time_ms":85.321793,"loss_force_N":15864.358,"loss_shoe_mm":59.29507,"tear":16.022584,"tear_step":1746801,"tear_time_ms":86.11292,"tear_force_N":16022.584,"tear_shoe_mm":66.47622,"release":16.8796511,"release_step":1833728,"release_time_ms":90.398255,"release_force_N":16879.6511,"release_shoe_mm":245.21863,"confirm":16.9276077,"confirm_step":1838592,"confirm_time_ms":90.638038,"confirm_force_N":16927.6077,"confirm_shoe_mm":258.04829,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"kimi-throughG3","name":"kimi","grid":3,"cap_N":0,"unit":"kN","used":1,"stop":"stroke","end":17.1834539,"end_ms":91.9172697,"last_batch_ms":91.84539,"last_shoe_mm":297.11101,"parts":"arm","lost_pin_cells":0,"first_gap_mm":2.34,"next_gap_mm":6.84,"batch_ms":0.239181,"snapshots":18,"loss":16.038907,"loss_step":2467843,"loss_time_ms":86.194536,"loss_force_N":16038.907,"loss_shoe_mm":69.01133,"tear":16.105926,"tear_step":2477437,"tear_time_ms":86.529627,"tear_force_N":16105.926,"tear_shoe_mm":72.40781,"release":16.9298972,"release_step":2595392,"release_time_ms":90.649486,"release_force_N":16929.8972,"release_shoe_mm":239.04578,"confirm":16.9777334,"confirm_step":2602240,"confirm_time_ms":90.888667,"confirm_force_N":16977.7334,"confirm_shoe_mm":251.77453,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"doubao-beyond14500","name":"doubao","grid":2,"cap_N":14500,"unit":"ms","used":1,"stop":"stroke","end":19.6005502,"end_ms":98.10055022,"last_batch_ms":98.071317,"last_shoe_mm":298.93826,"parts":"arm","lost_pin_cells":0,"first_gap_mm":1.75,"next_gap_mm":5.94,"batch_ms":0.239783,"snapshots":20,"loss":11.24038,"loss_step":1820384,"loss_time_ms":89.74038,"loss_force_N":14500.0,"loss_shoe_mm":68.5354,"tear":13.843832,"tear_step":1873195,"tear_time_ms":92.343832,"tear_force_N":14500.0,"tear_shoe_mm":79.03992,"release":18.372401,"release_step":1965056,"release_time_ms":96.872401,"release_force_N":14500.0,"release_shoe_mm":246.55354,"confirm":18.612184,"confirm_step":1969920,"confirm_time_ms":97.112184,"confirm_force_N":14500.0,"confirm_shoe_mm":258.06694,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"qwen-beyond14500","name":"qwen","grid":2,"cap_N":14500,"unit":"ms","used":1,"stop":"stroke","end":19.7961628,"end_ms":98.29616281,"last_batch_ms":98.071317,"last_shoe_mm":291.49827,"parts":"arm","lost_pin_cells":0,"first_gap_mm":3.18,"next_gap_mm":7.35,"batch_ms":0.239783,"snapshots":19,"loss":11.425443,"loss_step":1824138,"loss_time_ms":89.925443,"loss_force_N":14500.0,"loss_shoe_mm":68.67023,"tear":14.055367,"tear_step":1877486,"tear_time_ms":92.555367,"tear_force_N":14500.0,"tear_shoe_mm":79.49216,"release":18.612184,"release_step":1969920,"release_time_ms":97.112184,"release_force_N":14500.0,"release_shoe_mm":248.74012,"confirm":18.851967,"confirm_step":1974784,"confirm_time_ms":97.351967,"confirm_force_N":14500.0,"confirm_shoe_mm":260.15644,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"deepseek-hold14500N","name":"deepseek","grid":2,"cap_N":14500,"unit":"ms","used":1,"stop":"time","end":60.0,"end_ms":138.5,"last_batch_ms":138.354889,"last_shoe_mm":78.93988,"parts":"","lost_pin_cells":"","first_gap_mm":"","next_gap_mm":"","batch_ms":"","snapshots":0,"loss":"","loss_step":"","loss_time_ms":"","loss_force_N":"","loss_shoe_mm":"","tear":"","tear_step":"","tear_time_ms":"","tear_force_N":"","tear_shoe_mm":"","release":"","release_step":"","release_time_ms":"","release_force_N":"","release_shoe_mm":"","confirm":"","confirm_step":"","confirm_time_ms":"","confirm_force_N":"","confirm_shoe_mm":"","arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"kimi-hold14500N","name":"kimi","grid":2,"cap_N":14500,"unit":"ms","used":1,"stop":"time","end":60.0,"end_ms":138.5,"last_batch_ms":138.354889,"last_shoe_mm":57.54527,"parts":"","lost_pin_cells":"","first_gap_mm":"","next_gap_mm":"","batch_ms":"","snapshots":0,"loss":"","loss_step":"","loss_time_ms":"","loss_force_N":"","loss_shoe_mm":"","tear":"","tear_step":"","tear_time_ms":"","tear_force_N":"","tear_shoe_mm":"","release":"","release_step":"","release_time_ms":"","release_force_N":"","release_shoe_mm":"","confirm":"","confirm_step":"","confirm_time_ms":"","confirm_force_N":"","confirm_shoe_mm":"","arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"doubao-beyond14750","name":"doubao","grid":2,"cap_N":14750,"unit":"ms","used":1,"stop":"stroke","end":12.7713026,"end_ms":92.52130262,"last_batch_ms":92.316521,"last_shoe_mm":292.11113,"parts":"arm","lost_pin_cells":0,"first_gap_mm":3.76,"next_gap_mm":8.05,"batch_ms":0.239783,"snapshots":19,"loss":5.491981,"loss_step":1729134,"loss_time_ms":85.241981,"loss_force_N":14750.0,"loss_shoe_mm":67.63361,"tear":7.07872,"tear_step":1761321,"tear_time_ms":86.82872,"tear_force_N":14750.0,"tear_shoe_mm":77.40543,"release":11.607388,"release_step":1853184,"release_time_ms":91.357388,"release_force_N":14750.0,"release_shoe_mm":248.67054,"confirm":11.847171,"confirm_step":1858048,"confirm_time_ms":91.597171,"confirm_force_N":14750.0,"confirm_shoe_mm":260.36511,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"qwen-beyond14750","name":"qwen","grid":2,"cap_N":14750,"unit":"ms","used":1,"stop":"stroke","end":12.7464567,"end_ms":92.49645667,"last_batch_ms":92.316521,"last_shoe_mm":293.16743,"parts":"arm","lost_pin_cells":0,"first_gap_mm":3.83,"next_gap_mm":7.96,"batch_ms":0.239783,"snapshots":19,"loss":5.433612,"loss_step":1727950,"loss_time_ms":85.183612,"loss_force_N":14750.0,"loss_shoe_mm":67.44048,"tear":7.058755,"tear_step":1760916,"tear_time_ms":86.808755,"tear_force_N":14750.0,"tear_shoe_mm":77.50511,"release":11.607388,"release_step":1853184,"release_time_ms":91.357388,"release_force_N":14750.0,"release_shoe_mm":250.01499,"confirm":11.847171,"confirm_step":1858048,"confirm_time_ms":91.597171,"confirm_force_N":14750.0,"confirm_shoe_mm":261.61699,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"deepseek-hold14750N","name":"deepseek","grid":2,"cap_N":14750,"unit":"ms","used":1,"stop":"time","end":60.0,"end_ms":139.75,"last_batch_ms":139.553805,"last_shoe_mm":91.25303,"parts":"","lost_pin_cells":"","first_gap_mm":"","next_gap_mm":"","batch_ms":"","snapshots":0,"loss":"","loss_step":"","loss_time_ms":"","loss_force_N":"","loss_shoe_mm":"","tear":"","tear_step":"","tear_time_ms":"","tear_force_N":"","tear_shoe_mm":"","release":"","release_step":"","release_time_ms":"","release_force_N":"","release_shoe_mm":"","confirm":"","confirm_step":"","confirm_time_ms":"","confirm_force_N":"","confirm_shoe_mm":"","arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"kimi-beyond14750","name":"kimi","grid":2,"cap_N":14750,"unit":"ms","used":1,"stop":"stroke","end":15.3216609,"end_ms":95.07166087,"last_batch_ms":94.954136,"last_shoe_mm":295.5081,"parts":"arm","lost_pin_cells":0,"first_gap_mm":2.42,"next_gap_mm":6.66,"batch_ms":0.239783,"snapshots":18,"loss":8.049093,"loss_step":1781005,"loss_time_ms":87.799093,"loss_force_N":14750.0,"loss_shoe_mm":59.37526,"tear":9.434895,"tear_step":1809116,"tear_time_ms":89.184895,"tear_force_N":14750.0,"tear_shoe_mm":66.56639,"release":14.00522,"release_step":1901824,"release_time_ms":93.75522,"release_force_N":14750.0,"release_shoe_mm":240.00031,"confirm":14.245003,"confirm_step":1906688,"confirm_time_ms":93.995003,"confirm_force_N":14750.0,"confirm_shoe_mm":252.14844,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"doubao-beyond15","name":"doubao","grid":2,"cap_N":15000,"unit":"ms","used":1,"stop":"stroke","end":10.4159535,"end_ms":91.41595347,"last_batch_ms":91.357388,"last_shoe_mm":297.76615,"parts":"arm","lost_pin_cells":0,"first_gap_mm":1.54,"next_gap_mm":5.85,"batch_ms":0.239783,"snapshots":19,"loss":3.515532,"loss_step":1714398,"loss_time_ms":84.515532,"loss_force_N":15000.0,"loss_shoe_mm":67.57601,"tear":4.833699,"tear_step":1741137,"tear_time_ms":85.833699,"tear_force_N":15000.0,"tear_shoe_mm":77.44024,"release":9.158472,"release_step":1828864,"release_time_ms":90.158472,"release_force_N":15000.0,"release_shoe_mm":243.31082,"confirm":9.398255,"confirm_step":1833728,"confirm_time_ms":90.398255,"confirm_force_N":15000.0,"confirm_shoe_mm":255.21494,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"doubao-waitG3","name":"doubao","grid":3,"cap_N":15000,"unit":"ms","used":1,"stop":"stroke","end":11.5789634,"end_ms":92.57896339,"last_batch_ms":92.562932,"last_shoe_mm":299.41413,"parts":"arm","lost_pin_cells":0,"first_gap_mm":3.01,"next_gap_mm":7.1,"batch_ms":0.239181,"snapshots":20,"loss":5.060311,"loss_step":2464000,"loss_time_ms":86.060311,"loss_force_N":15000.0,"loss_shoe_mm":77.71019,"tear":5.993214,"tear_step":2490710,"tear_time_ms":86.993214,"tear_force_N":15000.0,"tear_shoe_mm":84.9253,"release":10.367028,"release_step":2615936,"release_time_ms":91.367028,"release_force_N":15000.0,"release_shoe_mm":247.56858,"confirm":10.606209,"confirm_step":2622784,"confirm_time_ms":91.606209,"confirm_force_N":15000.0,"confirm_shoe_mm":258.94937,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"qwen-beyond15","name":"qwen","grid":2,"cap_N":15000,"unit":"ms","used":1,"stop":"stroke","end":10.3808043,"end_ms":91.38080434,"last_batch_ms":91.357388,"last_shoe_mm":299.12561,"parts":"arm","lost_pin_cells":0,"first_gap_mm":2.15,"next_gap_mm":6.39,"batch_ms":0.239783,"snapshots":19,"loss":3.46096,"loss_step":1713291,"loss_time_ms":84.46096,"loss_force_N":15000.0,"loss_shoe_mm":67.31198,"tear":4.7985,"tear_step":1740423,"tear_time_ms":85.7985,"tear_force_N":15000.0,"tear_shoe_mm":77.31732,"release":9.158472,"release_step":1828864,"release_time_ms":90.158472,"release_force_N":15000.0,"release_shoe_mm":245.13483,"confirm":9.398255,"confirm_step":1833728,"confirm_time_ms":90.398255,"confirm_force_N":15000.0,"confirm_shoe_mm":257.02767,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"qwen-waitG3","name":"qwen","grid":3,"cap_N":15000,"unit":"ms","used":1,"stop":"stroke","end":11.5562957,"end_ms":92.55629571,"last_batch_ms":92.323751,"last_shoe_mm":291.17917,"parts":"arm","lost_pin_cells":0,"first_gap_mm":3.37,"next_gap_mm":7.45,"batch_ms":0.239181,"snapshots":19,"loss":5.027515,"loss_step":2463061,"loss_time_ms":86.027515,"loss_force_N":15000.0,"loss_shoe_mm":77.63113,"tear":5.97327,"tear_step":2490139,"tear_time_ms":86.97327,"tear_force_N":15000.0,"tear_shoe_mm":84.94704,"release":10.367028,"release_step":2615936,"release_time_ms":91.367028,"release_force_N":15000.0,"release_shoe_mm":248.66359,"confirm":10.606209,"confirm_step":2622784,"confirm_time_ms":91.606209,"confirm_force_N":15000.0,"confirm_shoe_mm":259.98711,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"deepseek-beyond15","name":"deepseek","grid":2,"cap_N":15000,"unit":"ms","used":1,"stop":"stroke","end":13.3586707,"end_ms":94.35867074,"last_batch_ms":94.234786,"last_shoe_mm":296.0957,"parts":"arm","lost_pin_cells":0,"first_gap_mm":0.33,"next_gap_mm":4.63,"batch_ms":0.239783,"snapshots":22,"loss":6.440552,"loss_step":1773732,"loss_time_ms":87.440552,"loss_force_N":15000.0,"loss_shoe_mm":87.84763,"tear":7.50104,"tear_step":1795244,"tear_time_ms":88.50104,"tear_force_N":15000.0,"tear_shoe_mm":93.17511,"release":12.03587,"release_step":1887232,"release_time_ms":93.03587,"release_force_N":15000.0,"release_shoe_mm":248.94738,"confirm":12.275653,"confirm_step":1892096,"confirm_time_ms":93.275653,"confirm_force_N":15000.0,"confirm_shoe_mm":259.3408,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"deepseek-waitG3","name":"deepseek","grid":3,"cap_N":15000,"unit":"ms","used":1,"stop":"crossed_fork","end":17.3032687,"end_ms":98.30326872,"last_batch_ms":98.303269,"last_shoe_mm":237.66394,"parts":"right","lost_pin_cells":"","first_gap_mm":"","next_gap_mm":"","batch_ms":"","snapshots":41,"loss":13.681993,"loss_step":2710848,"loss_time_ms":94.681993,"loss_force_N":15000.0,"loss_shoe_mm":193.88452,"tear":"","tear_step":"","tear_time_ms":"","tear_force_N":"","tear_shoe_mm":"","release":"","release_step":"","release_time_ms":"","release_force_N":"","release_shoe_mm":"","confirm":"","confirm_step":"","confirm_time_ms":"","confirm_force_N":"","confirm_shoe_mm":"","arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"kimi-beyond15","name":"kimi","grid":2,"cap_N":15000,"unit":"ms","used":1,"stop":"stroke","end":11.90395,"end_ms":92.90395002,"last_batch_ms":92.796087,"last_shoe_mm":295.80743,"parts":"arm","lost_pin_cells":0,"first_gap_mm":2.07,"next_gap_mm":6.29,"batch_ms":0.239783,"snapshots":18,"loss":5.057657,"loss_step":1745680,"loss_time_ms":86.057657,"loss_force_N":15000.0,"loss_shoe_mm":59.22885,"tear":6.120857,"tear_step":1767247,"tear_time_ms":87.120857,"tear_force_N":15000.0,"tear_shoe_mm":66.45042,"release":10.597171,"release_step":1858048,"release_time_ms":91.597171,"release_force_N":15000.0,"release_shoe_mm":239.78062,"confirm":10.836954,"confirm_step":1862912,"confirm_time_ms":91.836954,"confirm_force_N":15000.0,"confirm_shoe_mm":252.01982,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""},{"case":"kimi-waitG3","name":"kimi","grid":3,"cap_N":15000,"unit":"ms","used":1,"stop":"stroke","end":12.5574807,"end_ms":93.55748071,"last_batch_ms":93.519655,"last_shoe_mm":298.58102,"parts":"arm","lost_pin_cells":0,"first_gap_mm":0.24,"next_gap_mm":4.44,"batch_ms":0.239181,"snapshots":19,"loss":6.310422,"loss_step":2499792,"loss_time_ms":87.310422,"loss_force_N":15000.0,"loss_shoe_mm":68.9823,"tear":6.723365,"tear_step":2511615,"tear_time_ms":87.723365,"tear_force_N":15000.0,"tear_shoe_mm":71.91989,"release":11.08457,"release_step":2636480,"release_time_ms":92.08457,"release_force_N":15000.0,"release_shoe_mm":232.93514,"confirm":11.323751,"confirm_step":2643328,"confirm_time_ms":92.323751,"confirm_force_N":15000.0,"confirm_shoe_mm":245.02453,"arm":"","arm_step":"","arm_time_ms":"","arm_force_N":"","arm_shoe_mm":""}],"names":["doubao","qwen","deepseek","kimi"],"labels":{"doubao":"豆包","qwen":"Qwen","deepseek":"DeepSeek","kimi":"Kimi"},"stops":{"time":"程序到时","stroke":"踏面到行程","arm_span":"整臂路径中断","shoe_free":"踏面路径中断","face_turned":"踏面背转","patch_lost":"加载面脱离","crossed_fork":"受力斑到达推杆站位","numerical_limit":"数值中止","contact_search":"接触中止"},"parts":{"arm":"踏板臂","pad":"踏面","output":"推杆销","pivot":"主轴","left":"左吊耳","right":"右吊耳"}}</script>
+<script>
+'use strict';
+const db=JSON.parse(document.querySelector('#source').textContent);
+const $=s=>document.querySelector(s);
+const modes=Array.from(document.querySelectorAll('nav button'));
+const view={cap:0,name:'deepseek',grid:4,long:false};
+function fmt(v,d=2){return Number(v).toFixed(d)}
+function parts(r){
+  return r.parts.split('+').filter(Boolean).map(k=>db.parts[k]).join('、')
+}
+function choose(r){
+  view.name=r.name;view.grid=r.grid;
+  for(const b of $('#rows').children)b.setAttribute('aria-pressed',String(b.dataset.case===r.case));
+  const unit=r.unit;
+  const body=$('.detail');
+  body.replaceChildren();
+  function section(title,detail,first=false){
+    const box=document.createElement('div');
+    for(const [tag,text] of [[first?'h2':'strong',title],['p',detail]]){
+      const item=document.createElement(tag);item.textContent=text;box.append(item)
+    }
+    body.append(box)
+  }
+  section(db.labels[r.name]+' · G'+r.grid,(view.cap?fmt(view.cap/1000)+' kN 保持':'持续加力')+'，'+unit,true);
+  if(!r.used){
+    section('未作判读',db.stops[r.stop]+'。不用于破坏、分离或整臂断开判断。');
+    return
+  }
+  const failed=r.loss!=='',open=r.tear!=='',out=r.release!=='';
+  section(failed?parts(r)+'最先失效':'未见单元退出',
+         (failed?'首失效 '+fmt(r.loss,3)+' '+unit+'。':'')+
+         (open?'孔边单侧撕穿 '+fmt(r.tear,3)+' '+unit+'。':'本次有效时段未见孔边单侧撕穿。'));
+  if(out){
+    section((r.lost_pin_cells?'剩余销体':'推杆销')+'脱开 · '+fmt(r.release,3)+' '+unit,
+      '连续两帧的间隙下界为 '+fmt(r.first_gap_mm)+' 和 '+fmt(r.next_gap_mm)+' mm，相隔 '+fmt(r.batch_ms,3)+' ms。')
+  }else{
+    section('未确认整销分离',r.snapshots<2?
+       '本次没有足够的整销分离快照。':'未满足持续分离的几何条件。未确认也不能证明推杆仍在传力。')
+  }
+  section(db.stops[r.stop]+' · '+fmt(r.end,3)+' '+unit,
+     '最后完整批次的踏面位移为 '+fmt(r.last_shoe_mm)+' mm。'+(r.arm===''?'未见整臂断成两段。':'整臂材料路径中断。'))
+}
+function marker(el,kind,pos,width){
+   const i=document.createElement('i');
+   i.className=kind;
+   i.style.left=pos+'%';
+   if(width!==undefined)i.style.width=width+'%';
+   el.append(i)
+}
+function render(){
+  const cap=view.cap;
+  const rows=db.rows.filter(r=>r.cap_N===cap);
+  const grids=Array.from(new Set(rows.map(r=>r.grid)));
+  if(!grids.includes(view.grid))view.grid=grids.at(-1);
+  const times=rows.filter(r=>r.used).flatMap(r=>[r.loss,r.tear,r.release,r.arm,r.end]).filter(x=>x!=='');
+  const lo=cap?0:Math.min(15,Math.floor(Math.min(...times)));
+  const hi=cap?(view.long?60:20):Math.max(18,Math.ceil(Math.max(...times)));
+  const step=cap?(view.long?10:5):((hi-lo)>3?1:.5);
+  const pct=t=>100*(t-lo)/(hi-lo);
+  const ticks=[];
+  const axis=$('.axis');axis.replaceChildren();
+  for(let t=lo;t<=hi;t+=step){
+     ticks.push(t);
+     const label=document.createElement('span');
+     label.textContent=String(t);label.style.left=pct(t)+'%';axis.append(label)
+  }
+  for(const b of modes)b.setAttribute('aria-pressed',String(+b.dataset.cap===cap));
+  $('#title').textContent=cap?'保持 '+fmt(cap/1000)+' kN，多久会脱开？':'脚力多大，推杆销会脱开？';
+  $('#scaleLabel').textContent=cap?'达到目标后计时，单位 ms':'踏面脚力，单位 kN';
+  $('#scale').hidden=!cap;
+  $('#scale').textContent=view.long?'只看前 20 ms':'显示 60 ms';
+  const host=$('#rows');host.replaceChildren();
+  for(const r of rows){
+    const first=r.grid===grids[0];
+    const b=document.createElement('button');
+    b.className='line'+(first?' group':'');
+    b.dataset.case=r.case;
+    function value(s,style){
+      const n=document.createElement('span');n.className=style;n.textContent=s;b.append(n);return n
+    }
+    value(db.labels[r.name],first?'who':'who repeat');
+    value('G'+r.grid,'grid');
+    const graph=value('','track');graph.setAttribute('aria-hidden','true');
+    for(const t of ticks)marker(graph,'tick',pct(t));
+    if(r.used){
+      const end=Math.min(hi,r.end);
+      const band=(from,to,kind)=>{
+        if(from!==''&&from<end){
+          const a=pct(Math.max(from,lo)),z=pct(Math.min(to,end));
+          if(z>a)marker(graph,'bar '+kind,a,z-a)
+        }
+      };
+      band(lo,end,'');band(r.loss,end,'warn');band(r.tear,end,'red');band(r.release,end,'out');
+      if(r.end>hi)marker(graph,'more',100);
+      else marker(graph,'symbol stop',pct(r.end));
+      for(const kind of ['loss','tear','release']){
+        if(r[kind]!==''&&r[kind]>=lo&&r[kind]<=hi)marker(graph,'symbol '+kind,pct(r[kind]));
+      }
+    }
+    function entry(k,style){
+      const text=r.used?r[k]===''?(k==='release'?'未确认':'未见'):fmt(r[k]):'—';
+      const cell=value(text,'value '+(r[k]===''?'none':style));
+      if(k==='loss'&&r[k]!==''&&r.parts.split('+').length===1){
+        const small=document.createElement('small');small.textContent=parts(r);cell.prepend(small)
+      }
+      return text
+    }
+    const a=entry('loss','a'),t=entry('tear','b'),s=entry('release','c'),arm=entry('arm','b');
+    const end=value(r.used?fmt(r.end):'停算','ending');
+    b.setAttribute('aria-label',db.labels[r.name]+' G'+r.grid+'，首失效 '+parts(r)+' '+a+'，单侧撕穿 '+t+
+        '，销脱开 '+s+'，整臂断开 '+arm+'，观察至 '+end.textContent+'，单位 '+r.unit);
+    b.onclick=()=>choose(r);
+    host.append(b)
+  }
+  const good=rows.filter(x=>x.used);
+  $('#info').textContent='共 '+good.length+' 条有效记录，'+good.filter(x=>x.release!=='').length+
+      ' 条确认销脱开，'+good.filter(x=>x.arm!=='').length+' 条整臂断开。'+
+      (cap&&!view.long&&matchMedia('(min-width:919px)').matches&&good.some(x=>x.end>hi)?'右箭头表示记录超过 20 ms。':'');
+  choose(rows.find(x=>x.name===view.name&&x.grid===view.grid))
+}
+for(const b of modes)b.onclick=()=>{view.cap=Number(b.dataset.cap);render()};
+$('#scale').onclick=()=>{view.long=!view.long;render()};
+matchMedia('(min-width:919px)').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>

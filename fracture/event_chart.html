@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>四套制动踏板 · 破坏与分离读数</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0a121c;--deep:#101d2a;--line:#2c3f50;--muted:#b0c3d3;--quiet:#92abbd;--sun:#ffca76;--mint:#63e0cf;--heat:#ff937a;--light:#f5f9fd;--num:"Cascadia Mono",Consolas,monospace;--cols:112px 54px minmax(100px,1fr) 124px 108px 112px 88px 94px}
+body{margin:0;color:var(--light);background:var(--bg);font:15px/1.45 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+main{max-width:1840px;margin:auto;padding:24px clamp(18px,3.2vw,64px)}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.1vw,36px);line-height:1.3;letter-spacing:.015em}
+em{font-style:normal;color:var(--mint)}
+header,nav,.key,.selectors,.actions,.cap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;gap:18px}
+.kicker{color:var(--mint);font-size:13px;letter-spacing:.12em;margin-bottom:5px;font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;border-radius:0}
+button:focus-visible{outline:2px solid #d3ff71;outline-offset:3px;position:relative;z-index:2}
+button[hidden]{display:none}
+nav{gap:8px}
+nav button,#scale{font-weight:600;border-radius:6px;background-color:#162839;border:1px solid #354f62;min-height:39px;min-width:104px;padding:7px 13px;font-size:14px}
+nav span{color:var(--muted);font-size:14px;margin-inline:8px 0}
+nav button:hover,#scale:hover{background:#254355}
+nav button[aria-pressed=true]{color:#061c20;background:var(--mint);border-color:var(--mint)}
+.actions{margin:20px 0 10px;justify-content:space-between;color:var(--muted);font-size:14px}
+.key{gap:20px}.key span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.symbol{display:inline-block;height:11px;width:11px;flex:none}
+.loss{background:var(--sun);border-radius:50%}.tear{background:var(--heat);transform:rotate(45deg);height:10px;width:10px}
+.release{background:var(--mint);width:6px;height:16px}.stop{width:2px;height:15px;background:#b1c4d4}
+#scale{font-size:13px;min-height:31px;padding:3px 10px}
+.cap{gap:10px}
+.chart{background:var(--deep);border-radius:10px;border:1px solid var(--line);padding:4px 20px 5px}
+.line{display:grid;grid-template-columns:var(--cols);align-items:center;text-align:right;width:100%;min-height:40px;gap:0}
+.head{font-size:13px;color:var(--muted);min-height:43px}
+.line>:nth-child(1),.line>:nth-child(2){text-align:left}
+#rows button{font:600 17px/1.3 var(--num);border-top:1px solid #203344}
+#rows button.group{border-top:1px solid #43586c}
+#rows button:hover{background-color:#182f40}
+#rows button[aria-pressed=true]{background-color:#193748;box-shadow:-3px 0 0 var(--mint)}
+#rows .who{font:700 16px system-ui,"Microsoft YaHei UI",sans-serif;padding-left:8px}
+#rows .who.repeat{color:transparent}
+#rows .grid{font-size:15px;color:var(--muted);font-weight:500}
+.track{margin:0 19px 0 10px;position:relative;height:100%}
+.axis span{position:absolute;top:50%;transform:translate(-50%,-50%);font-family:var(--num);font-size:13px}
+.track i{position:absolute;display:block;pointer-events:none}
+.tick{width:1px;top:0;height:100%;background:#33495b}
+.bar{height:4px;top:calc(50% - 2px);background:#566e83}
+.bar.warn{background:#b78947}.bar.red{background:#d07864}.bar.out{background:#43a696}
+.track .symbol{top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--deep)}
+.track .tear{transform:translate(-50%,-50%) rotate(45deg)}
+.track .more{height:0;width:0;border:6px solid transparent;border-left:8px solid #a9bccb;top:calc(50% - 6px)}
+.value{font-variant-numeric:tabular-nums}.value small{display:inline-block;font-size:12px;color:inherit;margin-right:6px;font-family:"Microsoft YaHei UI",sans-serif;font-weight:400}
+#rows .a{color:var(--sun)}#rows .b{color:var(--heat)}#rows .c{color:var(--mint)}
+#rows .none{color:var(--quiet);font:13px "Microsoft YaHei UI",sans-serif}
+#rows .ending{font-size:15px;color:var(--muted);font-weight:500;padding-right:6px}
+.hint{display:flex;justify-content:space-between;gap:12px;padding:10px 0;color:var(--muted);font-size:13px}
+.detail{border-top:1px solid #465c70;border-bottom:1px solid var(--line);padding:13px 0 15px;display:grid;grid-template-columns:170px repeat(3,1fr);gap:15px}
+.detail h2{font-size:18px;color:var(--mint)}.detail strong{font-size:15px}
+.detail p,h2 small{font-size:13px;line-height:1.55;color:var(--muted);font-weight:400;display:block;margin-top:3px}
+footer{margin-top:12px;font-size:13px;color:var(--muted)}
+footer p+p{margin-top:5px}
+summary{cursor:pointer;color:#c7dbe9;padding-bottom:6px}
+@media(max-width:1350px){:root{--cols:102px 42px minmax(100px,1fr) 112px 97px 99px 80px 83px}.chart{padding-inline:14px}main{padding-inline:24px}#rows .who{font-size:15px}.detail{grid-template-columns:150px repeat(3,1fr)}}
+@media(max-width:1100px){:root{--cols:95px 32px minmax(100px,1fr) 105px 80px 88px 74px 80px}#rows button{font-size:16px}.actions{gap:7px}.key{gap:15px}.head{font-size:12px}.detail{grid-template-columns:1fr 1fr;gap:14px}main{padding-inline:18px}}
+@media(max-width:918px){:root{--cols:100px 40px 1fr 1fr 1fr .85fr .85fr}.track{display:none}.hint{flex-wrap:wrap;gap:5px}.line{min-height:43px}.actions{margin-top:12px}#scale{display:none}.key{display:none}.head>span:nth-child(4){color:var(--sun)}.head>span:nth-child(5){color:var(--heat)}.head>span:nth-child(6){color:var(--mint)}.chart{padding-inline:10px}}
+@media(max-width:689px){:root{--cols:39px 1.28fr 1fr 1fr 1fr 1fr}main{padding:18px 14px}.chart{padding-inline:8px}.line{position:relative}.line>:first-child{display:none}.line.group{padding-top:27px;min-height:70px}.line.group>:first-child{display:block;position:absolute;top:6px;left:0}.head{min-height:33px}#rows button{font-size:14px}#rows .grid{font-size:13px;padding-left:5px}#rows .ending{font-size:14px;padding-right:0}.value small{display:none}nav{gap:6px}nav button{min-width:0;min-height:38px;font-size:13px;padding:8px 10px}nav span{display:none}.detail{grid-template-columns:1fr;gap:10px}.head{font-size:12px}#rows .none{font-size:12px}}
+@media(max-width:470px){:root{--cols:30px 1.1fr 1fr 1fr 1fr 1fr}#rows button{font-size:13px}.head{font-size:11px}.chart{padding-inline:5px}main{padding-inline:9px}nav{display:grid;grid-template-columns:1fr 1fr;width:100%}#rows .none{font-size:11px}#rows .ending{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="kicker">虚拟制动踏板　/　正踩　·　200 N/ms</p><h1 id="title">脚力多大，推杆销会脱开？</h1></div>
+<nav aria-label="试验程序">
+<button data-cap="0">持续加力</button><span>升到并保持</span>
+<button data-cap="14500">14.50 kN</button><button data-cap="14750">14.75 kN</button><button data-cap="15000">15.00 kN</button>
+</nav>
+</header>
+<div class="actions">
+<div class="key"><span><i class="symbol loss"></i>首个单元失效</span><span><i class="symbol tear"></i>孔边单侧撕穿</span><span><i class="symbol release"></i>确认销脱开</span><span><i class="symbol stop"></i>观察终点</span></div>
+<div class="cap"><span id="scaleLabel"></span><button id="scale" hidden>显示 60 ms</button></div>
+</div>
+<section class="chart" aria-label="各工位的破坏次序">
+<div class="line head"><span>原稿</span><span>网格</span><div class="track axis"></div><span>首失效</span><span>单侧撕穿</span><span>销脱开</span><span>整臂断开</span><span>观察至</span></div>
+<div id="rows"></div>
+</section>
+<div class="hint"><span id="info"></span><span>选中任一行，查看该次试验的证据。</span></div>
+<section class="detail" aria-live="polite" aria-label="选中工位的记录"></section>
+<footer>
+<details><summary>怎样读这张表</summary>
+<p>每条轨迹从零加力，平滑起步 12 ms 后每毫秒增加 200 N。持续加力页按踏面脚力排列事件。三档保持力页改为从达到目标脚力起计时，最多保持 60 ms。所有工位有相同的几何保护，最大行程为 300 mm。中网格较低保持力的部分记录在 160 mm 以内已算满 60 ms。</p>
+<p>首失效是首个单元退出承载。撕穿按剩余单元的连通性判定。踏面达到 100 mm 后，在每个完整批末检查销与踏板能否被平面完全分开。至少连续两帧且此后无反例才标为确认脱开，表中取这段记录的第一帧。失效位置、推杆销脱开和整臂断成两段分别记录。未确认或未见只涵盖有效记录。数值保护中止的轨迹不作判断。</p>
+<p>观察终点取有效时段上限，可落在两个批次之间。终点的指令力按原加载程序求值。末个完整批次的踏面位移另列。数字按展示精度四舍五入，不能用末位差异排名。</p>
+</details>
+<p>动态数值过载试验　·　材料损伤参数未经实物标定　·　不能据此推断量产车的断裂力或安全性</p>
+</footer>
+</main>
+<script id="source" type="application/json"><!--DATA--></script>
+<script>
+<!--CODE-->
+</script>
+</body>
+</html>

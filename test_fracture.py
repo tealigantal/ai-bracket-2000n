@@ -10,6 +10,38 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_event_chart_keeps_two_release_samples_and_stop_separate(self):
+        from fracture import event_chart as e
+        import copy
+        rows=e.load(e.ROOT/'summary.json')
+        x=next(r for r in rows if r['case']=='doubao-beyondRise')
+        current=e.station(x,0)
+        self.assertLess(current['loss'],current['tear'])
+        self.assertLess(current['tear'],current['release'])
+        self.assertLess(current['release'],current['confirm'])
+        self.assertLess(current['confirm'],current['end'])
+        self.assertAlmostEqual(current['end'],(current['end_ms']-6)*.2)
+        self.assertEqual(current['arm'],'')
+        bad=copy.deepcopy(x)
+        del bad['frames'][bad['frames'].index(bad['first_sustained'])+1:]
+        with self.assertRaises(AssertionError):e.station(bad,0)
+        withheld=e.station(dict(x,eligible=False),0)
+        self.assertTrue(all(withheld[k]=='' for k in ('end','release','loss','arm','snapshots')))
+
+    def test_event_chart_includes_complete_grids_and_intact_stops(self):
+        from fracture import event_chart as e
+        all_rows=e.assemble()
+        for cap in e.CAPS:
+            rows=[r for r in all_rows if r['cap_N']==cap]
+            grids=sorted({r['grid'] for r in rows})
+            self.assertIn(grids,([2],[2,3],[2,3,4]))
+            for g in grids:
+                self.assertEqual([r['name'] for r in rows if r['grid']==g],list(e.NAMES))
+            self.assertTrue(all(r['unit']==('ms' if cap else 'kN') for r in rows))
+        old=next(r for r in all_rows if r['case']=='deepseek-hold14500N')
+        self.assertEqual((old['loss'],old['tear'],old['release'],old['end']),('','','',60.))
+        self.assertEqual(old['snapshots'],0)
+
     def test_level_programs_share_history_and_restore_after_failure(self):
         from fracture import near_driver as n
         n.check()

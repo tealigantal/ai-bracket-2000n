@@ -171,6 +171,9 @@ def audit():
     if (RESULT/'reach'/'grids'/'bench.html').is_file():
         from .last_frames import verify as check_recent_frames
         check_recent_frames()
+    if (RESULT/'reach'/'limits'/'chart.html').is_file():
+        from .event_chart import build as check_event_chart
+        check_event_chart()
     if (RESULT/'ramp'/'wide.json').is_file():
         from .wide_check import verify as check_wide_ring
         check_wide_ring()
