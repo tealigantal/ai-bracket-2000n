@@ -178,6 +178,12 @@
 
 ### 右偏 35 mm，加载器还能跟住踏面吗
 
+[**正踩与偏踩并排看**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/lateral/paired.html) · [**32 秒四家录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/lateral/paired.mp4) · [加载区倾角和侧移](results/fracture/hull/lateral/measurements.csv) · [核验步骤](FRACTURE.md#踏面偏转到什么角度)
+
+![正踩单侧撕穿，右偏还在传力，但受力区局部已接近侧转](results/fracture/hull/lateral/paired.png)
+
+打开下载的 HTML，选 Kimi，按「初始」和「播放」。黄色是加载区。看右边的指针，到压头行程 160 mm 时，最近一个完整批次记录到 **89.43°** 的局部倾角，加载区在原先右偏 35 mm 的基础上又侧移了 **50.71 mm**。左右两次从不同的未受损数值副本开始。
+
 实体间距对照、中网格、压头推进至 160 mm。四套都在踏板臂先出现软化，到行程上限均没有单元退出。下表的角度取受力区各小面法线与加载方向的最大夹角，90° 表示该面已转到与加载方向平行。
 
 |右偏踩|首次软化时行程|最高平均阻力|最大局部倾角|整臂断开力|

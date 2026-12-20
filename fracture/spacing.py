@@ -60,9 +60,9 @@ def controls():
     assert separation(a@r,(a+[0,0,.98])@r)==0.
 
 
-def prove(packet,document):
+def prove(packet,document,offset=0):
     cfg=document['config']
-    assert cfg['sliding']==6 and cfg['grid']==2 and cfg['offset']==0
+    assert cfg['sliding']==6 and cfg['grid']==2 and cfg['offset']==offset and offset in (0,35)
     m,parts,_=geometry(cfg['name'],2)
     assert packet['unit_mm']==.01 and packet['case']==document['case']
     steps=packet['steps']

@@ -124,6 +124,9 @@ def audit():
         check_guard_states()
     from . import columns
     if columns.ready() or columns.PAGE.exists():columns.verify()
+    if (RESULT/'hull'/'lateral'/'paired.html').is_file():
+        from .lateral import verify as check_lateral
+        check_lateral()
     if (RESULT/'hull'/'inspect.html').is_file():
         from .inspect3d import verify as check_inspector
         check_inspector()

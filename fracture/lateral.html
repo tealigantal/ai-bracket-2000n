@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>压头相同行程，正踩和偏踩有何不同？</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0a121a;--panel:#111e28;--edge:#2b404f;--lit:#ebf6fb;--text:#b4c9d6;--mint:#73efcf;--gold:#ffbf72;--red:#ff9684;--num:Consolas,monospace}
+body{background:var(--bg);color:var(--lit);font:16px/1.5 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1780px;padding:0 clamp(15px,3.8vw,60px) 18px}
+header,.row,.controls,nav,.actions,footer,.info,.choices,.display,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,footer,.controls,.line{justify-content:space-between}
+header{padding:22px 0 17px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,2.05vw,34px);font-weight:680;line-height:1.35}
+h2{font-size:clamp(19px,1.45vw,23px)}
+.mark{font:600 14px/1.8 var(--num);color:var(--mint);letter-spacing:.13em}
+small,footer,.info{font-size:14px;color:var(--text)}
+button,select{font-family:inherit;font-size:15px;font-weight:600;min-height:39px;border-radius:6px;letter-spacing:.01em;background:#162633;color:var(--lit);padding:6px 14px;border:1px solid #354b59;cursor:pointer}
+button:hover,select:hover{background:#294555}
+button[aria-pressed=true],.active{background:#123a36;border-color:#4cba9f;color:#abffeb}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+button.main{background:var(--mint);color:#102029;border:1px solid var(--mint);font-size:16px;min-width:82px}
+#family{gap:7px}
+#family button{min-width:78px}
+.controls{padding:14px 0 16px;border-top:1px solid var(--edge)}
+.display{gap:16px}
+#head{color:var(--mint);font:600 clamp(26px,2.1vw,37px)/1.25 var(--num)}
+#assembly{color:var(--text);font-size:15px}
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{min-width:0;border:1px solid var(--edge);border-radius:10px;overflow:hidden;background:var(--panel);--color:var(--mint)}
+#right{--color:var(--gold)}
+.row{padding:14px 21px;border-bottom:1px solid var(--edge)}
+.row h2{color:var(--color)}
+.status{font-size:15px}
+.status.damage{color:var(--gold)}.status.loss{color:var(--red)}
+.viewport{position:relative;background:radial-gradient(ellipse at 60% 50%,#1c3649 0%,#0b1a27 63%,#08151e)}
+canvas{width:100%;display:block}
+.rig{height:clamp(320px,42vh,580px);touch-action:none;cursor:grab}
+.rig:active{cursor:grabbing}
+#plot{height:92px;cursor:pointer;touch-action:pan-y}
+.read{position:absolute;top:14px;left:18px;pointer-events:none}
+.read b{display:block;font:600 clamp(24px,2vw,34px)/1.25 var(--num)}
+.read small{display:block;color:var(--text);margin-bottom:2px}
+.inclination{position:absolute;right:2%;top:5%;display:flex;flex-direction:column;align-items:center;gap:1px;width:105px;color:var(--color);pointer-events:none}
+.inclination span{color:var(--text);font-size:13px}.inclination svg{width:100%;height:auto}
+@media(max-width:1010px){.inclination{width:73px}.inclination span{font-size:12px}}
+@media(max-width:410px){.inclination{width:60px}.inclination span{font-size:11px}}
+.state{position:absolute;right:16px;bottom:12px;color:#a5bdcc;font:500 14px var(--num);pointer-events:none}
+.stats{padding:13px 18px 12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;border-top:1px solid var(--edge)}
+.stats b{display:block;font:600 clamp(19px,1.6vw,28px)/1.4 var(--num)}
+.angle b{color:var(--color)}
+.limit{margin:0 18px 16px;background:#2c4351;height:5px;border-radius:3px}
+.limit div{height:100%;width:0;background:var(--color);border-radius:3px}
+.player{margin-top:14px}
+#track{margin:3px 0 10px;width:100%;accent-color:var(--mint);cursor:pointer;min-height:22px}
+#stepTag{font:500 15px var(--num);color:var(--text)}
+.key{color:var(--gold)}
+#detail{font-size:16px;color:#cfdeea;margin:16px 0 8px}
+footer{padding:13px 0 0;margin-top:16px;border-top:1px solid var(--edge)}
+a{color:var(--mint);text-underline-offset:3px}
+#failure{background:#352119;color:#ffcc9c;padding:12px 16px}
+@media(max-width:1070px){header{gap:13px}.controls{gap:10px}button,select{font-size:14px;padding:6px 10px}.stats{padding:10px 12px}.stats small{font-size:13px}.read{top:10px;left:13px}.read small,.state{font-size:13px}.state{bottom:8px;right:10px}.match{gap:10px}.row{padding:11px 13px}.rig{height:350px}}
+@media(max-width:740px){.match{grid-template-columns:1fr}.rig{height:286px}.row{padding:9px 12px}.controls,header{padding:12px 0}.controls,.display,nav,.actions,.info{gap:7px}.stats b{font-size:18px}.stats small,.info,footer,.state{font-size:12px}button.main{min-width:60px}#family button{min-width:0}.status,#detail,#assembly{font-size:14px}button,select,button.main{font-size:13px;min-height:35px;padding:6px 9px}#stepTag{font-size:13px}.read b{font-size:20px}.read small{font-size:12px}.limit{margin:0 12px 10px}#plot{height:93px}.player{margin-top:10px}}
+@media(max-width:410px){.stats b{font-size:16px}.stats small{font-size:11px}.stats{padding:10px}.state{font-size:11px}#family{width:100%}#family button{font-size:12px;padding:5px 6px;flex:1}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><p class="mark">MPV　/　压头同程试验</p><h1>踩偏 35 mm，踏面会转多少？</h1></div>
+ <div class="choices" id="family" role="group" aria-label="选择设计"></div>
+</header>
+<div class="controls">
+ <div class="display"><b id="head">加载中</b><span id="assembly">正在读取本地数据</span></div>
+ <nav aria-label="同步视角">
+  <button id="front">看踏面</button><button id="angle">斜侧</button><button id="side">侧面</button>
+  <button id="mesh" aria-pressed="false">网格</button><button id="reset">复位</button>
+ </nav>
+</div>
+<p id="failure" role="alert" hidden></p>
+<div class="match">
+ <article id="centre">
+  <div class="row"><h2>正踩</h2><span class="status"></span></div>
+  <div class="viewport">
+   <canvas class="rig" tabindex="0" aria-label="正踩三维总成，用方向键转动视角"></canvas>
+   <div class="read"><small>脚下阻力</small><b class="force"></b></div>
+   <div class="inclination" aria-hidden="true"><svg width="105" height="90" viewBox="0 0 105 90">
+    <path d="M12 16V73H73 M12 16A57 57 0 0 1 69 73" fill="none" stroke="#517281" stroke-width="1.4"/>
+    <text x="11" y="12" fill="#b4c9d6" font-size="12">90°</text>
+    <text x="77" y="77" fill="#b4c9d6" font-size="12">0°</text>
+    <path d="M12 73H69" class="needle" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="12" cy="73" r="4" fill="currentColor"/>
+   </svg><span>法线夹角</span></div>
+   <span class="state"></span>
+  </div>
+  <div class="stats">
+   <div class="angle"><small>最大局部倾角</small><b class="degrees"></b></div>
+   <div><small>额外侧移 mm</small><b class="shift"></b></div>
+   <div><small>推杆反力 kN</small><b class="fork"></b></div>
+  </div>
+  <div class="limit"><div></div></div>
+ </article>
+ <article id="right">
+  <div class="row"><h2>右偏 35 mm</h2><span class="status"></span></div>
+  <div class="viewport">
+   <canvas class="rig" tabindex="0" aria-label="右偏三维总成，用方向键转动视角"></canvas>
+   <div class="read"><small>脚下阻力</small><b class="force"></b></div>
+   <div class="inclination" aria-hidden="true"><svg width="105" height="90" viewBox="0 0 105 90">
+    <path d="M12 16V73H73 M12 16A57 57 0 0 1 69 73" fill="none" stroke="#517281" stroke-width="1.4"/>
+    <text x="11" y="12" fill="#b4c9d6" font-size="12">90°</text>
+    <text x="77" y="77" fill="#b4c9d6" font-size="12">0°</text>
+    <path d="M12 73H69" class="needle" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="12" cy="73" r="4" fill="currentColor"/>
+   </svg><span>法线夹角</span></div>
+   <span class="state"></span>
+  </div>
+  <div class="stats">
+   <div class="angle"><small>最大局部倾角</small><b class="degrees"></b></div>
+   <div><small>额外侧移 mm</small><b class="shift"></b></div>
+   <div><small>推杆反力 kN</small><b class="fork"></b></div>
+  </div>
+  <div class="limit"><div></div></div>
+ </article>
+</div>
+<section class="player">
+ <div class="line"><div class="info"><strong>最大局部倾角　0 至 90°</strong><span style="color:var(--mint)">正踩</span><span class="key">右偏</span></div><span id="stepTag"></span></div>
+ <canvas id="plot" aria-label="随压头行程变化的受力区最大局部倾角"></canvas>
+ <input id="track" type="range" value="1500" min="0" max="1600" step="1" aria-label="压头行程">
+ <div class="line">
+  <div class="actions"><button class="main" id="play">播放</button><button id="start">初始</button><button id="damage">右偏开始软化</button><button id="tear">正踩单侧撕穿</button><button id="final">160 mm</button></div>
+  <div class="actions"><select id="duration" aria-label="从头播放用时"><option value="24">24 秒</option><option value="12" selected>12 秒</option><option value="6">6 秒</option></select><button id="save">导出两组数据</button></div>
+ </div>
+</section>
+<p id="detail"></p>
+<p class="info">黄色标出加载区，橙色为推杆销。拖动模型或用方向键转动两机位，滚轮可缩放。原比例变形，节点在快照间插值。角度表示受力面法线相对加载方向的夹角。点击曲线可定位。空格播放或暂停。</p>
+<footer>
+ <span>虚拟台架，正踩与偏踩独立计算。加载器跟随同一块金属，没有鞋底滑移模型。不能推算实车断裂力。</span>
+ <a href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/FRACTURE.md" target="_blank" rel="noopener noreferrer">加载和取样方法 ↗</a>
+</footer>
+</main>
+<script type="application/json" id="packet">/*DATA*/</script>
+<script>/*PAINT*/</script>
+<script>/*UI*/</script>
+</body></html>
