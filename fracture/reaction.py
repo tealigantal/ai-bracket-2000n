@@ -32,7 +32,7 @@ def mean_response(records,count=COUNT):
 
 
 def read(r,records=None,count=COUNT):
-    assert r['profile'].startswith('hold') and r['hold_ms']==60
+    assert (r['profile'].startswith('hold') or r['profile']=='pauseG1') and r['hold_ms']==60
     if r['numerically_censored']:return []
     start=r['cap_N']/r['rate_N_ms']+RAMP/2
     if start>r['accepted_until_ms']:return []

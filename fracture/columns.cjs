@@ -89,6 +89,16 @@ async function test(){
               scene.some(s=>s.record.stopped||s.record.end<at))throw Error('Force comparison');
          });
          await p.screenshot({path:path.join(root,'hull/columns-rise.png'),fullPage:true});
+         if(await p.locator('#test option[value="keep"]').count()){
+           await p.locator('#test').selectOption('keep');
+           await p.evaluate(()=>{
+             go(10);select(1);document.activeElement.blur();
+             if(design!=='deepseek'||scene.some(s=>s.record.stopped||s.record.end<at)||
+               scene[0].record.first!==null||scene[2].record.first!==null||
+               !(scene[1].record.cut>7.1&&scene[1].record.cut<=at))throw Error('Plateau comparison');
+           });
+           await p.screenshot({path:path.join(root,'hull/columns-keep.png'),fullPage:true});
+         }
          await p.locator('#test').selectOption('stroke');
        }
      }

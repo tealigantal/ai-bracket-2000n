@@ -16,13 +16,14 @@ from .ramp_guide import LABEL,NAMES,STOPS,tear,split
 
 TARGET=ROOT/'hold.html'
 MATRIX=ROOT/'hold_windows.csv'
+GRIDS=ROOT/'hold_grids.csv'
 WINDOWS=(0.,5.,7.1,10.,16.,20.,60.)
 HERE=Path(__file__).parent
 
 
-def trace(row):
+def trace(row,grid=2):
     cap=row['cap_N']
-    assert row['rate_N_ms']==200 and row['grid']==2 and row['offset_mm']==0
+    assert row['rate_N_ms']==200 and row['grid']==grid and row['offset_mm']==0
     assert row['hold_ms']==60
     start=cap/row['rate_N_ms']+RAMP/2
     stop=row['accepted_until_ms']-start
@@ -112,6 +113,59 @@ def matrix(records):
     return out.getvalue()
 
 
+def grid_matrix():
+    """Preserve the published observation times, including runs that stopped early."""
+    from .fourth import PROFILES
+    from .reaction import COUNT
+    cases=load(ROOT/'summary.json')
+    rows=[]
+    for profile in ('hold15G1','hold15','hold15G3','hold15G4','pauseG1'):
+        group=[r for r in cases if r['profile']==profile]
+        if len(group)!=len(NAMES):continue
+        assert {r['name'] for r in group}==set(NAMES)
+        law=PROFILES[profile]
+        for row in sorted(group,key=lambda r:NAMES.index(r['name'])):
+            assert row['cap_N']==law.cap==15000 and row['grid']==law.grid
+            info=trace(row,law.grid)
+            refused=info['cut'] or info['stop']<0
+            width=''
+            batches=(1,2,4,8)
+            assert COUNT==4
+            if not refused:
+                raw=np.loadtxt(ROOT/'cases'/(row['case']+'.csv'),delimiter=',',skiprows=1)
+                assert np.all(np.diff(raw[:,0],prepend=0)==raw[0,0])
+                end_times=np.round(raw[:,25]-info['t0'],8)
+                diff=np.diff([a[0] for a in info['fork']])
+                assert len(diff)>0 and np.allclose(diff,diff[0],rtol=0.,atol=2.e-8)
+                width=round(COUNT*float(np.mean(diff)),7)
+            for t in WINDOWS:
+                sample=slot(info,t)
+                readings={f'fork_{count}_batches_kN':'' for count in batches}
+                if refused:
+                    assert sample['fork_kN']==sample['shoe_mm']==sample['elapsed_ms']==''
+                    assert sample['tear_by_time']==sample['split_by_time']=='unknown'
+                else:
+                    assert sample['reaction_at_ms']<=sample['elapsed_ms']<=t
+                    assert bool(sample['earlier_stop'])==(t>info['stop'])
+                    end=int(np.searchsorted(end_times,sample['reaction_at_ms'],side='right'))
+                    assert end>=max(batches) and end_times[end-1]==sample['reaction_at_ms']
+                    for count,key in zip(batches,readings,strict=True):
+                        readings[key]=round(float(-raw[end-count:end,22].mean()/1000),7)
+                    assert abs(readings['fork_4_batches_kN']-sample['fork_kN'])<1.1e-7
+                rows.append(dict(case=row['case'],name=row['name'],grid=row['grid'],
+                    cap_N=law.cap,candidate_steps=getattr(law,'candidate_steps',64),
+                    status=row['status'],withheld=int(refused),
+                    stop_ms='' if refused else info['stop'],
+                    at_2000_mm='' if refused else row['at_2000_mm'],
+                    window_ms=t,reaction_window_ms=width,**sample,**readings))
+    assert any(r['grid']==2 for r in rows)
+    data=io.StringIO()
+    writer=csv.DictWriter(data,fieldnames=rows[0].keys(),lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(rows)
+    return data.getvalue()
+
+
 def page(records=None):
     data=json.dumps(records or build(),separators=(',',':'),allow_nan=False,ensure_ascii=False)
     assert '<' not in data
@@ -122,12 +176,14 @@ def save():
     records=build()
     TARGET.write_text(page(records),encoding='utf8',newline='\n')
     MATRIX.write_text(matrix(records),encoding='ascii',newline='\n')
+    GRIDS.write_text(grid_matrix(),encoding='ascii',newline='\n')
 
 
 def verify():
     records=build()
     assert TARGET.read_text(encoding='utf8')==page(records)
     assert MATRIX.read_text(encoding='ascii')==matrix(records)
+    assert GRIDS.read_text(encoding='ascii')==grid_matrix()
     print('Verified all plateau plot positions and event markers')
 
 

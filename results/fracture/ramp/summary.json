@@ -1665,6 +1665,196 @@
     }
   },
   {
+    "case": "deepseek-hold15G3",
+    "status": "stroke",
+    "profile": "hold15G3",
+    "name": "deepseek",
+    "grid": 3,
+    "offset_mm": 0,
+    "rate_N_ms": 200,
+    "cap_N": 15000,
+    "hold_ms": 60,
+    "numerically_censored": false,
+    "accepted_to_step": 2653396,
+    "observed_N": 15000.0,
+    "at_2000_mm": 0.795577,
+    "levels": [
+      {
+        "force_N": 500,
+        "time_ms": 8.202256,
+        "shoe_mm": 0.19578,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 1500,
+        "time_ms": 13.5,
+        "shoe_mm": 0.596422,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 2000,
+        "time_ms": 16.0,
+        "shoe_mm": 0.795577,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 5000,
+        "time_ms": 31.0,
+        "shoe_mm": 1.993258,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 10000,
+        "time_ms": 56.0,
+        "shoe_mm": 4.190904,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 12000,
+        "time_ms": 66.0,
+        "shoe_mm": 9.754483,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 14000,
+        "time_ms": 76.0,
+        "shoe_mm": 35.559219,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 15000,
+        "time_ms": 81.0,
+        "shoe_mm": 55.611323,
+        "stage": "softening"
+      }
+    ],
+    "first_damage": {
+      "step": 2245430,
+      "time_ms": 78.426298,
+      "force_N": 14485.26,
+      "parts": [
+        "arm"
+      ]
+    },
+    "deleted": 0,
+    "first_parts": [],
+    "first_loss": null,
+    "paths": {
+      "negative_z": null,
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "faces": {
+      "negative_z": null,
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "last_complete_batch_before_loss_or_stop": 2650176,
+    "kinetic_over_internal": 0.1777474,
+    "end_energy_error_over_work": -3e-07,
+    "accepted_until_ms": 92.67536216,
+    "last_complete": {
+      "step": 2650176,
+      "time_ms": 92.562932,
+      "shoe_mm": 158.01288,
+      "speed_m_s": 17.685,
+      "external_work_J": 2250.8981,
+      "kinetic_J": 326.79116,
+      "kinetic_over_internal": 0.1777474
+    },
+    "max_batch_speed_m_s": 17.685,
+    "raw_last_batch_shoe_mm": 162.2375,
+    "raw_last_batch_ms": 92.802113,
+    "spacing_columns": [
+      "step",
+      "pivot_lower_mm",
+      "output_lower_mm"
+    ],
+    "spacing_mm": [
+      [
+        458816,
+        0.02749,
+        0.02749
+      ],
+      [
+        2246144,
+        0.02749,
+        0.0167
+      ],
+      [
+        2657024,
+        0.02749,
+        0.00784
+      ]
+    ],
+    "momentum": {
+      "moving_z_mass_g": 2213.543565,
+      "viscosity_per_ms": 0.05,
+      "batch_ms": 0.239180702,
+      "quantization_N_ms": 0.554493,
+      "columns": [
+        "step",
+        "before_stop",
+        "centroid_z_mm",
+        "from_mean_forces_mm",
+        "impulse_N_ms",
+        "estimated_momentum_N_ms",
+        "kinetic_bound_N_ms",
+        "excess_after_rounding_N_ms"
+      ],
+      "snapshots": [
+        [
+          458816,
+          1,
+          0.272023,
+          0.271974,
+          90.658996,
+          60.552273,
+          98.713932,
+          0.0
+        ],
+        [
+          2246144,
+          1,
+          15.576175,
+          15.576584,
+          4793.811391,
+          3069.88701,
+          4937.813892,
+          0.0
+        ],
+        [
+          2657024,
+          0,
+          52.300842,
+          52.299734,
+          17239.43591,
+          11450.936328,
+          39128.335399,
+          0.0
+        ]
+      ],
+      "examined": 2,
+      "exceedances": 0,
+      "max_centroid_difference_mm": 0.00041
+    },
+    "common_ramp": {
+      "reference": "deepseek-fine",
+      "batches": 338,
+      "through_ms": 80.843077439,
+      "through_step": 2314624,
+      "matched_columns": 24,
+      "max_body_difference_N": 0.000146598,
+      "max_fork_difference_N": 0.000357655
+    }
+  },
+  {
     "case": "deepseek-right",
     "status": "face_turned",
     "profile": "right",
@@ -5472,6 +5662,330 @@
     }
   },
   {
+    "case": "doubao-hold15G3",
+    "status": "stroke",
+    "profile": "hold15G3",
+    "name": "doubao",
+    "grid": 3,
+    "offset_mm": 0,
+    "rate_N_ms": 200,
+    "cap_N": 15000,
+    "hold_ms": 60,
+    "numerically_censored": false,
+    "accepted_to_step": 2563009,
+    "observed_N": 15000.0,
+    "at_2000_mm": 0.735205,
+    "levels": [
+      {
+        "force_N": 500,
+        "time_ms": 8.202256,
+        "shoe_mm": 0.180935,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 1500,
+        "time_ms": 13.5,
+        "shoe_mm": 0.550995,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 2000,
+        "time_ms": 16.0,
+        "shoe_mm": 0.735205,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 5000,
+        "time_ms": 31.0,
+        "shoe_mm": 1.841426,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 10000,
+        "time_ms": 56.0,
+        "shoe_mm": 4.738512,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 12000,
+        "time_ms": 66.0,
+        "shoe_mm": 11.946981,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 14000,
+        "time_ms": 76.0,
+        "shoe_mm": 31.228725,
+        "stage": "softening"
+      },
+      {
+        "force_N": 15000,
+        "time_ms": 81.0,
+        "shoe_mm": 49.819222,
+        "stage": "softening"
+      }
+    ],
+    "first_damage": {
+      "step": 2089472,
+      "time_ms": 72.979139,
+      "force_N": 13395.828,
+      "parts": [
+        "output"
+      ]
+    },
+    "deleted": 28,
+    "first_parts": [
+      "arm"
+    ],
+    "first_loss": {
+      "step": 2464000,
+      "time_ms": 86.060311,
+      "force_N": 15000.0,
+      "shoe_mm": 77.71019,
+      "preceding_batch": {
+        "step": 2458432,
+        "time_ms": 85.865872,
+        "shoe_mm": 76.52027,
+        "speed_m_s": 6.03123,
+        "external_work_J": 1033.28,
+        "kinetic_J": 13.52994,
+        "kinetic_over_internal": 0.0133921
+      }
+    },
+    "paths": {
+      "negative_z": {
+        "step": 2490710,
+        "time_ms": 86.993214,
+        "force_N": 15000.0,
+        "shoe_mm": 84.9253,
+        "preceding_batch": {
+          "step": 2485824,
+          "time_ms": 86.822595,
+          "shoe_mm": 83.15215,
+          "speed_m_s": 8.32694,
+          "external_work_J": 1132.75822,
+          "kinetic_J": 33.29067,
+          "kinetic_over_internal": 0.0305905
+        }
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "faces": {
+      "negative_z": {
+        "step": 2490710,
+        "time_ms": 86.993214,
+        "force_N": 15000.0,
+        "shoe_mm": 84.9253,
+        "preceding_batch": {
+          "step": 2485824,
+          "time_ms": 86.822595,
+          "shoe_mm": 83.15215,
+          "speed_m_s": 8.32694,
+          "external_work_J": 1132.75822,
+          "kinetic_J": 33.29067,
+          "kinetic_over_internal": 0.0305905
+        }
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "last_complete_batch_before_loss_or_stop": 2458432,
+    "kinetic_over_internal": 0.0133921,
+    "end_energy_error_over_work": -2.8e-06,
+    "accepted_until_ms": 89.51840741,
+    "last_complete": {
+      "step": 2561152,
+      "time_ms": 89.453583,
+      "shoe_mm": 157.15968,
+      "speed_m_s": 42.72945,
+      "external_work_J": 2242.87104,
+      "kinetic_J": 826.3094,
+      "kinetic_over_internal": 0.6294605
+    },
+    "max_batch_speed_m_s": 42.72945,
+    "raw_last_batch_shoe_mm": 167.7651,
+    "raw_last_batch_ms": 89.692763,
+    "spacing_columns": [
+      "step",
+      "pivot_lower_mm",
+      "output_lower_mm"
+    ],
+    "spacing_mm": [
+      [
+        458816,
+        0.02749,
+        0.02749
+      ],
+      [
+        2095488,
+        0.02749,
+        0.0034
+      ],
+      [
+        2465280,
+        0.0108,
+        0.00328
+      ],
+      [
+        2472128,
+        0.01399,
+        0.00355
+      ],
+      [
+        2478976,
+        0.0157,
+        0.0045
+      ],
+      [
+        2485824,
+        0.01206,
+        0.00336
+      ],
+      [
+        2492672,
+        0.01508,
+        0.01956
+      ],
+      [
+        2561152,
+        0.02161,
+        0.02749
+      ],
+      [
+        2568000,
+        0.02325,
+        0.02749
+      ]
+    ],
+    "momentum": {
+      "moving_z_mass_g": 2363.917182,
+      "viscosity_per_ms": 0.05,
+      "batch_ms": 0.239180702,
+      "quantization_N_ms": 0.592162,
+      "columns": [
+        "step",
+        "before_stop",
+        "centroid_z_mm",
+        "from_mean_forces_mm",
+        "impulse_N_ms",
+        "estimated_momentum_N_ms",
+        "kinetic_bound_N_ms",
+        "excess_after_rounding_N_ms"
+      ],
+      "snapshots": [
+        [
+          458816,
+          1,
+          0.236054,
+          0.236125,
+          83.857439,
+          55.956919,
+          93.554658,
+          0.0
+        ],
+        [
+          2095488,
+          1,
+          9.126375,
+          9.125972,
+          2998.388843,
+          1919.690747,
+          2835.403248,
+          0.0
+        ],
+        [
+          2465280,
+          1,
+          29.06392,
+          29.067982,
+          8965.29648,
+          5530.066331,
+          8179.978339,
+          0.0
+        ],
+        [
+          2472128,
+          1,
+          29.646358,
+          29.653911,
+          9556.277467,
+          6052.206044,
+          8740.940372,
+          0.0
+        ],
+        [
+          2478976,
+          1,
+          30.279801,
+          30.322543,
+          10747.193527,
+          7168.252688,
+          10010.675365,
+          0.0
+        ],
+        [
+          2485824,
+          1,
+          31.056184,
+          31.114351,
+          12163.260157,
+          8492.555208,
+          12545.626999,
+          0.0
+        ],
+        [
+          2492672,
+          1,
+          32.01859,
+          32.116147,
+          15106.966676,
+          11322.511778,
+          16486.700046,
+          0.0
+        ],
+        [
+          2561152,
+          1,
+          57.901113,
+          57.973156,
+          44830.695561,
+          37987.056901,
+          62503.231675,
+          0.0
+        ],
+        [
+          2568000,
+          0,
+          61.880222,
+          61.961457,
+          48175.241745,
+          40861.291426,
+          66735.570748,
+          0.0
+        ]
+      ],
+      "examined": 8,
+      "exceedances": 0,
+      "max_centroid_difference_mm": 0.097556
+    },
+    "common_ramp": {
+      "reference": "doubao-fine",
+      "batches": 338,
+      "through_ms": 80.843077439,
+      "through_step": 2314624,
+      "matched_columns": 24,
+      "max_body_difference_N": 0.000140894,
+      "max_fork_difference_N": 0.000412985
+    }
+  },
+  {
     "case": "doubao-right",
     "status": "face_turned",
     "profile": "right",
@@ -9184,6 +9698,285 @@
       "matched_columns": 24,
       "max_body_difference_N": 0.000108507,
       "max_fork_difference_N": 0.000282118
+    }
+  },
+  {
+    "case": "kimi-hold15G3",
+    "status": "stroke",
+    "profile": "hold15G3",
+    "name": "kimi",
+    "grid": 3,
+    "offset_mm": 0,
+    "rate_N_ms": 200,
+    "cap_N": 15000,
+    "hold_ms": 60,
+    "numerically_censored": false,
+    "accepted_to_step": 2594093,
+    "observed_N": 15000.0,
+    "at_2000_mm": 0.749665,
+    "levels": [
+      {
+        "force_N": 500,
+        "time_ms": 8.202256,
+        "shoe_mm": 0.184481,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 1500,
+        "time_ms": 13.5,
+        "shoe_mm": 0.561896,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 2000,
+        "time_ms": 16.0,
+        "shoe_mm": 0.749665,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 5000,
+        "time_ms": 31.0,
+        "shoe_mm": 1.877549,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 10000,
+        "time_ms": 56.0,
+        "shoe_mm": 3.827236,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 12000,
+        "time_ms": 66.0,
+        "shoe_mm": 8.032099,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 14000,
+        "time_ms": 76.0,
+        "shoe_mm": 21.036596,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 15000,
+        "time_ms": 81.0,
+        "shoe_mm": 37.296856,
+        "stage": "softening"
+      }
+    ],
+    "first_damage": {
+      "step": 2241407,
+      "time_ms": 78.285786,
+      "force_N": 14457.157,
+      "parts": [
+        "arm"
+      ]
+    },
+    "deleted": 34,
+    "first_parts": [
+      "arm"
+    ],
+    "first_loss": {
+      "step": 2499792,
+      "time_ms": 87.310422,
+      "force_N": 15000.0,
+      "shoe_mm": 68.9823,
+      "preceding_batch": {
+        "step": 2499520,
+        "time_ms": 87.300956,
+        "shoe_mm": 68.92513,
+        "speed_m_s": 5.94545,
+        "external_work_J": 949.10009,
+        "kinetic_J": 13.3174,
+        "kinetic_over_internal": 0.014359
+      }
+    },
+    "paths": {
+      "negative_z": {
+        "step": 2511615,
+        "time_ms": 87.723365,
+        "force_N": 15000.0,
+        "shoe_mm": 71.91989,
+        "preceding_batch": {
+          "step": 2506368,
+          "time_ms": 87.540137,
+          "shoe_mm": 70.43358,
+          "speed_m_s": 6.30671,
+          "external_work_J": 971.72673,
+          "kinetic_J": 21.15626,
+          "kinetic_over_internal": 0.0224622
+        }
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "faces": {
+      "negative_z": {
+        "step": 2511615,
+        "time_ms": 87.723365,
+        "force_N": 15000.0,
+        "shoe_mm": 71.91989,
+        "preceding_batch": {
+          "step": 2506368,
+          "time_ms": 87.540137,
+          "shoe_mm": 70.43358,
+          "speed_m_s": 6.30671,
+          "external_work_J": 971.72673,
+          "kinetic_J": 21.15626,
+          "kinetic_over_internal": 0.0224622
+        }
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "last_complete_batch_before_loss_or_stop": 2499520,
+    "kinetic_over_internal": 0.014359,
+    "end_energy_error_over_work": 1e-07,
+    "accepted_until_ms": 90.60408103,
+    "last_complete": {
+      "step": 2588544,
+      "time_ms": 90.410306,
+      "shoe_mm": 151.03825,
+      "speed_m_s": 44.3564,
+      "external_work_J": 2180.79688,
+      "kinetic_J": 887.70079,
+      "kinetic_over_internal": 0.7511451
+    },
+    "max_batch_speed_m_s": 44.3564,
+    "raw_last_batch_shoe_mm": 162.1423,
+    "raw_last_batch_ms": 90.649486,
+    "spacing_columns": [
+      "step",
+      "pivot_lower_mm",
+      "output_lower_mm"
+    ],
+    "spacing_mm": [
+      [
+        458816,
+        0.02749,
+        0.02749
+      ],
+      [
+        2246144,
+        0.02749,
+        0.01689
+      ],
+      [
+        2506368,
+        0.02749,
+        0.00503
+      ],
+      [
+        2513216,
+        0.02749,
+        0.00876
+      ],
+      [
+        2588544,
+        0.02749,
+        0.02749
+      ],
+      [
+        2595392,
+        0.02749,
+        0.02749
+      ]
+    ],
+    "momentum": {
+      "moving_z_mass_g": 2308.615255,
+      "viscosity_per_ms": 0.05,
+      "batch_ms": 0.239180702,
+      "quantization_N_ms": 0.578309,
+      "columns": [
+        "step",
+        "before_stop",
+        "centroid_z_mm",
+        "from_mean_forces_mm",
+        "impulse_N_ms",
+        "estimated_momentum_N_ms",
+        "kinetic_bound_N_ms",
+        "excess_after_rounding_N_ms"
+      ],
+      "snapshots": [
+        [
+          458816,
+          1,
+          0.245809,
+          0.24579,
+          85.354193,
+          56.980352,
+          94.688461,
+          0.0
+        ],
+        [
+          2246144,
+          1,
+          9.968952,
+          9.969544,
+          3832.10419,
+          2681.382827,
+          4067.356511,
+          0.0
+        ],
+        [
+          2506368,
+          1,
+          25.796182,
+          25.799563,
+          10286.729028,
+          7309.062458,
+          9883.488167,
+          0.0
+        ],
+        [
+          2513216,
+          1,
+          26.630203,
+          26.656234,
+          12301.950084,
+          9228.013441,
+          13435.023241,
+          0.0
+        ],
+        [
+          2588544,
+          1,
+          55.806517,
+          55.818438,
+          46408.412453,
+          39966.658565,
+          64021.24,
+          0.0
+        ],
+        [
+          2595392,
+          0,
+          60.114786,
+          60.111799,
+          49848.208667,
+          42909.150562,
+          68282.292373,
+          0.0
+        ]
+      ],
+      "examined": 5,
+      "exceedances": 0,
+      "max_centroid_difference_mm": 0.02603
+    },
+    "common_ramp": {
+      "reference": "kimi-fine",
+      "batches": 338,
+      "through_ms": 80.843077439,
+      "through_step": 2314624,
+      "matched_columns": 24,
+      "max_body_difference_N": 0.000172837,
+      "max_fork_difference_N": 0.000367352
     }
   },
   {
@@ -13039,6 +13832,330 @@
       "matched_columns": 24,
       "max_body_difference_N": 0.000100369,
       "max_fork_difference_N": 0.000242785
+    }
+  },
+  {
+    "case": "qwen-hold15G3",
+    "status": "stroke",
+    "profile": "hold15G3",
+    "name": "qwen",
+    "grid": 3,
+    "offset_mm": 0,
+    "rate_N_ms": 200,
+    "cap_N": 15000,
+    "hold_ms": 60,
+    "numerically_censored": false,
+    "accepted_to_step": 2562383,
+    "observed_N": 15000.0,
+    "at_2000_mm": 0.738189,
+    "levels": [
+      {
+        "force_N": 500,
+        "time_ms": 8.202256,
+        "shoe_mm": 0.181666,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 1500,
+        "time_ms": 13.5,
+        "shoe_mm": 0.553245,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 2000,
+        "time_ms": 16.0,
+        "shoe_mm": 0.738189,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 5000,
+        "time_ms": 31.0,
+        "shoe_mm": 1.848898,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 10000,
+        "time_ms": 56.0,
+        "shoe_mm": 4.746177,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 12000,
+        "time_ms": 66.0,
+        "shoe_mm": 11.939703,
+        "stage": "before_damage"
+      },
+      {
+        "force_N": 14000,
+        "time_ms": 76.0,
+        "shoe_mm": 31.321095,
+        "stage": "softening"
+      },
+      {
+        "force_N": 15000,
+        "time_ms": 81.0,
+        "shoe_mm": 49.91398,
+        "stage": "softening"
+      }
+    ],
+    "first_damage": {
+      "step": 2090098,
+      "time_ms": 73.001003,
+      "force_N": 13400.201,
+      "parts": [
+        "output"
+      ]
+    },
+    "deleted": 28,
+    "first_parts": [
+      "arm"
+    ],
+    "first_loss": {
+      "step": 2463061,
+      "time_ms": 86.027515,
+      "force_N": 15000.0,
+      "shoe_mm": 77.63113,
+      "preceding_batch": {
+        "step": 2458432,
+        "time_ms": 85.865872,
+        "shoe_mm": 76.63958,
+        "speed_m_s": 6.03546,
+        "external_work_J": 1034.90158,
+        "kinetic_J": 13.55493,
+        "kinetic_over_internal": 0.0133961
+      }
+    },
+    "paths": {
+      "negative_z": {
+        "step": 2490139,
+        "time_ms": 86.97327,
+        "force_N": 15000.0,
+        "shoe_mm": 84.94704,
+        "preceding_batch": {
+          "step": 2485824,
+          "time_ms": 86.822595,
+          "shoe_mm": 83.36413,
+          "speed_m_s": 8.52283,
+          "external_work_J": 1135.76975,
+          "kinetic_J": 34.93965,
+          "kinetic_over_internal": 0.032068
+        }
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "faces": {
+      "negative_z": {
+        "step": 2490139,
+        "time_ms": 86.97327,
+        "force_N": 15000.0,
+        "shoe_mm": 84.94704,
+        "preceding_batch": {
+          "step": 2485824,
+          "time_ms": 86.822595,
+          "shoe_mm": 83.36413,
+          "speed_m_s": 8.52283,
+          "external_work_J": 1135.76975,
+          "kinetic_J": 34.93965,
+          "kinetic_over_internal": 0.032068
+        }
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "last_complete_batch_before_loss_or_stop": 2458432,
+    "kinetic_over_internal": 0.0133961,
+    "end_energy_error_over_work": -2.4e-06,
+    "accepted_until_ms": 89.49654305,
+    "last_complete": {
+      "step": 2561152,
+      "time_ms": 89.453583,
+      "shoe_mm": 158.12041,
+      "speed_m_s": 42.8629,
+      "external_work_J": 2257.11402,
+      "kinetic_J": 836.74431,
+      "kinetic_over_internal": 0.6364512
+    },
+    "max_batch_speed_m_s": 42.8629,
+    "raw_last_batch_shoe_mm": 168.7599,
+    "raw_last_batch_ms": 89.692763,
+    "spacing_columns": [
+      "step",
+      "pivot_lower_mm",
+      "output_lower_mm"
+    ],
+    "spacing_mm": [
+      [
+        458816,
+        0.02749,
+        0.02749
+      ],
+      [
+        2095488,
+        0.02749,
+        0.0035
+      ],
+      [
+        2465280,
+        0.02749,
+        0.00316
+      ],
+      [
+        2472128,
+        0.02536,
+        0.00386
+      ],
+      [
+        2478976,
+        0.02318,
+        0.00443
+      ],
+      [
+        2485824,
+        0.02749,
+        0.00324
+      ],
+      [
+        2492672,
+        0.02531,
+        0.01574
+      ],
+      [
+        2561152,
+        0.02749,
+        0.02749
+      ],
+      [
+        2568000,
+        0.02749,
+        0.02749
+      ]
+    ],
+    "momentum": {
+      "moving_z_mass_g": 2341.252172,
+      "viscosity_per_ms": 0.05,
+      "batch_ms": 0.239180702,
+      "quantization_N_ms": 0.586484,
+      "columns": [
+        "step",
+        "before_stop",
+        "centroid_z_mm",
+        "from_mean_forces_mm",
+        "impulse_N_ms",
+        "estimated_momentum_N_ms",
+        "kinetic_bound_N_ms",
+        "excess_after_rounding_N_ms"
+      ],
+      "snapshots": [
+        [
+          458816,
+          1,
+          0.24028,
+          0.240193,
+          84.508491,
+          56.380698,
+          93.704116,
+          0.0
+        ],
+        [
+          2095488,
+          1,
+          9.22678,
+          9.227223,
+          3033.031814,
+          1952.922584,
+          2866.984837,
+          0.0
+        ],
+        [
+          2465280,
+          1,
+          29.395308,
+          29.401431,
+          9015.490642,
+          5574.40408,
+          8168.451107,
+          0.0
+        ],
+        [
+          2472128,
+          1,
+          29.990999,
+          29.99354,
+          9528.418217,
+          6017.598943,
+          8775.622611,
+          0.0
+        ],
+        [
+          2478976,
+          1,
+          30.640377,
+          30.668696,
+          10788.22072,
+          7201.384583,
+          10155.115708,
+          0.0
+        ],
+        [
+          2485824,
+          1,
+          31.437609,
+          31.48939,
+          12551.792195,
+          8871.631449,
+          12790.820025,
+          0.0
+        ],
+        [
+          2492672,
+          1,
+          32.439428,
+          32.550935,
+          15721.012069,
+          11923.578464,
+          16929.545676,
+          0.0
+        ],
+        [
+          2561152,
+          1,
+          58.804611,
+          58.902786,
+          44978.10752,
+          38094.319619,
+          62594.399739,
+          0.0
+        ],
+        [
+          2568000,
+          0,
+          62.851985,
+          62.937629,
+          48270.429625,
+          40912.848078,
+          66813.884496,
+          0.0
+        ]
+      ],
+      "examined": 8,
+      "exceedances": 0,
+      "max_centroid_difference_mm": 0.111507
+    },
+    "common_ramp": {
+      "reference": "qwen-fine",
+      "batches": 338,
+      "through_ms": 80.843077439,
+      "through_step": 2314624,
+      "matched_columns": 24,
+      "max_body_difference_N": 0.000150591,
+      "max_fork_difference_N": 0.000328564
     }
   },
   {

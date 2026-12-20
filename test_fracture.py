@@ -126,6 +126,28 @@ class FractureTest(unittest.TestCase):
             with self.assertRaises(AssertionError):g.shared_run(['hold15G4'],.4)
             with self.assertRaises(ValueError):g.shared_run(['g4','g4'],.4)
 
+    def test_hold_mesh_windows_reuse_baseline_and_withhold_interruptions(self):
+        from fracture import plateau as p
+        import csv
+        cases=list(csv.DictReader(p.grid_matrix().splitlines()))
+        baseline={(r['case'],r['window_ms']):r for r in csv.DictReader(p.MATRIX.read_text().splitlines())
+                  if r['cap_N']=='15000'}
+        self.assertEqual(len(cases)%(len(p.NAMES)*len(p.WINDOWS)),0)
+        found=set()
+        for r in cases:
+            if r['grid']=='2':
+                key=(r['case'],r['window_ms'])
+                found.add(key)
+                self.assertEqual(baseline[key],{k:r[k] for k in baseline[key]})
+            if r['withheld']=='1':
+                self.assertTrue(all(not r[k] for k in r if k.startswith('fork_') or k in
+                                    ('at_2000_mm','shoe_mm','elapsed_ms','state_at_last')))
+                self.assertEqual(r['tear_by_time'],'unknown')
+            else:
+                self.assertAlmostEqual(float(r['fork_kN']),float(r['fork_4_batches_kN']),places=6)
+                self.assertLessEqual(float(r['reaction_at_ms']),float(r['elapsed_ms']))
+        self.assertEqual(found,set(baseline))
+
     def test_columns_suppress_censored_events(self):
         from fracture import columns as c
         root=c.RESULT/'ramp'
