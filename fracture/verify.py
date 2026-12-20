@@ -181,6 +181,9 @@ def audit():
     if (RESULT/'film'/'passage.csv').is_file():
         from .voyage.readings import verify as check_passage
         check_passage()
+    if (RESULT/'film'/'passage.json').is_file():
+        from .voyage.sequence import verify as check_sequence
+        check_sequence()
     if (RESULT/'film'/'pedal-passage.html').is_file():
         from .voyage.player import verify as check_cutaways
         check_cutaways()

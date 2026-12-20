@@ -45,6 +45,31 @@ class FractureTest(unittest.TestCase):
         self.assertLess(cert['lower_mm'],.1)
         self.assertIsNone(plane(np.vstack([left,[1.2,.5]]),right))
 
+    def test_gallery_frame_order_exposes_repeats_and_swaps(self):
+        from fracture.voyage.sequence import blocks,search,clock,audit
+        from contextlib import redirect_stdout
+        from io import StringIO
+        # Presentation order can differ from H.264 storage order.
+        info={'streams':[{'time_base':'1/12288'}],
+              'packets':[dict(pts=i*512,duration=512) for i in (0,2,1)]}
+        clock(info,3)
+        info['packets'][1]['pts']=512
+        with self.assertRaises(ValueError):clock(info,3)
+        imgs=np.stack([np.full((108,480),c,dtype=np.uint8) for c in (12,40,100)])
+        b=blocks(imgs)
+        self.assertEqual(b.shape,(3,1440))
+        clean=list(search(b,blocks(imgs+1)))
+        self.assertEqual([r[0] for r in clean],[0,1,2])
+        self.assertEqual([r[2] for r in clean],[1.]*3)
+        marks=lambda a:[(1.,.5 if j else None,*r) for j,r in enumerate(a)]
+        with redirect_stdout(StringIO()):audit(marks(clean),'nominal',3)
+        for order in ([0,0,2],[1,0,2],[0,2,1]):
+            with self.assertRaises(ValueError):audit(marks(search(b,b[order])),'wrong',3)
+        for event in ((-.1,.5,*clean[1]),(1.,0.,*clean[1]),(1.,.5,1,0,2.,2.)):
+            edited=marks(clean)
+            edited[1]=event
+            with self.assertRaises(ValueError):audit(edited,'ambiguous',3)
+
     def test_gallery_stops_before_traversal(self):
         from fracture.voyage.flight import COUNT,FPS,RAIL,C,drive,pose
         from fracture.voyage.gallery import PITCH,TRANSFORM

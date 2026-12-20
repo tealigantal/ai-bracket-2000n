@@ -1,0 +1,95 @@
+{
+  "release": "passage-1",
+  "frames": 3600,
+  "fps": 24,
+  "seconds": 150,
+  "camera": "continuous",
+  "stations": [
+    {
+      "case": "doubao-centre-main",
+      "first_frame": {
+        "loading": 0,
+        "peak_reached": 1199,
+        "local_loss": 1203,
+        "one_side_open": 1332,
+        "separation_certified": 2255
+      },
+      "peak_foot_N": 14811.3,
+      "tear_head_mm": 79.8203,
+      "separation_head_mm": 243.129,
+      "arm_span": false,
+      "crossing_during_frame": 2736
+    },
+    {
+      "case": "qwen-centre-main",
+      "first_frame": {
+        "loading": 0,
+        "peak_reached": 1209,
+        "local_loss": 1213,
+        "one_side_open": 1340,
+        "separation_certified": 2249
+      },
+      "peak_foot_N": 14808.0,
+      "tear_head_mm": 80.3675,
+      "separation_head_mm": 242.17,
+      "arm_span": false,
+      "crossing_during_frame": 2980
+    },
+    {
+      "case": "deepseek-centre-main",
+      "first_frame": {
+        "loading": 0,
+        "peak_reached": 1724,
+        "local_loss": 1788,
+        "one_side_open": 1871,
+        "separation_certified": 2293
+      },
+      "peak_foot_N": 15256.2,
+      "tear_head_mm": 93.7998,
+      "separation_head_mm": 247.925,
+      "arm_span": false,
+      "crossing_during_frame": 3180
+    },
+    {
+      "case": "kimi-centre-main",
+      "first_frame": {
+        "loading": 0,
+        "peak_reached": 812,
+        "local_loss": 916,
+        "one_side_open": 1013,
+        "separation_certified": 2192
+      },
+      "peak_foot_N": 14925.2,
+      "tear_head_mm": 67.4517,
+      "separation_head_mm": 229.222,
+      "arm_span": false,
+      "crossing_during_frame": 3366
+    }
+  ],
+  "assets": [
+    {
+      "file": "pedal-passage-4k.mp4",
+      "bytes": 490040497,
+      "sha256": "0aa53eebd66e1208e3b8bf5c3ad02d2d41f3aa5ef07822749d5c74df9e26e1ef",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "pedal-passage-1080p.mp4",
+      "bytes": 145893664,
+      "sha256": "c86900c9350bf4ab56bff99bfab1394ddc9bc2e27cc0b897f744828d93ae13dd",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "pedal-passage.srt",
+      "bytes": 3392,
+      "sha256": "5212cc0b3b3f6b9235e6a7916172bce7ba08d790e7152bbb3daae32a84aa098c"
+    }
+  ],
+  "geometry_and_camera_sha256": "bbf95a8e9cf3994a3814057e45ed8c7d94dce6eb5f745c7af6e2ae6d9d7ea990",
+  "timeline_sha256": "5b6104d6fe0e6d505b9f4b45a96877569c4a7f7abfe03551ef32ecb4d2581be9",
+  "audio_sha256": "cc6c19a50e6c3563bd377c96d65cd6dc5f64f42523be458faf5914dc9e26e9f6",
+  "audio": "synthesized 48 kHz stereo",
+  "video": "H.264 BT.709"
+}

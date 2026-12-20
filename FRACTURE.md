@@ -863,7 +863,26 @@ python -m fracture.voyage.package --threads 5
 python -m fracture.voyage.package --clean --threads 5
 ```
 
-选帧程序单独渲染 12 张图，核对原始像素与完整帧序列一致。最后一条可选，生成无文字、无音轨的本地剪辑素材。播放器 `pedal-study.html` 使用七章回放的时钟，查看这条连续镜头应打开 `passage.csv`，两份文件的帧号各自独立。
+选帧程序单独渲染 12 张图，核对原始像素与完整帧序列一致。最后一条可选，生成无文字、无音轨的本地剪辑素材。七章回放使用 `pedal-study.html`，连续镜头使用 `pedal-passage.html`。两条影片各有 3600 帧，事件帧号分别记录。
+
+视频使用 `pedal-passage.html` 的独立时钟。选择「载入连续镜头」后，它会在本机核对视频大小、SHA-256、分辨率和时长。亦可只看切面。播放速度可切换到 0.25×。视频本身已包含讲解文字，另附一条 SRT 供剪辑重排。[同帧预览](results/fracture/film/passage-video.png) · [视频与字幕摘要](results/fracture/film/passage.json) · [3600 帧读数与相机路径](results/fracture/film/passage.csv)。
+
+另可核对成片的时序和文字。核对字幕排版需安装与渲染时相同的字体。核对现有的[逐帧对照表](results/fracture/film/passage-order.csv)只需运行以下第一条命令。其余命令用于有完整源帧、两版视频和本地剪辑素材的复算环境。
+
+```text
+python -B -m fracture.voyage.sequence
+python -B -m fracture.voyage.typesetting
+python -B -m fracture.voyage.sequence --write --clean
+python -B -m fracture.voyage.player --write
+node fracture/voyage/player.cjs --sample
+```
+
+- [时序核对](fracture/voyage/sequence.py)按视频显示时间排序，检查第 i 帧的时刻恰为 i/24 秒，每帧恰占 1/24 秒。去掉画幅上方 20% 和下方 40%，留下没有文字和仪表遮挡的部分。每帧缩为 480 × 108 灰度图。表内 uhd 为 4K 版，hd 为 1080p 版。
+- `adjacent_margin` 用前后两张原图中较小的平均绝对误差，减去当前原图的误差。正值代表同号源帧更接近。`change_vs_last` 表示与上一张解码图的平均绝对差。第零帧不填。
+- 再按 6 × 6 像素取均值，得到 80 × 18 个亮度值。对每一帧，在全部 3600 张源图中查均方根误差最小的一张。表中 `nearest` 为最佳匹配帧号，`nearest_other` 为排除同号源帧后的最佳帧号。`rms_here` 和 `rms_other` 分别是与同号帧及另一候选帧的差异。只有完整覆盖、相邻帧均有变化、最佳匹配始终为同号帧才通过。这项检查针对成片与源帧的时间对应关系。镜头是否连续另查相机路径。
+- 本次 4K 与 1080p 两版各 3600 帧，全部通过。相邻帧平均绝对误差差额的最小值依次为 0.34583 和 0.25332。检查全部候选帧后，最接近的其他帧与同号帧之间的均方根误差差额最小值依次为 0.12328 和 0.05395。这里使用 8 位亮度刻度，正负号可以判断帧号对应关系，差值大小不能当作画质评分。
+- [排版检查](fracture/voyage/typesetting.py)把描边计入可见文字的边界，在本机使用的字体下共核对 231744 对文字框，最小轴向净距为 60 个 4K 像素。换字体重新渲染时应复核。
+- [浏览器检查](fracture/voyage/player.cjs)加 `--sample` 时实际载入两个成片文件，核对跳转、切换、静音和卸下视频后继续浏览切面。
 
 ### 同一行程下，四个销孔分别发生了什么
 
