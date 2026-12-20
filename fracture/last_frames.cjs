@@ -123,8 +123,50 @@ async function check(browser){
  await ctx.close();
  console.log(size.join(' designs by '),'meshes,',seen.size,'stored poses, plane projection, step selection, 10 widths verified')
 }
+async function record(browser){
+ const dir=path.resolve('work/inspection/grid-clock'),size={width:1920,height:1080};
+ fs.mkdirSync(dir,{recursive:true});
+ const ctx=await browser.newContext({offline:true,viewport:size,locale:'zh-CN',recordVideo:{dir,size}});
+ const p=await ctx.newPage(),video=p.video(),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ p.on('request',r=>{if(!r.url().startsWith('file:'))errors.push('External resource')});
+ await p.goto(file);
+ await p.waitForFunction(()=>ui.ready);
+ await p.evaluate(()=>document.fonts.ready);
+ const cue=async(fn,pause,arg)=>{
+    await p.evaluate(fn,arg);
+    const state=await p.evaluate(()=>({
+       name:db.names[ui.name],view:ui.mode,clock:ui.t,ready:ui.ready,
+       total:ui.cards.length,visible:ui.cards.filter(c=>!!c.now).length,
+       separated:ui.cards.filter(c=>c.now?.plane).length,
+       bottom:Math.ceil(document.querySelector('footer').getBoundingClientRect().bottom),
+       overflow:document.documentElement.scrollWidth>innerWidth
+    }));
+    assert.ok(state.ready&&!state.overflow&&state.bottom<=size.height,JSON.stringify(state));
+    assert.equal(state.visible,state.total);
+    console.log(Date.now(),state.name,state.view,state.clock,state.separated,state.total);
+    await p.waitForTimeout(pause)
+ };
+ await cue(()=>reset(),3950);
+ await cue(()=>{chooseView(1);document.querySelector('#mesh').click()},2500);
+ await cue(()=>{reset();scrub(Math.max(...ui.cards.map(c=>c.d.run.frames[0].clock)))},1950);
+ await p.evaluate(()=>play());
+ await p.waitForFunction(()=>!ui.run&&ui.t===ui.stamps.at(-1),null,{timeout:60000});
+ await cue(()=>chooseView(2),3100);
+ await cue(()=>{document.querySelector('#mesh').click();chooseView(1)},2500);
+ for(const n of [0,1,3]){
+    await cue(async i=>{await select(i);scrub(ui.stamps.at(-1))},3200,n);
+    assert.equal(await p.evaluate(()=>ui.name),n);
+ }
+ await cue(async()=>{await select(2);reset()},4200);
+ await ctx.close();
+ await video.saveAs(path.join(dir,'clock.webm'));
+ await video.delete();
+ assert.deepEqual(errors,[]);
+ console.log('Recorded the four designs and both loading programs offline.')
+}
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-gpu']});
- try{await check(browser)}
+ try{if(process.argv.includes('--record'))await record(browser);else await check(browser)}
  finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
