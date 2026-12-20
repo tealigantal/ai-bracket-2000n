@@ -209,6 +209,108 @@
     }
   },
   {
+    "case": "deepseek-centre-hard",
+    "name": "deepseek",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 72.2,
+      "shoe_mm": 70.54,
+      "foot_N": 16103.0
+    },
+    "onset": {
+      "step": 502095,
+      "trigger_head_mm": 37.504,
+      "last_intact_sample": {
+        "head_mm": 37.4,
+        "shoe_mm": 35.919,
+        "foot_N": 14282.9
+      },
+      "max_to_event_N": 14282.9,
+      "element": 7178,
+      "part": "output",
+      "xyz_mm": [
+        71.632,
+        7.5,
+        2.746
+      ]
+    },
+    "first_loss": null,
+    "paths": {
+      "negative_z": null,
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": null,
+    "lowest_10mm": null,
+    "cut_count": 0,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.001932,
+      "work_error_max_after_5mm": 0.000142,
+      "support_imbalance_peak": 0.00489,
+      "max_gap_to_first_mm": 0.01165,
+      "max_axial_to_first_mm": 0.2956,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.73539
+    }
+  },
+  {
+    "case": "deepseek-centre-long",
+    "name": "deepseek",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 93.2,
+      "shoe_mm": 91.604,
+      "foot_N": 15485.8
+    },
+    "onset": {
+      "step": 504102,
+      "trigger_head_mm": 37.7019,
+      "last_intact_sample": {
+        "head_mm": 37.6,
+        "shoe_mm": 36.188,
+        "foot_N": 13630.2
+      },
+      "max_to_event_N": 13631.0,
+      "element": 7933,
+      "part": "output",
+      "xyz_mm": [
+        72.254,
+        -7.5,
+        3.368
+      ]
+    },
+    "first_loss": null,
+    "paths": {
+      "negative_z": null,
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": null,
+    "lowest_10mm": null,
+    "cut_count": 0,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.002054,
+      "work_error_max_after_5mm": 0.0001364,
+      "support_imbalance_peak": 0.00596,
+      "max_gap_to_first_mm": 0.00739,
+      "max_axial_to_first_mm": 0.3979,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.73994
+    }
+  },
+  {
     "case": "deepseek-centre-main",
     "name": "deepseek",
     "grid": 2,
@@ -295,6 +397,92 @@
     }
   },
   {
+    "case": "deepseek-centre-short",
+    "name": "deepseek",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 56.3,
+      "shoe_mm": 54.812,
+      "foot_N": 14386.4
+    },
+    "onset": {
+      "step": 456278,
+      "trigger_head_mm": 32.9867,
+      "last_intact_sample": {
+        "head_mm": 32.9,
+        "shoe_mm": 31.5,
+        "foot_N": 13457.7
+      },
+      "max_to_event_N": 13457.7,
+      "element": 7177,
+      "part": "output",
+      "xyz_mm": [
+        72.254,
+        7.5,
+        3.368
+      ]
+    },
+    "first_loss": {
+      "step": 709898,
+      "trigger_head_mm": 57.9923,
+      "last_intact_sample": {
+        "head_mm": 57.9,
+        "shoe_mm": 56.415,
+        "foot_N": 14361.8
+      },
+      "max_to_event_N": 14386.4,
+      "element": 1426,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        -1.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 726571,
+        "trigger_head_mm": 59.6362,
+        "last_intact_sample": {
+          "head_mm": 59.6,
+          "shoe_mm": 58.566,
+          "foot_N": 11213.6
+        },
+        "max_to_event_N": 14386.4
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 67.9,
+      "mean_foot_N": 3723.2,
+      "mean_output_N": 14640.5,
+      "fraction": 0.2588
+    },
+    "lowest_10mm": {
+      "head_end_mm": 137.8,
+      "mean_foot_N": 222.6,
+      "mean_output_N": 1253.8,
+      "fraction": 0.0155
+    },
+    "cut_count": 24,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.002706,
+      "work_error_max_after_5mm": 0.0001366,
+      "support_imbalance_peak": 0.0086,
+      "max_gap_to_first_mm": 0.00743,
+      "max_axial_to_first_mm": 0.1378,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.96741
+    }
+  },
+  {
     "case": "deepseek-centre-small_step",
     "name": "deepseek",
     "grid": 2,
@@ -378,6 +566,92 @@
       "max_axial_to_first_mm": 0.3213,
       "inactive_to_first": 0,
       "min_face_cos_to_first": 0.92415
+    }
+  },
+  {
+    "case": "deepseek-centre-soft",
+    "name": "deepseek",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 60.9,
+      "shoe_mm": 59.52,
+      "foot_N": 13305.0
+    },
+    "onset": {
+      "step": 478852,
+      "trigger_head_mm": 35.2123,
+      "last_intact_sample": {
+        "head_mm": 35.2,
+        "shoe_mm": 33.88,
+        "foot_N": 12683.9
+      },
+      "max_to_event_N": 12767.8,
+      "element": 7178,
+      "part": "output",
+      "xyz_mm": [
+        71.632,
+        7.5,
+        2.746
+      ]
+    },
+    "first_loss": {
+      "step": 850572,
+      "trigger_head_mm": 71.8621,
+      "last_intact_sample": {
+        "head_mm": 71.8,
+        "shoe_mm": 70.457,
+        "foot_N": 12975.5
+      },
+      "max_to_event_N": 13305.0,
+      "element": 796,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        1.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 891810,
+        "trigger_head_mm": 75.928,
+        "last_intact_sample": {
+          "head_mm": 75.9,
+          "shoe_mm": 75.155,
+          "foot_N": 5635.6
+        },
+        "max_to_event_N": 13305.0
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 81.8,
+      "mean_foot_N": 5100.5,
+      "mean_output_N": 18945.9,
+      "fraction": 0.3833
+    },
+    "lowest_10mm": {
+      "head_end_mm": 158.4,
+      "mean_foot_N": 1417.7,
+      "mean_output_N": 5211.8,
+      "fraction": 0.1066
+    },
+    "cut_count": 18,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.002713,
+      "work_error_max_after_5mm": 0.0001319,
+      "support_imbalance_peak": 0.0106,
+      "max_gap_to_first_mm": 0.00737,
+      "max_axial_to_first_mm": 0.3619,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.9514
     }
   },
   {
@@ -690,6 +964,178 @@
     }
   },
   {
+    "case": "doubao-centre-hard",
+    "name": "doubao",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 85.4,
+      "shoe_mm": 83.661,
+      "foot_N": 16890.8
+    },
+    "onset": {
+      "step": 436151,
+      "trigger_head_mm": 31.0022,
+      "last_intact_sample": {
+        "head_mm": 30.9,
+        "shoe_mm": 29.41,
+        "foot_N": 14412.2
+      },
+      "max_to_event_N": 14438.1,
+      "element": 7762,
+      "part": "output",
+      "xyz_mm": [
+        75.837,
+        -4.5,
+        6.224
+      ]
+    },
+    "first_loss": {
+      "step": 988123,
+      "trigger_head_mm": 85.4239,
+      "last_intact_sample": {
+        "head_mm": 85.4,
+        "shoe_mm": 83.661,
+        "foot_N": 16890.8
+      },
+      "max_to_event_N": 16890.8,
+      "element": 166,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        4.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 1080148,
+        "trigger_head_mm": 94.4972,
+        "last_intact_sample": {
+          "head_mm": 94.4,
+          "shoe_mm": 94.101,
+          "foot_N": 5421.4
+        },
+        "max_to_event_N": 16890.8
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 99.0,
+      "mean_foot_N": 8367.4,
+      "mean_output_N": 32285.7,
+      "fraction": 0.4954
+    },
+    "lowest_10mm": {
+      "head_end_mm": 160.0,
+      "mean_foot_N": 2446.0,
+      "mean_output_N": 8634.1,
+      "fraction": 0.1448
+    },
+    "cut_count": 16,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.001325,
+      "work_error_max_after_5mm": 2.13e-05,
+      "support_imbalance_peak": 0.00753,
+      "max_gap_to_first_mm": 0.00684,
+      "max_axial_to_first_mm": 2.5766,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.93149
+    }
+  },
+  {
+    "case": "doubao-centre-long",
+    "name": "doubao",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 87.9,
+      "shoe_mm": 86.318,
+      "foot_N": 15327.0
+    },
+    "onset": {
+      "step": 521481,
+      "trigger_head_mm": 39.4153,
+      "last_intact_sample": {
+        "head_mm": 39.4,
+        "shoe_mm": 37.916,
+        "foot_N": 14252.4
+      },
+      "max_to_event_N": 14252.4,
+      "element": 2056,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        -4.5,
+        -10.149
+      ]
+    },
+    "first_loss": {
+      "step": 1085518,
+      "trigger_head_mm": 95.0266,
+      "last_intact_sample": {
+        "head_mm": 95.0,
+        "shoe_mm": 93.424,
+        "foot_N": 15263.8
+      },
+      "max_to_event_N": 15327.0,
+      "element": 2056,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        -4.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 1233414,
+        "trigger_head_mm": 109.6084,
+        "last_intact_sample": {
+          "head_mm": 109.6,
+          "shoe_mm": 108.892,
+          "foot_N": 8387.9
+        },
+        "max_to_event_N": 15327.0
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 112.5,
+      "mean_foot_N": 7585.3,
+      "mean_output_N": 29740.4,
+      "fraction": 0.4949
+    },
+    "lowest_10mm": {
+      "head_end_mm": 120.0,
+      "mean_foot_N": 2475.6,
+      "mean_output_N": 10600.9,
+      "fraction": 0.1615
+    },
+    "cut_count": 14,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.001445,
+      "work_error_max_after_5mm": 2.97e-05,
+      "support_imbalance_peak": 0.00692,
+      "max_gap_to_first_mm": 0.00677,
+      "max_axial_to_first_mm": 3.3308,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.92182
+    }
+  },
+  {
     "case": "doubao-centre-main",
     "name": "doubao",
     "grid": 2,
@@ -776,6 +1222,92 @@
     }
   },
   {
+    "case": "doubao-centre-short",
+    "name": "doubao",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 43.2,
+      "shoe_mm": 41.721,
+      "foot_N": 14316.7
+    },
+    "onset": {
+      "step": 284590,
+      "trigger_head_mm": 16.0591,
+      "last_intact_sample": {
+        "head_mm": 16.0,
+        "shoe_mm": 14.701,
+        "foot_N": 12740.2
+      },
+      "max_to_event_N": 12794.6,
+      "element": 7547,
+      "part": "output",
+      "xyz_mm": [
+        74.163,
+        1.5,
+        6.224
+      ]
+    },
+    "first_loss": {
+      "step": 596419,
+      "trigger_head_mm": 46.8039,
+      "last_intact_sample": {
+        "head_mm": 46.7,
+        "shoe_mm": 45.241,
+        "foot_N": 14186.3
+      },
+      "max_to_event_N": 14316.7,
+      "element": 796,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        1.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 631846,
+        "trigger_head_mm": 50.2968,
+        "last_intact_sample": {
+          "head_mm": 50.2,
+          "shoe_mm": 49.258,
+          "foot_N": 11676.2
+        },
+        "max_to_event_N": 14316.7
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 56.7,
+      "mean_foot_N": 5545.7,
+      "mean_output_N": 20374.1,
+      "fraction": 0.3874
+    },
+    "lowest_10mm": {
+      "head_end_mm": 147.1,
+      "mean_foot_N": 30.5,
+      "mean_output_N": -5.9,
+      "fraction": 0.0021
+    },
+    "cut_count": 28,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.00289,
+      "work_error_max_after_5mm": 1.92e-05,
+      "support_imbalance_peak": 0.01171,
+      "max_gap_to_first_mm": 0.00677,
+      "max_axial_to_first_mm": 1.7658,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.98122
+    }
+  },
+  {
     "case": "doubao-centre-small_step",
     "name": "doubao",
     "grid": 2,
@@ -859,6 +1391,92 @@
       "max_axial_to_first_mm": 2.3329,
       "inactive_to_first": 0,
       "min_face_cos_to_first": 0.95812
+    }
+  },
+  {
+    "case": "doubao-centre-soft",
+    "name": "doubao",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 43.0,
+      "shoe_mm": 41.632,
+      "foot_N": 13211.0
+    },
+    "onset": {
+      "step": 334450,
+      "trigger_head_mm": 20.975,
+      "last_intact_sample": {
+        "head_mm": 20.9,
+        "shoe_mm": 19.626,
+        "foot_N": 12039.9
+      },
+      "max_to_event_N": 12272.4,
+      "element": 7439,
+      "part": "output",
+      "xyz_mm": [
+        74.163,
+        4.5,
+        6.224
+      ]
+    },
+    "first_loss": {
+      "step": 758651,
+      "trigger_head_mm": 62.7991,
+      "last_intact_sample": {
+        "head_mm": 62.7,
+        "shoe_mm": 61.374,
+        "foot_N": 12734.4
+      },
+      "max_to_event_N": 13211.0,
+      "element": 166,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        4.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 838871,
+        "trigger_head_mm": 70.7084,
+        "last_intact_sample": {
+          "head_mm": 70.7,
+          "shoe_mm": 69.646,
+          "foot_N": 10318.3
+        },
+        "max_to_event_N": 13211.0
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 73.9,
+      "mean_foot_N": 6520.9,
+      "mean_output_N": 26617.4,
+      "fraction": 0.4936
+    },
+    "lowest_10mm": {
+      "head_end_mm": 160.0,
+      "mean_foot_N": 1021.9,
+      "mean_output_N": 3895.7,
+      "fraction": 0.0774
+    },
+    "cut_count": 20,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.003143,
+      "work_error_max_after_5mm": 1.91e-05,
+      "support_imbalance_peak": 0.02208,
+      "max_gap_to_first_mm": 0.00665,
+      "max_axial_to_first_mm": 2.4229,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.96729
     }
   },
   {
@@ -1171,6 +1789,178 @@
     }
   },
   {
+    "case": "kimi-centre-hard",
+    "name": "kimi",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 77.3,
+      "shoe_mm": 75.547,
+      "foot_N": 17045.6
+    },
+    "onset": {
+      "step": 488445,
+      "trigger_head_mm": 36.1582,
+      "last_intact_sample": {
+        "head_mm": 36.1,
+        "shoe_mm": 34.511,
+        "foot_N": 15358.6
+      },
+      "max_to_event_N": 15358.6,
+      "element": 1426,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        -1.5,
+        -10.149
+      ]
+    },
+    "first_loss": {
+      "step": 960257,
+      "trigger_head_mm": 82.6765,
+      "last_intact_sample": {
+        "head_mm": 82.6,
+        "shoe_mm": 80.852,
+        "foot_N": 16962.2
+      },
+      "max_to_event_N": 17045.6,
+      "element": 796,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        1.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 1043428,
+        "trigger_head_mm": 90.8767,
+        "last_intact_sample": {
+          "head_mm": 90.8,
+          "shoe_mm": 89.516,
+          "foot_N": 10688.5
+        },
+        "max_to_event_N": 17045.6
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 94.5,
+      "mean_foot_N": 8450.3,
+      "mean_output_N": 33113.4,
+      "fraction": 0.4957
+    },
+    "lowest_10mm": {
+      "head_end_mm": 159.5,
+      "mean_foot_N": 1762.6,
+      "mean_output_N": 7063.9,
+      "fraction": 0.1034
+    },
+    "cut_count": 16,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.001754,
+      "work_error_max_after_5mm": 7.99e-05,
+      "support_imbalance_peak": 0.01021,
+      "max_gap_to_first_mm": 0.00799,
+      "max_axial_to_first_mm": 0.4721,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.92879
+    }
+  },
+  {
+    "case": "kimi-centre-long",
+    "name": "kimi",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 65.4,
+      "shoe_mm": 63.817,
+      "foot_N": 15336.1
+    },
+    "onset": {
+      "step": 456153,
+      "trigger_head_mm": 32.9743,
+      "last_intact_sample": {
+        "head_mm": 32.9,
+        "shoe_mm": 31.395,
+        "foot_N": 14483.3
+      },
+      "max_to_event_N": 14483.3,
+      "element": 796,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        1.5,
+        -10.149
+      ]
+    },
+    "first_loss": {
+      "step": 980585,
+      "trigger_head_mm": 84.6807,
+      "last_intact_sample": {
+        "head_mm": 84.6,
+        "shoe_mm": 83.034,
+        "foot_N": 15160.2
+      },
+      "max_to_event_N": 15336.1,
+      "element": 1426,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        -1.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 1085760,
+        "trigger_head_mm": 95.0505,
+        "last_intact_sample": {
+          "head_mm": 95.0,
+          "shoe_mm": 94.096,
+          "foot_N": 10673.9
+        },
+        "max_to_event_N": 15336.1
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 98.1,
+      "mean_foot_N": 7576.6,
+      "mean_output_N": 29850.3,
+      "fraction": 0.494
+    },
+    "lowest_10mm": {
+      "head_end_mm": 105.9,
+      "mean_foot_N": 2344.7,
+      "mean_output_N": 10003.6,
+      "fraction": 0.1529
+    },
+    "cut_count": 12,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.0021,
+      "work_error_max_after_5mm": 0.0001126,
+      "support_imbalance_peak": 0.00983,
+      "max_gap_to_first_mm": 0.00772,
+      "max_axial_to_first_mm": 0.5643,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.93121
+    }
+  },
+  {
     "case": "kimi-centre-main",
     "name": "kimi",
     "grid": 2,
@@ -1257,6 +2047,92 @@
     }
   },
   {
+    "case": "kimi-centre-short",
+    "name": "kimi",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 33.3,
+      "shoe_mm": 31.815,
+      "foot_N": 14379.0
+    },
+    "onset": {
+      "step": 325588,
+      "trigger_head_mm": 20.1013,
+      "last_intact_sample": {
+        "head_mm": 20.0,
+        "shoe_mm": 18.593,
+        "foot_N": 13737.3
+      },
+      "max_to_event_N": 13796.4,
+      "element": 796,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        1.5,
+        -10.149
+      ]
+    },
+    "first_loss": {
+      "step": 502962,
+      "trigger_head_mm": 37.5895,
+      "last_intact_sample": {
+        "head_mm": 37.5,
+        "shoe_mm": 36.034,
+        "foot_N": 14251.1
+      },
+      "max_to_event_N": 14379.0,
+      "element": 796,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        1.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 529381,
+        "trigger_head_mm": 40.1942,
+        "last_intact_sample": {
+          "head_mm": 40.1,
+          "shoe_mm": 39.347,
+          "foot_N": 9165.5
+        },
+        "max_to_event_N": 14379.0
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 47.5,
+      "mean_foot_N": 4246.9,
+      "mean_output_N": 17047.1,
+      "fraction": 0.2954
+    },
+    "lowest_10mm": {
+      "head_end_mm": 151.6,
+      "mean_foot_N": 0.0,
+      "mean_output_N": 6.2,
+      "fraction": 0.0
+    },
+    "cut_count": 24,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.004665,
+      "work_error_max_after_5mm": 0.0001115,
+      "support_imbalance_peak": 0.01759,
+      "max_gap_to_first_mm": 0.00637,
+      "max_axial_to_first_mm": 0.1548,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.98606
+    }
+  },
+  {
     "case": "kimi-centre-small_step",
     "name": "kimi",
     "grid": 2,
@@ -1340,6 +2216,92 @@
       "max_axial_to_first_mm": 0.3259,
       "inactive_to_first": 0,
       "min_face_cos_to_first": 0.96404
+    }
+  },
+  {
+    "case": "kimi-centre-soft",
+    "name": "kimi",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 36.8,
+      "shoe_mm": 35.424,
+      "foot_N": 13308.8
+    },
+    "onset": {
+      "step": 355696,
+      "trigger_head_mm": 23.0698,
+      "last_intact_sample": {
+        "head_mm": 23.0,
+        "shoe_mm": 21.643,
+        "foot_N": 13105.7
+      },
+      "max_to_event_N": 13105.7,
+      "element": 796,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        1.5,
+        -10.149
+      ]
+    },
+    "first_loss": {
+      "step": 641517,
+      "trigger_head_mm": 51.2503,
+      "last_intact_sample": {
+        "head_mm": 51.2,
+        "shoe_mm": 49.881,
+        "foot_N": 12835.1
+      },
+      "max_to_event_N": 13308.8,
+      "element": 796,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        1.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 690615,
+        "trigger_head_mm": 56.0911,
+        "last_intact_sample": {
+          "head_mm": 56.0,
+          "shoe_mm": 55.685,
+          "foot_N": 4211.9
+        },
+        "max_to_event_N": 13308.8
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 61.2,
+      "mean_foot_N": 5719.8,
+      "mean_output_N": 22188.3,
+      "fraction": 0.4298
+    },
+    "lowest_10mm": {
+      "head_end_mm": 160.0,
+      "mean_foot_N": 480.9,
+      "mean_output_N": 757.7,
+      "fraction": 0.0361
+    },
+    "cut_count": 20,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.004635,
+      "work_error_max_after_5mm": 0.0001124,
+      "support_imbalance_peak": 0.02251,
+      "max_gap_to_first_mm": 0.00724,
+      "max_axial_to_first_mm": 0.3752,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.97548
     }
   },
   {
@@ -1652,6 +2614,178 @@
     }
   },
   {
+    "case": "qwen-centre-hard",
+    "name": "qwen",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 84.7,
+      "shoe_mm": 82.961,
+      "foot_N": 16894.0
+    },
+    "onset": {
+      "step": 434864,
+      "trigger_head_mm": 30.8753,
+      "last_intact_sample": {
+        "head_mm": 30.8,
+        "shoe_mm": 29.296,
+        "foot_N": 14482.9
+      },
+      "max_to_event_N": 14482.9,
+      "element": 7762,
+      "part": "output",
+      "xyz_mm": [
+        75.837,
+        -4.5,
+        6.224
+      ]
+    },
+    "first_loss": {
+      "step": 1000412,
+      "trigger_head_mm": 86.6356,
+      "last_intact_sample": {
+        "head_mm": 86.6,
+        "shoe_mm": 84.862,
+        "foot_N": 16861.6
+      },
+      "max_to_event_N": 16894.0,
+      "element": 2056,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        -4.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 1093281,
+        "trigger_head_mm": 95.792,
+        "last_intact_sample": {
+          "head_mm": 95.7,
+          "shoe_mm": 95.424,
+          "foot_N": 5530.7
+        },
+        "max_to_event_N": 16894.0
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 100.3,
+      "mean_foot_N": 8352.1,
+      "mean_output_N": 32233.9,
+      "fraction": 0.4944
+    },
+    "lowest_10mm": {
+      "head_end_mm": 160.0,
+      "mean_foot_N": 2763.7,
+      "mean_output_N": 9302.0,
+      "fraction": 0.1636
+    },
+    "cut_count": 16,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.001515,
+      "work_error_max_after_5mm": 6.39e-05,
+      "support_imbalance_peak": 0.00835,
+      "max_gap_to_first_mm": 0.00684,
+      "max_axial_to_first_mm": 2.5728,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.92983
+    }
+  },
+  {
+    "case": "qwen-centre-long",
+    "name": "qwen",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 88.2,
+      "shoe_mm": 86.62,
+      "foot_N": 15307.2
+    },
+    "onset": {
+      "step": 520174,
+      "trigger_head_mm": 39.2865,
+      "last_intact_sample": {
+        "head_mm": 39.2,
+        "shoe_mm": 37.707,
+        "foot_N": 14363.7
+      },
+      "max_to_event_N": 14363.7,
+      "element": 2056,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        -4.5,
+        -10.149
+      ]
+    },
+    "first_loss": {
+      "step": 1091342,
+      "trigger_head_mm": 95.6008,
+      "last_intact_sample": {
+        "head_mm": 95.5,
+        "shoe_mm": 93.926,
+        "foot_N": 15272.6
+      },
+      "max_to_event_N": 15307.2,
+      "element": 166,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        4.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 1239349,
+        "trigger_head_mm": 110.1936,
+        "last_intact_sample": {
+          "head_mm": 110.1,
+          "shoe_mm": 109.384,
+          "foot_N": 8640.3
+        },
+        "max_to_event_N": 15307.2
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 113.0,
+      "mean_foot_N": 7648.9,
+      "mean_output_N": 29901.8,
+      "fraction": 0.4997
+    },
+    "lowest_10mm": {
+      "head_end_mm": 120.6,
+      "mean_foot_N": 2450.8,
+      "mean_output_N": 10445.7,
+      "fraction": 0.1601
+    },
+    "cut_count": 12,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.00164,
+      "work_error_max_after_5mm": 3.29e-05,
+      "support_imbalance_peak": 0.00763,
+      "max_gap_to_first_mm": 0.00677,
+      "max_axial_to_first_mm": 3.3028,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.92067
+    }
+  },
+  {
     "case": "qwen-centre-main",
     "name": "qwen",
     "grid": 2,
@@ -1738,6 +2872,92 @@
     }
   },
   {
+    "case": "qwen-centre-short",
+    "name": "qwen",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 43.1,
+      "shoe_mm": 41.62,
+      "foot_N": 14342.6
+    },
+    "onset": {
+      "step": 284208,
+      "trigger_head_mm": 16.0214,
+      "last_intact_sample": {
+        "head_mm": 16.0,
+        "shoe_mm": 14.708,
+        "foot_N": 12730.2
+      },
+      "max_to_event_N": 12805.4,
+      "element": 7655,
+      "part": "output",
+      "xyz_mm": [
+        74.163,
+        -1.5,
+        6.224
+      ]
+    },
+    "first_loss": {
+      "step": 594864,
+      "trigger_head_mm": 46.6505,
+      "last_intact_sample": {
+        "head_mm": 46.6,
+        "shoe_mm": 45.136,
+        "foot_N": 14213.9
+      },
+      "max_to_event_N": 14342.6,
+      "element": 796,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        1.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 632319,
+        "trigger_head_mm": 50.3434,
+        "last_intact_sample": {
+          "head_mm": 50.3,
+          "shoe_mm": 49.557,
+          "foot_N": 10807.6
+        },
+        "max_to_event_N": 14342.6
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 56.6,
+      "mean_foot_N": 5524.1,
+      "mean_output_N": 20401.3,
+      "fraction": 0.3852
+    },
+    "lowest_10mm": {
+      "head_end_mm": 160.0,
+      "mean_foot_N": 49.2,
+      "mean_output_N": -46.5,
+      "fraction": 0.0034
+    },
+    "cut_count": 24,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.002939,
+      "work_error_max_after_5mm": 1.79e-05,
+      "support_imbalance_peak": 0.01537,
+      "max_gap_to_first_mm": 0.00677,
+      "max_axial_to_first_mm": 1.7663,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.98123
+    }
+  },
+  {
     "case": "qwen-centre-small_step",
     "name": "qwen",
     "grid": 2,
@@ -1821,6 +3041,92 @@
       "max_axial_to_first_mm": 2.3191,
       "inactive_to_first": 0,
       "min_face_cos_to_first": 0.95868
+    }
+  },
+  {
+    "case": "qwen-centre-soft",
+    "name": "qwen",
+    "grid": 2,
+    "offset": 0,
+    "peak": {
+      "head_mm": 42.6,
+      "shoe_mm": 41.23,
+      "foot_N": 13228.0
+    },
+    "onset": {
+      "step": 334520,
+      "trigger_head_mm": 20.9819,
+      "last_intact_sample": {
+        "head_mm": 20.9,
+        "shoe_mm": 19.619,
+        "foot_N": 12006.4
+      },
+      "max_to_event_N": 12329.2,
+      "element": 7439,
+      "part": "output",
+      "xyz_mm": [
+        74.163,
+        4.5,
+        6.224
+      ]
+    },
+    "first_loss": {
+      "step": 757363,
+      "trigger_head_mm": 62.6721,
+      "last_intact_sample": {
+        "head_mm": 62.6,
+        "shoe_mm": 61.271,
+        "foot_N": 12784.7
+      },
+      "max_to_event_N": 13228.0,
+      "element": 2056,
+      "part": "arm",
+      "xyz_mm": [
+        73.734,
+        -4.5,
+        -10.149
+      ]
+    },
+    "paths": {
+      "negative_z": {
+        "step": 838605,
+        "trigger_head_mm": 70.6822,
+        "last_intact_sample": {
+          "head_mm": 70.6,
+          "shoe_mm": 69.549,
+          "foot_N": 9813.7
+        },
+        "max_to_event_N": 13228.0
+      },
+      "positive_z": null,
+      "arm_span": null,
+      "output_pin": null,
+      "pivot_pin": null,
+      "shoe_free": null
+    },
+    "half_load_10mm": {
+      "head_end_mm": 73.8,
+      "mean_foot_N": 6594.9,
+      "mean_output_N": 26724.1,
+      "fraction": 0.4986
+    },
+    "lowest_10mm": {
+      "head_end_mm": 156.8,
+      "mean_foot_N": 1063.1,
+      "mean_output_N": 4120.9,
+      "fraction": 0.0804
+    },
+    "cut_count": 20,
+    "end_head_mm": 160.0,
+    "status": "travel_limit",
+    "checks": {
+      "kinetic_internal_peak": 0.003177,
+      "work_error_max_after_5mm": 3.02e-05,
+      "support_imbalance_peak": 0.02334,
+      "max_gap_to_first_mm": 0.00665,
+      "max_axial_to_first_mm": 2.4185,
+      "inactive_to_first": 0,
+      "min_face_cos_to_first": 0.9673
     }
   },
   {

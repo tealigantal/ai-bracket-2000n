@@ -97,6 +97,19 @@ async function main(){
   console.log('DeepSeek mesh comparison',mesh);
   const snapshot=process.argv.includes('--mesh')?'results/fracture/mesh.png':'work/forces/mesh.png';
   await page.screenshot({path:snapshot,fullPage:true});
+  const enough=await page.evaluate(()=>['main','short','long','soft','hard'].every(k=>
+      records.some(r=>r.solver==='hull'&&r.profile===k&&r.name==='deepseek'&&r.where==='centre'&&r.limit===160)));
+  if(enough){
+    await page.selectOption('#mode','metal');
+    await page.selectOption('#solver','deepseek');
+    await page.selectOption('#condition','centre160');
+    await page.selectOption('#profile','hull');
+    await page.evaluate(()=>{$('seek').value=940;paint();document.activeElement.blur()});
+    const metal=await page.evaluate(()=>series.map(r=>[r.profile,r.loss,r.cut]));
+    if(metal.length!==5||metal.filter(q=>q[1]==null&&q[2]==null).length!==2||
+       !metal.find(q=>q[0]==='main'&&q[2]>93&&q[2]<94))throw Error('Material comparison');
+    await page.screenshot({path:snapshot.replace('mesh.png','metal.png'),fullPage:true});
+  }
   if(errors.length)throw Error(JSON.stringify(errors));
  }finally{await browser.close()}
 }

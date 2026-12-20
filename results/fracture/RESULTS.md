@@ -4,7 +4,7 @@
 
 直接规定脚力的另一套试验见 [逐步加力与保压](ramp/TRIALS.md)。两种加载程序分别统计。
 
-合计 76 条按行程驱动的过载时程，其中 11 条因数值问题中止。在其余 65 条中，13 条未见实体单元退出，0 条检测到踏板臂整体跨度或踏面到两孔的金属路径中断。延长段包含与基础行程相同的前段。不同设置的结果相关，不能用这些数字估计故障率。
+合计 92 条按行程驱动的过载时程，其中 11 条因数值问题中止。在其余 81 条中，15 条未见实体单元退出，0 条检测到踏板臂整体跨度或踏面到两孔的金属路径中断。延长段包含与基础行程相同的前段。不同设置的结果相关，不能用这些数字估计故障率。
 
 **没有得到四家踏板臂断成两截的力。** 下表的脚力峰值指首次局部破坏前跨过的最大阻力。一个销孔撕穿一侧，或推杆销整体从孔中脱开，踏板臂都可能仍然相连。
 
@@ -61,7 +61,7 @@
 
 ## 哪些结果对计算条件敏感
 
-每格为「峰值 kN / 单侧撕穿行程 mm」，点开可查算例。只有局部破坏或未破坏时写明状态。「中止 @」后为最后可用的压头行程，单位 mm。每一行只改变相应条件。强度变体只涉及原答卷实际使用 Q 材料的设计。
+每格为「峰值 kN / 单侧撕穿行程 mm」，点开可查算例。只有局部破坏或未破坏时写明状态。「中止 @」后为最后可用的压头行程，单位 mm。每行只改变所列条件。较早或较晚破坏、低硬化和高硬化对 S 与 Q 同时调整。只改变 Q 抗拉强度的三组仅适用于原答卷中使用 Q 的设计。
 
 ### 正踩
 
@@ -72,6 +72,10 @@
 | 实体间距对照 | 细网格 | [14.76 / 87.9](hull/cases/doubao-centre-fine.json) | [14.78 / 88.2](hull/cases/qwen-centre-fine.json) | [15.01 / 未见局部破坏](hull/cases/deepseek-centre-fine.json) | [14.88 / 72.9](hull/cases/kimi-centre-fine.json) |
 | 实体间距对照 | 半速 | [14.78 / 82.3](hull/cases/doubao-centre-half_speed.json) | [14.76 / 83.4](hull/cases/qwen-centre-half_speed.json) | [15.16 / 95.5](hull/cases/deepseek-centre-half_speed.json) | [14.82 / 69.5](hull/cases/kimi-centre-half_speed.json) |
 | 实体间距对照 | 缩短时间步 | [14.88 / 78.2](hull/cases/doubao-centre-small_step.json) | [14.86 / 78.2](hull/cases/qwen-centre-small_step.json) | [15.27 / 92.9](hull/cases/deepseek-centre-small_step.json) | [14.95 / 66.4](hull/cases/kimi-centre-small_step.json) |
+| 实体间距对照 | 较早破坏假设 | [14.32 / 50.3](hull/cases/doubao-centre-short.json) | [14.34 / 50.3](hull/cases/qwen-centre-short.json) | [14.39 / 59.6](hull/cases/deepseek-centre-short.json) | [14.38 / 40.2](hull/cases/kimi-centre-short.json) |
+| 实体间距对照 | 较晚破坏假设 | [15.33 / 109.6](hull/cases/doubao-centre-long.json) | [15.31 / 110.2](hull/cases/qwen-centre-long.json) | [15.49 / 未见局部破坏](hull/cases/deepseek-centre-long.json) | [15.34 / 95.0](hull/cases/kimi-centre-long.json) |
+| 实体间距对照 | 低硬化 | [13.21 / 70.7](hull/cases/doubao-centre-soft.json) | [13.23 / 70.7](hull/cases/qwen-centre-soft.json) | [13.30 / 75.9](hull/cases/deepseek-centre-soft.json) | [13.31 / 56.1](hull/cases/kimi-centre-soft.json) |
+| 实体间距对照 | 高硬化 | [16.89 / 94.5](hull/cases/doubao-centre-hard.json) | [16.89 / 95.8](hull/cases/qwen-centre-hard.json) | [16.10 / 未见局部破坏](hull/cases/deepseek-centre-hard.json) | [17.05 / 90.9](hull/cases/kimi-centre-hard.json) |
 | 整圈分力 | 粗网格 | [14.84 / 64.5](ring/cases/doubao-centre-coarse.json) | [14.83 / 64.4](ring/cases/qwen-centre-coarse.json) | [15.14 / 79.7](ring/cases/deepseek-centre-coarse.json) | [14.91 / 54.2](ring/cases/kimi-centre-coarse.json) |
 | 整圈分力 | 中网格 | [14.83 / 77.2](ring/cases/doubao-centre-main.json) | [14.83 / 77.2](ring/cases/qwen-centre-main.json) | [15.18 / 89.9](ring/cases/deepseek-centre-main.json) | [14.88 / 66.0](ring/cases/kimi-centre-main.json) |
 | 整圈分力 | 细网格 | [14.84 / 84.8](ring/cases/doubao-centre-fine.json) | [14.83 / 84.6](ring/cases/qwen-centre-fine.json) | [15.01 / 未见局部破坏](ring/cases/deepseek-centre-fine.json) | [14.87 / 72.1](ring/cases/kimi-centre-fine.json) |
@@ -234,26 +238,42 @@
 | [deepseek-centre-coarse](hull/cases/deepseek-centre-coarse.json) | 160 | 0 | 145292 | 0.025598 | 9237 | 推杆销局部破坏 |
 | [deepseek-centre-fine](hull/cases/deepseek-centre-fine.json) | 160 | 0 | 1059457 | 0.037748 | 425 | 未见局部破坏 |
 | [deepseek-centre-half_speed](hull/cases/deepseek-centre-half_speed.json) | 160 | 0 | 516805 | 0.031371 | 3060 | 单侧撕穿 |
+| [deepseek-centre-hard](hull/cases/deepseek-centre-hard.json) | 160 | 0 | 315189 | 0.024271 | 2681 | 未见局部破坏 |
+| [deepseek-centre-long](hull/cases/deepseek-centre-long.json) | 160 | 0 | 318425 | 0.022963 | 3632 | 未见局部破坏 |
 | [deepseek-centre-main](hull/cases/deepseek-centre-main.json) | 160 | 0 | 318425 | 0.031286 | 2923 | 单侧撕穿 |
+| [deepseek-centre-short](hull/cases/deepseek-centre-short.json) | 160 | 0 | 318425 | 0.034035 | 2115 | 单侧撕穿 |
 | [deepseek-centre-small_step](hull/cases/deepseek-centre-small_step.json) | 160 | 0 | 477636 | 0.031859 | 2731 | 单侧撕穿 |
+| [deepseek-centre-soft](hull/cases/deepseek-centre-soft.json) | 160 | 0 | 323800 | 0.031109 | 2657 | 单侧撕穿 |
 | [deepseek-right-main](hull/cases/deepseek-right-main.json) | 160 | 0 | 526511 | 0.024517 | 3124 | 未见局部破坏 |
 | [doubao-centre-coarse](hull/cases/doubao-centre-coarse.json) | 160 | 0 | 133812 | 0.028815 | 6923 | 单侧撕穿 |
 | [doubao-centre-fine](hull/cases/doubao-centre-fine.json) | 160 | 0 | 290800 | 0.030192 | 1199 | 单侧撕穿 |
 | [doubao-centre-half_speed](hull/cases/doubao-centre-half_speed.json) | 160 | 0 | 300310 | 0.026156 | 2039 | 单侧撕穿 |
+| [doubao-centre-hard](hull/cases/doubao-centre-hard.json) | 160 | 0 | 222575 | 0.024743 | 2466 | 单侧撕穿 |
+| [doubao-centre-long](hull/cases/doubao-centre-long.json) | 160 | 0 | 211155 | 0.025861 | 2840 | 单侧撕穿 |
 | [doubao-centre-main](hull/cases/doubao-centre-main.json) | 160 | 0 | 211155 | 0.026105 | 2031 | 单侧撕穿 |
+| [doubao-centre-short](hull/cases/doubao-centre-short.json) | 160 | 0 | 211155 | 0.027234 | 2324 | 单侧撕穿 |
 | [doubao-centre-small_step](hull/cases/doubao-centre-small_step.json) | 160 | 0 | 316733 | 0.026390 | 2080 | 单侧撕穿 |
+| [doubao-centre-soft](hull/cases/doubao-centre-soft.json) | 160 | 0 | 199127 | 0.027420 | 2002 | 单侧撕穿 |
 | [doubao-right-main](hull/cases/doubao-right-main.json) | 160 | 0 | 241008 | 0.023426 | 2653 | 未见局部破坏 |
 | [kimi-centre-coarse](hull/cases/kimi-centre-coarse.json) | 160 | 0 | 143301 | 0.026837 | 12072 | 单侧撕穿 |
 | [kimi-centre-fine](hull/cases/kimi-centre-fine.json) | 160 | 0 | 756088 | 0.033521 | 1185 | 单侧撕穿 |
 | [kimi-centre-half_speed](hull/cases/kimi-centre-half_speed.json) | 160 | 0 | 504852 | 0.032055 | 2665 | 单侧撕穿 |
+| [kimi-centre-hard](hull/cases/kimi-centre-hard.json) | 160 | 0 | 331181 | 0.028024 | 2878 | 单侧撕穿 |
+| [kimi-centre-long](hull/cases/kimi-centre-long.json) | 160 | 0 | 313869 | 0.029874 | 3397 | 单侧撕穿 |
 | [kimi-centre-main](hull/cases/kimi-centre-main.json) | 160 | 0 | 313869 | 0.031579 | 2789 | 单侧撕穿 |
+| [kimi-centre-short](hull/cases/kimi-centre-short.json) | 160 | 0 | 313869 | 0.031933 | 2504 | 单侧撕穿 |
 | [kimi-centre-small_step](hull/cases/kimi-centre-small_step.json) | 160 | 0 | 470800 | 0.031806 | 2612 | 单侧撕穿 |
+| [kimi-centre-soft](hull/cases/kimi-centre-soft.json) | 160 | 0 | 297557 | 0.031449 | 2622 | 单侧撕穿 |
 | [kimi-right-main](hull/cases/kimi-right-main.json) | 160 | 0 | 563972 | 0.029532 | 3231 | 未见局部破坏 |
 | [qwen-centre-coarse](hull/cases/qwen-centre-coarse.json) | 160 | 0 | 133817 | 0.028192 | 7038 | 单侧撕穿 |
 | [qwen-centre-fine](hull/cases/qwen-centre-fine.json) | 160 | 0 | 290886 | 0.030251 | 1179 | 单侧撕穿 |
 | [qwen-centre-half_speed](hull/cases/qwen-centre-half_speed.json) | 160 | 0 | 300405 | 0.026073 | 2055 | 单侧撕穿 |
+| [qwen-centre-hard](hull/cases/qwen-centre-hard.json) | 160 | 0 | 222520 | 0.024950 | 2454 | 单侧撕穿 |
+| [qwen-centre-long](hull/cases/qwen-centre-long.json) | 160 | 0 | 211201 | 0.025867 | 2899 | 单侧撕穿 |
 | [qwen-centre-main](hull/cases/qwen-centre-main.json) | 160 | 0 | 211201 | 0.025910 | 2024 | 单侧撕穿 |
+| [qwen-centre-short](hull/cases/qwen-centre-short.json) | 160 | 0 | 211201 | 0.027481 | 2019 | 单侧撕穿 |
 | [qwen-centre-small_step](hull/cases/qwen-centre-small_step.json) | 160 | 0 | 316800 | 0.026367 | 2067 | 单侧撕穿 |
+| [qwen-centre-soft](hull/cases/qwen-centre-soft.json) | 160 | 0 | 199203 | 0.027279 | 1967 | 单侧撕穿 |
 | [qwen-right-main](hull/cases/qwen-right-main.json) | 160 | 0 | 252296 | 0.023367 | 2682 | 未见局部破坏 |
 | [deepseek-centre-main](hull/extended/cases/deepseek-centre-main.json) | 300 | 0 | 318425 | 0.031286 | 2923 | 单侧撕穿 |
 | [doubao-centre-main](hull/extended/cases/doubao-centre-main.json) | 300 | 0 | 211155 | 0.026105 | 2031 | 单侧撕穿 |
