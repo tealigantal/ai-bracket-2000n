@@ -33,16 +33,56 @@ def check():
             assert rig.signature(p,name)!=rig.signature(BASE[old],name)
 
 
+@contextmanager
+def claim(folder,name):
+    """Keep a station exclusive across local processes. OS releases locks on exit."""
+    import errno
+    import os
+    if name not in rig.OFFICIAL:raise ValueError(name)
+    folder.mkdir(parents=True,exist_ok=True)
+    with (folder/(name+'.lock')).open('a+b') as lock:
+        lock.seek(0)
+        try:
+            if os.name=='nt':
+                import msvcrt
+                msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+            else:
+                import fcntl
+                fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except OSError as err:
+            if err.errno not in (errno.EAGAIN,errno.EACCES,errno.EDEADLK):raise
+            yield False
+            return
+        yield True
+
+
+def shared_run(labels,duty,reverse=False):
+    """Each held case needs a completed rise for the same entry, independently of others."""
+    names=list(rig.OFFICIAL)
+    if reverse:names.reverse()
+    if len(set(labels))!=len(labels) or any(p not in NEW for p in labels):
+        raise ValueError(labels)
+    if 'hold15G4' in labels and labels[0]!='g4':
+        assert all((rig.WORK/(n+'-g4.npz')).exists() for n in names)
+    with registered():
+        for label in labels:
+            for name in names:
+                with claim(rig.WORK/'g4-locks',name) as ours:
+                    if not ours:
+                        print('in another worker',name,label,flush=True)
+                        continue
+                    if label=='hold15G4':
+                        assert (rig.WORK/(name+'-g4.npz')).is_file()
+                    rig.run([label],[name],duty)
+
+
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--profiles',nargs='+',choices=tuple(NEW))
     cli.add_argument('--duty',type=float,default=.45)
+    cli.add_argument('--reverse',action='store_true',help='inspect stations in reverse order')
     args=cli.parse_args()
     if not 0<args.duty<=1:raise ValueError('duty')
     check()
     if args.profiles:
-        if len(set(args.profiles))!=len(args.profiles):raise ValueError('duplicate')
-        if 'hold15G4' in args.profiles and args.profiles[0]!='g4':
-            assert all((rig.WORK/(name+'-g4.npz')).exists() for name in rig.OFFICIAL)
-        with registered():
-            rig.run(args.profiles,list(rig.OFFICIAL),args.duty)
+        shared_run(args.profiles,args.duty,args.reverse)

@@ -102,6 +102,30 @@ class FractureTest(unittest.TestCase):
             self.assertEqual(mesh['total'],47280)
             self.assertEqual({len(q[2]) for q in mesh['columns']},{8,32})
 
+    def test_fourth_workers_do_not_repeat_an_active_station(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from fracture import fourth as g
+        recorded=[]
+        def run(labels,names,duty):
+            self.assertEqual((len(labels),len(names),duty),(1,1,.4))
+            profile,name=labels[0],names[0]
+            recorded.append((profile,name))
+            (g.rig.WORK/(name+'-'+profile+'.npz')).touch()
+        with TemporaryDirectory() as d,patch.object(g.rig,'WORK',Path(d)),patch.object(g.rig,'run',run):
+            order=list(g.rig.OFFICIAL)[::-1]
+            locks=Path(d)/'g4-locks'
+            with g.claim(locks,order[1]) as first:
+                self.assertTrue(first)
+                g.shared_run(['g4','hold15G4'],.4,reverse=True)
+                self.assertEqual(recorded,[(label,k) for label in ['g4','hold15G4'] for k in order if k!=order[1]])
+            with g.claim(locks,order[1]) as free:
+                self.assertTrue(free)
+            self.assertEqual(g.rig.PROFILES,g.BASE)
+            with self.assertRaises(AssertionError):g.shared_run(['hold15G4'],.4)
+            with self.assertRaises(ValueError):g.shared_run(['g4','g4'],.4)
+
     def test_columns_suppress_censored_events(self):
         from fracture import columns as c
         root=c.RESULT/'ramp'
