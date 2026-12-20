@@ -176,19 +176,20 @@ G1 的三条数值中止记录均因接触搜索保护而停止，整个工位�
 
 ### 2000 N 下位移相近，过载时也会一起撕穿吗
 
-看 DeepSeek 这份原稿。三档网格在 **2000 N** 时的踏面位移相差不到 **0.005 mm**。从零升力到 15 kN 后再保持 10 毫秒，三档都还没到行程限位，却出现两种状态。中网格已经撕穿一侧，推杆反力降到 8.27 kN。粗和细网格都没有单元退出承载，推杆反力仍有约 44 kN。
+DeepSeek 的四档网格在 **2000 N** 时，踏面位移最大相差不到 **0.005 mm**。升至 **15 kN** 并保持 **9 毫秒** 后，四档都还在运动。G2 的孔边已单侧撕穿，推杆压缩反力只有 **7.49 kN**。另外三档已进入材料软化，均没有单元退出，推杆反力仍在 **40 至 45 kN** 之间。
 
-|网格|2000 N 位移|保持 7.1 ms 推杆反力|保持 10 ms 推杆反力|保持 10 ms 踏面位移|孔边单侧撕穿|到 160 mm 的保持时间|
+|网格|2000 N 位移|保持 7.1 ms 推杆反力|保持 9 ms 推杆反力|保持 9 ms 踏面位移|孔边单侧撕穿|到 160 mm 的保持时间|
 |---|---:|---:|---:|---:|---|---:|
-|[G1](results/fracture/ramp/cases/deepseek-hold15G1.csv)|0.7912 mm|46.63 kN|43.53 kN|142.79 mm|未见|10.87 ms|
-|[G2](results/fracture/ramp/cases/deepseek-hold15.csv)|0.7947 mm|54.05 kN|8.27 kN|158.30 mm|7.50 ms|10.04 ms|
-|[G3](results/fracture/ramp/cases/deepseek-hold15G3.csv)|0.7956 mm|50.66 kN|43.59 kN|131.06 mm|未见|11.68 ms|
+|[G1](results/fracture/ramp/cases/deepseek-hold15G1.csv)|0.7912 mm|46.63 kN|40.34 kN|123.76 mm|未见|10.87 ms|
+|[G2](results/fracture/ramp/cases/deepseek-hold15.csv)|0.7947 mm|54.05 kN|7.49 kN|122.55 mm|7.50 ms|10.04 ms|
+|[G3](results/fracture/ramp/cases/deepseek-hold15G3.csv)|0.7956 mm|50.66 kN|44.81 kN|115.76 mm|未见|11.68 ms|
+|[G4](results/fracture/ramp/cases/deepseek-hold15G4.csv)|0.7960 mm|43.53 kN|43.58 kN|145.94 mm|未见|9.74 ms|
 
-这里的 15 kN 是施加在踏面上的力。推杆靠近转轴，反力可大于脚力。图中每格颜色表示对应位置有多少层单元退出，仍按初始几何排列。用「保持 15 kN」把滑块拖到 10 ms 可复看。
+这里的 15 kN 是踏面上的脚力。推杆靠近转轴，反力可大于脚力。G4 先到了行程上限，故在核对 G4 记录后另选 9 毫秒作共同观察点。原有的 [G1 至 G3 的 10 毫秒截图](results/fracture/hull/columns-keep.png)和读数保留。下图按初始几何排列，颜色显示对应位置有多少层单元退出。在[网格对照图](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/columns.html)选「保持 15 kN · G2 至 G4」，拖到 9 毫秒可复看。
 
-![15 kN 保持 10 毫秒，DeepSeek 的三档网格只有中间一栏在推杆孔边出现贯穿裂口](results/fracture/hull/columns-keep.png)
+![DeepSeek 在 15 kN 保持 9 毫秒后，G2 在推杆孔边已经撕穿，G3 和 G4 均无失效单元](results/fracture/hull/columns-keep4.png)
 
-[各网格的七个观察时刻](results/fracture/ramp/hold_grids.csv) · [四家保压对照](results/fracture/ramp/TRIALS.md#15-kn-保压对网格的敏感性) · [更换反力平均时长的结果](FRACTURE.md#保压时怎样区分读数差异和网格差异)
+[第 9 毫秒的对照数据](results/fracture/ramp/hold_9ms.csv) · [原有七个观察时刻](results/fracture/ramp/hold_grids.csv) · [四家保压对照](results/fracture/ramp/TRIALS.md#15-kn-保压对网格的敏感性) · [更换反力平均时长的结果](FRACTURE.md#保压时怎样区分读数差异和网格差异)
 
 ### 两家的先后顺序可信吗
 

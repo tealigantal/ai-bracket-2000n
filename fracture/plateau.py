@@ -17,6 +17,7 @@ from .ramp_guide import LABEL,NAMES,STOPS,tear,split
 TARGET=ROOT/'hold.html'
 MATRIX=ROOT/'hold_windows.csv'
 GRIDS=ROOT/'hold_grids.csv'
+NINE=ROOT/'hold_9ms.csv'
 WINDOWS=(0.,5.,7.1,10.,16.,20.,60.)
 HERE=Path(__file__).parent
 
@@ -113,7 +114,7 @@ def matrix(records):
     return out.getvalue()
 
 
-def grid_matrix():
+def grid_matrix(times=WINDOWS):
     """Preserve the published observation times, including runs that stopped early."""
     from .fourth import PROFILES
     from .reaction import COUNT
@@ -138,7 +139,7 @@ def grid_matrix():
                 diff=np.diff([a[0] for a in info['fork']])
                 assert len(diff)>0 and np.allclose(diff,diff[0],rtol=0.,atol=2.e-8)
                 width=round(COUNT*float(np.mean(diff)),7)
-            for t in WINDOWS:
+            for t in times:
                 sample=slot(info,t)
                 readings={f'fork_{count}_batches_kN':'' for count in batches}
                 if refused:
@@ -177,6 +178,7 @@ def save():
     TARGET.write_text(page(records),encoding='utf8',newline='\n')
     MATRIX.write_text(matrix(records),encoding='ascii',newline='\n')
     GRIDS.write_text(grid_matrix(),encoding='ascii',newline='\n')
+    NINE.write_text(grid_matrix((9.,)),encoding='ascii',newline='\n')
 
 
 def verify():
@@ -184,6 +186,7 @@ def verify():
     assert TARGET.read_text(encoding='utf8')==page(records)
     assert MATRIX.read_text(encoding='ascii')==matrix(records)
     assert GRIDS.read_text(encoding='ascii')==grid_matrix()
+    assert NINE.read_text(encoding='ascii')==grid_matrix((9.,))
     print('Verified all plateau plot positions and event markers')
 
 

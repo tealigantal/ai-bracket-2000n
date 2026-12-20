@@ -10,6 +10,24 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_nine_ms_readout_uses_only_active_deepseek_batches(self):
+        import csv
+        from fracture import plateau as p
+        rows=list(csv.DictReader(p.grid_matrix((9.,)).splitlines()))
+        chosen=[x for x in rows if x['name']=='deepseek' and x['candidate_steps']=='64']
+        self.assertEqual([x['grid'] for x in chosen],list('1234'))
+        self.assertEqual([x['state_at_last'] for x in chosen],['damage','tear','damage','damage'])
+        self.assertTrue(all(x['earlier_stop']=='0' and float(x['reaction_at_ms'])<=9<float(x['stop_ms'])
+                            for x in chosen))
+        for size in (1,2,4,8):
+            v=[float(x[f'fork_{size}_batches_kN']) for x in chosen]
+            self.assertLess(v[1],min(v[0],v[2],v[3]))
+        ten=list(csv.DictReader(p.grid_matrix((10.,)).splitlines()))
+        g4=next(x for x in ten if x['case']=='deepseek-hold15G4')
+        self.assertEqual(g4['earlier_stop'],'1')
+        self.assertEqual(g4['tear_by_time'],'unknown')
+        self.assertLess(float(g4['reaction_at_ms']),float(g4['stop_ms']))
+
     def test_event_chart_keeps_two_release_samples_and_stop_separate(self):
         from fracture import event_chart as e
         import copy

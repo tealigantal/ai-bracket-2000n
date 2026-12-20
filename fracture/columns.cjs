@@ -111,6 +111,17 @@ async function test(){
            await p.screenshot({path:path.join(root,'hull/columns-rise4.png'),fullPage:true});
            await p.locator('[data-key="deepseek"]').press('Enter');
          }
+         if(await p.locator('#test option[value="keep4"]').count()){
+           await p.locator('#test').selectOption('keep4');
+           await p.locator('[data-key="deepseek"]').press('Enter');
+           await p.evaluate(()=>{
+             go(9);select(0);document.activeElement.blur();
+             if(design!=='deepseek'||scene.some(s=>s.record.stopped||s.record.end<at)||
+                !(scene[0].record.cut>7.1&&scene[0].record.cut<=at)||
+                scene.slice(1).some(s=>s.record.first!==null))throw Error('G4 hold states');
+           });
+           await p.screenshot({path:path.join(root,'hull/columns-keep4.png'),fullPage:true});
+         }
          await p.locator('#test').selectOption('stroke');
        }
      }
