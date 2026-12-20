@@ -4,7 +4,7 @@
 
 [**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
-[脚力与破坏](#多大的脚力能踩断) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#换网格会改变最先坏的零件吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)
+[脚力与破坏](#多大的脚力能踩断) · [14.50 kN 分组](#1450-kn-持续-16-毫秒四套还在传力吗) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#换网格会改变最先坏的零件吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)
 
 [920 行时程 CSV](results/history.csv) · [主试验和逐档补测核验](results/audit.json) · [原始题面](brief.txt) · [建模和计价方法](METHOD.md) · [完整复算步骤](REPRODUCE.md)
 
@@ -39,6 +39,21 @@
 
 下载 HTML 后在浏览器打开。选 500 N、1500 N 或 2 kN 查看踏面位移。选某一家的“孔边撕穿”可定格四个工位，切到“整套总成”看变形。**力和破坏读自积分步，几何在相邻快照之间插值**，不同工位到行程后分别停止。数值模型没有实测标定的断裂参数、真实焊缝、鞋底和车辆止挡。
 
+### 14.50 kN 持续 16 毫秒，四套还在传力吗
+
+**同样保持 14.50 kN，四个推杆的反力分成了两组。** 加载位置、升力速度、材料模型、预算规则和观察时刻相同。此时没有工位到达 160 mm 的行程上限，四根踏板臂仍然连接。反力是模型中沿推杆约束方向的读数，包含杠杆放大和动态效应。
+
+|设计|孔边单侧撕穿时间|保持 16 ms 时踏面位移|此时推杆反力|此时孔边状态|
+|---|---:|---:|---:|---|
+|[豆包](results/fracture/ramp/cases/doubao-hold14500N.csv)|13.84 ms|135.33 mm|7.46 kN|单侧撕穿|
+|[Qwen](results/fracture/ramp/cases/qwen-hold14500N.csv)|14.06 ms|128.02 mm|6.87 kN|单侧撕穿|
+|[DeepSeek](results/fracture/ramp/cases/deepseek-hold14500N.csv)|60 ms 内未见|73.75 mm|57.54 kN|已软化|
+|[Kimi](results/fracture/ramp/cases/kimi-hold14500N.csv)|60 ms 内未见|51.31 mm|57.93 kN|已软化|
+
+[14.50 kN 对照图](results/fracture/ramp/hold-14500.png) · [各时刻的数值](results/fracture/ramp/hold_windows.csv) · [平均时长对反力的影响](FRACTURE.md#观察时长如何影响判读)
+
+16 ms 是看过数据后挑选的展示时刻。表中反力均取截至 15.975 ms 的四个完整批次，约 0.96 ms。改用一、二、六、八个批次复核，两组差异仍然存在。右偏、换网格、慢加力和延长行程分开计算，不把这一帧当作安全排名。
+
 ### 脚力停在 14 kN 和 15 kN，结果一样吗
 
 用浏览器打开下载的 HTML。把下方 38 秒视频保存为 `panels.mp4`，和 HTML 放在同一文件夹可自动载入对应两节。点“只看数据”能查七节的 3600 帧。用左右键逐帧看脚力、位移和破坏状态，点“导出当前帧”保存这张表。
@@ -47,9 +62,9 @@
 
 [**下载保压位移和推杆反力交互图**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/hold.html) · [界面截图](results/fracture/ramp/hold.png) · [各档保压记录](results/fracture/ramp/TRIALS.md#不再增加脚力裂口还会继续吗)
 
-选 15 kN，拖到 5.50 ms。此时豆包和 Qwen 已经单侧撕穿，Kimi 出现局部破坏，DeepSeek 已经软化。点某一家的撕穿时间，可把四套踏板对齐到这一瞬间。再切到 14 kN 和“全 60 ms”观察后续位移。
+选 14.50 kN 和「推杆反力」，点下方的「16 ms」查看分组。切到 15 kN，拖到 5.50 ms。此时豆包和 Qwen 已经单侧撕穿，Kimi 出现局部破坏，DeepSeek 已经软化。点某一家的撕穿时间，可把四套踏板对齐到这一瞬间。再切到 14 kN 和“全 60 ms”观察后续位移。
 
-在曲线下方点 **5 ms、7.10 ms、10 ms**，看四家的孔边撕穿状态。保持 15 kN 时，这三个时刻累计出现撕穿的方案数依次是 **2、3、4**。星号表示工位已提前停止，保留末次读数。[六个时刻的 CSV](results/fracture/ramp/hold_windows.csv) · [每个观察时长内见到撕穿的最低已测档位](results/fracture/ramp/TRIALS.md#同样的脚力保持多久会影响结果吗)
+在曲线下方点 **5 ms、7.10 ms、10 ms**，看四家的孔边撕穿状态。保持 15 kN 时，这三个时刻累计出现撕穿的方案数依次是 **2、3、4**。星号表示工位已提前停止，保留末次读数。[七个时刻的 CSV](results/fracture/ramp/hold_windows.csv) · [每个观察时长内见到撕穿的最低已测档位](results/fracture/ramp/TRIALS.md#同样的脚力保持多久会影响结果吗)
 
 **在这组动态试验里，14 kN 保持 60 ms，四套都没撕穿。15 kN 保持不到 8 ms，四套都单侧撕穿。** 到 14 kN 后，加载器没有继续加力，四块踏面都继续移动，所有方案都触发了材料软化。没有单元退出也不能当作完好无损。
 

@@ -44,9 +44,9 @@ async function main(){
    assert(await p.evaluate(()=>!animation));
    for(const n of totals.values){
       await p.selectOption('#load',String(n));
-      for(const id of ['short','all']){
+      for(const id of ['short','middle','all']){
         await key(id);await key('clock','End');
-        assert(await p.evaluate(([id,n])=>ui.t===(id==='all'?60:12)&&ui.n===n&&names.every(k=>{
+        assert(await p.evaluate(([id,n])=>ui.t===(id==='all'?60:id==='middle'?18:12)&&ui.n===n&&names.every(k=>{
            const row=records.levels[n][k];
            if(!valid(row))return true;
            const c=chart[k],m=measure(row,ui.t);
@@ -176,6 +176,22 @@ async function main(){
    console.log('Compared',pairs,'CSV windows with the viewer');
    console.log('Confirmed',batches,'force windows and eight force layouts');
    assert.deepEqual(errors,[]);
+   const paired=await p.evaluate(()=>names.every(k=>valid(records.levels[14500]?.[k])));
+   if(paired){
+     await p.setViewportSize({width:1600,height:1050});
+     await p.selectOption('#metric','fork');await p.selectOption('#load','14500');
+     await key('short');await p.locator('[data-at="16"]').press('Enter');
+     await p.waitForFunction(()=>!queued&&ui.n===14500&&ui.limit===18&&ui.t===16);
+     const observed=await p.evaluate(()=>{
+       document.activeElement.blur();scrollTo(0,0);
+       return names.map(k=>{
+         const r=records.levels[14500][k],s=measure(r,ui.t);
+         return [number(s.value),s.done,ui.t>=r.tear&&r.tear!==null];
+       });
+     });
+     assert.deepEqual(observed,[['7.46',false,true],['6.87',false,true],['57.54',false,false],['57.93',false,false]]);
+     await p.screenshot({path:path.join(poster?folder:work,'hold-14500.png'),fullPage:true});
+   }
    console.log('Plateau playback passed at eight widths');
  }finally{await browser.close()}
 }

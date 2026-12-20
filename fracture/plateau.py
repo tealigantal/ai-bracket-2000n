@@ -16,7 +16,7 @@ from .ramp_guide import LABEL,NAMES,STOPS,tear,split
 
 TARGET=ROOT/'hold.html'
 MATRIX=ROOT/'hold_windows.csv'
-WINDOWS=(0.,5.,7.1,10.,20.,60.)
+WINDOWS=(0.,5.,7.1,10.,16.,20.,60.)
 HERE=Path(__file__).parent
 
 

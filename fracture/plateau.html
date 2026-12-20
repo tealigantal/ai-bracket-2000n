@@ -79,7 +79,7 @@ footer p{flex:1}footer strong{color:var(--white)}a{color:var(--teal);text-underl
 <div id="tools">
 <div class="part"><label for="load">目标脚力</label><select id="load"></select></div>
 <div class="part"><label for="metric">读数</label><select id="metric"><option value="shoe">踏面位移</option><option value="fork">推杆反力</option></select></div>
-<nav aria-label="观察时段"><button id="short" aria-pressed="true">前 12 ms</button><button id="all" aria-pressed="false">全 60 ms</button></nav>
+<nav aria-label="观察时段"><button id="short" aria-pressed="true">前 12 ms</button><button id="middle" aria-pressed="false">前 18 ms</button><button id="all" aria-pressed="false">全 60 ms</button></nav>
 <div class="part run"><button id="go">播放</button><button id="zero">归零</button></div>
 <div class="time"><input type="range" min="0" max="12" value="5.5" step="any" id="clock" aria-label="保持时间，毫秒"><output for="clock" id="read">5.50 ms</output></div>
 </div>
@@ -89,7 +89,7 @@ footer p{flex:1}footer strong{color:var(--white)}a{color:var(--teal);text-underl
 <div id="boards"></div>
 <section class="matrix" aria-labelledby="gridtitle">
 <div class="line"><h2 id="gridtitle">比较各档脚力下的状态<span id="moment"></span></h2>
-<nav aria-label="按保持时间查看"><button data-at="0">刚到设定力</button><button data-at="5">5 ms</button><button data-at="7.1">7.10 ms</button><button data-at="10">10 ms</button><button data-at="20">20 ms</button><button data-at="60">60 ms</button></nav></div>
+<nav aria-label="按保持时间查看"><button data-at="0">刚到设定力</button><button data-at="5">5 ms</button><button data-at="7.1">7.10 ms</button><button data-at="10">10 ms</button><button data-at="16">16 ms</button><button data-at="20">20 ms</button><button data-at="60">60 ms</button></nav></div>
 <table aria-label="各档脚力及其材料状态"><thead><tr id="columns"><th scope="col">脚力<span class="mini"> kN</span></th></tr></thead><tbody id="matrix"></tbody></table>
 <p class="muted">点左侧脚力可切换上方曲线。格内为当前状态和读数，星号表示该工位已提前结束，保留末次数据。每一行都是从零加载的新试样。只比较已计算的档位。</p>
 </section>
@@ -195,7 +195,7 @@ function redraw(k){
    if(link){
      b.title='对齐到'+records.names[k]+'的'+label;
      b.setAttribute('aria-label',b.title+' '+value);
-     b.onclick=()=>{if(when>ui.limit)change(60);setTime(when)};
+     b.onclick=()=>{if(when>ui.limit)change(when<=18?18:60);setTime(when)};
    }
  }
  a.guide=svg(g,'line',{y1:10,y2:h-26,stroke:'#c6d9df','stroke-width':1.1,'stroke-dasharray':'3 4'});
@@ -228,7 +228,7 @@ function initMatrix(){
    by('matrix').append(tr);matrixRows.set(n,{tr,cells,button});
  }
  for(const b of document.querySelectorAll('[data-at]'))b.onclick=()=>{
-   const t=+b.dataset.at;if(t>ui.limit)change(60);setTime(t);
+   const t=+b.dataset.at;if(t>ui.limit)change(t<=18?18:60);setTime(t);
  };
 }
 function paintMatrix(){
@@ -270,7 +270,7 @@ function refresh(full=false){
 }
 function pause(){if(animation)cancelAnimationFrame(animation);animation=0;stamp=null;by('go').textContent='播放'}
 function setTime(v){pause();ui.t=Math.min(ui.limit,Math.max(0,v));refresh()}
-function change(v){pause();ui.limit=v;ui.t=Math.min(ui.t,v);by('clock').max=v;for(const id of ['short','all'])by(id).setAttribute('aria-pressed',String(id==='short'?v===12:v===60));refresh(true)}
+function change(v){pause();ui.limit=v;ui.t=Math.min(ui.t,v);by('clock').max=v;for(const [id,n] of [['short',12],['middle',18],['all',60]])by(id).setAttribute('aria-pressed',String(n===v));refresh(true)}
 function keys(e){
  if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
  e.preventDefault();setTime(e.key==='Home'?0:e.key==='End'?ui.limit:ui.t+(['ArrowRight','ArrowUp'].includes(e.key)?.1:-.1));
@@ -293,7 +293,7 @@ by('metric').onchange=()=>{
 by('load').value=ui.n;
 by('load').onchange=()=>{pause();ui.n=+by('load').value;refresh(true)};
 by('clock').oninput=()=>setTime(+by('clock').value);by('clock').onkeydown=keys;
-by('short').onclick=()=>change(12);by('all').onclick=()=>change(60);by('zero').onclick=()=>setTime(0);
+by('short').onclick=()=>change(12);by('middle').onclick=()=>change(18);by('all').onclick=()=>change(60);by('zero').onclick=()=>setTime(0);
 by('go').onclick=()=>{if(animation){pause();return}if(ui.t>=ui.limit)setTime(0);by('go').textContent='暂停';animation=requestAnimationFrame(tick)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 new ResizeObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{refresh(true);queued=false})}}).observe(by('boards'));
