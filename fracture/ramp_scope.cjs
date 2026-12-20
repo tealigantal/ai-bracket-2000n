@@ -3,7 +3,9 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
-const dir=path.resolve('work/inspection/force'),root=path.resolve('results/fracture/ramp');
+const dir=path.resolve('work/inspection/force'),preview=process.argv.includes('--preview');
+const root=path.resolve(preview?'work/inspect-rise':'results/fracture/ramp');
+const anchor=preview?root:path.resolve('results/fracture/reach');
 const poster=process.argv.includes('--poster'),record=process.argv.includes('--record');
 fs.mkdirSync(dir,{recursive:true});
 const size={width:1920,height:1080};
@@ -96,6 +98,49 @@ async function verify(p){
    assert.deepEqual(errors,[],String(width)+' '+errors);
    if([1920,390].includes(width))await p.screenshot({path:path.join(poster&&width===1920?root:dir,width===1920?'inspect.png':'mobile.png'),fullPage:true});
  }
+ if(await p.evaluate(()=>data.extended)){
+   const proof=JSON.parse(fs.readFileSync(path.join(anchor,'summary.json'),'utf8'));
+   const earliest=proof.filter(v=>v.law==='beyondRise');
+   assert.equal(earliest.length,4);
+   const total=await p.evaluate(trials=>{
+     let checked=0;
+     for(const item of trials){
+       const d=rigs.find(q=>q.key===item.name),f=item.first_sustained;
+       if(!f||!d.release||d.side.t>=d.release.t||d.release.t>=d.end||d.span||d.free)throw Error('release metadata');
+       if(Math.abs(d.release.n-f.force_N)>.0001||Math.abs(d.release.t-f.time_ms)>.000001||
+          Math.abs(d.release.lower-f.plane.lower_mm)>.0001||Math.abs(d.end-item.events.accepted_until_ms)>.000001)throw Error('unmatched source');
+       for(const frame of item.frames){
+         const at=frame.step*d.dt;
+         const pt=sample(d,at);
+         if(Math.abs(pt.h-frame.shoe_mm)>.00002||Math.abs(command(at)-frame.force_N)>.001)throw Error('geometry or force');
+         const actual=d.release.t<=at+1.e-8;
+         if(actual&&!(frame.plane?.lower_mm>0))throw Error('missed reversal');
+         if(Math.abs(d.release.t-at)<1.e-8&&Math.abs(pt.h-d.release.shoe)>.00002)throw Error('bad travel');
+         checked++;
+       }
+       if(Math.abs(sample(d,d.end).h-300)>1)throw Error('bad limit');
+     }
+     return checked;
+   },earliest);
+   console.log('Matched',total,'complete batches in the overtravel record');
+   await p.setViewportSize(size);
+   await p.evaluate(()=>{
+     if(!view.hide)$('hide').click();
+     select(0);$('events').children[2].click()
+   });await settle();
+   assert(await p.evaluate(()=>!view.hide&&rigs.every(d=>d.visible.output>0)&&
+     rigs[0].status.textContent==='推杆销已脱出'&&rigs[1].status.textContent==='推杆销已脱出'&&
+     rigs[2].status.textContent==='孔边单侧撕穿'&&rigs[3].status.textContent==='孔边单侧撕穿'));
+   await p.screenshot({path:path.join(dir,'two-certified.png'),fullPage:true});
+   await p.evaluate(()=>{select(2);$('events').children[2].click();document.activeElement.blur()});await settle();
+   assert(await p.evaluate(()=>rigs.every(d=>d.status.textContent==='推杆销已脱出')&&$('key').textContent.includes('1.84 mm')));
+   await p.screenshot({path:path.join(poster?root:dir,'released.png'),fullPage:true});
+   await key('wide');await settle();
+   await p.screenshot({path:path.join(dir,'extended-wide.png'),fullPage:true});
+   await key('wide');await settle();
+   await p.setViewportSize({width:390,height:844});await settle();
+   await p.screenshot({path:path.join(dir,'extended-mobile.png'),fullPage:true});
+ }
  console.log('Matched 8 screen widths and offline playback controls');
 }
 
@@ -121,14 +166,29 @@ async function film(p){
  await advance(Math.max(56,loss-1.5),5);
  await command(()=>{$('hide').click();$('mesh').click()},1250);
  await advance(start,.6);await wait(2100);
- await advance(duration,.6);await wait(1900);
- for(let k=0;k<4;k++){
-   await p.evaluate(i=>{
-     select(i);let q=chosen();seek(q.side?.t??q.loss?.t??q.end);
-   },k);
-   await wait(1900);
+ if(await p.evaluate(()=>data.extended)){
+   const sequence=await p.evaluate(()=>({
+     cracks:rigs.map(d=>[d.index,d.side.t]).sort((a,b)=>a[1]-b[1]),
+     detached:rigs.map(d=>[d.index,d.release.t]).sort((a,b)=>a[1]-b[1])
+   }));
+   for(const [i,t] of sequence.cracks){
+     await p.evaluate(([index,x])=>{select(index);seek(x)},[i,t]);
+     await wait(1580);
+   }
+   await command(()=>{$('hide').click();select(0)},1200);
+   let last=0;
+   for(const [i,t] of sequence.detached){
+     if(t!==last)await advance(t,.6);
+     await p.evaluate(index=>{select(index);$('events').children[2].click()},i);
+     await wait(2080);
+     last=t;
+   }
+   await advance(duration,.6);await wait(1580);
+   await command(()=>{$('mesh').click();$('wide').click()},3100);
+ }else{
+   await advance(duration,.6);await wait(1900);
+   await command(()=>{$('hide').click();$('mesh').click();$('wide').click()},2600);
  }
- await command(()=>{seek(data.duration);$('hide').click();$('mesh').click();$('wide').click()},2600);
 }
 
 async function main(){
@@ -143,7 +203,7 @@ async function main(){
    await p.waitForFunction(()=>!fresh,null,{timeout:30000});
    if(record)await film(p);else await verify(p);
    await context.close();
-   if(video){await video.saveAs(path.join(dir,'record.webm'));await video.delete()}
+   if(video){await video.saveAs(path.join(dir,'overtravel.webm'));await video.delete()}
    assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 }

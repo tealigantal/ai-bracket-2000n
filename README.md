@@ -12,7 +12,7 @@
 
 [**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
-[脚力与破坏](#多大的脚力能踩断) · [五档保压](#脚力保持不变多久会撕穿) · [卸载后剩余位移](#松开脚踏板能回到原位吗) · [14.50 kN 分组](#1450-kn-持续-16-毫秒四套还在传力吗) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#同一份-deepseek-设计换网格还会撕穿吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)
+[脚力与破坏](#多大的脚力能踩断) · [整销脱出时的脚力](#脚力继续增加整根销什么时候脱开) · [五档保压](#脚力保持不变多久会撕穿) · [卸载后剩余位移](#松开脚踏板能回到原位吗) · [14.50 kN 分组](#1450-kn-持续-16-毫秒四套还在传力吗) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#同一份-deepseek-设计换网格还会撕穿吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)
 
 [920 行时程 CSV](results/history.csv) · [主试验和逐档补测核验](results/audit.json) · [原始题面](brief.txt) · [建模和计价方法](METHOD.md) · [完整复算步骤](REPRODUCE.md)
 
@@ -20,11 +20,11 @@
 
 ## 多大的脚力能踩断
 
-**先分清哪一处断了。** 正踩、中网格、持续升力时，四套虚拟踏板都出现了推杆销孔到一侧外缘的贯穿裂口。另一侧仍有金属连接。到受力斑位移 160 mm，四套都没有测到整条踏板臂断成两段的力。也不能据此认定踏板还能正常制动。
+**四套都撕穿了推杆销孔的一侧，随后推杆销脱出。到 300 mm 行程上限，四条踏板臂都还连着。** 在中网格、正踩、持续加力这组试验里，孔边单侧撕穿的读数为 **15.85 至 16.13 kN**。第一次能确认整根销已脱开的快照对应 **16.69 至 16.98 kN**。这两组数都不能当作整臂断开力。销脱出后，原来的传力路径已经丢失。
 
 ### 直接加大脚力
 
-[**下载同力三维观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/inspect.html) · [**44 秒 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/observe.mp4) · [**各档脚力下的位移和破坏**](results/fracture/ramp/TRIALS.md) · [逐步事件 CSV](results/fracture/ramp/events.csv) · [计算和复核方法](FRACTURE.md#直接加力的独立对照)
+[**下载同力三维观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/inspect.html) · [**55 秒 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/observe.mp4) · [**各档脚力下的位移和破坏**](results/fracture/ramp/TRIALS.md) · [逐步事件 CSV](results/fracture/ramp/events.csv) · [计算和复核方法](FRACTURE.md#直接加力的独立对照)
 
 从静止状态正踩，平滑起步 12 ms，随后每毫秒加力 200 N。四家分别用 8424 个八节点实体，材料、预算和接口均按交卷记录。模拟的试验机持续跟随踏面运动。1 kN 等于 1000 N。这是一场动态过载试验，没有实车断裂力或安全名次。
 
@@ -46,6 +46,23 @@
 [同角度 4K 原图](results/fracture/film/same-force.png) · [相机和数据说明](FRACTURE.md#同角度查看-1594-kn) · [可旋转网格效果图](results/fracture/ramp/inspect.png)
 
 下载 HTML 后在浏览器打开。选 500 N、1500 N 或 2 kN 查看踏面位移。选某一家的“孔边撕穿”可定格四个工位，切到“整套总成”看变形。**力和破坏读自积分步，几何在相邻快照之间插值**，不同工位到行程后分别停止。数值模型没有实测标定的断裂参数、真实焊缝、鞋底和车辆止挡。
+
+### 脚力继续增加，整根销什么时候脱开
+
+用同样的升力程序从零重算，把踏面受力斑的行程上限从 160 mm 延长到 300 mm。**下表的脚力是取到分离证据时的读数，脱开可能发生得更早。** 每批约 0.240 ms，约相差 48 N。从这张快照起，到该工位最后一次有效观察，至少两张连续的全厚度记录都能把销和踏板分隔开。四根输出销都没有失效单元。
+
+|设计|销孔单侧撕穿|首次确认整销脱出|该帧踏面位移|该帧间隙下界|整臂断开力|
+|---|---:|---:|---:|---:|---:|
+|[豆包](results/fracture/reach/cases/doubao-beyondRise.csv)|15.85 kN|16.69 kN|245.17 mm|0.62 mm|未测到|
+|[Qwen](results/fracture/reach/cases/qwen-beyondRise.csv)|15.86 kN|16.69 kN|245.60 mm|1.58 mm|未测到|
+|[DeepSeek](results/fracture/reach/cases/deepseek-beyondRise.csv)|16.13 kN|16.98 kN|252.55 mm|1.84 mm|未测到|
+|[Kimi](results/fracture/reach/cases/kimi-beyondRise.csv)|16.02 kN|16.88 kN|245.22 mm|3.99 mm|未测到|
+
+[![同一施力程序延长到 300 mm。四套都已确认整根销脱出，先到行程上限的工位停在各自末态](results/fracture/ramp/released.png)](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/inspect.html)
+
+在[同力三维观察台](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/inspect.html)里选豆包，点「确认销脱出」。这帧脚力为 16.69 kN，豆包与 Qwen 都已确认脱开，Kimi 和 DeepSeek 的孔边都撕穿了，还没取得整销脱出的证据。再选 DeepSeek 点同一按钮，能看到上图。先到行程上限的工位停在各自的末态，组内显示停下时的脚力。没有模拟真实地板、鞋底或人体速度限制。
+
+[连续分离记录](results/fracture/reach/PULLOUT.md) · [逐批读数与分离平面](results/fracture/reach/planes.csv) · [首段一致性检查](FRACTURE.md#直接加力后推杆销何时脱开)
 
 ### 看见两个缺口，算不算整条踩断
 

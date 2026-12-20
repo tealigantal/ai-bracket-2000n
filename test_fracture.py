@@ -188,6 +188,29 @@ class FractureTest(unittest.TestCase):
                 d.update(status=mode,first_160_step=hit)
                 self.assertEqual(accepted_end(rows,d,Program()),(1.28,128))
 
+    def test_reach_publishes_complete_design_sets(self):
+        from fracture.reach import active,SOURCE,ROOT
+        from fracture.evidence import load
+        self.assertEqual(active('beyondRise'),['beyondRise'])
+        self.assertEqual(active('beyond14500'),list(SOURCE))
+        self.assertEqual(active(None),list(SOURCE))
+        with self.assertRaises(ValueError):active('unknown')
+        if (ROOT/'summary.json').is_file():
+            rows=load(ROOT/'summary.json')
+            for key in active(rows[-1]['law']):
+                selected=[r for r in rows if r['law']==key]
+                self.assertEqual(len(selected),4)
+                self.assertEqual({v['name'] for v in selected},{'doubao','qwen','deepseek','kimi'})
+                for trial in selected:
+                    first=trial['first_sustained']
+                    if not first:continue
+                    self.assertTrue(trial['eligible'])
+                    frames=trial['frames']
+                    i=frames.index(first)
+                    self.assertGreaterEqual(len(frames)-i,2)
+                    self.assertTrue(all(frame['plane']['lower_mm']>0 for frame in frames[i:]))
+                    self.assertTrue(i==0 or frames[i-1]['plane'] is None)
+
     def test_reach_stops_and_registration(self):
         from fracture import reach_driver as a
         from fracture.ramp_evidence import limit_field

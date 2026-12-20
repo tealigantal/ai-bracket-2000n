@@ -23,11 +23,12 @@ async function read(key,index){
  const [x,delta,fac,part,when]=await Promise.all([
    decoded(source.x,Float32Array),decoded(source.delta,Int16Array),decoded(source.faces,Int16Array),
    decoded(source.parts,Uint8Array),decoded(source.dead,Int32Array)]);
- const n=x.length/3,b=source.z.length-1;
- if(delta.length!==n*b*3||part.length!==8424||part.length!==when.length)throw Error('表面数据不匹配');
+ const n=x.length/3,b=source.z.length-1,prefix=source.first_batches||b;
+ const tail=source.tail?await decoded(source.tail,Int32Array):new Int32Array();
+ if(delta.length!==n*prefix*3||tail.length!==3*n*(b-prefix)||part.length!==8424||part.length!==when.length)throw Error('表面数据不匹配');
  // Decode in place to 0.01 mm absolute displacements to limit memory on phones.
- for(let axis=0;axis<3;axis++)for(let k=1;k<b;k++){
-   const a=(axis*b+k)*n;
+ for(let axis=0;axis<3;axis++)for(let k=1;k<prefix;k++){
+   const a=(axis*prefix+k)*n;
    for(let j=0;j<n;j++){
      const dx=delta[a+j]+delta[a+j-n];
      if(Math.abs(dx)>32767)throw Error('位移越界');
@@ -35,7 +36,7 @@ async function read(key,index){
    }
  }
  const drop=when.filter(v=>v>0);
- const d={...source,key,index,x,n,b,delta,fac,part,when,drop,cursor:-1,
+ const d={...source,key,index,x,n,b,delta,tail,prefix,fac,part,when,drop,cursor:-1,
      states:[new Float32Array(x.length),new Float32Array(x.length)],pos:new Float32Array(x.length)};
  return d;
 }
@@ -56,8 +57,13 @@ function project(d,q){
    for(let k=0;k<2;k++){
      const offset=d.cursor+k-1,dest=d.states[k];
      if(offset<0){dest.set(d.x);continue}
+     if(offset>=d.prefix){
+       const start=(offset-d.prefix)*d.x.length;
+       for(let i=0;i<dest.length;i++)dest[i]=d.x[i]+.01*d.tail[start+i];
+       continue;
+     }
      for(let axis=0;axis<3;axis++){
-       const base=(axis*d.b+offset)*d.n;
+       const base=(axis*d.prefix+offset)*d.n;
        for(let i=0;i<d.n;i++){
          const j=i*3+axis;
          dest[j]=d.x[j]+.01*d.delta[base+i];
@@ -65,7 +71,10 @@ function project(d,q){
      }
    }
  }
- return d.paint(d,q,{...view,h:q.h},Boolean(anim||drag));
+ const late=clip((q.h-143)/157,0,1);
+ const h=view.wide?q.h:q.h+220*late;
+ const zoom=view.zoom/(1+(view.wide?.18:.62)*late);
+ return d.paint(d,q,{...view,h,zoom},Boolean(anim||drag));
 }
 /*PANEL*/
 function reset(){
@@ -79,14 +88,20 @@ function select(i){
  $('focus').selectedIndex=i;
  $('focus').style.color=shades[i];
  $('events').replaceChildren();d.jump=[];
- for(const [text,event] of [['首次局部破坏',d.loss],['孔边撕穿',d.side],['整臂中断',d.span]]){
+ const points=[['首次局部破坏',d.loss],['孔边撕穿',d.side]];
+ if(data.extended)points.push(['确认销脱出',d.release]);
+ points.push(['整臂中断',d.span]);
+ for(const [text,event] of points){
    const row=document.createElement('button');
    row.disabled=!event;
    row.innerHTML='<span>'+text+'</span><b>'+(event?kn(event.n)+' kN':'—')+'</b><span>'+
     (event?f(event.t)+' ms':d.censored?'中止':'未测到')+'</span>';
    if(event){
-     row.onclick=()=>seek(event.t);
-     row.title='跳至该事件的实际积分步';
+     row.onclick=()=>{
+       if(event===d.release&&view.hide)$('hide').click();
+       seek(event.t)
+     };
+     row.title=event===d.release?'首张有连续分离证据的快照':'跳至该事件的实际积分步';
    }
    $('events').append(row);d.jump.push([event,row]);
  }
@@ -106,10 +121,11 @@ function plot(){
  const c=canvas.getContext('2d');
  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
  const left=33,right=w-15,bottom=h-23,top=11;
- const X=n=>left+n/20000*(right-left),Y=y=>bottom-y*(bottom-top)/160;
+ const range=data.extended?320:160;
+ const X=n=>left+n/20000*(right-left),Y=y=>bottom-y*(bottom-top)/range;
  const line=(a,b,e,d,col,width=1)=>{c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.moveTo(a,b);c.lineTo(e,d);c.stroke()};
  c.fillStyle='#a6bdcc';c.font=Math.max(11,Math.min(16,w/25))+'px Consolas, monospace';c.textAlign='right';c.textBaseline='middle';
- for(const y of [0,40,80,120,160]){
+ for(const y of [0,range/4,range/2,3*range/4,range]){
     line(left,Y(y),right,Y(y),'#2c4350');c.fillText(y,left-7,Y(y));
  }
  c.textAlign='center';
@@ -144,7 +160,7 @@ function draw(){
    const q=d.now=sample(d,t);
    d.force.textContent=f(q.h,1)+' mm';
    const reached=ev=>ev&&q.live+1.e-8>=ev.t;
-   const state=reached(d.span)?'整臂中断':reached(d.free)?'踏面脱离':reached(d.side)?'孔边单侧撕穿':
+   const state=reached(d.span)?'整臂中断':reached(d.free)?'踏面脱离':reached(d.release)?'推杆销已脱出':reached(d.side)?'孔边单侧撕穿':
        q.gone?'局部破坏':reached(d.damage)?'材料已触发损伤':q.live>0?'加载中':'起点';
    d.status.textContent=q.finished&&d.censored?'计算中止':q.finished&&state==='加载中'?'未见破坏':state;
    d.status.className=q.gone||q.finished&&d.censored?'warm':'';
@@ -160,7 +176,10 @@ function draw(){
    row.classList.toggle('on',!!event&&Math.abs(event.t-t)<1.e-6);
  }
  const description=target.now.finished?target.stop+'，显示末态。':'时间同步，退出数指已失效单元数。';
- $('key').textContent=labels[target.key]+'　'+description+'事件力按发生步读取，材料断裂参数未经实测。';
+ const first=target.release,cert=first&&target.now.live+1.e-8>=first.t;
+ $('key').textContent=labels[target.key]+'　'+(cert?
+   '首次确认时踏面位移 '+f(first.shoe)+' mm，间距下界 '+f(first.lower)+' mm。':
+   description+'材料断裂参数未经实测。');
  plot();fresh=false;
 }
 function schedule(){
@@ -188,6 +207,8 @@ async function start(){
  rigs=await Promise.all(ids.map(read));
  for(const d of rigs){card(d);$('focus').add(new Option(labels[d.key],d.key))}
  $('head').max=data.duration;
+ $('limit').textContent=data.extended?'300':'160';
+ $('exitNote').hidden=!data.extended;
  for(let k=0;k<=4;k++){
    const txt=document.createElement('span');
    txt.textContent=f(data.duration*k/4,k===0?0:1)+(k===4?' ms':'');$('ticks').append(txt);

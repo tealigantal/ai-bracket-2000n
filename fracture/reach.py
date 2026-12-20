@@ -111,14 +111,20 @@ def assess(path):
                 first_sustained=first,frames=frames,events=r)
 
 
-def records():
-    cases=list(selection())
+def active(through):
+    # Release only a prefix of the planned programs, with all four stations.
+    keys=list(SOURCE)
+    return keys[:keys.index(through)+1] if through is not None else keys
+
+
+def records(keys):
+    cases=[q for q in selection() if q[0] in keys]
     wanted={name+'-'+k for k,name,extend in cases if extend}
     assert wanted=={f.stem for f in FOLDER.glob('*.json')}=={f.stem for f in FOLDER.glob('*.csv')}
     extended={n+'-'+k:assess(FOLDER/(n+'-'+k+'.json')) for k,n,go in cases if go}
     old={q['case']:q for q in load(evidence.ROOT/'summary.json')}
     slots=[]
-    for key in SOURCE:
+    for key in keys:
         for n in NAMES:
             prior=n+'-'+SOURCE[key]
             value=extended.get(n+'-'+key)
@@ -161,6 +167,7 @@ def guide(out):
            '只有推杆销与踏板在空间上完全分开才计入。踏板臂本体断成两段另查剩余材料路径。','',
            '[批末读数和分离平面](planes.csv) · [事件表](events.csv) · [首段核对与完整记录](summary.json) · [试验边界](../../../FRACTURE.md)','']
     for key in SOURCE:
+        if not any(q['law']==key for q in out):continue
         p=PROFILES[key]
         start=0 if key=='beyondRise' else p.end()-p.hold
         origin='从起步计时' if not start else '达到保持力后计时'
@@ -190,11 +197,19 @@ def guide(out):
     return '\n'.join(lines)
 
 
-def build(write=False):
+def build(write=False,through=None):
     if write:
-        for key,name,extend in selection():
-            if extend:evidence.write(WORK/(name+'-'+key+'.npz'),FOLDER,PROFILES)
-    out=records()
+        keys=active(through)
+        inputs=[WORK/(name+'-'+key+'.npz') for key,name,go in selection() if go and key in keys]
+        assert all(p.is_file() for p in inputs)
+        for path in inputs:evidence.write(path,FOLDER,PROFILES)
+    else:
+        stored=load(ROOT/'summary.json')
+        keys=active(stored[-1]['law'])
+        assert len(stored)==4*len(keys)
+        if through:assert keys==active(through)
+    out=records(keys)
+    assert len(out)==4*len(keys)
     if write:dump(ROOT/'summary.json',out)
     else:assert out==load(ROOT/'summary.json')
     for path,content in [('events.csv',evidence.summary([r['events'] for r in out])),
@@ -208,5 +223,6 @@ def build(write=False):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--write',action='store_true')
+    cli.add_argument('--through',choices=list(SOURCE),help='include all complete programs through this one')
     args=cli.parse_args()
-    build(args.write)
+    build(args.write,args.through)

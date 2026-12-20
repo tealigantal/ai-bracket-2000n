@@ -6,7 +6,8 @@
 <title>同一脚力下，四套踏板发生了什么</title>
 <style>
 /*BASE*/
-#events button{grid-template-columns:1.36fr 1.04fr .93fr;gap:.25rem;padding:.48rem .55rem}
+#events button{grid-template-columns:1.36fr 1.04fr .93fr;gap:.25rem;padding:.35rem .48rem}
+#events button:enabled span:first-child{color:var(--mint)}
 #events button.on{border-color:var(--gold)}
 #events button b{font-size:.9rem}
 #events button span:first-child{font-size:.85rem}
@@ -60,13 +61,13 @@
  <div class="readings"><div><small>踏面位移</small><strong id="shoe">—</strong></div><div><small>本方案记录至</small><strong id="end">—</strong></div></div>
  <div class="strip chartHead"><strong>踏面位移</strong><small>纵轴 mm　横轴 kN</small></div>
  <div class="chartArea"><canvas id="plot" role="img" aria-label="相同加力过程下的踏面位移曲线"></canvas></div>
- <div class="strip eventHead"><strong>事件发生时的脚力</strong><small>点选跳转</small></div>
+ <div class="strip eventHead"><strong>事件与脚力</strong><small>点选跳转</small></div>
  <div id="events"></div><div id="key" role="status">正在读取三维数据。</div>
 </aside>
 </div>
 <footer>
  <p><strong>查看裂口</strong>　点名称选中。拖动或聚焦后用方向键转动，滚轮缩放。橙色为推杆销，红色为破坏后露出的材料面。隐藏推杆销只影响画面。时间条及力曲线均可定位。结束的工位保留末态，数值不再更新。</p>
- <p><strong>如何解读</strong>　直接按时间加力，显示各自受力斑的位移。帧间线性插值。行程到 160 mm 或触发停止条件就终止。<span class="warning">同一加载程序下的虚拟结果，无法据此判定实车断裂力。</span>　<a href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/results/fracture/ramp/TRIALS.md" target="_blank" rel="noopener">试验记录</a></p>
+ <p><strong>如何解读</strong>　直接按时间加力，显示各自受力斑的位移。帧间线性插值。行程到 <span id="limit">160</span> mm 或触发停止条件就终止。<span id="exitNote" hidden>确认销脱出取连续分离的首张快照，实际脱出可能更早。</span><span class="warning">同一加载程序下的虚拟结果，无法据此判定实车断裂力。</span>　<a href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/results/fracture/ramp/TRIALS.md" target="_blank" rel="noopener">试验记录</a></p>
 </footer>
 <noscript>请启用 JavaScript 解码本地三维数据。</noscript>
 </main>
