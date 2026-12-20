@@ -368,6 +368,17 @@ G1 的三条数值中止记录均因接触搜索保护而停止，整个工位�
 
 [推杆反力](results/fracture/transmission.csv)取每 0.1 mm 的区间平均值的绝对值，再按 10 mm 平均。包含延长段的 [311 张快照](results/fracture/hull/spacing.json)都能逐对确认两根销轴与踏板实体存在正间距。另用[整根销的分离平面](results/fracture/hull/extended/separation.json)判断销是否完全脱出。这里没有车内地板或限位件，约 300 mm 只为看清模型后续运动。
 
+**把压头速度减半，四根销还能脱开吗？** 中网格按每毫秒 1 mm 再跑一次。四套都找到从某张快照起、连续到终点的分离证据，另一侧金属仍然连接。下表按压头行程对照，单位 mm。
+
+|设计|首次确认脱开，2 mm/ms|首次确认脱开，1 mm/ms|半速组末 10 mm 推杆反力|
+|---|---:|---:|---:|
+|[豆包](results/fracture/hull/extended/pin-travel/doubao-centre-half_speed.json)|243.129|244.788|0.3 N|
+|[Qwen](results/fracture/hull/extended/pin-travel/qwen-centre-half_speed.json)|242.170|244.384|0.3 N|
+|[DeepSeek](results/fracture/hull/extended/pin-travel/deepseek-centre-half_speed.json)|247.925|253.673|1.7 N|
+|[Kimi](results/fracture/hull/extended/pin-travel/kimi-centre-half_speed.json)|229.222|233.076|0.5 N|
+
+两组的快照通常相隔约 4 mm，单元退出时会加存。表中行程沿用逐帧文件的小数位以便定位记录，两组相差几毫米不能直接解释为真实脱开时刻的先后。反力为末 10 mm 内各小区间反力绝对值的均值。每毫秒 1 mm 仍是动态试验。
+
 **换网格后，有一套走了不同的破坏路径。** 粗网格下，豆包、Qwen 和 Kimi 都确认推杆销脱开。[DeepSeek](results/fracture/hull/extended/cases/deepseek-centre-coarse.json) 有 22 个单元失效，其中 16 个在推杆销，6 个在支架两侧。压头走到约 237.95 mm 时，受力区到达推杆站位，程序按预设条件停下。此时没有确认销孔单侧撕穿、整销脱开或整臂断开。这不能证明还能制动。
 
 ## 早期整圈分力对照及接触误差
