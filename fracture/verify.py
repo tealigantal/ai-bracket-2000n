@@ -172,6 +172,9 @@ def audit():
     if (RESULT/'film'/'pedal-study.html').is_file():
         from .watch import verify as check_monitor
         check_monitor()
+    if (RESULT/'film'/'passage.csv').is_file():
+        from .voyage.readings import verify as check_passage
+        check_passage()
     if (RESULT/'film'/'study.csv').is_file():
         from .study import verify as check_study
         check_study()

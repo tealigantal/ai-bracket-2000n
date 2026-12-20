@@ -6,6 +6,8 @@
 
 [播放器的仓库副本](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-study.html) · [使用方法和关键帧](FRACTURE.md#逐帧查脚力和破坏位置) · [3600 帧读数表](results/fracture/film/study.csv) · [定格截图](results/fracture/film/monitor.png)
 
+[**连续穿孔镜头的 12 张选帧**](results/fracture/film/passage.png) · [3600 帧相机与四组读数](results/fracture/film/passage.csv) · [怎样核对穿孔位置](FRACTURE.md#镜头能从销孔穿过去吗)
+
 [**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
 [脚力与破坏](#多大的脚力能踩断) · [五档保压](#脚力保持不变多久会撕穿) · [卸载后剩余位移](#松开脚踏板能回到原位吗) · [14.50 kN 分组](#1450-kn-持续-16-毫秒四套还在传力吗) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#同一份-deepseek-设计换网格还会撕穿吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)

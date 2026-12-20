@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FILE = ROOT/'SHA256SUMS'
-TEXT = {'.py','.js','.cjs','.html','.md','.txt','.obj','.csv','.json','.cu'}
+TEXT = {'.py','.js','.cjs','.html','.md','.txt','.obj','.csv','.json','.cu','.cpp'}
 INCLUDED = TEXT | {'.png','.mp4'}
 
 

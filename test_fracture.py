@@ -10,6 +10,45 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_gallery_stops_before_traversal(self):
+        from fracture.voyage.flight import COUNT,FPS,RAIL,C,drive,pose
+        from fracture.voyage.gallery import PITCH,TRANSFORM
+        from fracture.voyage.notes import bay
+        xyz=np.asarray(RAIL)
+        np.testing.assert_allclose(C(xyz[:,0]),xyz[:,1:],rtol=0,atol=2.e-10)
+        np.testing.assert_allclose(TRANSFORM.T@TRANSFORM,np.eye(3))
+        self.assertAlmostEqual(float(np.linalg.det(TRANSFORM)),1.)
+        t=np.arange(COUNT+1)/FPS
+        pos=C(t)
+        for j in range(4):
+            y=pos[:,1]-j*PITCH
+            crossings=np.where((y[:-1]<0)&(y[1:]>=0)&(t[:-1]>110))[0]
+            self.assertEqual(len(crossings),1)
+            sec=t[crossings[0]]
+            self.assertEqual(bay(sec),j)
+            self.assertEqual(drive(sec),300.)
+            cam,_=pose(sec)
+            np.testing.assert_allclose(cam[0],pos[crossings[0],:3])
+
+    def test_gallery_distance_includes_swept_faces(self):
+        from fracture.voyage.optical_clearance import boxes
+        base=np.array([[-1.,-1,0],[1.,-1,0],[1.,1,0],[-1.,1,0]])
+        face=np.arange(4).reshape(1,4)
+        eye=np.array([0.,0.,2.5])
+        self.assertAlmostEqual(boxes(base,base,face,eye,eye),2.5)
+        # The camera sits above one endpoint and below the other.
+        self.assertLessEqual(boxes(base,base+[0,0,4],face,eye,eye),0.)
+        self.assertLessEqual(boxes(base,base,face,-eye,eye),0.)
+
+    def test_gallery_captions_follow_the_new_clock(self):
+        from fracture.voyage.notes import check_cues,subtitle,CUES
+        from fracture.voyage.readings import read
+        rows=read()
+        check_cues(rows)
+        self.assertEqual(subtitle().count('-->'),len(CUES))
+        rows[1873]['deepseek_state']='loading'
+        with self.assertRaises(AssertionError):check_cues(rows)
+
     def test_mirrored_force_inversion_and_spring(self):
         from fracture.rebound import LAW,pair,csv_text
         self.assertEqual(pair(0),(0.,212.))
