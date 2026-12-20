@@ -159,6 +159,12 @@ def audit():
     if (RESULT/'reach'/'fine'/'summary.json').is_file():
         from .fine_reach import build as check_fine_overtravel
         check_fine_overtravel()
+    if (RESULT/'reach'/'fourth'/'summary.json').is_file():
+        from .fourth_reach import build as check_fourth_overtravel
+        check_fourth_overtravel()
+    if (RESULT/'supports'/'sides.csv').is_file():
+        from .supports import verify as check_supports
+        check_supports()
     if (RESULT/'ramp'/'wide.json').is_file():
         from .wide_check import verify as check_wide_ring
         check_wide_ring()

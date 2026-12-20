@@ -489,6 +489,21 @@ node fracture/breakmap.cjs --poster
 
 [48 秒录屏](results/fracture/hull/extended/comparison/inspection.mp4)来自桌面版 Chrome 的离线页面，用 `node fracture/breakmap.cjs --record` 录制。画幅 1920 × 1080，每秒 25 帧。推杆销、整套总成、安装端和最先失效的零件依次展示。约 13 秒切到原始几何，红色显示已经退出的单元。19 秒左右开始按行程推进，最后切换四份原稿。本次从原录屏的第 12 帧起取连续 1200 帧，序号从零计。复录时加载时间会变化，应保留第一幅稳定画面及末次切换后的读数。
 
+### 从安装面查到转轴孔
+
+在细网格试验观察到支架根部有单元退出之后，增加[支架连通检查](fracture/supports.py)，只读已保存的几何和退出记录，不改先前的撕穿、排名或停算判据。每条有效轨迹的左右支架分开检查，给出[逐侧记录](results/fracture/supports/sides.csv)和[末态汇总](results/fracture/supports/SUPPORTS.md)。
+
+每侧取 x 为 −100 mm 的固定端和穿过这块支架的转轴孔壁作两端。只在本侧仍承载的材料中找通路，不能走接触对、转轴或另一块支架。一个算法沿单元的共享顶点走，另一个从完整孔壁面出发，只沿四个节点均相同的相邻面走到安装端。第二种更严格。任一算法查出中断时，按单元退出的积分步回查，找第一次中断。
+
+安装端每个矩形取原始两个边长相乘。仅将仍能经完整面连到孔壁的矩形计入 connected_root_mm2。该值反映原始网格中哪些位置连通，无法用来计算残余强度。以 DeepSeek 的单侧 4 × 68 mm 固定端为例，G1 划为 4 格，G3 划为 24 格。两档都只在安装面丢了 1 格，对应面积却分别减少了 68 mm² 和约 11.33 mm²。在固定面附近损坏也可能受完全约束的理想化影响。
+
+按行程推进的工位取 230 mm 和最后有效批次。直接加力的工位取最后有效完整批次。几何限位触发批、超行程批均不拿来判断后续连接，数值保护中止的整条记录不参与。两个单独的[程序测试](test_fracture.py)覆盖了保留完整安装面但切去内侧一排单元，以及两排单元只通过一个角点相接的情况。
+
+~~~powershell
+python -B -m fracture.supports --write
+python -B -m fracture.supports
+~~~
+
 ### 受力斑翻转时如何取最后一个读数
 
 加力台架每个积分步都能读取踏面的加权位移，在超过 160 mm 时记下首次到达的步号。局部法向按受力斑上各四边形的两条对角线叉积计算，在完整批末才有记录。若某块面片的法向与初始方向点积不再为正、加载点失去所有相邻承载单元或加载区到达推杆的纵向站位，则排除触发的整个末批。单元事件也只统计到上一个完整批末。原始时程照常保存。
@@ -667,9 +682,12 @@ python -B -m fracture.report
 ~~~powershell
 python -B -m fracture.fourth_driver
 python -B -m fracture.fourth_driver --run
+python -B -m fracture.fourth_reach --write
+python -B -m fracture.fourth_reach
+python -B -m fracture.supports --write
 ~~~
 
-第一条只查程序，第二条需要先有全部八条 160 mm 记录。只有实际算完和核验的工位才报告结果。
+第一条只查程序，第二条需要先有全部八条 160 mm 记录。第三、四条在 G2、G3 的延长记录及符合条件的全部 G4 轨迹就绪后，[检查三档网格的同程序对照](fracture/fourth_reach.py)。最后一条更新支架连通记录。只有实际算完和核验的工位才报告结果。
 
 ## 同角度查看 15.94 kN
 

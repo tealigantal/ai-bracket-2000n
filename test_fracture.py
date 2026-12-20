@@ -10,6 +10,59 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_both_support_criteria_ignore_an_intact_but_detached_root(self):
+        from fracture.supports import features,inspect,check_side
+        for g in (1,2,3,4):
+            name='deepseek'
+            m,p,_=geometry(name,g)
+            left=features(name,g,'left')
+            right=features(name,g,'right')
+            rows=np.unique(m.centres[left[0],0])
+            cuts=(p==2)&np.isclose(m.centres[:,0],rows[1])
+            self.assertEqual(inspect(left,np.zeros(len(p),bool))['connected_root_mm2'],272.)
+            self.assertEqual(inspect(right,cuts)['connected_root_mm2'],272.)
+            split=check_side(name,g,'left',cuts.astype(int)*12,12)
+            self.assertEqual(split['live_root_mm2'],272.)
+            self.assertEqual(split['connected_root_mm2'],0.)
+            self.assertEqual(split['first_vertex_break_step'],12)
+            self.assertEqual(split['first_face_break_step'],12)
+            self.assertEqual(check_side(name,g,'left',cuts.astype(int)*12,11)['face'],1)
+
+    def test_corner_contact_is_not_a_full_face_across_a_lug(self):
+        from fracture.supports import features,inspect
+        m,p,_=geometry('deepseek',3)
+        left=features('deepseek',3,'left')
+        x=m.centres[:,0]
+        rows=np.unique(x[left[0]])
+        deleted=(p==2)&np.isin(x,rows[1:3])
+        a=np.flatnonzero(deleted&(x==rows[1]))[0]
+        b=next(j for j in np.flatnonzero(deleted&(x==rows[2]))
+               if len(set(m.cells[a])&set(m.cells[j]))==1)
+        deleted[[a,b]]=False
+        proof=inspect(left,deleted)
+        self.assertEqual((proof['vertex'],proof['face']),(1,0))
+        self.assertEqual(proof['connected_root_mm2'],0.)
+
+    def test_force_comparison_never_guesses_at_missing_separation(self):
+        from fracture import fourth_reach as q
+        from fracture.evidence import load
+        rows=load(q.reach.ROOT/'summary.json')
+        d=[r for r in rows if r['case']=='deepseek-beyondRise'][0]
+        m=q.reading(d)
+        self.assertEqual(m['assessment'],'used')
+        self.assertEqual(m['release_N'],d['first_sustained']['force_N'])
+        self.assertGreater(m['release_N'],m['side_N'])
+        self.assertEqual(m['pin_cells_deleted_at_release'],0)
+        self.assertEqual(m['split'],'no')
+        earlier=dict(d,eligible=False,mode='earlier_stop',first_sustained=None,frames=[])
+        for status,mode in [('earlier_stop','earlier_stop'),('withheld','extended')]:
+            value=q.reading(dict(earlier,mode=mode))
+            self.assertEqual(value['assessment'],status)
+            self.assertEqual(value['split'],'unknown')
+            for field in ['side_N','release_N','last_valid_N','speed_before_side_m_s','first_N']:
+                self.assertEqual(value[field],'')
+        with self.assertRaises(AssertionError):q.reading(dict(d,frames=[d['first_sustained']]))
+
     def test_fourth_extension_honours_each_short_stop(self):
         from fracture import fourth_driver as fd
         from fracture import force_ramp as rig
