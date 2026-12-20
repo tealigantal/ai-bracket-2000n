@@ -70,6 +70,23 @@ class FractureTest(unittest.TestCase):
             edited[1]=event
             with self.assertRaises(ValueError):audit(edited,'ambiguous',3)
 
+    def test_post_15_comparison_needs_identical_early_histories(self):
+        from fracture.paired import compare
+        first=np.zeros((4,26))
+        first[:,25]=[.2,80.5,81.,81.2]
+        first[:,19]=[.2,14900.,15000.,15040.]
+        other=first.copy()
+        other[1,22]=-.0007
+        other[-1,19]=15000.
+        info=compare(first,other)
+        self.assertEqual((info['same_batches'],info['columns'],info['to_ms']),(3,24,81.))
+        self.assertEqual(info['max_fork_diff_N'],.0007)
+        for j in [0,1,7,19,20,23,24,25]:
+            changed=other.copy()
+            changed[2,j]+=.000001
+            with self.assertRaises(AssertionError):compare(first,changed)
+        with self.assertRaises(AssertionError):compare(first,first)
+
     def test_gallery_stops_before_traversal(self):
         from fracture.voyage.flight import COUNT,FPS,RAIL,C,drive,pose
         from fracture.voyage.gallery import PITCH,TRANSFORM

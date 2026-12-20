@@ -1,14 +1,26 @@
 # 四家 AI，给同一辆虚拟 MPV 设计制动踏板总成
 
-[**150 秒 4K 正片**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/fracture-1/pedal-study-4k.mp4) · [**手机看 1080p**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/fracture-1/pedal-study-1080p.mp4) · [四个分段镜头](https://github.com/tealigantal/ai-bracket-2000n/releases/tag/fracture-1) · [逐帧播放器](https://github.com/tealigantal/ai-bracket-2000n/releases/download/fracture-1/pedal-study.html)
+[**直接看四家脚力与断裂读数**](#多大的脚力能踩断) · [**到 15 kN 后的两种结果**](#到-15-kn-后保持脚力销也会脱出吗) · [**每家交了什么**](#原稿成本与强度对照) · [**试验依据**](#试验依据及边界)
+
+**四家都在 100 点预算内完成了装配，2000 N 筛查全部通过。** 把脚力继续加大，中网格正踩的四个推杆销孔都先从一侧撕穿，随后整根销脱出。到 300 mm 行程上限，四条踏板臂仍然连着。首次有持续分离证据的快照对应 16.69 至 16.98 kN。把脚力升到 15 kN 后保持不变，四根销也都能脱出。这些是未做实物标定的动态过载结果，不能外推实车断裂力。
+
+[**150 秒 4K 一镜到底**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage-4k.mp4) · [**手机看 1080p**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage-1080p.mp4) · [同步销孔观察台](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage.html) · [字幕时间轴](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage.srt)
+
+**从一根销的刻线出发，最后穿过四个销孔。** 压头按相同行程推进，镜头依次跟随四个工位。**00:42** 看 Kimi 的孔边先撕穿，**01:18** 看到 DeepSeek 也出现裂口，**01:36** 四根销都已确认脱开。**01:54** 开始依次飞过四个空出来的孔。全程只有一台连续运动的虚拟相机，24 帧/秒，共 3600 帧。脚力是这组行程控制下的阻力。
+
+[![同一帧里的视频、四套销孔网格、两路力和事件时间](results/fracture/film/passage-video.png)](https://github.com/tealigantal/ai-bracket-2000n/releases/tag/passage-1)
+
+[**离线销孔观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-passage.html) · [四格画面](results/fracture/film/passage-view.png) · [**连续穿孔镜头的 12 张选帧**](results/fracture/film/passage.png) · [3600 帧相机与四组读数](results/fracture/film/passage.csv) · [怎样核对穿孔位置](FRACTURE.md#镜头能从销孔穿过去吗)
+
+用桌面浏览器打开观察台，默认停在第 1871 帧。此时四个销孔都出现单侧裂口，还没有一组能从三维快照确认整根销已经离开。点选任一工位，再点「整销脱开」「看整根销的分离平面」，就能对照销和孔的位置。点「载入连续镜头」选择本地视频，校验后可从「起点」同步播放。
+
+### 看持续加力和预算对照
+
+[**150 秒 4K 七章回放**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/fracture-1/pedal-study-4k.mp4) · [**手机看 1080p**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/fracture-1/pedal-study-1080p.mp4) · [四个分段镜头](https://github.com/tealigantal/ai-bracket-2000n/releases/tag/fracture-1) · [逐帧播放器](https://github.com/tealigantal/ai-bracket-2000n/releases/download/fracture-1/pedal-study.html)
 
 这段试验从一根指针开始。**00:17** 看四套在同一脚力下的差别，**01:36** 跟着 DeepSeek 的推杆销看力怎么传过去，**02:04** 把同一份原稿换个网格再测。前 42 秒和后面的 28 秒各是一条连续镜头。全片分七章，4K 版 3840 × 2160，24 帧/秒。声音为合成演示。
 
 [播放器的仓库副本](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-study.html) · [使用方法和关键帧](FRACTURE.md#逐帧查脚力和破坏位置) · [3600 帧读数表](results/fracture/film/study.csv) · [定格截图](results/fracture/film/monitor.png)
-
-[**离线销孔观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-passage.html) · [四格画面](results/fracture/film/passage-view.png) · [**连续穿孔镜头的 12 张选帧**](results/fracture/film/passage.png) · [3600 帧相机与四组读数](results/fracture/film/passage.csv) · [怎样核对穿孔位置](FRACTURE.md#镜头能从销孔穿过去吗)
-
-用桌面浏览器打开观察台，默认停在第 1871 帧。此时四个销孔都出现单侧裂口，还没有一组能从三维快照确认整根销已经离开。点选任一工位，再点「整销脱开」「看整根销的分离平面」，就能对照销和孔的位置。
 
 [**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
@@ -41,7 +53,7 @@
 
 ![同一脚力、同一视角下的四个销孔。豆包和 Qwen 单侧撕穿，Kimi 局部破坏，DeepSeek 开始软化](results/fracture/film/same-force.png)
 
-点“只看数据”，跳到「15.94 kN 同力」。四套都承受约 15.94 kN 的脚力，推杆反力却从 **28.89 到 59.98 kN** 不等。把推杆反力平均时长从约 0.96 ms 改为 0.24 ms，豆包的读数从 28.91 降到 5.90 kN。孔边刚撕穿，较长的窗口还包含撕穿前的高反力。[同一时刻的四种读数](FRACTURE.md#定格时推杆反力为什么会随读数设置改变) · [逐帧反力 CSV](results/fracture/film/pushrod.csv)
+在七章回放的播放器中点“只看数据”，跳到「15.94 kN 同力」。四套都承受约 15.94 kN 的脚力，推杆反力却从 **28.89 到 59.98 kN** 不等。把推杆反力平均时长从约 0.96 ms 改为 0.24 ms，豆包的读数从 28.91 降到 5.90 kN。孔边刚撕穿，较长的窗口还包含撕穿前的高反力。[同一时刻的四种读数](FRACTURE.md#定格时推杆反力为什么会随读数设置改变) · [逐帧反力 CSV](results/fracture/film/pushrod.csv)
 
 [同角度 4K 原图](results/fracture/film/same-force.png) · [相机和数据说明](FRACTURE.md#同角度查看-1594-kn) · [可旋转网格效果图](results/fracture/ramp/inspect.png)
 
@@ -64,13 +76,30 @@
 
 [连续分离记录](results/fracture/reach/PULLOUT.md) · [逐批读数与分离平面](results/fracture/reach/planes.csv) · [首段一致性检查](FRACTURE.md#直接加力后推杆销何时脱开)
 
+### 到 15 kN 后保持脚力，销也会脱出吗
+
+**中网格下会。** 同一份答卷分别跑两次，都从零用 81 ms 升到 15 kN。接着一次保持 15 kN，另一次每毫秒再加 200 N。下表两组从达到 15 kN 计时，单位为毫秒。「脱出」记录首次能持续确认整根销脱出的快照。
+
+|设计|继续加力 · 单侧撕穿|继续加力 · 脱出|保持 15 kN · 单侧撕穿|保持 15 kN · 脱出|
+|---|---:|---:|---:|---:|
+|[豆包](results/fracture/reach/cases/doubao-beyond15.csv)|4.27|8.44|4.83|9.16|
+|[Qwen](results/fracture/reach/cases/qwen-beyond15.csv)|4.28|8.44|4.80|9.16|
+|[DeepSeek](results/fracture/reach/cases/deepseek-beyond15.csv)|5.66|9.88|7.50|12.04|
+|[Kimi](results/fracture/reach/cases/kimi-beyond15.csv)|5.11|9.40|6.12|10.60|
+
+[**下载两组同步观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/reach/pair.html) · [**33 秒录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/reach/compare.mp4) · [逐批脚力、反力、间隙](results/fracture/reach/pair.csv) · [两条轨迹起步是否一致](results/fracture/reach/matched.csv)
+
+[![达到 15 kN 后 8.439 毫秒，上组继续加力到 16.69 kN，豆包、Qwen 的推杆销均可与踏板分隔。下组保持 15 kN，此时没有一根得到确认](results/fracture/reach/compare.png)](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/reach/pair.html)
+
+到第 **8.439 ms**，上排有两根销已确认脱出。下排此时还没有。点「+1 批」三次走到 **9.158 ms**，下排的豆包和 Qwen 也出现了分离平面。点「全部脱出」，能看到另一侧金属仍然相连。页面只用实际保存的批末切面。某工位停止时，读数停在该工位最后一个未超限的批末。
+
 ### 看见两个缺口，算不算整条踩断
 
 下面两帧来自同一个连续镜头。**橙色推杆销左边的裂口通到外缘，右边新增的缺口只切进孔壁一部分。** 右图仍有金属把上、下两段连在一起。表面切口呈方块状，是模型把整块小单元移出承载后的形状，与真实金属断口的纹理不同。
 
 [![第 744 帧与 808 帧对照。豆包销孔一侧贯穿，另一侧有缺口但仍相连](results/fracture/film/ligaments.png)](results/fracture/film/ligaments.png)
 
-在播放器中选「豆包两处缺口」可跳到第 808 帧。[原始单元编号和两种连通检查](results/fracture/film/ligaments.json) · [相机和网格如何对齐](FRACTURE.md#怎样判读画面中的两个缺口)
+在七章回放的播放器中选「豆包两处缺口」可跳到第 808 帧。[原始单元编号和两种连通检查](results/fracture/film/ligaments.json) · [相机和网格如何对齐](FRACTURE.md#怎样判读画面中的两个缺口)
 
 ### 同一份 DeepSeek 设计，换网格还会撕穿吗
 
@@ -162,7 +191,7 @@ G1 的三条数值中止记录均因接触搜索保护而停止，整个工位�
 
 ### 脚力停在 14 kN 和 15 kN，结果一样吗
 
-将播放器与 4K 或 1080p 正片放在同一目录，保留原文件名，用浏览器打开 HTML。也可选择下方 38 秒节选，或点“只看数据”查全部七章。用左右键逐帧看脚力、位移和破坏状态，点“导出当前帧”保存这张表。
+将 `pedal-study.html` 与七章回放的 4K 或 1080p 影片放在同一目录，保留原文件名，用浏览器打开 HTML。也可选择下方 38 秒节选，或点“只看数据”查全部七章。用左右键逐帧看脚力、位移和破坏状态，点“导出当前帧”保存这张表。
 
 [**38 秒视频，先看四份原稿，再看保压过程**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/panels.mp4) · [逐帧对照方法](FRACTURE.md#把镜头与试验逐帧对齐)
 

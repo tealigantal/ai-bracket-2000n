@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>到 15 kN 以后｜四套踏板的两种脚力</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--ink:#eef5f7;--sub:#b6cbd1;--blue:#89d3fd;--green:#77ecd3;--edge:#2b424e;--gold:#ffbb62;--rule:#395464;background:#081217;color:var(--ink);font:16px/1.5 "Microsoft YaHei UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:1800px;margin:auto;padding:22px clamp(17px,3vw,58px) 32px}h1,h2,p{margin:0}h1{font-size:clamp(24px,2.25vw,41px);line-height:1.3;margin-bottom:5px}
+p,small,.hint{color:var(--sub)}small{font-size:.83rem}button,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--green)}
+button{border:1px solid var(--rule);border-radius:7px;background:#152831;min-height:39px;padding:.4rem .82rem;white-space:nowrap}
+button:hover,button[aria-pressed=true]{background:#204051;color:#deffff}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{cursor:default;opacity:.43}
+button.main{background:var(--green);color:#06221e;font-weight:700}
+.row,header,nav,.top,.read,.ctl{display:flex;align-items:center;gap:.6rem}header,.top,.read,nav{justify-content:space-between}
+header{align-items:end;gap:1.2rem}header p{font-size:.95rem}
+nav{flex-wrap:wrap;gap:.55rem;flex:1}
+.mono,output,.value,td:not(:first-child),.clock,.cap strong{font-family:Consolas,"SFMono-Regular",monospace;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.clock{min-width:205px;color:var(--green);text-align:right;line-height:1.02;white-space:nowrap}
+.clock small{display:block;font:14px/1.45 "Microsoft YaHei UI",sans-serif;letter-spacing:0}
+output{font-size:clamp(32px,3.46vw,62px);font-weight:bold}.clock span{font-size:22px}
+.ctl{margin:18px 0 8px;flex-wrap:wrap;gap:.5rem 1rem}.time{flex:1;min-width:250px}#step{flex:1;width:100%;margin:0;min-width:85px}.time small{font:14px Consolas,monospace}
+#jump button{padding-inline:.7rem;min-height:37px}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem 1.3rem;font-size:.9rem;padding:.4rem 0 .85rem;color:var(--sub)}
+.legend span:before{content:"";display:inline-block;background:var(--gold);width:10px;height:10px;border-radius:50%;margin-right:.44rem}
+.legend .line:before{width:24px;height:0;background:transparent;border-top:2px dashed var(--green);border-radius:0;vertical-align:middle}
+#heads,.lane{display:grid;grid-template-columns:minmax(120px,.59fr) repeat(4,minmax(0,1fr));gap:11px}
+#heads{padding:0 0 5px;font-size:1.04rem;font-weight:700;text-align:center}
+.lane+.lane{margin-top:12px}.cap{display:flex;flex-direction:column;justify-content:center;align-items:start;gap:8px}
+h2{font-size:1.1rem;color:var(--blue)}.cap strong{font-size:1.85rem;line-height:1.12}.cap strong em{color:var(--sub);font-size:1rem;font-style:normal;margin-left:5px}
+.lane:last-child h2{color:var(--gold)}
+.tile{background:#11242d;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
+.top,.read{flex-wrap:wrap;gap:.14rem .65rem;position:relative;padding:7px 12px;font-size:.9rem}
+.top{min-height:38px;color:var(--gold);border-bottom:1px solid #2b424e80}
+.top .badge{font-weight:650}.top span:first-child{display:none;color:var(--ink)}
+.top small{font-size:.81rem}
+.tile.done .badge{color:var(--green)}
+.tile.ended .top{background:#27333b}.tile.ended canvas{opacity:.7}
+.tile.ended .top small{color:#f6dca6}.tile.ended .read{opacity:.8}
+canvas{width:100%;height:clamp(142px,18.4vh,245px);display:block;background:#0c1a22}
+.read{gap:4px 8px;justify-content:space-between;min-height:53px}
+.read div{display:flex;flex-direction:column;min-width:32%}
+.read div:last-child{text-align:right}
+.value{line-height:1.1;font-size:clamp(1.06rem,1.37vw,1.5rem)}
+.read small{font-size:.775rem;color:var(--sub)}
+#note{margin-top:.94rem;color:#c5d8e0;min-height:1.7rem}
+footer{margin-top:.9rem;border-top:1px solid var(--edge);padding-top:1.15rem;font-size:.89rem;display:grid;grid-template-columns:1fr 1fr;gap:1.7rem}footer strong{color:var(--ink)}a{color:var(--green)}
+table{width:100%;border-collapse:collapse}th,td{font-weight:400;padding:5px 8px;text-align:right;border-bottom:1px solid var(--edge)}th{color:var(--sub)}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;color:var(--green);margin:1.1rem 0 .53rem}
+.table{overflow:auto}table{min-width:675px}.table small{display:block;margin:.5rem 0}
+@media(max-width:1240px){:root{font-size:15px}.top,.read{padding-inline:9px}.lane,#heads{grid-template-columns:116px repeat(4,minmax(0,1fr));gap:8px}.ctl{gap:.65rem}.time{order:3;flex-basis:100%}.top small{font-size:.75rem}.cap strong{font-size:1.65rem}}
+@media(max-width:960px){.lane{grid-template-columns:repeat(2,minmax(0,1fr))}.cap{flex-direction:row;grid-column:1/-1;align-items:baseline;justify-content:start;gap:1rem;flex-wrap:wrap}#heads{display:none}.top span:first-child{display:block;font-weight:bold}.lane+.lane{margin-top:22px}.top{justify-content:start}.top small{margin-left:auto}.clock{min-width:0}footer{grid-template-columns:1fr;gap:.8rem}.cap small{display:inline}#jump{flex-wrap:wrap}header{align-items:center}}
+@media(max-width:660px){header{display:block}.clock{display:flex;gap:.5rem;align-items:baseline;justify-content:start;margin-top:10px}main{padding:16px 12px 24px}.ctl{margin-top:14px}nav{flex:none;width:100%}.legend{gap:.44rem .7rem}.read small{font-size:.75rem}.top{min-height:61px;align-content:center}.top small{width:100%}.top,.read{padding-inline:8px}button{padding:.33rem .57rem}.read{flex-wrap:nowrap}.cap{gap:.3rem .67rem}}
+@media(max-width:415px){.read small{font-size:.68rem}.read{padding:6px}.top{font-size:.82rem}.top small{font-size:.73rem}.value{font-size:1rem}.read div{min-width:0}.top{gap:.12rem .32rem}.cap{gap:.42rem}}
+@media(max-width:350px){.lane{grid-template-columns:1fr}.top{min-height:52px}.ctl button{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>保持 15 kN，销也会脱出吗？</h1>
+<p>同一份答卷分开计算两次。两次都用 81 ms 加到 15 kN，之后一组继续加力，一组保持不变。</p></div>
+<div class="clock"><small>达到 15 kN 后</small><output id="elapsed">—</output> <span>ms</span></div>
+</header>
+<div class="ctl">
+<div class="row"><button id="run" class="main">播放</button><button id="prev" aria-label="前一批">−1 批</button><button id="next" aria-label="后一批">+1 批</button></div>
+<div class="row time"><small id="beg"></small><input id="step" type="range" aria-label="选择同一计算步的快照" min="0" step="1" value="0"><small id="end"></small></div>
+<nav><div id="jump" class="row"></div><div class="row"><button id="wide" aria-pressed="false">看全臂</button><button id="mesh" aria-pressed="true">网格</button></div></nav>
+</div>
+<div class="legend"><span>推杆销</span><span class="line">全厚度分离平面</span><b id="count"></b><div>数值试验　·　正踩　·　中网格　·　非实车断裂力</div></div>
+<div id="heads" aria-hidden="true"></div>
+<div id="bench"></div>
+<p id="note" role="status">正在解码本地网格。</p>
+<details><summary>核对八次试验的撕穿和脱出时间</summary>
+<div class="table"><table><thead><tr><th>设计</th><th>加力撕穿 ms</th><th>加力脱出 ms</th><th>当时脚力 kN</th><th>保持撕穿 ms</th><th>保持脱出 ms</th><th>当时脚力 kN</th></tr></thead><tbody id="summary"></tbody></table>
+<small>时间从升至 15 kN 后算起。「当时脚力」对应首次确认整根销脱出的快照。两列撕穿时间从单元失效的积分步读取。</small></div>
+<button id="save">保存当前八个工位的 CSV</button></details>
+<footer>
+<p><strong>怎么看图</strong>　每格均取实际保存的中心层切面，图中毫米标尺可用于估计尺寸。分离判据使用所有厚度的存活节点，末段至少两个连续批次能把销与踏板分在平面两侧。未确认时，销可能已不再接触。八次试验都没有整臂断开。</p>
+<p><strong>怎么看读数</strong>　比较从八次试验均有逐批几何记录的时刻开始，每批约 0.240 ms。反力取最近四个完整批次的平均值，压缩为正，短时可反向。某工位触及 300 mm 行程限位后，灰色工位冻结在最后一个未超限批末。<a href="https://github.com/tealigantal/ai-bracket-2000n/blob/main/results/fracture/reach/PULLOUT.md" target="_blank" rel="noopener">原始记录</a></p>
+</footer>
+</main>
+<script id="source" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

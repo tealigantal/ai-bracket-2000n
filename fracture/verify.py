@@ -150,6 +150,9 @@ def audit():
     if (RESULT/'reach').is_dir():
         from .reach import build as check_reach
         check_reach()
+    if (RESULT/'reach'/'pair.html').is_file():
+        from .paired import verify as check_pairs
+        check_pairs()
     if (RESULT/'ramp'/'hold.html').is_file():
         from .plateau import verify as check_plateaus_view
         check_plateaus_view()
