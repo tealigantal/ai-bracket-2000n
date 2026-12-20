@@ -4,7 +4,7 @@
 
 [**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
-[脚力与破坏](#多大的脚力能踩断) · [五档保压](#脚力保持不变多久会撕穿) · [14.50 kN 分组](#1450-kn-持续-16-毫秒四套还在传力吗) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#同一份-deepseek-设计换网格还会撕穿吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)
+[脚力与破坏](#多大的脚力能踩断) · [五档保压](#脚力保持不变多久会撕穿) · [卸载后剩余位移](#松开脚踏板能回到原位吗) · [14.50 kN 分组](#1450-kn-持续-16-毫秒四套还在传力吗) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#同一份-deepseek-设计换网格还会撕穿吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)
 
 [920 行时程 CSV](results/history.csv) · [主试验和逐档补测核验](results/audit.json) · [原始题面](brief.txt) · [建模和计价方法](METHOD.md) · [完整复算步骤](REPRODUCE.md)
 
@@ -154,6 +154,23 @@ G1 的三条数值中止记录均因接触搜索保护而停止，整个工位�
 |Kimi|57.37 kN|58.68 kN|8.62 kN|3.80 kN|
 
 每一档从到达目标脚力开始计时。推杆反力读数使用当时已完成的最后四个积分批次平均，约 0.96 ms。末次读数分别截至保持 7.24 至 9.88 ms。这里的反力来自固定支座，不能直接换算成车轮制动力或制动距离。
+
+### 松开脚，踏板能回到原位吗
+
+**把脚力加到 14 kN，保持 60 毫秒，撤到零后再观察 120 毫秒。四套都没有单元退出，剩余位移却达到 33.14 至 54.15 mm。** 各次都从未受损的数值副本开始。第一次加到 2,000 N 是第 16 ms，过载后降回 2,000 N 是第 196 ms，比较的是同一个受力斑。
+
+[**下载同一脚力的加力和撤力对照图**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/rebound.html) · [**22 秒录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/rebound.mp4) · [7 档同力读数](results/fracture/ramp/rebound.csv) · [核对方法](FRACTURE.md#同一脚力在加力和撤力时的差别)
+
+|试样|升到 2,000 N|降回 2,000 N|刚撤到零|末 20 ms 均值|末 20 ms 极差|
+|---|---:|---:|---:|---:|---:|
+|[豆包](results/fracture/ramp/cases/doubao-unload14.csv)|0.734 mm|53.490 mm|52.596 mm|52.370 mm|0.0010 mm|
+|[Qwen](results/fracture/ramp/cases/qwen-unload14.csv)|0.737 mm|55.181 mm|54.327 mm|54.149 mm|0.0008 mm|
+|[DeepSeek](results/fracture/ramp/cases/deepseek-unload14.csv)|0.795 mm|53.735 mm|52.860 mm|52.726 mm|0.0006 mm|
+|[Kimi](results/fracture/ramp/cases/kimi-unload14.csv)|0.749 mm|34.083 mm|33.275 mm|33.144 mm|0.0006 mm|
+
+![同样是 2,000 N，加力和撤力方向的两次踏面位移](results/fracture/ramp/rebound.png)
+
+点选一家突出对应曲线。将脚力改到 0，左标线指起点，右标线指刚撤完力的时刻。阴影内的末 20 ms 位移仍有变化。这些是中网格动态过载后的有限时段观测，不能当作已达到静态平衡的永久变形，也不能直接给出安全排名。
 
 ### 加力快慢会改变答案吗
 
