@@ -12,6 +12,7 @@
 |---|---:|---:|---:|---:|---|
 |[G1 · 2 mm/ms](doubao-centre-coarse.json)|68.25|237.01|未观测|13.9|到达行程上限|
 |[G2 · 2 mm/ms](doubao-centre-main.json)|79.82|243.13|未观测|3.2|到达行程上限|
+|[G3 · 2 mm/ms](doubao-centre-fine.json)|87.91|245.36|未观测|91.6|到达行程上限|
 |[G2 · 1 mm/ms](doubao-centre-half_speed.json)|82.33|244.79|未观测|0.3|到达行程上限|
 
 ## Qwen
@@ -20,6 +21,7 @@
 |---|---:|---:|---:|---:|---|
 |[G1 · 2 mm/ms](qwen-centre-coarse.json)|68.21|232.75|未观测|39.9|到达行程上限|
 |[G2 · 2 mm/ms](qwen-centre-main.json)|80.37|242.17|未观测|7.3|到达行程上限|
+|[G3 · 2 mm/ms](qwen-centre-fine.json)|88.18|240.10|未观测|19.0|到达行程上限|
 |[G2 · 1 mm/ms](qwen-centre-half_speed.json)|83.40|244.38|未观测|0.3|到达行程上限|
 
 ## DeepSeek
@@ -28,6 +30,7 @@
 |---|---:|---:|---:|---:|---|
 |[G1 · 2 mm/ms](deepseek-centre-coarse.json)|未观测|未确认|未观测|—|到达推杆站位|
 |[G2 · 2 mm/ms](deepseek-centre-main.json)|93.80|247.93|未观测|21.6|到达行程上限|
+|[G3 · 2 mm/ms](deepseek-centre-fine.json)|未观测|未确认|未观测|—|到达推杆站位|
 |[G2 · 1 mm/ms](deepseek-centre-half_speed.json)|95.49|253.67|未观测|1.7|到达行程上限|
 
 ## Kimi
@@ -36,6 +39,7 @@
 |---|---:|---:|---:|---:|---|
 |[G1 · 2 mm/ms](kimi-centre-coarse.json)|63.26|232.75|未观测|29.1|到达行程上限|
 |[G2 · 2 mm/ms](kimi-centre-main.json)|67.45|229.22|未观测|6.6|到达行程上限|
+|[G3 · 2 mm/ms](kimi-centre-fine.json)|72.91|237.71|未观测|5.4|到达行程上限|
 |[G2 · 1 mm/ms](kimi-centre-half_speed.json)|69.51|233.08|未观测|0.5|到达行程上限|
 
 到达推杆站位指受力区的纵向坐标到达工装预设界限，不能延用后续读数。整臂断开看剩余承力单元间是否还存在路径。推杆反力取滚动均值用于画图，末段统计直接取 290 至 300 mm 的每个原始区间的绝对值再平均。极端偏转下实际鞋底可能早已离开踏面。没有拿这些数字预测真实车辆。

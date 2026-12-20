@@ -125,6 +125,9 @@ def audit():
             if (RESULT/'hull'/'extended'/'pin-travel'/'history.json').is_file():
                 from .gap_history import build as check_travel
                 check_travel()
+                if (RESULT/'hull'/'extended'/'comparison'/'inspect.html').is_file():
+                    from .breakmap import verify as check_breakmap
+                    check_breakmap()
     if (RESULT/'hull'/'checkpoints.json').exists():
         from .hull_replay import verify as check_guard_states
         check_guard_states()

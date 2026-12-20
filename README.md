@@ -24,7 +24,7 @@
 
 [**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
-[脚力与破坏](#多大的脚力能踩断) · [整销脱出时的脚力](#脚力继续增加整根销什么时候脱开) · [五档保压](#脚力保持不变多久会撕穿) · [卸载后剩余位移](#松开脚踏板能回到原位吗) · [14.50 kN 分组](#1450-kn-持续-16-毫秒四套还在传力吗) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#同一份-deepseek-设计换网格还会撕穿吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)
+[脚力与破坏](#多大的脚力能踩断) · [整销脱出时的脚力](#脚力继续增加整根销什么时候脱开) · [五档保压](#脚力保持不变多久会撕穿) · [卸载后剩余位移](#松开脚踏板能回到原位吗) · [14.50 kN 分组](#1450-kn-持续-16-毫秒四套还在传力吗) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#同一份-deepseek-设计换网格还会撕穿吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [三档网格看失效位置](#同一套踏板哪里先坏了) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)
 
 [920 行时程 CSV](results/history.csv) · [主试验和逐档补测核验](results/audit.json) · [原始题面](brief.txt) · [建模和计价方法](METHOD.md) · [完整复算步骤](REPRODUCE.md)
 
@@ -446,7 +446,23 @@ G1 的三条数值中止记录均因接触搜索保护而停止，整个工位�
 
 两组的快照通常相隔约 4 mm，单元退出时会加存。表中行程沿用逐帧文件的小数位以便定位记录，两组相差几毫米不能直接解释为真实脱开时刻的先后。反力为末 10 mm 内各小区间反力绝对值的均值。每毫秒 1 mm 仍是动态试验。
 
-**换网格后，有一套走了不同的破坏路径。** 粗网格下，豆包、Qwen 和 Kimi 都确认推杆销脱开。[DeepSeek](results/fracture/hull/extended/cases/deepseek-centre-coarse.json) 有 22 个单元失效，其中 16 个在推杆销，6 个在支架两侧。压头走到约 237.95 mm 时，受力区到达推杆站位，程序按预设条件停下。此时没有确认销孔单侧撕穿、整销脱开或整臂断开。这不能证明还能制动。
+### 同一套踏板，哪里先坏了
+
+**DeepSeek 的原稿没动，三档网格先坏的却是三个不同的零件。** 在压头每毫秒推进 2 mm 这组试验中，粗网格最先失效的单元藏在推杆销内部，中网格从踏板臂的销孔一侧撕穿，细网格先在支架根部失效。其余三份答卷在这三档里都确认了整销脱开。[16 个工位的分离判定和停止原因](results/fracture/hull/extended/pin-travel/PIN.md)
+
+[**48 秒三档网格录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/extended/comparison/inspection.mp4) · [**下载三档网格联动观察台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/extended/comparison/inspect.html) · [四份原稿的 8412 行读数](results/fracture/hull/extended/comparison/values.csv) · [三维数据及复核方法](FRACTURE.md#同一压头位置的三档网格对照)
+
+[![DeepSeek 的同一份原稿，压头行程都是 230 mm。中间一栏孔边已经撕穿，左右两栏孔边未撕穿](results/fracture/hull/extended/comparison/comparison.png)](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/extended/comparison/inspect.html)
+
+|DeepSeek|首个失效单元所在零件|首个失效时压头行程|压头到 230 mm 时踏面阻力|此时推杆压缩反力|
+|---|---|---:|---:|---:|
+|[G1 粗网格](results/fracture/hull/extended/cases/deepseek-centre-coarse.csv)|推杆销|74.77 mm|9.05 kN|34.13 kN|
+|[G2 中网格](results/fracture/hull/extended/cases/deepseek-centre-main.csv)|踏板臂|88.86 mm|0.00 kN|约 0 kN|
+|[G3 细网格](results/fracture/hull/extended/cases/deepseek-centre-fine.csv)|左支架|186.16 mm|14.67 kN|52.79 kN|
+
+在观察台点「只看首个失效件」再点「原位标红」，能看到[销轴内部失效的单元](results/fracture/hull/extended/comparison/interior.png)。**230 mm 是看完试验后选的共同观察点。** 两路力取 229 至 230 mm 的均值。踏面会与压头短暂分开，即使阻力已经降到零，也不能据此宣布销已脱开。中网格到 247.93 mm 才有持续分离证据。
+
+粗、细网格在压头走到 237.95、238.18 mm 时，受力区到达推杆站位，按预设条件停止。到停算前都没有确认单侧撕穿、整销脱开或整臂断开。支架已出现局部破坏，无法由此判断还能制动。
 
 ## 早期整圈分力对照及接触误差
 

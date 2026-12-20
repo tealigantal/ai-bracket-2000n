@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一套踏板，哪里先坏了？ · 三档网格对照</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1017;--ink:#f1f5f7;--muted:#a4b6c7;--edge:#2b3b4b;--teal:#6be3cc;--amber:#ffba67;--red:#ff927f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1800px;margin:auto;padding:24px clamp(16px,3vw,54px) 32px}
+header,.tools,.cap,.strip,.dots,.line,.modes,nav,.metrics,.foot,.transport{display:flex;align-items:center;gap:12px}
+header,.tools,.cap,.strip,.line,.foot{justify-content:space-between}
+header{margin-bottom:18px}
+.eyebrow{color:var(--teal);font:600 12px/1.5 Consolas,monospace;letter-spacing:.15em;margin-bottom:4px}
+h1,h2,p{margin:0}
+h1{font-weight:720;font-size:clamp(22px,2.15vw,35px);line-height:1.3;letter-spacing:.02em}
+h2{font-size:16px}
+button{font:inherit;font-size:14px;line-height:1.3;border:1px solid var(--edge);border-radius:5px;color:#c6d4df;background:#121d29;cursor:pointer;white-space:nowrap;padding:8px 13px}
+button:hover,button[aria-pressed=true]{color:#fff;background:#223242;border-color:#648096}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+button:disabled{opacity:.5;cursor:wait}
+nav{border:1px solid var(--edge);background:#101925;gap:3px;padding:4px;border-radius:8px}
+nav button{font-weight:600;background:none;border:0;min-width:82px;padding:9px 15px}
+nav button[aria-pressed=true],#play{background:var(--teal);color:#102827;border-color:transparent}
+#play{width:74px;font-weight:650}
+.strip{padding:14px 20px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);background:#101a25;margin-bottom:12px;gap:25px;border-radius:6px}
+.readout{min-width:143px;white-space:nowrap}
+.readout strong{font:600 28px/1.1 Consolas,monospace;display:inline-block;min-width:83px}
+.readout span,.small{color:var(--muted);font-size:13px}
+.readout span{margin-left:3px}
+.strip .bar{flex:1}
+.line span{color:var(--muted);font:12px Consolas,monospace}
+input[type=range]{display:block;width:100%;accent-color:var(--teal);cursor:pointer;margin:2px auto 6px;height:18px}
+.transport,.modes{gap:6px}
+.tools{flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.modes{flex-wrap:wrap}
+.modes label{white-space:nowrap}
+.modes b{margin-right:6px;font-size:14px;color:#a4b6c7;font-weight:400}
+.modes button{padding:6px 11px}
+.group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article{overflow:hidden;border:1px solid var(--edge);border-radius:9px;background:#101a25;min-width:0}
+.cap{padding:13px 17px 9px}
+.cap h2 b{font:600 17px Consolas,monospace;color:var(--teal);margin-right:9px}
+strong,small,.cap span{font-variant-numeric:tabular-nums}
+.cap span{font-size:13px;color:var(--muted)}
+.scene{height:clamp(278px,36vh,470px);position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 48% 45%,#223547 0%,#152333 60%,#101a25 94%)}
+.scene:before{content:"";position:absolute;inset:0;opacity:.28;z-index:-1;background-image:linear-gradient(#354a5e 1px,transparent 1px),linear-gradient(90deg,#354a5e 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse,black,transparent 90%)}
+.scene canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.scene canvas:active{cursor:grabbing}
+.scene .tag{position:absolute;left:14px;bottom:10px;pointer-events:none;background:#0a111dbd;padding:3px 9px;color:#bdcddd;font-size:12px;border-radius:3px}
+.metrics{padding:12px 17px 0;gap:14px;justify-content:space-between}
+.metrics dt{font-size:12px;color:var(--muted);white-space:nowrap}
+.metrics dd{margin:0;font:600 clamp(18px,1.75vw,29px)/1.5 Consolas,monospace;white-space:nowrap}
+dl{margin:0}
+.shoe{font-size:14px;margin:0;color:#d2dce6;text-align:right}
+.shoe dd{font-size:clamp(16px,1.5vw,26px)}
+.footforce,.footcurve{color:var(--teal)}
+.rodforce,.rodcurve{color:var(--amber)}
+.red{color:var(--red)}
+.spark{display:block;width:calc(100% - 34px);height:68px;margin:4px auto 9px;overflow:visible}
+.spark path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.spark .zero{stroke:#7c93a6;stroke-width:1;stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
+.spark .needle{stroke:#a4b6c7;stroke-width:1;vector-effect:non-scaling-stroke}
+.loss{border-top:1px solid #253648;padding:12px 17px 14px;min-height:81px}
+.loss strong{color:var(--red);font-weight:600;letter-spacing:.01em}
+.loss p{margin-top:4px}
+.foot{flex-wrap:wrap;color:var(--muted);margin-top:13px;font-size:13px;gap:8px 15px}
+.dots{gap:7px 16px;flex-wrap:wrap}
+.dots span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:currentColor;margin-right:6px}
+#note{margin:16px 0 0;border-left:2px solid var(--teal);padding-left:12px;color:#d8e4ec}
+a{color:var(--teal)}
+details{border-top:1px solid var(--edge);margin-top:16px;padding:12px 0 0;color:#b5c7d6;font-size:14px;max-width:115ch}
+summary{cursor:pointer}
+details p{margin:10px 0}
+#err{color:var(--amber)}
+@media(min-width:1630px){.scene{height:clamp(395px,39vh,565px)}}
+@media(max-width:1040px){main{padding:17px 14px 22px}.scene{height:295px}.group{gap:8px}.cap,.metrics,.loss{padding-left:10px;padding-right:10px}.metrics{gap:3px}.metrics dt{font-size:11px}.foot{font-size:12px}.strip{gap:12px}.cap h2 b{margin-right:5px}.loss{font-size:14px}.tools,.modes{gap:6px}nav button{min-width:65px;padding:9px 10px}header{flex-wrap:wrap}}
+@media(max-width:770px){.group{grid-template-columns:1fr;gap:15px}.strip{flex-wrap:wrap;position:sticky;top:0;z-index:5;gap:8px;padding:9px 12px}.strip .bar{min-width:100%;order:3}.readout strong{font-size:23px;min-width:66px}.readout{min-width:118px}.modes b{display:none}.modes button,.transport button{font-size:13px;padding:7px 9px}.scene{height:clamp(280px,42vh,470px)}.metrics,.cap,.loss{padding-inline:16px}.metrics dd{font-size:24px}.metrics dt{font-size:13px}.loss{min-height:66px}.eyebrow{font-size:11px}nav{width:100%}nav button{flex:1;padding:8px 4px;min-width:0}.line span{font-size:11px}.small{font-size:12px}.tools{margin-bottom:12px}.strip .small{display:none}#play{width:52px}#reset{display:none}}
+@media(max-width:395px){.metrics dd{font-size:20px}.transport{gap:4px}.transport button{padding:6px}.line span:nth-child(even){display:none}.modes button{padding:6px 8px}.modes,.tools{gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="eyebrow">制动踏板 &nbsp; / &nbsp; 同程对照</div><h1>同一套踏板，哪里先坏了？</h1></div>
+<nav aria-label="选择原稿"></nav>
+</header>
+<div class="strip">
+<div class="readout"><p class="small">压头行程</p><strong id="pos">230.0</strong><span>mm</span></div>
+<div class="bar"><input type="range" aria-label="压头行程，每格 0.1 毫米" id="head">
+<div class="line"><span>164</span><span>174</span><span>184</span><span>194</span><span>204</span><span>214</span><span>224</span><span>234 mm</span></div></div>
+<div class="transport"><button id="play">播放</button><button id="still">230 mm</button><button id="reset">复位</button></div>
+</div>
+<div class="tools">
+<div class="modes" id="view"><b>联动视角</b><button>总成</button><button>安装端</button><button>推杆销</button><button>失效处</button></div>
+<div class="modes"><button id="only" aria-pressed="false">只看首个失效件</button><button id="mark" aria-pressed="false">原位标红</button><button id="shaft" aria-pressed="false">隐藏推杆销</button><button id="wire" aria-pressed="true">显示网格</button></div>
+</div>
+<p id="err" role="status">正在读取三维快照…</p>
+<section class="group" aria-label="同一原稿的三档网格"></section>
+<div class="foot"><div class="dots"><span class="footforce">踏面阻力</span><span class="rodforce">推杆压缩反力</span><span class="red" id="red">退出单元留下的新表面</span></div>
+<p>拖动旋转三幅图 · 滚轮缩放 · 双击复位 · 方向键微调</p></div>
+<p id="note"></p>
+<details><summary>数据、图例和适用范围</summary>
+<p>这是虚拟试验。每组沿踏面中央加载。压头平滑启动后以 2 mm/ms 推进，踏面通过弹簧受压。横轴统一按压头位置对齐，踏面位移可能不同。曲线覆盖 164 至 234 mm，三幅图共用纵轴。虚线为零，阻力和反力均取压头最近走过的 1 mm 的均值，推杆受压取正。踏面位移也取相同区间的均值。显示为 0.00 kN 的读数可能有不足 5 N 的残值。</p>
+<p>这是看过结果后选取的延长段。第一处退出可能早于图中起点。数字按各部分已退出承载的单元累计，网格越密，单元越小，数量不能直接衡量破坏程度。原位标红会把这些单元放回未变形位置。正常零件改作半透明背景，原本藏在材料内的失效单元也会显露出来。该视图仅用于定位。切到「失效处」会分别跟随各栏最先退出的单元，三个取景中心可能不同。「只看首个失效件」会把其他零件隐藏。最早退出之前也可以提前查看该处的位置。</p>
+<p>灰蓝色为钢件，青绿色为踏面，橙色为推杆销。节点位置在相邻快照间线性插值，位移以 0.01 mm 量化。单元按积分事件退出。表面和颜色不用于判定整销脱出，反力接近零也不能单独证明分离。消失的单元代表模型中停止承载的区域，没有单独计算碎片。</p>
+<p>同一份原稿未调整材料、几何尺寸或边界。四套均为虚拟装配，断裂参数未经实物标定。大变形下局部损伤对网格敏感。本页记录数值试验，不能推断真实车辆强度或安全性。</p></details>
+</main>
+<template id="card">
+<article>
+<div class="cap"><h2></h2><span></span></div>
+<div class="scene"><canvas tabindex="0"></canvas><span class="tag"></span></div>
+<div class="metrics">
+<dl class="footforce"><dt>踏面阻力 kN</dt><dd></dd></dl>
+<dl class="rodforce"><dt>推杆反力 kN</dt><dd></dd></dl>
+<dl class="shoe"><dt>踏面位移 mm</dt><dd></dd></dl>
+</div>
+<svg class="spark" viewBox="0 0 420 72" preserveAspectRatio="none" aria-hidden="true">
+<line class="zero" x2="420"></line>
+<path class="rodcurve"></path><path class="footcurve"></path>
+<g class="tick"><line class="needle" y1="0" y2="72"></line><circle r="3.6" fill="#ffba67"></circle><circle r="3.6" fill="#6be3cc"></circle></g>
+</svg>
+<div class="loss"><strong></strong><p class="small"></p></div>
+</article>
+</template>
+<script id="trials" type="application/json">@@DATA@@</script>
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>

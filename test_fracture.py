@@ -10,6 +10,62 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_fourth_extension_honours_each_short_stop(self):
+        from fracture import fourth_driver as fd
+        from fracture import force_ramp as rig
+        from fracture import reach_driver
+        base,device,limit=reach_driver.PROFILES.copy(),rig.ForceDevice,rig.LIMIT
+        fd.check()
+        for key,ref in fd.REF.items():
+            name='deepseek'
+            q=dict(profile=ref,name=name,inputs=rig.signature(fd.fourth.NEW[ref],name),
+                   status='stroke',first_160_step=9,guard={'statistics':{'failure_mask':0}})
+            self.assertTrue(fd.eligible(q,name,key))
+            for reason in ('crossed_fork','patch_lost','time','face_turned','numerical_limit','contact_search'):
+                self.assertFalse(fd.eligible(dict(q,status=reason),name,key))
+            with self.assertRaises(AssertionError):fd.eligible(dict(q,inputs='wrong'),name,key)
+            with self.assertRaises(AssertionError):fd.eligible(dict(q,first_160_step=-1),name,key)
+        with self.assertRaises(RuntimeError):
+            with fd.registered():
+                with reach_driver.registered('waitG4',{}):
+                    self.assertEqual(rig.LIMIT,300)
+                    self.assertIs(rig.ForceDevice,fd.WideDevice)
+                    raise RuntimeError('check cleanup on exception')
+        self.assertEqual(reach_driver.PROFILES,base)
+        self.assertIs(rig.ForceDevice,device)
+        self.assertEqual(rig.LIMIT,limit)
+
+    def test_displacement_view_uses_earlier_bins_and_real_failure_ticks(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from fracture.breakmap import trace,LOW,HIGH,WINDOW
+        from fracture.gap_history import group
+        cfg=group()['deepseek-centre-fine']
+        # Past the ramp, h = 2 * (t - 6). At index 2300 the display
+        # must include the 229.96 mm loss but not the 230.02 mm one.
+        dt=.01
+        doc={'dt_ms':dt,'deleted':[[1,12099],[2,12102],[3,6000]]}
+        rows=np.zeros((HIGH,5))
+        rows[:,0]=np.arange(1,HIGH+1)/10
+        rows[:,1]=rows[:,0]
+        rows[2290:2300,2]=500
+        rows[2290:2300,4]=-700
+        rows[2300,2]=12000
+        rows[2289,4]=-6000
+        cols='head_end_mm,shoe_mean_mm,foot_mean_N,body_mean_N,fork_mean_N'
+        with TemporaryDirectory() as folder:
+            data=Path(folder)/'trial.csv'
+            np.savetxt(data,rows,delimiter=',',header=cols,comments='')
+            when,first,v=trace(doc,data,np.array([0,5,3]),cfg)
+        self.assertEqual(WINDOW,10)
+        self.assertEqual(len(v),HIGH-LOW+1)
+        self.assertEqual(list(when[:2]),[2300,2301])
+        self.assertEqual(first[0],229.96)
+        self.assertEqual(first[5],230.02)
+        self.assertEqual(v[2300-LOW],[230.,229.55,500.,700.,1,0,0,1,0,0])
+        self.assertEqual(v[2301-LOW][-1],1)
+        self.assertEqual(v[0][7],1)
+
     def test_snapshot_residuals_round_in_both_directions(self):
         from fracture.dense_spacing import residual,FINE,ROUNDING
         from fracture.spacing import separation
