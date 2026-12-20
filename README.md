@@ -138,6 +138,21 @@
 
 [全部工况和中止记录](results/fracture/RESULTS.md) · [四家同程逐帧读数](results/fracture/film/synchronized.csv) · [算法与复算](FRACTURE.md) · [几何对照](results/fracture/hull/checkpoints.json) · [载荷明细](results/fracture/comparison.csv)
 
+### 只改推进速度或计算步长，还能看出谁先撕穿吗
+
+中网格正踩，每次都从静止开始。“速度减半”组只把压头匀速段从 2 m/s 改成 1 m/s。“时间步缩短三分之一”组恢复原速度，把模拟中每次更新的时间间隔从 49.30 ns 缩到 32.87 ns。比较的是孔边单侧撕穿时的压头行程。
+
+|设计|基准|速度减半|时间步缩短三分之一|缩步后破坏前峰值变化|
+|---|---:|---:|---:|---:|
+|豆包|79.82 mm|[82.33 mm](results/fracture/hull/cases/doubao-centre-half_speed.json)|[78.21 mm](results/fracture/hull/cases/doubao-centre-small_step.json)|+0.43%|
+|Qwen|80.37 mm|[83.40 mm](results/fracture/hull/cases/qwen-centre-half_speed.json)|[78.21 mm](results/fracture/hull/cases/qwen-centre-small_step.json)|+0.34%|
+|DeepSeek|93.80 mm|[95.49 mm](results/fracture/hull/cases/deepseek-centre-half_speed.json)|[92.85 mm](results/fracture/hull/cases/deepseek-centre-small_step.json)|+0.10%|
+|Kimi|67.45 mm|[69.51 mm](results/fracture/hull/cases/kimi-centre-half_speed.json)|[66.44 mm](results/fracture/hull/cases/kimi-centre-small_step.json)|+0.20%|
+
+**豆包和 Qwen 在四分屏里看得出先后，换时间步就几乎同时。** 基准下豆包先撕穿，差约 0.55 mm。缩短时间步后变成 Qwen 略早，差约 0.005 mm。两次结果都支持发生了单侧撕穿，无法稳定区分两家的先后。仅两档时间步也不足以证明收敛。
+
+四套都在减速时较晚撕穿，在缩短时间步时较早撕穿。峰值变化按首个单元退出前、回看 1 mm 的最大平均阻力计算。两组到 160 mm 都没看到整臂分成两段。[各工况和停止原因](results/fracture/RESULTS.md#哪些结果对计算条件敏感)
+
 ### 换网格会改变最先坏的零件吗
 
 [**下载销孔网格图，逐层查看**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/columns.html) · [**18 秒录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/columns.mp4) · [图例和复算](FRACTURE.md#沿厚度看退出的单元)
@@ -160,6 +175,19 @@
 [DeepSeek 粗网格](results/fracture/hull/cases/deepseek-centre-coarse.json)到终点有 16 个单元退出，都位于销内。三种网格在局部破坏前或未破坏时观测到的最大阻力分别为 14.28、15.26、15.01 kN。**载荷峰值接近，破坏位置和发生行程仍会变，不能用这组结果排安全名次。**
 
 还可以下载[承载曲线对比页](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/forces.html)，选「同一设计看网格」、DeepSeek 和「实体间距对照」。切换脚下阻力和推杆反力，查看[同一行程下的三条曲线](results/fracture/mesh.png)。
+
+### 右偏 35 mm，加载器还能跟住踏面吗
+
+实体间距对照、中网格、压头推进至 160 mm。四套都在踏板臂先出现软化，到行程上限均没有单元退出。下表的角度取受力区各小面法线与加载方向的最大夹角，90° 表示该面已转到与加载方向平行。
+
+|右偏踩|首次软化时行程|最高平均阻力|最大局部倾角|整臂断开力|
+|---|---:|---:|---:|---|
+|[豆包](results/fracture/hull/cases/doubao-right-main.json)|21.55 mm|11.56 kN|81.93°|未测到|
+|[Qwen](results/fracture/hull/cases/qwen-right-main.json)|20.96 mm|11.57 kN|82.35°|未测到|
+|[DeepSeek](results/fracture/hull/cases/deepseek-right-main.json)|18.36 mm|12.62 kN|87.67°|未测到|
+|[Kimi](results/fracture/hull/cases/kimi-right-main.json)|17.78 mm|13.09 kN|89.43°|未测到|
+
+**不能由此判断偏踩更安全。** 最高阻力取回看 1 mm 的平均值，局部倾角取 5 至 160 mm 内完整批次的记录。越到后面踏板越偏，数值加载器仍追踪同一块金属，并沿原方向施力。模型中没有鞋底滑移、车身限位或压头与踏面脱离的真实几何条件。[不同接触模型的右偏对照](results/fracture/RESULTS.md#右偏-35-mm)
 
 ### 继续压，销会不会从裂口里跑出来
 
@@ -212,7 +240,7 @@
 
 **细化网格后，开裂结果并不一致。** 初版正踩，Kimi 仍出现单侧撕穿，DeepSeek 在 160 mm 内没有单元退出，豆包和 Qwen 因轴心附近网格畸变在约 59 mm 中止。改用[整圈分力模型](results/fracture/ring/summary.json)复核，中网格正踩四家的破坏前峰值依次为 14.83、14.83、15.18、14.88 kN。整圈分力细网格下，豆包、Qwen、Kimi 分别在压头行程 84.8、84.6、72.1 mm 时单侧撕穿。DeepSeek 到 160 mm 仍未出现单元退出，观测到的最大脚力为 15.01 kN。两种模型的峰值接近，不足以证明裂口稳定复现。
 
-**右偏 35 mm 时，四家都没有可靠的断裂力。** 豆包和 Qwen 推杆销局部网格发生严重畸变，计算中止，失效标记不能视为销轴断裂。DeepSeek 和 Kimi 走完 160 mm 压头行程，出现软化但没有单元退出承载，末段踏面已近乎侧转。网格、速度、材料与接触模型的进一步核对仍在进行。
+**初版轴心算法右偏 35 mm 时，四家都没有可靠的断裂力。** 豆包和 Qwen 推杆销局部网格发生严重畸变，计算中止，失效标记不能视为销轴断裂。DeepSeek 和 Kimi 走完 160 mm 压头行程，出现软化但没有单元退出承载，末段踏面已近乎侧转。带实体间距约束的右偏复算中，豆包和 Qwen 也走完了 160 mm。数值中止的记录单独保留。
 
 [断裂附加试验方法](FRACTURE.md) · [逐案对照表](results/fracture/comparison.csv) · [论文试样回算](results/fracture/gauges.json) · [事件和峰值](results/fracture/summary.json) · [时程与单元记录](results/fracture/cases) · [低载荷和单元校验](results/fracture/validation.json) · [拉断验证](results/fracture/notch.json)
 
