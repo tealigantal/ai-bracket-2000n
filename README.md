@@ -72,6 +72,17 @@
 
 G1 的三条数值中止记录均因接触搜索保护而停止，整个工位都不参与比较。[中止原因和独立复核](FRACTURE.md#粗网格为什么会停算) · [第四档网格方案](FRACTURE.md#网格加到第四档) · [不同控制方式下的破坏位置](#换网格会改变最先坏的零件吗)
 
+**粗网格另做一次接触搜索复核。** 我们保留原有数值中止的三条升力记录及三条保压记录。另从零开始计算，把可能发生接触的零件对从每 64 步更新一次改为每 16 步一次。每一步仍检查接触，保护阈值、几何、材料和加载历程均保持不变。八次复核都走到 160 mm 行程上限。
+
+|粗网格，16 步更新|持续升力，单侧撕穿|保持 15 kN，单侧撕穿|
+|---|---:|---:|
+|豆包|[15.91 kN](results/fracture/ramp/cases/doubao-rapidG1.csv)|[5.28 ms](results/fracture/ramp/cases/doubao-pauseG1.csv)|
+|Qwen|[15.92 kN](results/fracture/ramp/cases/qwen-rapidG1.csv)|[5.32 ms](results/fracture/ramp/cases/qwen-pauseG1.csv)|
+|DeepSeek|[至约 16.90 kN 未见](results/fracture/ramp/cases/deepseek-rapidG1.csv)|[至 10.85 ms 未见](results/fracture/ramp/cases/deepseek-pauseG1.csv)|
+|Kimi|[16.11 kN](results/fracture/ramp/cases/kimi-rapidG1.csv)|[7.42 ms](results/fracture/ramp/cases/kimi-pauseG1.csv)|
+
+在网格对照图里选择带「粗网格复核」的试验可以单独查看。DeepSeek 在这两次粗网格复核中都没有单元退出。中网格的销孔撕穿结论在这里仍未复现。
+
 ### 2000 N 下位移相近，过载时也会一起撕穿吗
 
 看 DeepSeek 这份原稿。三档网格在 **2000 N** 时的踏面位移相差不到 **0.005 mm**。从零升力到 15 kN 后再保持 10 毫秒，三档都还没到行程限位，却出现两种状态。中网格已经撕穿一侧，推杆反力降到 8.27 kN。粗和细网格都没有单元退出承载，推杆反力仍有约 44 kN。
