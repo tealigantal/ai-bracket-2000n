@@ -1,0 +1,91 @@
+{
+  "assets": [
+    {
+      "file": "pedal-study-4k.mp4",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 604655913,
+      "sha256": "9c38a55cc5ae5a55cdd9f790ad1df5c2249d40fb76d0952a458f34571fd5d37f"
+    },
+    {
+      "file": "pedal-study-1080p.mp4",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 123971500,
+      "sha256": "12851f93bce8f93b7c58f21d4a737783cbe955952cdf0bf8fa7ce69c90283833"
+    }
+  ],
+  "release": "fracture-1",
+  "frames": 3600,
+  "fps": 24,
+  "seconds": 150,
+  "chapters": [
+    {
+      "name": "force",
+      "title": "同一脚力，不同破坏状态",
+      "first": 0,
+      "frames": 1008,
+      "source": "pedal-force-4k.mp4",
+      "source_sha256": "e4c5bc5bf30bf13bacdae6145d93f9515dfe487dfeeefd3268d97177be32a3bf",
+      "decoded_frames_sha256": "328c6887f9fa863ffdc849e8e345359c8032111c62ca056bd269cb4645d7fcf3"
+    },
+    {
+      "name": "design",
+      "title": "四份原稿与三档位移",
+      "first": 1008,
+      "frames": 384,
+      "source": "design-4k.mp4",
+      "source_sha256": "c8019d5fe54325d6ba0f86223369b58b60638aeccb4e0fd21dc613956ac9910b",
+      "decoded_frames_sha256": "d65e8ac3dc30a4ab220a77e9443a4a6f84c213c6bf259087b41126da2d8d2597"
+    },
+    {
+      "name": "hold",
+      "title": "停在 14 和 15 kN，再看推杆反力",
+      "first": 1392,
+      "frames": 528,
+      "source": "hold-4k.mp4",
+      "source_sha256": "3e9bcf486ed515e84fb1913981e805d0202460fb4cb8d7e84205bf8bbb8f47ce",
+      "decoded_frames_sha256": "ce7aec99e76545bca1a2f9da5bbe5f4e6cb141a3f41806d5dc11f04dadbf8c78"
+    },
+    {
+      "name": "compare",
+      "title": "相同压头行程下的四套踏板",
+      "first": 1920,
+      "frames": 384,
+      "source": "pedal-sync-4k.mp4",
+      "source_sha256": "3238d5521bd59bfe3e88b07a8c853b10299f41b37be5750425b3d3c2142d9c92",
+      "decoded_frames_sha256": "b4aeb6da79632939dc591bba5fbd93ea2d98068e26c39287bc7ce237d96aa7a6"
+    },
+    {
+      "name": "transfer",
+      "title": "踏板臂仍连着，力能传过去吗",
+      "first": 2304,
+      "frames": 672,
+      "source": "pedal-transfer-4k.mp4",
+      "source_sha256": "cefb0a55df474e1d0ee01b8c42658abf58cdcf35d2c6b5d7b80d1843b54024cd",
+      "decoded_frames_sha256": "90f71ca3976efa25c61f3f315bf6561eb9eba71aba21a4433548db0864dd4097"
+    },
+    {
+      "name": "mesh",
+      "title": "换网格，最先坏的零件变了",
+      "first": 2976,
+      "frames": 432,
+      "source": "mesh-4k.mp4",
+      "source_sha256": "b1b58b2090af305e2984cbb37735e08b025e99ebb512b9b42bc4e3d0d6960f6f",
+      "decoded_frames_sha256": "1df36f47f58fa52458d4035cf2d7d07fffb92575f32ca8d527d6dd9dc4dba48d"
+    },
+    {
+      "name": "limits",
+      "title": "哪里断了，哪里还连着",
+      "first": 3408,
+      "frames": 192,
+      "source": "limits-4k.mp4",
+      "source_sha256": "00fafd7adecf51a2157bef72f174bf5af01a1aae7ca930d444d483e7c9cb6e22",
+      "decoded_frames_sha256": "5fc961515bf61a68fbba82ce55500c4345e54ed406c403e63df333725217e5bc"
+    }
+  ],
+  "video": "H.264 BT.709",
+  "audio": "AAC 48 kHz synthesized stereo",
+  "timeline_sha256": "d80424ae69eeaf27f8273f4ce876aab65887fa9b330e587a8b53ea9114232417",
+  "chapters_text_sha256": "5acf9fc8c153e0a9822727c0af91fefd27079842ce256fe88eff334f33de9060"
+}

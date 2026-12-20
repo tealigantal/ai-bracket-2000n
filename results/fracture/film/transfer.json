@@ -1,0 +1,19 @@
+{
+  "asset": "pedal-transfer-4k.mp4",
+  "release": "fracture-1",
+  "sha256": "cefb0a55df474e1d0ee01b8c42658abf58cdcf35d2c6b5d7b80d1843b54024cd",
+  "bytes": 191290393,
+  "camera": "continuous",
+  "case": "deepseek-centre-main",
+  "branch": "hull/extended",
+  "timeline_sha256": "923a1d0e1717a8218cd475a6990dd10b74a3ba233e791aa9f8ead65bae520f94",
+  "frame_cache_signature": "55206439273c5ac010cd30fe77a57f5e94c8934c59e652fe376b08fc4889c00c",
+  "path_signature": "a4912bb67e0c1a49ad99debdb576c557e6184d30f34537c6d723bd2d4492cefe",
+  "width": 3840,
+  "height": 2160,
+  "frames": 672,
+  "seconds": 28,
+  "fps": 24,
+  "renderer": "Blender 4.5.17 Cycles",
+  "audio": "AAC simulated stereo 48 kHz"
+}

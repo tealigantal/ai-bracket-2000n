@@ -1,6 +1,10 @@
 # 四家 AI，给同一辆虚拟 MPV 设计制动踏板总成
 
-[**下载逐帧播放器**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-study.html) · [使用方法和关键帧](FRACTURE.md#逐帧查脚力和破坏位置) · [3600 帧读数表](results/fracture/film/study.csv) · [定格截图](results/fracture/film/monitor.png)
+[**150 秒 4K 正片**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/fracture-1/pedal-study-4k.mp4) · [**手机看 1080p**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/fracture-1/pedal-study-1080p.mp4) · [四个分段镜头](https://github.com/tealigantal/ai-bracket-2000n/releases/tag/fracture-1) · [逐帧播放器](https://github.com/tealigantal/ai-bracket-2000n/releases/download/fracture-1/pedal-study.html)
+
+这段试验从一根指针开始。**00:17** 看四套在同一脚力下的差别，**01:36** 跟着 DeepSeek 的推杆销看力怎么传过去，**02:04** 把同一份原稿换个网格再测。前 42 秒和后面的 28 秒各是一条连续镜头。全片分七章，4K 版 3840 × 2160，24 帧/秒。声音为合成演示。
+
+[播放器的仓库副本](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-study.html) · [使用方法和关键帧](FRACTURE.md#逐帧查脚力和破坏位置) · [3600 帧读数表](results/fracture/film/study.csv) · [定格截图](results/fracture/film/monitor.png)
 
 [**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
@@ -108,7 +112,7 @@ G1 的三条数值中止记录均因接触搜索保护而停止，整个工位�
 
 ### 脚力停在 14 kN 和 15 kN，结果一样吗
 
-用浏览器打开下载的 HTML。把下方 38 秒视频保存为 `panels.mp4`，和 HTML 放在同一文件夹可自动载入对应两节。点“只看数据”能查七节的 3600 帧。用左右键逐帧看脚力、位移和破坏状态，点“导出当前帧”保存这张表。
+将播放器与 4K 或 1080p 正片放在同一目录，保留原文件名，用浏览器打开 HTML。也可选择下方 38 秒节选，或点“只看数据”查全部七章。用左右键逐帧看脚力、位移和破坏状态，点“导出当前帧”保存这张表。
 
 [**38 秒视频，先看四份原稿，再看保压过程**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/panels.mp4) · [逐帧对照方法](FRACTURE.md#把镜头与试验逐帧对齐)
 

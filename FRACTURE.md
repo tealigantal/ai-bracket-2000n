@@ -736,7 +736,7 @@ python -B -m fracture.study_finish
 
 ### 逐帧查脚力和破坏位置
 
-[下载离线播放器](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-study.html)后用浏览器打开。它内嵌 3600 帧数据。点“只看数据”能查完整记录。把 [38 秒片段](results/fracture/film/panels.mp4) 和页面放在同一目录，保留原文件名即可同步看原稿和保压。片段对应第 1008 至 1919 帧，时间轴沿用总片时间。自动查找时检查文件名、分辨率和时长，手动“选择本地视频”时还会按字节数和 SHA-256 核对视频，文件留在本机。
+[下载离线播放器](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/film/pedal-study.html)后用浏览器打开。它内嵌 3600 帧数据。把 [150 秒 4K](https://github.com/tealigantal/ai-bracket-2000n/releases/download/fracture-1/pedal-study-4k.mp4) 或 [1080p](https://github.com/tealigantal/ai-bracket-2000n/releases/download/fracture-1/pedal-study-1080p.mp4) 视频与它放在同一文件夹，保留原文件名即可对着画面查任意帧。点“只看数据”能查完整记录。[分章时码和校验值](results/fracture/film/study.json)与[合成时逐帧核对程序](fracture/study_finish.py)一同公开。合辑用七段来源的解码像素与 4K 成片的 3600 帧逐一比对，手机版本从 4K 合辑缩放编码。把 [38 秒片段](results/fracture/film/panels.mp4) 和页面放在同一目录，保留原文件名即可同步看原稿和保压。片段对应第 1008 至 1919 帧，时间轴沿用总片时间。自动查找时检查文件名、分辨率和时长，手动“选择本地视频”时还会按字节数和 SHA-256 核对视频，文件留在本机。
 
 按空格播放和暂停，左右键逐帧查看，点击“导出当前帧”可保存含来源链接的 CSV。点击关键帧按钮查看下表中的读数。片段模式只开放有对应画面的按钮。
 
