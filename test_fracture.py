@@ -10,6 +10,31 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_fourth_grid_keeps_g2_schedule_and_patch(self):
+        from fracture import fourth
+        from fracture.columns import projection
+        fourth.check()
+        with fourth.registered():
+            self.assertEqual(fourth.rig.PROFILES['g4'].grid,4)
+            self.assertEqual(fourth.rig.PROFILES['hold15G4'].end(),141)
+        self.assertEqual(fourth.rig.PROFILES,fourth.BASE)
+        for n in fourth.rig.OFFICIAL:
+            mesh=projection(n,4)
+            self.assertEqual(mesh['total'],47280)
+            self.assertEqual({len(q[2]) for q in mesh['columns']},{8,32})
+
+    def test_columns_suppress_censored_events(self):
+        from fracture import columns as c
+        root=c.RESULT/'ramp'
+        rows=[r for r in c.load(root/'summary.json') if r['profile']=='coarse']
+        self.assertEqual(len(rows),4)
+        for r in rows:
+            data=c.record('rise',r['name'],1,'coarse',r,root)
+            self.assertEqual(data['stopped'],r['numerically_censored'])
+            if data['stopped']:
+                self.assertFalse(data['events'])
+                self.assertTrue(all(data[k] is None for k in ('first','cut','span','pin')))
+
     def test_face_and_travel_same_batch_use_previous_state(self):
         from fracture.force_ramp import Program
         from fracture.ramp_evidence import accepted_end

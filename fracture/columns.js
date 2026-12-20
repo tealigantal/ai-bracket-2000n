@@ -1,8 +1,13 @@
 'use strict';
 const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
 const tests={stroke:['压头推进','mm','压头行程',94],rise:['持续加力','kN','踏面正中脚力',15.94],
-             keep:['保持 15 kN','ms','达到设定力后',7.1]};
-const grid=['粗网格','中网格','细网格'];
+             keep:['保持 15 kN','ms','达到设定力后',7.1],
+             rise16:['持续加力 · 粗网格复核','kN','踏面正中脚力',15.94],
+             keep16:['保持 15 kN · 粗网格复核','ms','达到设定力后',7.1],
+             rise4:['持续加力 · G2 至 G4','kN','踏面正中脚力',15.94],
+             keep4:['保持 15 kN · G2 至 G4','ms','达到设定力后',7.1]};
+const grid=['粗网格','中网格','细网格','加密 G4'];
+const meshIndex=i=>i+(mode.endsWith('4')?1:0);
 let design='deepseek',mode='stroke',scene=[],choose,frame=0,at=0,upper=0,low=0,last;
 function element(tag,cls,content){
  const n=document.createElement(tag); if(cls)n.className=cls;
@@ -22,8 +27,8 @@ function graphic(tag,attrs){
 function section(i,model,record){
  const root=element('article'),top=element('div','pad top'),count=element('div','small');
  count.append(element('b','count',model.total.toLocaleString('en-US')),' 个实体');
- top.append(element('h2','',grid[i]),count);root.append(top);
- const svg=graphic('svg',{viewBox:'0 0 64 52',role:'group','aria-label':grid[i]+'销孔和推杆销投影'});
+ top.append(element('h2','',grid[meshIndex(i)]),count);root.append(top);
+ const svg=graphic('svg',{viewBox:'0 0 64 52',role:'group','aria-label':grid[meshIndex(i)]+'销孔和推杆销投影'});
  svg.setAttribute('tabindex','0');
  svg.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight ArrowUp ArrowDown');
  const defs=graphic('defs',{}),pattern=graphic('pattern',{id:'stripe'+i,width:1.16,height:1.16,
@@ -75,7 +80,7 @@ function section(i,model,record){
      const b=element('button','jump',fmt(marker,3));b.title='跳到'+label+'的计算步';
      b.onclick=()=>{stop();go(marker);if(key==='first')select(i)};
      cell.append(b);
-   }else cell.append(element('span','inactive',record.stopped?'中止前未见':'未观察到'));
+   }else cell.append(element('span','inactive',record.stopped?'不判读':'未观察到'));
    links.append(cell);
  }
  const inspect=element('div','inspect');root.append(inspect);
@@ -117,10 +122,16 @@ function detail(){
     if(gone)lost++;
     $('layers').children[l].className=(gone?'off ':'')+(l===layer?'selected':'');
  });
+ if(s.record.stopped){
+   s.inspect.textContent='只显示初始网格';
+   $('detail').textContent=data.labels[design]+'　/　'+grid[meshIndex(i)]+'　·　数值中止';
+   $('explain').textContent='单元 '+cell.ids[layer][0]+'　·　原始轨迹已保留，停止前后的事件均不参加比较。';
+   return;
+ }
  const txt=(cell.p===5?'推杆销':'踏板臂')+'　选中列 '+lost+' / '+cell.ids.length+' 层已退出';
  if(s.inspect.textContent!==txt)s.inspect.textContent=txt;
  const [eid,a,b]=cell.ids[layer],ev=s.events.get(eid);
- $('detail').textContent=data.labels[design]+'　/　'+grid[i]+'　·　'+(cell.p===5?'推杆销':'踏板臂')+
+ $('detail').textContent=data.labels[design]+'　/　'+grid[meshIndex(i)]+'　·　'+(cell.p===5?'推杆销':'踏板臂')+
   '　'+lost+' / '+cell.ids.length+' 层已退出';
  const range=v=>String(+v.toFixed(3));
  const label=ev?(ev.x<=limit?'已退出，发生在 ':'尚未退出，将在 ')+fmt(ev.x,4)+'　·　第 '+ev.s+' 步':'截至本次终点未退出';
@@ -130,6 +141,11 @@ function detail(){
 function paint(){
  $('read').textContent=fmt(at,3);$('seek').setAttribute('aria-valuetext',$('read').textContent);
  for(const {record:r,mutable,status,num,hint,i} of scene){
+   if(r.stopped){
+     status.textContent='数值中止';status.className='stat warn';num.textContent='不判读';
+     hint.textContent='仅显示初始网格，已排除该轨迹';
+     continue;
+   }
    const h=Math.min(at,r.end);
    const gone=r.events.filter(e=>e[1]<=h).map(e=>e[0]);
    const outside=r.outside.filter(x=>gone.includes(x)).length;
@@ -144,7 +160,7 @@ function paint(){
    num.textContent=gone.length+' 个退出';
    const suffix=outside?'　·　其中 '+outside+' 个在窗口外':'';
    hint.textContent=(at>r.end+1e-7?(r.stopped?'数值中止于 ':'已停在 ')+fmt(r.end,3):
-     '臂厚 '+2*(i+1)+' 层，销长 '+8*(i+1)+' 层')+suffix;
+     '臂厚 '+2*(meshIndex(i)+1)+' 层，销长 '+8*(meshIndex(i)+1)+' 层')+suffix;
  }
  detail();
 }
@@ -157,7 +173,7 @@ function play(){
    const ratio=Math.min(1,(now-last)/12400);
    let t=ratio;
    if(mode==='stroke')t=ratio<.2?ratio*1.65:ratio<.8?.33+(ratio-.2)*.53:.648+(ratio-.8)*1.76;
-   if(mode==='rise')t=ratio<.22?ratio*3.5:.77+(ratio-.22)*(.23/.78);
+   if(mode.startsWith('rise'))t=ratio<.22?ratio*3.5:.77+(ratio-.22)*(.23/.78);
    go(low+t*(upper-low));if(ratio<1)frame=requestAnimationFrame(advance);else stop();
  }
  frame=requestAnimationFrame(advance);
@@ -165,15 +181,16 @@ function play(){
 function load(reset=true){
  const rows=data.runs[mode][design];const entry=tests[mode];
  $('cards').replaceChildren();choose=null;
- scene=rows.map((r,i)=>section(i,data.mesh[design][i],r));
+ scene=rows.map((r,i)=>section(i,data.mesh[design][meshIndex(i)],r));
  for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.key===design);
- low=mode==='keep'?Math.min(0,Math.floor(Math.min(...rows.map(q=>q.first??0)))):0;
+ low=mode.startsWith('keep')?Math.min(0,Math.floor(Math.min(...rows.map(q=>q.first??0)))):0;
  upper=mode==='stroke'?160:Math.ceil(Math.max(...rows.map(q=>q.end))*10)/10;
  $('seek').min=low;$('seek').max=upper;$('seek').step=.001;
  $('unit').textContent=entry[2];$('zero').textContent=fmt(low,0);$('upper').textContent=fmt(upper,1);
  $('message').textContent=mode==='stroke'?'三次都按同一压头行程对齐。首次退出和单侧撕穿的数字可跳转到对应积分步。':
-  (mode==='rise'?'三组都从零加力，平滑起步后每毫秒加 200 N。':'脚力升到 15 kN 后保持，从达到设定值开始计时。')+
-  '各组到达行程上限或计算停止后保留末态。';
+  (mode.startsWith('rise')?'三组都从零加力，平滑起步后每毫秒加 200 N。':'脚力升到 15 kN 后保持，从达到设定值开始计时。')+
+  (mode.endsWith('16')?'粗网格每 16 步重建接触候选，中、细网格仍用原记录。':'')+
+  '到达行程上限后保留末态。数值中止的工位只显示初始网格。';
  const initial=rows.findIndex(r=>r.events.length>0&&!r.outside.length);
  select(initial<0?1:initial);go(reset?entry[3]:at);
 }

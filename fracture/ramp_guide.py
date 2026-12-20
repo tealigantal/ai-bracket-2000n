@@ -1,7 +1,8 @@
 """A separate reading guide for externally imposed pedal force, in solver time."""
 from .force_ramp import ROOT
 from .force_levels import HOLDS,ORDER
-from .contact_refresh import PROFILES,CROSS,REFERENCE
+from .fourth import PROFILES,CROSS
+from .contact_refresh import REFERENCE
 from . import unload
 from .evidence import load
 from .tracking import NAMES
@@ -12,6 +13,7 @@ MODE={'rise':'基准速率','slow':'速率减半','slower':'四分之一速率',
       'step':'时间步缩短','right':'右偏 35 mm','hold14':'14 kN 保压','hold15':'15 kN 保压'}
 MODE.update({k:f'{n/1000:g} kN 保压' for n,k in HOLDS.items()})
 MODE[unload.KEY]='14 kN 后卸载'
+MODE['g4']='加密网格 G4'
 MODE['rapidG1']='粗网格 · 每 16 步更新接触候选'
 MODE.update({k:'15 kN 保压 · '+MODE[src] for k,src in CROSS.items()})
 STOPS={'time':'程序到时','stroke':'踏面到行程','arm_span':'整臂路径中断','shoe_free':'踏面路径中断',
@@ -175,7 +177,8 @@ def render():
             line()
             table(['网格',*LABEL.values()],
                   [[f'G{PROFILES[key].grid}',*[at_plateau(15000,k,key) for k in NAMES]]
-                   for key in ('hold15G1','hold15','hold15G3')])
+                   for key in ('hold15G1','hold15','hold15G3','hold15G4')
+                   if key!='hold15G4' or any(group(key))])
     for profile,prg in PROFILES.items():
         current=list(group(profile))
         if not current:continue
@@ -244,7 +247,7 @@ def render():
     line('每格为首次局部破坏与单侧撕穿时施加的力，单位 kN。中止后不补数字。保持几何及假设材料不变。')
     line()
     data=[]
-    for profile in ['coarse','rise','fine','step','slow','slower']:
+    for profile in ['coarse','rise','fine','g4','step','slow','slower']:
         a=list(group(profile))
         if not a:continue
         by={r['name']:r for r in a}

@@ -42,6 +42,16 @@ async function test(){
              if(n.scrollWidth>n.clientWidth+2)throw Error('Overflow '+n.className);
            for(const s of scene){
              const r=s.record;
+             const g=s.i+(id.endsWith('4')?2:1);
+             if(!s.cells.every(c=>c.ids.length===g*(c.p===0?2:8)))throw Error('Wrong mesh for '+r.source);
+             if(r.stopped){
+               if(r.events.length||r.cut!=null||r.first!=null||s.root.querySelector('.jump'))throw Error('Censored event');
+               go(r.end);select(s.i);
+               if(s.num.textContent!=='不判读'||s.status.textContent!=='数值中止'||
+                  !$('detail').textContent.includes('数值中止'))throw Error('Censored result shown');
+               checked.push(r.source);
+               continue;
+             }
              const list=full?[low,...new Set(r.events.map(d=>d[1])),r.end]:[low,r.end];
              for(const v of list){
                go(v);
@@ -70,6 +80,17 @@ async function test(){
      if(w===1520||w===390){
        const target=w===1520&&poster&&!preview?path.join(root,'hull/columns.png'):path.join(local,'columns-'+w+'.png');
        await p.screenshot({path:target,fullPage:true});
+       if(w===1520&&poster&&!preview&&await p.locator('#test option[value="rise"]').count()){
+         await p.locator('#test').selectOption('rise');
+         await p.evaluate(()=>{
+           go(16.2);select(1);document.activeElement.blur();
+           if(design!=='deepseek'||scene[0].record.first!==null||
+              !(scene[1].record.cut<=at)||scene[2].record.first!==null||
+              scene.some(s=>s.record.stopped||s.record.end<at))throw Error('Force comparison');
+         });
+         await p.screenshot({path:path.join(root,'hull/columns-rise.png'),fullPage:true});
+         await p.locator('#test').selectOption('stroke');
+       }
      }
    }
    if(errors.length)throw Error(errors.join('\n'));

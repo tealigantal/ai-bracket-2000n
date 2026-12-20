@@ -4,7 +4,7 @@
 
 [**下载 1080p 录屏**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/pedal-bench.mp4) · [**离线交互试验台**](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/report.html) · [成绩截图](results/summary.png) · [整个仓库 ZIP](https://github.com/tealigantal/ai-bracket-2000n/archive/refs/heads/main.zip)
 
-[脚力与破坏](#多大的脚力能踩断) · [五档保压](#脚力保持不变多久会撕穿) · [14.50 kN 分组](#1450-kn-持续-16-毫秒四套还在传力吗) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#换网格会改变最先坏的零件吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)
+[脚力与破坏](#多大的脚力能踩断) · [五档保压](#脚力保持不变多久会撕穿) · [14.50 kN 分组](#1450-kn-持续-16-毫秒四套还在传力吗) · [保持力和推杆反力](#脚力还在推杆还能传多少力) · [网格影响](#同一份-deepseek-设计换网格还会撕穿吗) · [推杆销脱开](#继续压销会不会从裂口里跑出来) · [四家设计及预算](#原稿成本与强度对照) · [标准与适用范围](#试验依据及边界)
 
 [920 行时程 CSV](results/history.csv) · [主试验和逐档补测核验](results/audit.json) · [原始题面](brief.txt) · [建模和计价方法](METHOD.md) · [完整复算步骤](REPRODUCE.md)
 
@@ -38,6 +38,23 @@
 [同角度 4K 原图](results/fracture/film/same-force.png) · [相机和数据说明](FRACTURE.md#同角度查看-1594-kn) · [可旋转网格效果图](results/fracture/ramp/inspect.png)
 
 下载 HTML 后在浏览器打开。选 500 N、1500 N 或 2 kN 查看踏面位移。选某一家的“孔边撕穿”可定格四个工位，切到“整套总成”看变形。**力和破坏读自积分步，几何在相邻快照之间插值**，不同工位到行程后分别停止。数值模型没有实测标定的断裂参数、真实焊缝、鞋底和车辆止挡。
+
+### 同一份 DeepSeek 设计，换网格还会撕穿吗
+
+**正踩持续加力，DeepSeek 只有中网格观察到单侧撕穿。** 粗、细网格都达到 160 mm 的行程上限，期间出现软化，没有单元退出。这个差异直接影响能否报出撕穿力。豆包、Qwen 和 Kimi 在中、细网格都撕穿了，具体载荷也有变化。
+
+|孔边单侧撕穿|G1 · 1,848 个实体|G2 · 8,424 个实体|G3 · 22,608 个实体|
+|---|---:|---:|---:|
+|豆包|数值中止|[15.85 kN](results/fracture/ramp/cases/doubao-rise.csv)|[16.02 kN](results/fracture/ramp/cases/doubao-fine.csv)|
+|Qwen|数值中止|[15.86 kN](results/fracture/ramp/cases/qwen-rise.csv)|[16.02 kN](results/fracture/ramp/cases/qwen-fine.csv)|
+|DeepSeek|[至 16.91 kN 未见](results/fracture/ramp/cases/deepseek-coarse.csv)|[16.13 kN](results/fracture/ramp/cases/deepseek-rise.csv)|[至 17.00 kN 未见](results/fracture/ramp/cases/deepseek-fine.csv)|
+|Kimi|数值中止|[16.02 kN](results/fracture/ramp/cases/kimi-rise.csv)|[16.11 kN](results/fracture/ramp/cases/kimi-fine.csv)|
+
+打开[离线网格对照图](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/hull/columns.html)，选「持续加力」和 DeepSeek，拖到 **16.20 kN**。下图中间的红色带表示这些位置沿厚度的所有单元都已退出，左、右两栏均为 0 个退出。颜色叠在原形上，实际变形请看三维观察台。
+
+![同一份 DeepSeek 原稿在相同的 16.20 kN 脚力下，只有中间一格出现贯穿孔边的退出带](results/fracture/hull/columns-rise.png)
+
+G1 的三条数值中止记录均因接触搜索保护而停止，整个工位都不参与比较。[中止原因和独立复核](FRACTURE.md#粗网格为什么会停算) · [第四档网格方案](FRACTURE.md#网格加到第四档) · [不同控制方式下的破坏位置](#换网格会改变最先坏的零件吗)
 
 ### 两家的先后顺序可信吗
 

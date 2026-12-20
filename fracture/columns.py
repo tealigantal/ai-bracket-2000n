@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from .evidence import RESULT,load
-from .force_levels import PROFILES
+from .fourth import PROFILES
 from .series import Config,travel
 from .topology import geometry
 
@@ -19,11 +19,13 @@ HERE=Path(__file__).parent
 PAGE=RESULT/'hull'/'columns.html'
 LABELS={'doubao':'豆包','qwen':'Qwen','deepseek':'DeepSeek','kimi':'Kimi'}
 SETS={'stroke':('coarse','main','fine'),'rise':('coarse','rise','fine'),
-      'keep':('hold15G1','hold15','hold15G3')}
+      'keep':('hold15G1','hold15','hold15G3'),
+      'rise16':('rapidG1','rise','fine'),'keep16':('pauseG1','hold15','hold15G3'),
+      'rise4':('rise','fine','g4'),'keep4':('hold15','hold15G3','hold15G4')}
 BOUNDS=(49,101,-26,26)
 
 
-@lru_cache(maxsize=12)
+@lru_cache(maxsize=16)
 def projection(name,g):
     m,p,_=geometry(name,g)
     # Keep the 52 x 52 mm square about the output hole at the same scale.
@@ -52,6 +54,8 @@ def projection(name,g):
 
 
 def record(mode,name,g,profile,r,root):
+    if mode.endswith('16'):mode=mode[:-2]
+    if mode.endswith('4'):mode=mode[:-1]
     key=r['case']
     assert r['grid']==g
     source=root/'cases'/(key+'.json')
@@ -75,6 +79,11 @@ def record(mode,name,g,profile,r,root):
         end=r['accepted_until_ms']-81. if mode=='keep' else r['observed_N']/1000.
         stopped=bool(r['numerically_censored'])
         count=r['deleted']
+    if stopped:
+        # Retain the mesh for inspection. None of the interrupted trajectory
+        # is admissible in the visual comparison, even before its stop.
+        return dict(first=None,cut=None,span=None,pin=None,events=[],outside=[],
+                    end=round(end,7),stopped=True,source=source.relative_to(RESULT).as_posix())
     def marker(e):
         if e is None:return None
         v=scale(e['step'])
@@ -121,10 +130,14 @@ def make(only=None):
         rows={row['case']:row for row in load(root/'summary.json')}
         keys={n:[n+('-centre-' if mode=='stroke' else '-')+p for p in profiles] for n in LABELS}
         if any(k not in rows for names in keys.values() for k in names):continue
-        runs[mode]={n:[record(mode,n,g,p,rows[k],root) for g,(p,k) in enumerate(zip(profiles,ks),1)]
+        start=2 if mode.endswith('4') else 1
+        if start==2:
+            for n in LABELS:
+                if len(meshes[n])==3:meshes[n].append(projection(n,4))
+        runs[mode]={n:[record(mode,n,g,p,rows[k],root) for g,(p,k) in enumerate(zip(profiles,ks),start)]
                     for n,ks in keys.items()}
     assert 'stroke' in runs
-    assert all([m['total'] for m in ms]==[1848,8424,22608] for ms in meshes.values())
+    assert all([m['total'] for m in ms]==[1848,8424,22608,47280][:len(ms)] for ms in meshes.values())
     return dict(mesh=meshes,labels=LABELS,runs=runs,box=BOUNDS)
 
 
