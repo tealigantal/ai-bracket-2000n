@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>撤掉脚力以后 · 四组踏板回弹观察</title>
+<style>
+:root{color-scheme:dark;--base:#09131d;--fg:#ecf5ff;--quiet:#acc3cf;--dim:#254151;--up:#72ead5;--down:#ffb65b;--chart:#101f2b}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--base);font:16px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1440px;margin:auto;padding:26px clamp(14px,3vw,46px)}button,input{font:inherit;accent-color:var(--up)}
+button{border:1px solid #385467;color:inherit;background:#142a39;border-radius:6px;padding:7px 13px;cursor:pointer;white-space:nowrap}button:hover{border-color:var(--up)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px} button[aria-pressed=true]{background:var(--up);color:#0c2229;font-weight:bold}
+small,footer,.sub{font-size:.9em;color:var(--quiet)}b,strong,output,h1{font-weight:700}
+h1{font-size:clamp(1.62rem,2.38vw,2.35rem);line-height:1.26;margin:.2em 0}
+.eyebrow{color:var(--up);font:700 .84em/1.6 Consolas,monospace;letter-spacing:.08em}
+header,nav,.pair,.band,footer,.legend,.strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{align-items:end;margin-bottom:17px}
+nav{padding:11px 0;border-block:1px solid var(--dim);justify-content:flex-start;gap:7px}
+#presets{display:flex;gap:5px;flex-wrap:wrap}output{display:block;font-size:1.56em;min-width:6em;color:white}
+input{min-width:132px;flex:1;cursor:pointer;margin:0 12px}
+.pair{margin:14px 0 12px;font-size:1.08em;justify-content:flex-start;gap:24px}
+.pair b{margin-left:7px}.up{color:var(--up)}.down{color:var(--down)}
+#reset{margin-left:auto}.legend{font-size:.93em;color:var(--quiet)}
+.panel{background:var(--chart);border:1px solid var(--dim);border-radius:9px;overflow:hidden}
+svg{display:block;width:100%;height:clamp(300px,28vw,392px);font-size:14px}
+.key{display:inline-block;width:16px;height:3px;vertical-align:middle;background:var(--ink);margin-right:8px}
+.strip{padding:10px 15px;border-top:1px solid var(--dim);color:var(--quiet);font-size:.92em}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin:14px 0 0;font-size:1.065em}
+td,th{text-align:right;padding:9px 11px;border-bottom:1px solid var(--dim)}th:first-child,td:first-child{text-align:left}
+th{font-size:.88em;color:var(--quiet);font-weight:500}th:first-child{width:17%}
+td:first-child{border-left:3px solid var(--ink);padding-left:12px}
+td button{font-weight:650;color:var(--ink);padding:4px 10px;background:transparent;border-color:transparent}
+td button[aria-pressed=true]{background:var(--ink);color:#0a1a28}
+td strong{color:#fff}tr.chosen{background:#152c3a}
+#summary{margin:14px 0 10px;font-size:1em}footer{align-items:start;gap:5px}
+footer div{max-width:94ch}footer p{margin:3px 0}
+@media(max-width:920px){
+ body{font-size:14px}main{padding-top:15px}nav{gap:5px}nav button{padding:6px 9px}
+ td,th{padding:7px 3px}td:first-child{padding-left:6px}td button{padding:4px 3px}
+ #csv{font-size:.92em}
+}
+@media(max-width:690px){
+ header{gap:4px}header .eyebrow:last-child{display:none}nav input{width:40%;margin-right:3px}nav #presets{flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px}
+ nav button{padding:6px 8px}.pair{gap:6px 12px;font-size:.97em}.pair b{margin-left:4px}.pair button{font-size:12px;padding:5px 7px}
+ svg{font-size:12px;height:276px}#reset{margin-left:0}.strip{padding:9px 10px;gap:5px}
+ table,tbody{display:block}thead{display:none}tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ tr{display:block;border:1px solid var(--dim);background:var(--chart);padding:7px;border-top:3px solid var(--ink);border-radius:5px}
+ td,td:first-child{display:flex;align-items:center;justify-content:space-between;padding:3px 0;border:none;font-size:.93em;gap:2px}
+ td:first-child{margin-bottom:5px;border-bottom:1px solid var(--dim);padding-bottom:6px;font-size:1.05em}
+ td:before{content:attr(data-label);font-size:.9em;color:var(--quiet)}td:first-child:before{display:none}td:first-child:after{content:"mm";font-size:.85em;color:var(--quiet)}
+}
+@media(max-width:355px){tbody{grid-template-columns:1fr}}
+</style>
+<main>
+<header><div><div class="eyebrow">PEDAL TEST　/　14 kN　/　LOAD &amp; RELEASE</div>
+<h1>松开脚，踏板回到原位了吗？</h1>
+<div class="sub">同一套踏板，比较加力和撤力时的两次位移。选中一家可突出它的曲线。</div></div>
+<div class="eyebrow">正踩　/　中网格　/　虚拟试验</div></header>
+<nav aria-label="对照脚力"><output for="force" id="read"></output><input id="force" aria-label="脚力，单位牛顿" type="range" min="0" max="14000" step="10" value="2000"><div id="presets"></div></nav>
+<div class="pair"><span class="up">加力时<b id="a"></b></span><span class="down">撤力时<b id="b"></b></span><span class="sub" id="note"></span><button id="reset" type="button">看四家</button></div>
+<section class="panel" aria-label="脚力和四套踏板位移随时间的变化">
+<svg id="chart" role="img" aria-label="上图为指定脚力，下图是四套试样的踏面位移。两条竖线指示相同脚力在加力和撤力时的时刻。"></svg>
+<div class="strip"><div class="legend" id="legend"></div><span>阴影为最后 20 ms，仍在观察余振</span></div>
+</section>
+<table aria-label="各套踏板的同力对照及末段位移，单位毫米"><thead><tr><th>设计　/　mm</th><th class="up">加力时</th><th class="down">撤力时</th><th>同力位移差</th><th>撤力至零</th><th>末段均值</th><th>末段极差</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="summary"></p>
+<footer><div><p>每次都从未受损的数值副本开始。升到 14 kN，保持 60 ms，再按相反的顺序撤力。212 ms 后脚力为零，夹具和约束保持不变。</p>
+<p>读数按相邻批末位移线性插值。末段均值取 312 至 332 ms 位移的时间平均，极差为这 20 ms 的最大值减最小值。没有实测材料标定，不能据此认定永久变形或真实车辆性能。</p></div>
+<button type="button" id="csv">导出当前读数</button></footer>
+</main>
+<script id="data" type="application/json">__VALUES__</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const {series,forces,fields}=JSON.parse($('data').textContent);
+const palette=['#65dfca','#7bb8ff','#ffb25b','#d9a2ff'];
+const labels=['加力时','撤力时','同力差','撤力至零','末段均值','末段极差'];
+let chosen=-1,force=2000,left,right,graph;
+function command(t){
+ const v=Math.max(0,Math.min(t,212-t));
+ if(v>=12)return Math.min(14000,200*(v-6));
+ return 100*(v-12/Math.PI*Math.sin(Math.PI*v/12));
+}
+function moments(f){
+ let time=6+f/200;
+ if(!f)time=0;
+ else if(f<1200){
+  let a=0,b=12;
+  for(let j=0;j<47;j++){
+   const t=(a+b)/2;
+   if(command(t)<f)a=t;else b=t;
+  }
+  time=(a+b)/2;
+ }
+ return [time,212-time];
+}
+function displacement(s,t){
+ if(t<=0)return 0;
+ let l=0,h=s.t.length-1;
+ while(h-l>1){
+  const m=(l+h)>>1;
+  if(s.t[m]<=t)l=m;else h=m;
+ }
+ return s.z[l]+(s.z[h]-s.z[l])*(t-s.t[l])/(s.t[h]-s.t[l]);
+}
+function node(tag,parent,cls,text){
+ const v=document.createElement(tag);parent.append(v);
+ if(cls)v.className=cls;
+ if(text!=null)v.textContent=text;
+ return v;
+}
+for(const f of forces){
+ const btn=node('button',$('presets'),'',(f/1000).toString()+' kN');
+ btn.dataset.force=f;btn.onclick=()=>show(f);
+}
+const body=series.map((s,i)=>{
+ const legend=node('span',$('legend'));legend.style.setProperty('--ink',palette[i]);
+ node('i',legend,'key');legend.append(s.label);
+ const tr=node('tr',$('rows'));tr.style.setProperty('--ink',palette[i]);
+ const b=node('button',node('td',tr),'',s.label);
+ b.onclick=()=>focusRow(i===chosen?-1:i);
+ const cells=labels.map((label,j)=>{
+  const d=node('td',tr,['up','down'][j]||'');d.dataset.label=label;return d;
+ });
+ return {b,tr,cells};
+});
+const fg='#cedfea',quiet='#a4bdc9',dim='#2a4454',up='#72ead5',down='#ffb65b';
+function svg(parent,tag,attrs,txt){
+ const s=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [key,x] of Object.entries(attrs))s.setAttribute(key,x);
+ if(txt!=null)s.textContent=txt;
+ parent.append(s);return s;
+}
+function line(g,x1,y1,x2,y2,stroke,width=1,dash){
+ const q=svg(g,'line',{x1,y1,x2,y2,stroke,'stroke-width':width});
+ if(dash)q.setAttribute('stroke-dasharray',dash);return q;
+}
+function draw(){
+ const canvas=$('chart'),w=canvas.clientWidth,h=canvas.clientHeight;
+ canvas.setAttribute('viewBox','0 0 '+w+' '+h);canvas.replaceChildren();
+ const compact=w<540,l=compact?32:60,r=w-(compact?19:32);
+ const hi=40,hinge=Math.round(h*.317),mid=hinge+34,bottom=h-34;
+ const high=Math.ceil(Math.max(...series.map(s=>Math.max(...s.z)))/10)*10;
+ const low=Math.min(0,Math.floor(Math.min(...series.map(s=>Math.min(...s.z)))/10)*10);
+ const X=t=>l+t/332*(r-l),Y=z=>bottom-(bottom-mid)*(z-low)/(high-low);
+ const F=f=>hinge-(hinge-hi)*f/14000;
+ const text=(x,y,txt,anchor='middle',fill=quiet)=>svg(canvas,'text',{x,y,'text-anchor':anchor,fill},txt);
+ svg(canvas,'rect',{x:X(312),y:mid,width:r-X(312),height:bottom-mid,fill:'#203e50'});
+ for(const [x,z,title] of [[0,76,'加力'],[76,136,'保持'],[136,212,'撤力'],[212,332,compact?'零脚力':'脚力归零后观察 120 ms']]){
+  text(X((x+z)/2),22,title,'middle',fg);
+ }
+ for(const t of [0,76,136,212,332]){
+  const x=X(t);line(canvas,x,hi,x,bottom,dim,1,'4 4');
+  text(x,bottom+22,String(t));
+ }
+ text(X(compact?268:270),bottom+22,'ms');
+ for(const f of [0,14000]){
+  line(canvas,l,F(f),r,F(f),dim);
+  text(l-7,F(f)+4,f?'14':'0','end');
+ }
+ text(8,21,'kN','start',fg);text(8,mid-12,'mm','start',fg);
+ for(let k=low;k<=high;k+=high-low>50?20:10){
+  line(canvas,l,Y(k),r,Y(k),dim);
+  text(l-7,Y(k)+4,k,'end');
+ }
+ if(high%20&&high-low>50)line(canvas,l,Y(high),r,Y(high),dim);
+ const points=(times,y)=>times.map((t,j)=>(j?'L':'M')+X(t).toFixed(2)+' '+y(t,j).toFixed(2)).join(' ');
+ const law=points(Array.from({length:665},(_,i)=>i*.5),t=>F(command(t)));
+ svg(canvas,'path',{d:law,stroke:'#e4f0fa',fill:'none','stroke-width':2});
+ const paths=series.map((s,i)=>{
+  const d=points(s.t.map(x=>Math.min(332,x)),(t,j)=>Y(j===s.t.length-1?displacement(s,332):s.z[j]));
+  return svg(canvas,'path',{d,stroke:palette[i],fill:'none','stroke-width':2.3,'stroke-linejoin':'round'});
+ });
+ const live=svg(canvas,'g',{});
+ graph={X,Y,F,hi,bottom,paths,live};
+ focusRow(chosen);
+}
+function focusRow(i){
+ chosen=i;body.forEach(({tr,b},j)=>{
+  b.setAttribute('aria-pressed',String(i===j));tr.classList.toggle('chosen',i===j);
+  const path=graph.paths[j];path.setAttribute('opacity',i===-1||i===j?1:.22);
+  path.setAttribute('stroke-width',i===j?3.1:2.3);
+ });
+ show(force);
+}
+function values(){
+ return series.map(s=>{
+   const u=displacement(s,left),v=displacement(s,right);
+   return [s.name,force,left,right,u,v,v-u,s.zero,s.tail,s.span,s.file];
+ });
+}
+function show(value){
+ force=value;[left,right]=moments(force);
+ $('force').value=force;$('read').textContent=(force/1000).toFixed(2)+' kN';
+ $('force').setAttribute('aria-valuetext',force+' 牛顿');
+ $('a').textContent=left.toFixed(2)+' ms';$('b').textContent=right.toFixed(2)+' ms';
+ $('note').textContent=force===0?'最初位置与刚撤到零时的位置':force===14000?'开始保持与结束保持的时刻':'两点间经历了相同的 14 kN 保持过程';
+ for(const btn of $('presets').children)btn.setAttribute('aria-pressed',String(+btn.dataset.force===force));
+ const {X,Y,F,hi,bottom,live}=graph;live.replaceChildren();
+ const dot=(x,y,c,r)=>svg(live,'circle',{cx:x,cy:y,r,fill:c,stroke:'#09131d','stroke-width':1.3});
+ for(const [t,c] of [[left,up],[right,down]]){
+   line(live,X(t),hi-5,X(t),bottom,c,1.4,'4 4');dot(X(t),F(force),c,4.8);
+   series.forEach((s,i)=>{if(chosen<0||chosen===i)dot(X(t),Y(displacement(s,t)),palette[i],4.3)});
+ }
+ for(const [i,row] of values().entries()){
+   const fields=row.slice(4,10);
+   for(const [j,x] of fields.entries())body[i].cells[j].textContent=x.toFixed(j===5?4:3);
+ }
+ $('summary').textContent='同力位移差取撤力时的位移减去加力时的位移。脚力刚到零的瞬间和 120 ms 后的状态可能不同。';
+}
+function csv(){
+ const rows=values().map(r=>r.map((v,k)=>k>1&&k<10?v.toFixed(7):v));
+ return [fields,...rows].map(row=>row.join(',')).join('\n')+'\n';
+}
+$('reset').onclick=()=>focusRow(-1);
+$('force').oninput=e=>show(+e.target.value);
+$('csv').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));
+ a.download='pedal-'+force+'N.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+window.addEventListener('resize',draw);draw();
+</script>
+</html>

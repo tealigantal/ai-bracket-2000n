@@ -10,6 +10,28 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_mirrored_force_inversion_and_spring(self):
+        from fracture.rebound import LAW,pair,csv_text
+        self.assertEqual(pair(0),(0.,212.))
+        self.assertEqual(pair(2000),(16.,196.))
+        self.assertEqual(pair(14000),(76.,136.))
+        with self.assertRaises(ValueError):pair(-1)
+        with self.assertRaises(ValueError):pair(14001)
+        last=-1
+        for f in [0.,.1,50,500,1199.99,1200.,1400,2000,13999.9,14000.]:
+            a,b=pair(f)
+            self.assertGreater(a,last)
+            self.assertAlmostEqual(a+b,212.)
+            np.testing.assert_allclose(LAW.target([a,b]),[f,f],atol=1.e-7)
+            last=a
+        t=np.arange(0,332.125,.125)
+        ctrl=dict(name='spring',t=t,z=LAW.target(t)/1000,
+                  zero=0.,tail=0.,span=0.,file='spring')
+        for line in csv_text(dict(series=[ctrl])).splitlines()[1:]:
+            x=line.split(',')
+            self.assertAlmostEqual(float(x[4]),float(x[5]),places=6)
+            self.assertEqual(float(x[6]),0.)
+
     def test_fourth_grid_keeps_g2_schedule_and_patch(self):
         from fracture import fourth
         from fracture.columns import projection

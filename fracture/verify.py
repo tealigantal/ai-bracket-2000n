@@ -138,6 +138,9 @@ def audit():
         from .ramp_evidence import verify as check_applied
         check_plateaus()
         check_applied()
+    if (RESULT/'ramp'/'rebound.html').is_file():
+        from .rebound import build as check_matched
+        check_matched()
     if (RESULT/'reach').is_dir():
         from .reach import build as check_reach
         check_reach()
@@ -175,6 +178,9 @@ def audit():
     if (RESULT/'film'/'designs.json').is_file():
         from .catalogue import verify as check_catalogue
         check_catalogue()
+    if (RESULT/'film'/'ligaments.json').is_file():
+        from .ligaments import build as check_connections
+        check_connections()
     if (RESULT/'film'/'same-force.json').is_file():
         from .force_plate import verify as check_plate
         check_plate()

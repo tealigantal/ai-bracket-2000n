@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),source=JSON.parse($('records').textConte
 const {fps,frames,names,keys,chapters,files}=source;
 const video=$('screen'),last=frames.length-1;
 const short=['同力巡视','四家原稿','保持脚力','同程对比','推杆脱开','网格对照','试验结论'];
-const marks=[['15.94 kN 同力',408],['原稿和预算',48*fps],['保持 7.10 ms',75*fps],
+const marks=[['15.94 kN 同力',408],['豆包两处缺口',808],['原稿和预算',48*fps],['保持 7.10 ms',75*fps],
              ['压头 80.10 mm',2141],['Qwen 只剩表层',2142],['确认销臂分开',96*fps+495],['三种网格 94 mm',135*fps]];
 const phases={loading:'加载中',no_onset:'未触发损伤',peak_reached:'已到峰值',damage:'已触发软化',
  damage_onset:'已触发软化',local_loss:'局部破坏',loss:'局部破坏',one_side_open:'单侧撕穿',
@@ -35,6 +35,7 @@ function getView(i){
     tones=a.map(r=>keyState(r[2]));
     note=(pause?'相机在移动，四个工位保持在同一模拟时刻。':'平滑起步后每毫秒加力 200 N。')+
          '模拟时间 '+fixed(t,3)+' ms。'+(a.some(r=>r[3])?'星号表示该工位已到行程，保留末态。':'位移取踏面加载区。');
+    if(i===808)note='豆包销孔左侧有 12 个单元退出，已经贯穿。右侧新增 8 个退出单元，缺口还没到外缘。';
     break;
   }
   case 'design':{
