@@ -13,7 +13,7 @@ from .cinema import array
 from .evidence import DIAG,load,dump
 from .faces import separate
 from .force_ramp import WORK,ROOT,signature,LIMIT
-from .force_levels import PROFILES,CROSS
+from .contact_refresh import PROFILES,CROSS
 from .model import PARTS
 from .payload import pack
 from .ramp_balance import balance,validate_centroid

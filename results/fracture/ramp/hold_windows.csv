@@ -11,6 +11,10 @@ window_ms,cap_N,name,case,elapsed_ms,shoe_mm,reaction_at_ms,fork_kN,state_at_las
 0.0,14500,qwen,qwen-hold14500N,0.0,39.405133,-0.0909032,56.3172099,damage,0,no,no
 0.0,14500,deepseek,deepseek-hold14500N,0.0,44.520704,-0.0909032,56.1135342,damage,0,no,no
 0.0,14500,kimi,kimi-hold14500N,0.0,26.408019,-0.0909032,56.0607886,damage,0,no,no
+0.0,14750,doubao,doubao-hold14750N,0.0,44.48063,-0.14198735,57.340426,damage,0,no,no
+0.0,14750,qwen,qwen-hold14750N,0.0,44.509602,-0.14198735,57.2199041,damage,0,no,no
+0.0,14750,deepseek,deepseek-hold14750N,0.0,50.596017,-0.14198735,57.0992598,damage,0,no,no
+0.0,14750,kimi,kimi-hold14750N,0.0,30.57134,-0.14198735,56.860246,damage,0,no,no
 0.0,15000,doubao,doubao-hold15,0.0,50.013355,-0.1930715,57.9515299,damage,0,no,no
 0.0,15000,qwen,qwen-hold15,0.0,50.036377,-0.1930715,57.9064488,damage,0,no,no
 0.0,15000,deepseek,deepseek-hold15,0.0,57.131146,-0.1930715,58.1392943,damage,0,no,no
@@ -27,6 +31,10 @@ window_ms,cap_N,name,case,elapsed_ms,shoe_mm,reaction_at_ms,fork_kN,state_at_las
 5.0,14500,qwen,qwen-hold14500N,5.0,57.77293,4.94454338,58.6321743,damage,0,no,no
 5.0,14500,deepseek,deepseek-hold14500N,5.0,66.281093,4.94454338,59.3958501,damage,0,no,no
 5.0,14500,kimi,kimi-hold14500N,5.0,42.415346,4.94454338,58.8729419,damage,0,no,no
+5.0,14750,doubao,doubao-hold14750N,5.0,65.726745,4.89345923,58.5791894,damage,0,no,no
+5.0,14750,qwen,qwen-hold14750N,5.0,65.760389,4.89345923,58.4281165,damage,0,no,no
+5.0,14750,deepseek,deepseek-hold14750N,5.0,74.106981,4.89345923,59.9607805,damage,0,no,no
+5.0,14750,kimi,kimi-hold14750N,5.0,49.942467,4.89345923,59.3357439,damage,0,no,no
 5.0,15000,doubao,doubao-hold15,5.0,79.659815,4.84237509,41.1150028,tear,0,yes,no
 5.0,15000,qwen,qwen-hold15,5.0,80.068883,4.84237509,39.3726105,tear,0,yes,no
 5.0,15000,deepseek,deepseek-hold15,5.0,82.455437,4.84237509,60.195339,damage,0,no,no
@@ -43,6 +51,10 @@ window_ms,cap_N,name,case,elapsed_ms,shoe_mm,reaction_at_ms,fork_kN,state_at_las
 7.1,14500,qwen,qwen-hold14500N,7.1,62.911427,6.86280874,58.4882179,damage,0,no,no
 7.1,14500,deepseek,deepseek-hold14500N,7.1,71.305798,6.86280874,59.7843728,damage,0,no,no
 7.1,14500,kimi,kimi-hold14500N,7.1,46.926842,6.86280874,59.2172514,damage,0,no,no
+7.1,14750,doubao,doubao-hold14750N,7.1,77.664778,7.05150777,42.3838292,tear,0,yes,no
+7.1,14750,qwen,qwen-hold14750N,7.1,78.016431,7.05150777,41.5746081,tear,0,yes,no
+7.1,14750,deepseek,deepseek-hold14750N,7.1,79.97674,7.05150777,60.1727005,damage,0,no,no
+7.1,14750,kimi,kimi-hold14750N,7.1,56.6603,7.05150777,59.0616938,damage,0,no,no
 7.1,15000,doubao,doubao-hold15,7.1,142.90253,7.00042362,7.5923974,tear,0,yes,no
 7.1,15000,qwen,qwen-hold15,7.1,144.462534,7.00042362,7.2428396,tear,0,yes,no
 7.1,15000,deepseek,deepseek-hold15,7.1,90.71429,7.00042362,54.0499461,loss,0,no,no
@@ -59,6 +71,10 @@ window_ms,cap_N,name,case,elapsed_ms,shoe_mm,reaction_at_ms,fork_kN,state_at_las
 10.0,14500,qwen,qwen-hold14500N,10.0,67.373344,9.97998996,57.9646289,damage,0,no,no
 10.0,14500,deepseek,deepseek-hold14500N,10.0,72.991847,9.97998996,58.6054725,damage,0,no,no
 10.0,14500,kimi,kimi-hold14500N,10.0,50.085854,9.97998996,59.0430113,damage,0,no,no
+10.0,14750,doubao,doubao-hold14750N,9.79752791,160.0,9.68912265,4.95862,tear,1,yes,unknown
+10.0,14750,qwen,qwen-hold14750N,9.77066076,160.0,9.68912265,4.541281,tear,1,yes,unknown
+10.0,14750,deepseek,deepseek-hold14750N,10.0,83.310521,9.92890582,59.8179474,damage,0,no,no
+10.0,14750,kimi,kimi-hold14750N,10.0,74.506398,9.92890582,20.4523101,tear,0,yes,no
 10.0,15000,doubao,doubao-hold15,7.47772228,160.0,7.24020679,6.5734517,tear,1,yes,unknown
 10.0,15000,qwen,qwen-hold15,7.44365769,160.0,7.24020679,6.1102402,tear,1,yes,unknown
 10.0,15000,deepseek,deepseek-hold15,10.0,158.30216,9.87782167,8.2671294,tear,0,yes,no
@@ -75,6 +91,10 @@ window_ms,cap_N,name,case,elapsed_ms,shoe_mm,reaction_at_ms,fork_kN,state_at_las
 16.0,14500,qwen,qwen-hold14500N,16.0,128.01874,15.97456923,6.8674468,tear,0,yes,no
 16.0,14500,deepseek,deepseek-hold14500N,16.0,73.754838,15.97456923,57.5390851,damage,0,no,no
 16.0,14500,kimi,kimi-hold14500N,16.0,51.312167,15.97456923,57.9253156,damage,0,no,no
+16.0,14750,doubao,doubao-hold14750N,9.79752791,160.0,9.68912265,4.95862,tear,1,yes,unknown
+16.0,14750,qwen,qwen-hold14750N,9.77066076,160.0,9.68912265,4.541281,tear,1,yes,unknown
+16.0,14750,deepseek,deepseek-hold14750N,16.0,83.813801,15.92348508,58.2571876,damage,0,no,no
+16.0,14750,kimi,kimi-hold14750N,12.42730448,160.0,12.32673752,3.7920947,tear,1,yes,unknown
 16.0,15000,doubao,doubao-hold15,7.47772228,160.0,7.24020679,6.5734517,tear,1,yes,unknown
 16.0,15000,qwen,qwen-hold15,7.44365769,160.0,7.24020679,6.1102402,tear,1,yes,unknown
 16.0,15000,deepseek,deepseek-hold15,10.04153876,160.0,9.87782167,8.2671294,tear,1,yes,unknown
@@ -91,6 +111,10 @@ window_ms,cap_N,name,case,elapsed_ms,shoe_mm,reaction_at_ms,fork_kN,state_at_las
 20.0,14500,qwen,qwen-hold14500N,16.76860449,160.0,16.69391874,4.5550742,tear,1,yes,unknown
 20.0,14500,deepseek,deepseek-hold14500N,20.0,74.330081,19.81109996,57.5421491,damage,0,no,no
 20.0,14500,kimi,kimi-hold14500N,20.0,52.110885,19.81109996,57.9898626,damage,0,no,no
+20.0,14750,doubao,doubao-hold14750N,9.79752791,160.0,9.68912265,4.95862,tear,1,yes,unknown
+20.0,14750,qwen,qwen-hold14750N,9.77066076,160.0,9.68912265,4.541281,tear,1,yes,unknown
+20.0,14750,deepseek,deepseek-hold14750N,20.0,84.272562,19.99979898,58.2780306,damage,0,no,no
+20.0,14750,kimi,kimi-hold14750N,12.42730448,160.0,12.32673752,3.7920947,tear,1,yes,unknown
 20.0,15000,doubao,doubao-hold15,7.47772228,160.0,7.24020679,6.5734517,tear,1,yes,unknown
 20.0,15000,qwen,qwen-hold15,7.44365769,160.0,7.24020679,6.1102402,tear,1,yes,unknown
 20.0,15000,deepseek,deepseek-hold15,10.04153876,160.0,9.87782167,8.2671294,tear,1,yes,unknown
@@ -107,6 +131,10 @@ window_ms,cap_N,name,case,elapsed_ms,shoe_mm,reaction_at_ms,fork_kN,state_at_las
 60.0,14500,qwen,qwen-hold14500N,16.76860449,160.0,16.69391874,4.5550742,tear,1,yes,unknown
 60.0,14500,deepseek,deepseek-hold14500N,60.0,78.953031,59.85488946,57.5013372,damage,0,no,no
 60.0,14500,kimi,kimi-hold14500N,60.0,57.559889,59.85488946,57.8455568,damage,0,no,no
+60.0,14750,doubao,doubao-hold14750N,9.79752791,160.0,9.68912265,4.95862,tear,1,yes,unknown
+60.0,14750,qwen,qwen-hold14750N,9.77066076,160.0,9.68912265,4.541281,tear,1,yes,unknown
+60.0,14750,deepseek,deepseek-hold14750N,60.0,91.295,59.80380531,57.9801501,damage,0,no,no
+60.0,14750,kimi,kimi-hold14750N,12.42730448,160.0,12.32673752,3.7920947,tear,1,yes,unknown
 60.0,15000,doubao,doubao-hold15,7.47772228,160.0,7.24020679,6.5734517,tear,1,yes,unknown
 60.0,15000,qwen,qwen-hold15,7.44365769,160.0,7.24020679,6.1102402,tear,1,yes,unknown
 60.0,15000,deepseek,deepseek-hold15,10.04153876,160.0,9.87782167,8.2671294,tear,1,yes,unknown

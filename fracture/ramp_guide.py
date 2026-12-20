@@ -1,6 +1,7 @@
 """A separate reading guide for externally imposed pedal force, in solver time."""
 from .force_ramp import ROOT
-from .force_levels import PROFILES,HOLDS,ORDER,CROSS
+from .force_levels import HOLDS,ORDER
+from .contact_refresh import PROFILES,CROSS,REFERENCE
 from . import unload
 from .evidence import load
 from .tracking import NAMES
@@ -11,6 +12,7 @@ MODE={'rise':'基准速率','slow':'速率减半','slower':'四分之一速率',
       'step':'时间步缩短','right':'右偏 35 mm','hold14':'14 kN 保压','hold15':'15 kN 保压'}
 MODE.update({k:f'{n/1000:g} kN 保压' for n,k in HOLDS.items()})
 MODE[unload.KEY]='14 kN 后卸载'
+MODE['rapidG1']='粗网格 · 每 16 步更新接触候选'
 MODE.update({k:'15 kN 保压 · '+MODE[src] for k,src in CROSS.items()})
 STOPS={'time':'程序到时','stroke':'踏面到行程','arm_span':'整臂路径中断','shoe_free':'踏面路径中断',
        'face_turned':'踏面背转','patch_lost':'加载面脱离','crossed_fork':'越过推杆',
@@ -184,6 +186,10 @@ def render():
         line(f'{origin}，G{prg.grid}，{prg.rate} N/ms，上限 {prg.cap/1000:g} kN，达到上限后最多保压 {prg.hold} ms。'
              '前 12 ms 平滑起步。受力斑先到 160 mm 或触发保护时提前结束。')
         line()
+        if profile in REFERENCE:
+            line('接触候选列表改为每 16 步重建。基准组每 64 步重建，两个版本的包围盒扩张限值均为 0.30 mm。'
+                 '原记录和复核记录分开列出。接触搜索中止不能算作撕穿。')
+            line()
         if profile==unload.KEY:
             line('此组 136 ms 开始减力，212 ms 完全卸载，随后保留 120 ms 自由响应。'
                  '复算首段和既有 14 kN 保压组对齐到开始卸载之前。下表“记录到”列表示最高加载力。')

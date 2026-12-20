@@ -10,6 +10,26 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_refresh_only_changes_contact_candidate_cadence(self):
+        from fracture import contact_refresh as c
+        c.check()
+        for n in (0,-8,7,65,2.5):
+            with self.assertRaises(ValueError):c.Refresh(list().append,n)
+        flags=[]
+        capture=c.Refresh(flags.append,16)
+        with self.assertRaises(AssertionError):capture(False)
+        for i in range(64):capture(i==0)
+        self.assertEqual(sum(flags),4)
+        with self.assertRaises(AssertionError):capture(False)
+        original=c.rig.ForceDevice
+        with self.assertRaisesRegex(RuntimeError,'test exit'):
+            with c.registered():
+                self.assertIs(c.rig.ForceDevice,c.RefinedDevice)
+                self.assertEqual(c.rig.PROFILES,{**c.BASE,**c.SPECIAL})
+                raise RuntimeError('test exit')
+        self.assertIs(original,c.rig.ForceDevice)
+        self.assertEqual(c.rig.PROFILES,c.BASE)
+
     def test_early_stop_does_not_create_a_pass_at_sixty_ms(self):
         from fracture.plateau import slot
         row=dict(samples=[(0.,70.),(10.,160.)],fork=[[-.1,58.],[4.,52.],[9.,7.]],

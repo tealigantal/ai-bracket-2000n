@@ -2,7 +2,7 @@
 
 [项目首页](../../../README.md) · [加力方法](../../../FRACTURE.md#直接加力的独立对照) · [同力三维观察台](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/inspect.html) · [回放方法](../../../FRACTURE.md#同一脚力下观察四套踏板) · [事件表](events.csv) · [逐案复核](summary.json) · [按行程驱动的另一组](../RESULTS.md)
 
-共 24 条独立起步的力控时程，0 条数值中止。其余 24 条中，14 条出现至少一侧孔边撕穿，0 条失去整臂或踏面到两孔的材料路径。不同工况不能当作重复抽样，不能由此计算断裂概率。
+共 32 条独立起步的力控时程，3 条数值中止。其余 29 条中，17 条出现至少一侧孔边撕穿，0 条失去整臂或踏面到两孔的材料路径。不同工况不能当作重复抽样，不能由此计算断裂概率。
 
 **本组没有测到整臂断成两段的力。**
 
@@ -45,6 +45,7 @@
 |14 kN|未见|未见|未见|未见|
 |14.25 kN|未见|未见|未见|未见|
 |14.5 kN|13.84 ms|14.06 ms|未见|未见|
+|14.75 kN|7.08 ms|7.06 ms|未见|9.43 ms|
 |15 kN|4.83 ms|4.80 ms|7.50 ms|6.12 ms|
 
 同一列只给出已计算的离散工况。没有在两个目标力之间插值，也没有假设破坏随保压力单调。能保持 60 ms 不撕穿的方案仍可能有损伤或明显变形。
@@ -57,11 +58,11 @@
 |---|---|---|---|---|
 |0 ms|未见|未见|未见|未见|
 |5 ms|15.00 kN|15.00 kN|未见|未见|
-|7.1 ms|15.00 kN|15.00 kN|未见|15.00 kN|
-|10 ms|15.00 kN|15.00 kN|15.00 kN|15.00 kN|
-|16 ms|14.50 kN|14.50 kN|15.00 kN|15.00 kN|
-|20 ms|14.50 kN|14.50 kN|15.00 kN|15.00 kN|
-|60 ms|14.50 kN|14.50 kN|15.00 kN|15.00 kN|
+|7.1 ms|14.75 kN|14.75 kN|未见|15.00 kN|
+|10 ms|14.75 kN|14.75 kN|15.00 kN|14.75 kN|
+|16 ms|14.50 kN|14.50 kN|15.00 kN|14.75 kN|
+|20 ms|14.50 kN|14.50 kN|15.00 kN|14.75 kN|
+|60 ms|14.50 kN|14.50 kN|15.00 kN|14.75 kN|
 
 [各档位移、反力和孔边状态 CSV](hold_windows.csv)每行只对应一套踏板的一个保持时间。推杆反力使用不晚于该时间的最后四个完整批次。提前结束时保留末态，没观察到的后续事件标为 unknown。
 
@@ -123,6 +124,17 @@
 |[DeepSeek](cases/deepseek-hold15.csv)|10.04|57.13|6.44 ms|7.50 ms|153.31|
 |[Kimi](cases/kimi-hold15.csv)|9.04|35.46|5.06 ms|6.12 ms|153.99|
 
+## 粗网格
+
+正踩，G1，200 N/ms，上限 20 kN，达到上限后最多保压 12 ms。前 12 ms 平滑起步。受力斑先到 160 mm 或触发保护时提前结束。
+
+|答卷|触发损伤 kN|首次局部破坏 kN|孔边撕穿 kN|撕穿时刻 ms|撕穿时位移 mm|整臂中断 kN|踏面路径中断 kN|记录到 kN|材料状态|停止原因|
+|---|---|---|---|---|---|---|---|---|---|---|
+|[豆包](cases/doubao-coarse.csv)|—|—|—|—|—|—|—|16.36|接触中止|接触中止|
+|[Qwen](cases/qwen-coarse.csv)|—|—|—|—|—|—|—|16.36|接触中止|接触中止|
+|[DeepSeek](cases/deepseek-coarse.csv)|13.76|—|—|—|—|—|—|16.91|发生软化，未见单元退出|踏面到行程|
+|[Kimi](cases/kimi-coarse.csv)|—|—|—|—|—|—|—|16.51|接触中止|接触中止|
+
 ## 14.25 kN 保压
 
 正踩，G2，200 N/ms，上限 14.25 kN，达到上限后最多保压 60 ms。前 12 ms 平滑起步。受力斑先到 160 mm 或触发保护时提前结束。
@@ -159,12 +171,31 @@
 |[DeepSeek](cases/deepseek-hold14500N.csv)|60.00|44.52|—|—|78.94|
 |[Kimi](cases/kimi-hold14500N.csv)|60.00|26.41|—|—|57.55|
 
+## 14.75 kN 保压
+
+正踩，G2，200 N/ms，上限 14.75 kN，达到上限后最多保压 60 ms。前 12 ms 平滑起步。受力斑先到 160 mm 或触发保护时提前结束。
+
+|答卷|触发损伤 kN|首次局部破坏 kN|孔边撕穿 kN|撕穿时刻 ms|撕穿时位移 mm|整臂中断 kN|踏面路径中断 kN|记录到 kN|材料状态|停止原因|
+|---|---|---|---|---|---|---|---|---|---|---|
+|[豆包](cases/doubao-hold14750N.csv)|13.60|14.75|14.75|86.83|77.41|—|—|14.75|孔边单侧撕穿|踏面到行程|
+|[Qwen](cases/qwen-hold14750N.csv)|13.60|14.75|14.75|86.81|77.51|—|—|14.75|孔边单侧撕穿|踏面到行程|
+|[DeepSeek](cases/deepseek-hold14750N.csv)|14.19|—|—|—|—|—|—|14.75|发生软化，未见单元退出|程序到时|
+|[Kimi](cases/kimi-hold14750N.csv)|14.42|14.75|14.75|89.18|66.57|—|—|14.75|孔边单侧撕穿|踏面到行程|
+
+|答卷|保压记录约 ms|达到设定力时位移 mm|保压后多久首次局部破坏|保压后多久撕穿|停止前末个完整批次位移 mm|
+|---|---|---|---|---|---|
+|[豆包](cases/doubao-hold14750N.csv)|9.80|44.48|5.49 ms|7.08 ms|155.11|
+|[Qwen](cases/qwen-hold14750N.csv)|9.77|44.51|5.43 ms|7.06 ms|156.26|
+|[DeepSeek](cases/deepseek-hold14750N.csv)|60.00|50.60|—|—|91.25|
+|[Kimi](cases/kimi-hold14750N.csv)|12.43|30.57|8.05 ms|9.43 ms|155.17|
+
 ## 这些力对网格和加力速度有多敏感
 
 每格为首次局部破坏与单侧撕穿时施加的力，单位 kN。中止后不补数字。保持几何及假设材料不变。
 
 |正踩|豆包|Qwen|DeepSeek|Kimi|
 |---|---|---|---|---|
+|粗网格|中止|中止|未见局部破坏|中止|
 |基准速率|15.64 / 15.85|15.64 / 15.86|16.00 / 16.13|15.86 / 16.02|
 |速率减半|15.38 / 15.52|15.37 / 15.51|15.75 / 15.84|15.43 / 15.53|
 
@@ -186,6 +217,10 @@
 |[Qwen](cases/qwen-hold14500N.csv)|14.5|57.40|58.63|58.49|16.694|4.56|
 |[DeepSeek](cases/deepseek-hold14500N.csv)|14.5|57.37|59.56|59.78|59.855|57.50|
 |[Kimi](cases/kimi-hold14500N.csv)|14.5|57.05|59.01|59.22|59.855|57.85|
+|[豆包](cases/doubao-hold14750N.csv)|14.75|58.09|58.49|42.38|9.689|4.96|
+|[Qwen](cases/qwen-hold14750N.csv)|14.75|58.02|58.31|41.57|9.689|4.54|
+|[DeepSeek](cases/deepseek-hold14750N.csv)|14.75|58.33|60.09|60.17|59.804|57.98|
+|[Kimi](cases/kimi-hold14750N.csv)|14.75|57.83|59.41|59.06|12.327|3.79|
 |[豆包](cases/doubao-hold15.csv)|15|58.58|20.23|7.59|7.240|6.57|
 |[Qwen](cases/qwen-hold15.csv)|15|58.54|18.38|7.24|7.240|6.11|
 |[DeepSeek](cases/deepseek-hold15.csv)|15|59.20|60.18|54.05|9.878|8.27|
@@ -207,6 +242,10 @@
 |[Qwen](cases/qwen-hold14500N.csv)|14.5|58.46|58.49|58.52|
 |[DeepSeek](cases/deepseek-hold14500N.csv)|14.5|59.80|59.78|59.75|
 |[Kimi](cases/kimi-hold14500N.csv)|14.5|59.24|59.22|59.19|
+|[豆包](cases/doubao-hold14750N.csv)|14.75|34.50|42.38|44.87|
+|[Qwen](cases/qwen-hold14750N.csv)|14.75|33.08|41.57|44.31|
+|[DeepSeek](cases/deepseek-hold14750N.csv)|14.75|60.18|60.17|60.18|
+|[Kimi](cases/kimi-hold14750N.csv)|14.75|58.98|59.06|59.14|
 |[豆包](cases/doubao-hold15.csv)|15|5.95|7.59|7.87|
 |[Qwen](cases/qwen-hold15.csv)|15|6.19|7.24|7.84|
 |[DeepSeek](cases/deepseek-hold15.csv)|15|50.54|54.05|55.99|
@@ -236,6 +275,7 @@
 |15 kN 保压|[Qwen](cases/qwen-hold15.csv)|5.19|8.70|44.56|73.70%|2148.7|867.3|
 |15 kN 保压|[DeepSeek](cases/deepseek-hold15.csv)|3.54|6.62|38.37|48.45%|2182.1|685.1|
 |15 kN 保压|[Kimi](cases/kimi-hold15.csv)|4.79|8.12|47.28|95.03%|2227.7|1022.7|
+|粗网格|[DeepSeek](cases/deepseek-coarse.csv)|—|—|22.34|29.96%|2391.2|523.8|
 |14.25 kN 保压|[豆包](cases/doubao-hold14250N.csv)|—|—|3.77|0.03%|844.7|0.3|
 |14.25 kN 保压|[Qwen](cases/qwen-hold14250N.csv)|—|—|3.75|0.07%|897.3|0.6|
 |14.25 kN 保压|[DeepSeek](cases/deepseek-hold14250N.csv)|—|—|4.42|0.04%|856.6|0.3|
@@ -244,6 +284,10 @@
 |14.5 kN 保压|[Qwen](cases/qwen-hold14500N.csv)|0.77|7.26|43.15|71.80%|2181.9|866.9|
 |14.5 kN 保压|[DeepSeek](cases/deepseek-hold14500N.csv)|—|—|4.84|0.06%|1052.4|0.6|
 |14.5 kN 保压|[Kimi](cases/kimi-hold14500N.csv)|—|—|3.43|0.05%|767.7|0.4|
+|14.75 kN 保压|[豆包](cases/doubao-hold14750N.csv)|3.88|9.22|44.61|75.03%|2188.0|890.8|
+|14.75 kN 保压|[Qwen](cases/qwen-hold14750N.csv)|3.86|9.57|44.48|76.16%|2204.8|904.5|
+|14.75 kN 保压|[DeepSeek](cases/deepseek-hold14750N.csv)|—|—|5.18|0.05%|1241.9|0.6|
+|14.75 kN 保压|[Kimi](cases/kimi-hold14750N.csv)|2.81|6.23|46.83|93.64%|2214.8|1009.2|
 
 ## 如何核对
 
@@ -267,6 +311,10 @@
 |15 kN 保压|[Qwen](cases/qwen-hold15.json)|0.7371|1.125%|-0.0002%|9 / 9|20|
 |15 kN 保压|[DeepSeek](cases/deepseek-hold15.json)|0.7947|0.416%|+0.0002%|8 / 8|16|
 |15 kN 保压|[Kimi](cases/kimi-hold15.json)|0.7487|1.100%|-0.0001%|9 / 9|20|
+|粗网格|[豆包](cases/doubao-coarse.json)|0.7293|1.793%|-0.0010%|6 / 6|6|
+|粗网格|[Qwen](cases/qwen-coarse.json)|0.7331|1.819%|-0.0003%|6 / 6|6|
+|粗网格|[DeepSeek](cases/deepseek-coarse.json)|0.7912|29.961%|+0.0046%|3 / 3|0|
+|粗网格|[Kimi](cases/kimi-coarse.json)|0.7449|1.955%|-0.0007%|6 / 6|8|
 |14.25 kN 保压|[豆包](cases/doubao-hold14250N.json)|0.7339|0.033%|+0.0020%|3 / 3|0|
 |14.25 kN 保压|[Qwen](cases/qwen-hold14250N.json)|0.7371|0.072%|+0.0026%|3 / 3|0|
 |14.25 kN 保压|[DeepSeek](cases/deepseek-hold14250N.json)|0.7947|0.036%|+0.0015%|3 / 3|0|
@@ -275,6 +323,10 @@
 |14.5 kN 保压|[Qwen](cases/qwen-hold14500N.json)|0.7371|0.059%|-0.0001%|9 / 9|20|
 |14.5 kN 保压|[DeepSeek](cases/deepseek-hold14500N.json)|0.7947|0.059%|+0.0021%|3 / 3|0|
 |14.5 kN 保压|[Kimi](cases/kimi-hold14500N.json)|0.7487|0.051%|+0.0020%|3 / 3|0|
+|14.75 kN 保压|[豆包](cases/doubao-hold14750N.json)|0.7339|0.615%|-0.0004%|8 / 8|20|
+|14.75 kN 保压|[Qwen](cases/qwen-hold14750N.json)|0.7371|0.626%|-0.0003%|9 / 9|20|
+|14.75 kN 保压|[DeepSeek](cases/deepseek-hold14750N.json)|0.7947|0.049%|+0.0025%|3 / 3|0|
+|14.75 kN 保压|[Kimi](cases/kimi-hold14750N.json)|0.7487|0.395%|-0.0001%|9 / 9|20|
 
 ## 保压前和持续加力组能否重合
 
@@ -294,6 +346,10 @@
 |14.5 kN 保压|[Qwen](cases/qwen-hold14500N.csv)|327|78.4091|0.000150|0.000369|
 |14.5 kN 保压|[DeepSeek](cases/deepseek-hold14500N.csv)|327|78.4091|0.000104|0.000486|
 |14.5 kN 保压|[Kimi](cases/kimi-hold14500N.csv)|327|78.4091|0.000130|0.000390|
+|14.75 kN 保压|[豆包](cases/doubao-hold14750N.csv)|332|79.6080|0.000104|0.000426|
+|14.75 kN 保压|[Qwen](cases/qwen-hold14750N.csv)|332|79.6080|0.000103|0.000381|
+|14.75 kN 保压|[DeepSeek](cases/deepseek-hold14750N.csv)|332|79.6080|0.000109|0.000432|
+|14.75 kN 保压|[Kimi](cases/kimi-hold14750N.csv)|332|79.6080|0.000120|0.000381|
 |15 kN 保压|[豆包](cases/doubao-hold15.csv)|337|80.8069|0.000104|0.000496|
 |15 kN 保压|[Qwen](cases/qwen-hold15.csv)|337|80.8069|0.000097|0.000471|
 |15 kN 保压|[DeepSeek](cases/deepseek-hold15.csv)|337|80.8069|0.000091|0.000356|
@@ -321,6 +377,10 @@
 |15 kN 保压|[Qwen](cases/qwen-hold15.csv)|2337.6|0.0415|0 / 8|
 |15 kN 保压|[DeepSeek](cases/deepseek-hold15.csv)|2210.7|0.0561|0 / 7|
 |15 kN 保压|[Kimi](cases/kimi-hold15.csv)|2305.3|0.0975|0 / 8|
+|粗网格|[豆包](cases/doubao-coarse.csv)|2352.0|0.1479|0 / 6|
+|粗网格|[Qwen](cases/qwen-coarse.csv)|2329.1|0.1526|0 / 6|
+|粗网格|[DeepSeek](cases/deepseek-coarse.csv)|2203.7|0.0013|0 / 2|
+|粗网格|[Kimi](cases/kimi-coarse.csv)|2297.6|0.1427|0 / 6|
 |14.25 kN 保压|[豆包](cases/doubao-hold14250N.csv)|2360.3|0.0003|0 / 2|
 |14.25 kN 保压|[Qwen](cases/qwen-hold14250N.csv)|2337.6|0.0009|0 / 2|
 |14.25 kN 保压|[DeepSeek](cases/deepseek-hold14250N.csv)|2210.7|0.0005|0 / 2|
@@ -329,5 +389,9 @@
 |14.5 kN 保压|[Qwen](cases/qwen-hold14500N.csv)|2337.6|0.0491|0 / 8|
 |14.5 kN 保压|[DeepSeek](cases/deepseek-hold14500N.csv)|2210.7|0.0005|0 / 2|
 |14.5 kN 保压|[Kimi](cases/kimi-hold14500N.csv)|2305.3|0.0004|0 / 2|
+|14.75 kN 保压|[豆包](cases/doubao-hold14750N.csv)|2360.3|0.0573|0 / 7|
+|14.75 kN 保压|[Qwen](cases/qwen-hold14750N.csv)|2337.6|0.0720|0 / 8|
+|14.75 kN 保压|[DeepSeek](cases/deepseek-hold14750N.csv)|2210.7|0.0005|0 / 2|
+|14.75 kN 保压|[Kimi](cases/kimi-hold14750N.csv)|2305.3|0.0393|0 / 8|
 
 上述复核只针对数值实现。压力分布、材料断裂参数、焊缝、车身、摩擦、止挡和人体运动都没有实物标定。
