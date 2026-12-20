@@ -10,6 +10,65 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_reach_stops_and_registration(self):
+        from fracture import reach_driver as a
+        from fracture.ramp_evidence import limit_field
+        self.assertEqual(limit_field(a.BASE['rise']),'first_160_step')
+        for key,p in a.PROFILES.items():
+            a.same_input('deepseek',p)
+            self.assertEqual(limit_field(p),'first_300_step')
+            with self.assertRaisesRegex(ValueError,'exercise'):
+                with a.registered(key,{}):
+                    self.assertEqual(a.rig.LIMIT,300)
+                    self.assertTrue(issubclass(a.rig.Press,a.Press))
+                    self.assertEqual(a.rig.PROFILES[key],p)
+                    raise ValueError('exercise')
+            self.assertIs(a.rig.Press,a.Press)
+            self.assertEqual(a.rig.LIMIT,160.)
+            self.assertEqual(a.rig.PROFILES,a.BASE)
+        frames={4:np.ones((6,3)),8:np.zeros((6,3))}
+        data=dict(steps=[1,4],u=np.ones((2,6,3)))
+        merged=a.merge(data,frames)
+        np.testing.assert_array_equal(merged['steps'],[1,4,8])
+        with self.assertRaises(AssertionError):a.merge(merged,{4:-frames[4]})
+
+    def test_reach_requires_every_live_node_and_later_confirmation(self):
+        from fracture.reach import certificate,sustained
+        block=np.array([[x,y,z] for x in (0.,1.) for y in (0.,1.) for z in (0.,1.)])
+        parts=np.array([0,1,5,4])
+        cells=np.arange(32).reshape(4,8)
+        live=np.ones(4,bool)
+        xyz=np.vstack([block,block-2,block+[2.,0.,0.],block])
+        sep=certificate(xyz,cells,parts,live)
+        self.assertTrue(.97<sep['lower_mm']<1.)
+        xyz[8:16]=xyz[16:24]
+        self.assertIsNone(certificate(xyz,cells,parts,live))
+        live[1]=False
+        self.assertEqual(sep,certificate(xyz,cells,parts,live))
+        xyz[16:24]=block+[1.01,0.,0.]
+        self.assertIsNone(certificate(xyz,cells,parts,live))
+        frames=[dict(step=k,plane=sep if k!=2 else None) for k in range(5)]
+        for n in (0,1,3,4):self.assertIsNone(sustained(frames[:n]))
+        self.assertEqual(sustained(frames[:2]),frames[0])
+        self.assertEqual(sustained(frames),frames[3])
+
+    def test_reach_prefix_checks_both_history_and_geometry(self):
+        from fracture.reach import common,coordinates,PROFILES,evidence
+        file=evidence.FOLDER/'doubao-rise.json'
+        d=evidence.load(file)
+        rows=np.loadtxt(file.with_suffix('.csv'),delimiter=',',skiprows=1)
+        u=coordinates(d)
+        law=PROFILES['beyondRise']
+        rows[-1,22]+=.25
+        report=common(d,rows,law,u)
+        self.assertEqual(report['max_fork_difference_N'],.25)
+        self.assertTrue(report['matched_to_last_batch'])
+        rows[-1,20]+=.01
+        with self.assertRaises(AssertionError):common(d,rows,law,u)
+        rows=np.loadtxt(file.with_suffix('.csv'),delimiter=',',skiprows=1)
+        u[-1,0,0]+=1
+        with self.assertRaises(AssertionError):common(d,rows,law,u)
+
     def test_refresh_only_changes_contact_candidate_cadence(self):
         from fracture import contact_refresh as c
         c.check()

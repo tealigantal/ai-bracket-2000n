@@ -15,7 +15,7 @@ MODE[unload.KEY]='14 kN 后卸载'
 MODE['rapidG1']='粗网格 · 每 16 步更新接触候选'
 MODE.update({k:'15 kN 保压 · '+MODE[src] for k,src in CROSS.items()})
 STOPS={'time':'程序到时','stroke':'踏面到行程','arm_span':'整臂路径中断','shoe_free':'踏面路径中断',
-       'face_turned':'踏面背转','patch_lost':'加载面脱离','crossed_fork':'越过推杆',
+       'face_turned':'踏面背转','patch_lost':'加载面脱离','crossed_fork':'受力斑到达推杆站位',
        'numerical_limit':'数值中止','contact_search':'接触中止'}
 PARTS={'arm':'踏板臂','pad':'踏面','output':'推杆销','pivot':'主轴','left':'左吊耳','right':'右吊耳'}
 

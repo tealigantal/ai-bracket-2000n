@@ -138,6 +138,9 @@ def audit():
         from .ramp_evidence import verify as check_applied
         check_plateaus()
         check_applied()
+    if (RESULT/'reach').is_dir():
+        from .reach import build as check_reach
+        check_reach()
     if (RESULT/'ramp'/'hold.html').is_file():
         from .plateau import verify as check_plateaus_view
         check_plateaus_view()

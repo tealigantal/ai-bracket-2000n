@@ -26,10 +26,14 @@ NUMERIC=('contact_search','numerical_limit')
 LEVELS=(500,1500,2000,5000,10000,12000,14000,15000,15500,15800,16000,16500)
 
 
-def write(path):
+def limit_field(prg):
+    return f"first_{int(getattr(prg,'travel_mm',LIMIT))}_step"
+
+
+def write(path,folder=FOLDER,profiles=PROFILES):
     with np.load(path,allow_pickle=False) as z:
         name,profile=z['name'].item(),z['profile'].item()
-        prg=PROFILES[profile]
+        prg=profiles[profile]
         key=name+'-'+profile
         assert path.stem==key and name in OFFICIAL
         assert z['inputs'].item()==signature(prg,name)
@@ -47,7 +51,7 @@ def write(path):
         code='<i2' if np.max(np.abs(delta))<32767 else '<i4'
         record=dict(case=key,name=name,profile=profile,law=asdict(prg),inputs=signature(prg,name),
             status=z['stop'].item(),issue=json.loads(z['issue'].item()),
-            dt_ms=dt,first_160_step=z['first_limit'].item(),max_command_error_N=z['max_error'].item(),
+            dt_ms=dt,**{limit_field(prg):z['first_limit'].item()},max_command_error_N=z['max_error'].item(),
             guard=json.loads(z['guard'].item()),cells=len(ev),
             onset_columns=['cell_1based','step'],
             onset=[[int(i+1),int(ev[i,0])] for i in np.flatnonzero(ev[:,0])],
@@ -58,9 +62,9 @@ def write(path):
             changes=[[int(k),float(u),float(f)] for k,u,f in z['changes']],
             snapshot_steps=[int(k) for k in steps],delta_unit_mm=.01,delta_dtype=code,
             delta_xyz=pack(delta.astype(code)))
-    FOLDER.mkdir(exist_ok=True,parents=True)
-    dump(FOLDER/(key+'.json'),record)
-    with (FOLDER/(key+'.csv')).open('w',encoding='ascii',newline='') as f:
+    folder.mkdir(exist_ok=True,parents=True)
+    dump(folder/(key+'.json'),record)
+    with (folder/(key+'.csv')).open('w',encoding='ascii',newline='') as f:
         writer=csv.writer(f,lineterminator='\n')
         writer.writerow(HEAD)
         writer.writerows(np.round(matrix,9).tolist())
@@ -87,7 +91,7 @@ def images(d,m,part,prg,dead,rows):
         gaps=[separation(metal,x[m.cells[live&(part==j)]]) for j in (4,5)]
         proof.append([step,*gaps])
     return proof,balance(m,rows,it,u,d['dt_ms'],prg.config(d['name']).visc,
-                         min(prg.end(),(d['first_160_step'] if d['first_160_step']>0 else steps[-1])*d['dt_ms']))
+                         min(prg.end(),(d[limit_field(prg)] if d[limit_field(prg)]>0 else steps[-1])*d['dt_ms']))
 
 
 def accepted_forces(prg,dt,rows):
@@ -212,11 +216,12 @@ def elastic_reference():
     assert b['tail_mean_mm']==2. and b['tail_range_mm']==2. and b['recovered_mm']==12.
 
 
-def review(path):
+def review(path,profiles=PROFILES):
     d=load(path)
     assert d['name'] in OFFICIAL and path.stem==d['case']==d['name']+'-'+d['profile']
     name=d['name']
-    prg=PROFILES[d['profile']]
+    prg=profiles[d['profile']]
+    travel=getattr(prg,'travel_mm',LIMIT)
     cfg=prg.config(name)
     assert d['law']==asdict(prg) and signature(prg,name)==d['inputs']==d['guard']['inputs']
     m,part,_=geometry(name,prg.grid)
@@ -233,17 +238,17 @@ def review(path):
     last=int(rows[-1,0])
     assert status in (*NUMERIC,'stroke','time','crossed_fork','arm_span','shoe_free','face_turned','patch_lost')
     hull.validate(d['guard'],status,last)
-    assert np.all(rows[:-1,24]<LIMIT) and np.all(rows[:-1,25]<prg.end()+1.e-8)
+    assert np.all(rows[:-1,24]<travel) and np.all(rows[:-1,25]<prg.end()+1.e-8)
     assert np.all(rows[:-1,15]>0) and not rows[:-1,13].any()
     assert np.all(300+rows[:-1,17]>75)
-    limit=d['first_160_step']
+    limit=d[limit_field(prg)]
     if limit>0:
-        assert last-rows[0,0]<=limit<=last and rows[-1,24]>=LIMIT
-    else:assert limit==-1 and rows[-1,24]<LIMIT
+        assert last-rows[0,0]<=limit<=last and rows[-1,24]>=travel
+    else:assert limit==-1 and rows[-1,24]<travel
     if status=='stroke':assert limit>0
     if status=='time':assert rows[-1,25]>=prg.end()-1.e-8 and rows[-1,19]==float(prg.target(prg.end()))
     if status=='face_turned':assert rows[-1,15]<=0
-    if status=='crossed_fork':assert 300+rows[-1,17]<=0
+    if status=='crossed_fork':assert 300+rows[-1,17]<=75
     if status=='patch_lost':assert rows[-1,13]>0
     cutoff=min(last,limit+1 if limit>0 else last,int(np.floor(prg.end()/dt))+1)
     init=np.zeros(len(m.cells),int)
@@ -336,7 +341,7 @@ def review(path):
        max_batch_speed_m_s=round(float(np.max(speed[completed])),5),
        raw_last_batch_shoe_mm=round(float(rows[-1,1]),4),raw_last_batch_ms=round(last*dt,6),
        spacing_columns=['step','pivot_lower_mm','output_lower_mm'],spacing_mm=proof,momentum=mechanics,
-       common_ramp=same_ramp(path,d,rows,prg),
+       common_ramp=same_ramp(path,d,rows,prg) if travel==LIMIT else None,
        **({'unload':recovery(rows,prg,status)} if isinstance(prg,unload.Release) else {}))
 
 
