@@ -494,7 +494,9 @@ python -B -m fracture.force_finish --threads 5
 python -B -m fracture.force_finish --clean --threads 5
 ~~~
 
-标注版与无字无声版分别在 work/cinema/force 下生成。标注版需要 1008 张原生 3840 × 2160 图像，每秒 24 帧，42 秒。画面时长与加载时间分开。
+标注版与无字无声版分别在 `work/cinema/force` 下生成。标注版使用 1008 张原生 3840 × 2160 图像，每秒 24 帧，42 秒。画面时长与加载时间分开。第 17 秒到第 31 秒，四个工位停在约 85.699 ms 的模拟时刻，镜头继续移动。合成音效不代表材料实录。
+
+[标注版校验记录](results/fracture/film/prescribed.json)同时保留媒体、镜头计划和读数表的摘要。执行 `python -B -m fracture.force_film --video work/cinema/force/pedal-force-4k.mp4` 核对该文件。在离线播放器中手动选取它，可在同一轨迹中跳到第 408 和第 808 帧。
 
 ## 补充对照的选择
 
@@ -708,6 +710,14 @@ python -B -m fracture.catalogue --write
 保压段的 ms 列是每个工位已到达的保持时间，mm 为踏面位移。kN 取截至 sample 时刻的四批推杆反力均值，绝不提前取后续批次。各自到达行程后，finished 记为 1，保留末次读数。网格段的 G1、G2、G3 分别表示粗、中、细网格。三维运动取决于记录中的节点和退出步，未用镜头决定何时判为撕穿。
 
 复现时先完成同力、同程、双表三个独立视频及各自的核验记录，准备两段长镜头的原始合成音轨。下面的命令可生成数据图、配乐和合辑。合辑不采用存在局部穿透的早期整圈分力长镜头。
+
+如果要核对下载的影片，使用每段的 `--video` 选项，保留公开的摘要。重新渲染时，请在单独的工作副本里完成三个分段，再执行下面三行，给**本次重制的文件**生成摘要。不同设备和编码器可能生成字节不同的版本，`--sign` 会更新该副本中对应的 JSON，无法用它证明与公开版本一致。
+
+~~~powershell
+python -B -m fracture.force_film --sign
+python -B -m fracture.quad --sign
+python -B -m fracture.transfer --sign
+~~~
 
 ~~~powershell
 python -B -m fracture.study --write

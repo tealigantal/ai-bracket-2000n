@@ -1,0 +1,30 @@
+{
+  "asset": "pedal-force-4k.mp4",
+  "release": "fracture-1",
+  "bytes": 307060511,
+  "sha256": "e4c5bc5bf30bf13bacdae6145d93f9515dfe487dfeeefd3268d97177be32a3bf",
+  "width": 3840,
+  "height": 2160,
+  "fps": 24,
+  "frames": 1008,
+  "seconds": 42,
+  "video": "H.264 BT.709",
+  "audio": "AAC stereo 48 kHz, synthesized",
+  "solver": "prescribed force, hull, rise",
+  "grid": 2,
+  "renderer": "Blender 4.5.17 Cycles",
+  "camera": "continuous, common-time pause",
+  "frame_cache_signature": "4a0cc1bff6e545d5003ee1dd0f5311daab6161c169bdac1532bbe24ead73b61b",
+  "flight_and_plan": "6073f41d4522ac1d92513ef03a931313d618f8e9ba5435f601c0cdb427baa892",
+  "plan": {
+    "common_ms": 85.69857400000001,
+    "ends_ms": {
+      "doubao": 87.81121971424,
+      "qwen": 87.80229686187886,
+      "deepseek": 88.93692874002227,
+      "kimi": 88.83330533856861
+    },
+    "last_ms": 88.93692874002227
+  },
+  "timeline_sha256": "343ad4278645c3654c666e1e0d35eb2cefeddcd7353b97b7143de4d731abbc03"
+}
