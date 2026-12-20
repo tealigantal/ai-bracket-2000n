@@ -10,6 +10,17 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_face_and_travel_same_batch_use_previous_state(self):
+        from fracture.force_ramp import Program
+        from fracture.ramp_evidence import accepted_end
+        rows=np.array([[64],[128],[192]],float)
+        d=dict(status='stroke',first_160_step=173,dt_ms=.01)
+        self.assertEqual(accepted_end(rows,d,Program()),(1.73,174))
+        for mode in ('face_turned','patch_lost','crossed_fork'):
+            for hit in (173,-1):
+                d.update(status=mode,first_160_step=hit)
+                self.assertEqual(accepted_end(rows,d,Program()),(1.28,128))
+
     def test_reach_stops_and_registration(self):
         from fracture import reach_driver as a
         from fracture.ramp_evidence import limit_field

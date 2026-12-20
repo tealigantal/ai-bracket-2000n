@@ -2,7 +2,7 @@
 
 [项目首页](../../../README.md) · [加力方法](../../../FRACTURE.md#直接加力的独立对照) · [同力三维观察台](https://github.com/tealigantal/ai-bracket-2000n/raw/refs/heads/main/results/fracture/ramp/inspect.html) · [回放方法](../../../FRACTURE.md#同一脚力下观察四套踏板) · [事件表](events.csv) · [逐案复核](summary.json) · [按行程驱动的另一组](../RESULTS.md)
 
-共 36 条独立起步的力控时程，3 条数值中止。其余 33 条中，21 条出现至少一侧孔边撕穿，0 条失去整臂或踏面到两孔的材料路径。不同工况不能当作重复抽样，不能由此计算断裂概率。
+共 40 条独立起步的力控时程，3 条数值中止。其余 37 条中，21 条出现至少一侧孔边撕穿，0 条失去整臂或踏面到两孔的材料路径。不同工况不能当作重复抽样，不能由此计算断裂概率。
 
 **本组没有测到整臂断成两段的力。**
 
@@ -134,6 +134,17 @@
 |[Qwen](cases/qwen-coarse.csv)|—|—|—|—|—|—|—|16.36|接触中止|接触中止|
 |[DeepSeek](cases/deepseek-coarse.csv)|13.76|—|—|—|—|—|—|16.91|发生软化，未见单元退出|踏面到行程|
 |[Kimi](cases/kimi-coarse.csv)|—|—|—|—|—|—|—|16.51|接触中止|接触中止|
+
+## 右偏 35 mm
+
+右偏 35 mm，G2，200 N/ms，上限 20 kN，达到上限后最多保压 12 ms。前 12 ms 平滑起步。受力斑先到 160 mm 或触发保护时提前结束。
+
+|答卷|触发损伤 kN|首次局部破坏 kN|孔边撕穿 kN|撕穿时刻 ms|撕穿时位移 mm|整臂中断 kN|踏面路径中断 kN|记录到 kN|材料状态|停止原因|
+|---|---|---|---|---|---|---|---|---|---|---|
+|[豆包](cases/doubao-right.csv)|10.49|—|—|—|—|—|—|13.71|发生软化，未见单元退出|踏面背转|
+|[Qwen](cases/qwen-right.csv)|10.50|—|—|—|—|—|—|13.76|发生软化，未见单元退出|踏面背转|
+|[DeepSeek](cases/deepseek-right.csv)|10.55|—|—|—|—|—|—|13.95|发生软化，未见单元退出|踏面背转|
+|[Kimi](cases/kimi-right.csv)|10.55|—|—|—|—|—|—|13.95|发生软化，未见单元退出|踏面背转|
 
 ## 时间步缩短
 
@@ -288,6 +299,10 @@
 |15 kN 保压|[DeepSeek](cases/deepseek-hold15.csv)|3.54|6.62|38.37|48.45%|2182.1|685.1|
 |15 kN 保压|[Kimi](cases/kimi-hold15.csv)|4.79|8.12|47.28|95.03%|2227.7|1022.7|
 |粗网格|[DeepSeek](cases/deepseek-coarse.csv)|—|—|22.34|29.96%|2391.2|523.8|
+|右偏 35 mm|[豆包](cases/doubao-right.csv)|—|—|15.64|9.48%|1899.4|158.8|
+|右偏 35 mm|[Qwen](cases/qwen-right.csv)|—|—|15.76|9.42%|1917.6|159.4|
+|右偏 35 mm|[DeepSeek](cases/deepseek-right.csv)|—|—|14.01|7.86%|1771.3|125.4|
+|右偏 35 mm|[Kimi](cases/kimi-right.csv)|—|—|13.89|7.86%|1728.2|122.4|
 |时间步缩短|[豆包](cases/doubao-step.csv)|6.43|9.10|47.26|85.92%|2289.9|1004.1|
 |时间步缩短|[Qwen](cases/qwen-step.csv)|6.45|9.26|47.63|87.76%|2314.9|1025.7|
 |时间步缩短|[DeepSeek](cases/deepseek-step.csv)|7.18|9.45|40.39|54.88%|2267.8|772.3|
@@ -307,7 +322,7 @@
 
 ## 如何核对
 
-一行 CSV 对应一个完整积分批次。end_command_N 为末端指令，mean_foot_N 为实际施加力的批次平均。终止条件按批次检查。原始末批读数 raw_last_batch_shoe_mm 和 raw_last_batch_ms 可能超出限位或时间。材料事件只统计至 accepted_until_ms。2000 N 位移以相邻批次线性插值。动能列取首次失效前最后完整批次，未失效时取停止前的完整批次。功差按末批次的动能、内力功、阻尼耗散之和减外力功，再除以外力功。两根销轴用量化三维坐标独立检查，表中显示能同时证明正间距的快照数及总数。
+一行 CSV 对应一个完整积分批次。end_command_N 为末端指令，mean_foot_N 为实际施加力的批次平均。终止条件按批次检查。原始末批读数 raw_last_batch_shoe_mm 和 raw_last_batch_ms 可能超出限位或时间。踏面背转、加载面脱离或到达推杆站位只能在批末识别。出现这些情况时排除整段末批，即使同批也达到 160 mm。材料事件只统计至 accepted_until_ms。2000 N 位移以相邻批次线性插值。动能列取首次失效前最后完整批次，未失效时取停止前的完整批次。功差按末批次的动能、内力功、阻尼耗散之和减外力功，再除以外力功。两根销轴用量化三维坐标独立检查，表中显示能同时证明正间距的快照数及总数。
 
 |工况|答卷|2000 N 时位移 mm|动能 / 内力功|末批功差|快照复核|退出单元数|
 |---|---|---|---|---|---|---|
@@ -331,6 +346,10 @@
 |粗网格|[Qwen](cases/qwen-coarse.json)|0.7331|1.819%|-0.0003%|6 / 6|6|
 |粗网格|[DeepSeek](cases/deepseek-coarse.json)|0.7912|29.961%|+0.0046%|3 / 3|0|
 |粗网格|[Kimi](cases/kimi-coarse.json)|0.7449|1.955%|-0.0007%|6 / 6|8|
+|右偏 35 mm|[豆包](cases/doubao-right.json)|1.1684|9.479%|-0.0004%|3 / 3|0|
+|右偏 35 mm|[Qwen](cases/qwen-right.json)|1.1716|9.420%|-0.0003%|3 / 3|0|
+|右偏 35 mm|[DeepSeek](cases/deepseek-right.json)|1.2296|7.859%|-0.0001%|3 / 3|0|
+|右偏 35 mm|[Kimi](cases/kimi-right.json)|1.1833|7.856%|-0.0003%|3 / 3|0|
 |时间步缩短|[豆包](cases/doubao-step.json)|0.7339|1.786%|-0.0005%|8 / 8|20|
 |时间步缩短|[Qwen](cases/qwen-step.json)|0.7371|1.792%|-0.0004%|7 / 7|20|
 |时间步缩短|[DeepSeek](cases/deepseek-step.json)|0.7947|1.691%|-0.0001%|7 / 7|18|
@@ -401,6 +420,10 @@
 |粗网格|[Qwen](cases/qwen-coarse.csv)|2329.1|0.1526|0 / 6|
 |粗网格|[DeepSeek](cases/deepseek-coarse.csv)|2203.7|0.0013|0 / 2|
 |粗网格|[Kimi](cases/kimi-coarse.csv)|2297.6|0.1427|0 / 6|
+|右偏 35 mm|[豆包](cases/doubao-right.csv)|2360.3|0.0004|0 / 2|
+|右偏 35 mm|[Qwen](cases/qwen-right.csv)|2337.6|0.0004|0 / 2|
+|右偏 35 mm|[DeepSeek](cases/deepseek-right.csv)|2210.7|0.0004|0 / 2|
+|右偏 35 mm|[Kimi](cases/kimi-right.csv)|2305.3|0.0003|0 / 2|
 |时间步缩短|[豆包](cases/doubao-step.csv)|2360.3|0.0451|0 / 7|
 |时间步缩短|[Qwen](cases/qwen-step.csv)|2337.6|0.1719|0 / 6|
 |时间步缩短|[DeepSeek](cases/deepseek-step.csv)|2210.7|0.0594|0 / 6|

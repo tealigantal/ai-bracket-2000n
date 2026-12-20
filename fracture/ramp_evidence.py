@@ -70,6 +70,25 @@ def write(path,folder=FOLDER,profiles=PROFILES):
         writer.writerows(np.round(matrix,9).tolist())
 
 
+def accepted_end(rows,d,prg):
+    """Use the last fully observed forward-facing position if a geometric guard trips.
+
+    The travel limit is checked every increment. Orientation, detached patch
+    and lever position are only checked at the end of each complete batch.
+    """
+    dt=d['dt_ms']
+    hit=d[limit_field(prg)]
+    final=int(rows[-1,0])
+    cutoff=min(final,hit+1 if hit>0 else final,int(np.floor(prg.end()/dt))+1)
+    tstop=min(prg.end(),(hit if hit>0 else final)*dt)
+    if d['status'] in ('face_turned','patch_lost','crossed_fork'):
+        assert len(rows)>=2
+        previous=int(rows[-2,0])
+        cutoff=min(cutoff,previous)
+        tstop=min(tstop,previous*dt)
+    return tstop,cutoff
+
+
 def images(d,m,part,prg,dead,rows):
     steps=d['snapshot_steps']
     assert steps==sorted(set(steps)) and steps[-1]==int(rows[-1,0])
@@ -91,7 +110,7 @@ def images(d,m,part,prg,dead,rows):
         gaps=[separation(metal,x[m.cells[live&(part==j)]]) for j in (4,5)]
         proof.append([step,*gaps])
     return proof,balance(m,rows,it,u,d['dt_ms'],prg.config(d['name']).visc,
-                         min(prg.end(),(d[limit_field(prg)] if d[limit_field(prg)]>0 else steps[-1])*d['dt_ms']))
+                         accepted_end(rows,d,prg)[0])
 
 
 def accepted_forces(prg,dt,rows):
@@ -250,7 +269,7 @@ def review(path,profiles=PROFILES):
     if status=='face_turned':assert rows[-1,15]<=0
     if status=='crossed_fork':assert 300+rows[-1,17]<=75
     if status=='patch_lost':assert rows[-1,13]>0
-    cutoff=min(last,limit+1 if limit>0 else last,int(np.floor(prg.end()/dt))+1)
+    tstop,cutoff=accepted_end(rows,d,prg)
     init=np.zeros(len(m.cells),int)
     dead=init.copy()
     for i,k in d['onset']:
@@ -275,7 +294,6 @@ def review(path,profiles=PROFILES):
     for key,value in links.items():
         if value is not None:assert faces[key] and faces[key]<=value
     if status in ('arm_span','shoe_free'):assert paths(cfg,dead)[status]
-    tstop=min(prg.end(),(limit if limit>0 else last)*dt)
     completed=np.flatnonzero(rows[:,0]*dt<=tstop+1.e-9)
     # mm/ms is numerically m/s. Do not let the last overrun batch affect
     # the reported speeds, forces, or kinetic ratios at the stop.
