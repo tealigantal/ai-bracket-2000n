@@ -1,13 +1,15 @@
 """Additional mesh check after G2/G3 disagreed. Reuse the exact direct-force kernels."""
 import argparse
 from contextlib import contextmanager
-from dataclasses import replace
+from dataclasses import replace,asdict
 
 from . import force_ramp as rig
 from .contact_refresh import PROFILES as EXISTING,CROSS as PLATEAUS
 from .force_levels import BASE
+from .wide_ring import WideDevice,WideProgram
 
-NEW={'g4':replace(BASE['rise'],grid=4),'hold15G4':replace(BASE['hold15'],grid=4)}
+NEW={key:WideProgram(**asdict(replace(BASE[old],grid=4)))
+     for key,old in [('g4','rise'),('hold15G4','hold15')]}
 PROFILES={**EXISTING,**NEW}
 CROSS={**PLATEAUS,'hold15G4':'g4'}
 
@@ -15,10 +17,14 @@ CROSS={**PLATEAUS,'hold15G4':'g4'}
 @contextmanager
 def registered():
     assert rig.PROFILES==BASE and EXISTING.keys().isdisjoint(NEW)
+    original=rig.ForceDevice
+    assert WideDevice.__bases__[0] is original
     try:
+        rig.ForceDevice=WideDevice
         rig.PROFILES.update(NEW)
         yield
     finally:
+        rig.ForceDevice=original
         for key in NEW:del rig.PROFILES[key]
         assert rig.PROFILES==BASE
 
@@ -26,7 +32,7 @@ def registered():
 def check():
     for key,old in (('g4','rise'),('hold15G4','hold15')):
         p=NEW[key]
-        assert p.grid==4 and replace(p,grid=2)==BASE[old]
+        assert p.grid==4 and all(getattr(p,k)==v for k,v in asdict(replace(BASE[old],grid=4)).items())
         assert p.target(81)==15000 and p.end()==BASE[old].end()
         for name in rig.OFFICIAL:
             assert replace(p.config(name),grid=2)==BASE[old].config(name)

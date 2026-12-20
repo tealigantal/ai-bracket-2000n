@@ -1,0 +1,100 @@
+{
+  "source": "9d8fd1c6afd784a207f49ec7683c106700655f37db86214d92de794a06a5ae86",
+  "validator": "571e87d2126583ea72cc29b090dfa1cf325f2566cab832536391906a2f7bf541",
+  "stations": [
+    {
+      "points": 16,
+      "previous_equal": true,
+      "frame_error": 4.07936709301282e-07,
+      "gap_error_mm": 8.965401317034827e-07,
+      "force_error_N": 0.0010733455606413145,
+      "resultant_N": 1.430511474609375e-05,
+      "moment_Nmm": 6.1032971197860775e-05,
+      "last_sector_error_N": 0.0005514496755978371
+    },
+    {
+      "points": 24,
+      "previous_equal": true,
+      "frame_error": 8.552338135459081e-07,
+      "gap_error_mm": 1.1567706209719697e-06,
+      "force_error_N": 0.0012609463199382276,
+      "resultant_N": 2.6226043701171875e-05,
+      "moment_Nmm": 0.00014546534247195098,
+      "last_sector_error_N": 0.0004434587988981775
+    },
+    {
+      "points": 32,
+      "previous_equal": true,
+      "frame_error": 4.4793347520055704e-07,
+      "gap_error_mm": 1.0991144666211428e-06,
+      "force_error_N": 0.00110716558914703,
+      "resultant_N": 2.9325485229492188e-05,
+      "moment_Nmm": 0.00013819460655462024,
+      "last_sector_error_N": 0.0006648305780316832
+    },
+    {
+      "points": 40,
+      "previous_equal": null,
+      "frame_error": 6.636625666800455e-07,
+      "gap_error_mm": 1.0299009066544462e-06,
+      "force_error_N": 0.0010376802653411232,
+      "resultant_N": 3.647804260253906e-05,
+      "moment_Nmm": 0.00014006700597590793,
+      "last_sector_error_N": 0.00031975712508369725
+    }
+  ],
+  "patches": {
+    "doubao": {
+      "cells": 47280,
+      "points": 40,
+      "sections": 18,
+      "patch_nodes": 209,
+      "batches": 1,
+      "graph_steps": 64,
+      "increments": 8192,
+      "contact_candidates": 11600,
+      "failure_mask": 0,
+      "face_cos": 1.0,
+      "command_error_N": 4.6546588805540523e-10
+    },
+    "qwen": {
+      "cells": 47280,
+      "points": 40,
+      "sections": 18,
+      "patch_nodes": 209,
+      "batches": 1,
+      "graph_steps": 64,
+      "increments": 8192,
+      "contact_candidates": 11024,
+      "failure_mask": 0,
+      "face_cos": 1.0,
+      "command_error_N": 4.6546588805540523e-10
+    },
+    "deepseek": {
+      "cells": 47280,
+      "points": 40,
+      "sections": 18,
+      "patch_nodes": 209,
+      "batches": 1,
+      "graph_steps": 64,
+      "increments": 8192,
+      "contact_candidates": 11024,
+      "failure_mask": 0,
+      "face_cos": 1.0,
+      "command_error_N": 4.6546588805540523e-10
+    },
+    "kimi": {
+      "cells": 47280,
+      "points": 40,
+      "sections": 18,
+      "patch_nodes": 209,
+      "batches": 1,
+      "graph_steps": 64,
+      "increments": 8192,
+      "contact_candidates": 11024,
+      "failure_mask": 0,
+      "face_cos": 1.0,
+      "command_error_N": 4.6546588805540523e-10
+    }
+  }
+}

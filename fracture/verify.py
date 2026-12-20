@@ -153,6 +153,12 @@ def audit():
     if (RESULT/'reach'/'pair.html').is_file():
         from .paired import verify as check_pairs
         check_pairs()
+    if (RESULT/'reach'/'fine'/'summary.json').is_file():
+        from .fine_reach import build as check_fine_overtravel
+        check_fine_overtravel()
+    if (RESULT/'ramp'/'wide.json').is_file():
+        from .wide_check import verify as check_wide_ring
+        check_wide_ring()
     if (RESULT/'ramp'/'hold.html').is_file():
         from .plateau import verify as check_plateaus_view
         check_plateaus_view()

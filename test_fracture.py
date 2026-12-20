@@ -70,6 +70,43 @@ class FractureTest(unittest.TestCase):
             edited[1]=event
             with self.assertRaises(ValueError):audit(edited,'ambiguous',3)
 
+    def test_fine_extension_isolated_from_reference(self):
+        from fracture import fine_driver as driver
+        from fracture.reach import PROFILES
+        from fracture.force_ramp import LIMIT
+        from unittest.mock import patch
+        import tempfile
+        from pathlib import Path
+        before=PROFILES.copy()
+        driver.check()
+        with self.assertRaises(LookupError):
+            with driver.registered():
+                self.assertEqual(set(PROFILES)-set(before),{'throughG3','waitG3'})
+                self.assertTrue(all(PROFILES[k].travel_mm==300 for k in driver.LAWS))
+                raise LookupError('exercise cleanup')
+        self.assertEqual(before,PROFILES)
+        self.assertEqual(LIMIT,160.)
+        with tempfile.TemporaryDirectory() as td,patch.object(driver,'LOCKS',Path(td)):
+            a=driver.jobs(False)
+            try:
+                first=next(a)
+                rest=list(driver.jobs(True))
+                self.assertNotIn(first,rest)
+                self.assertEqual(len(rest),7)
+            finally:a.close()
+            self.assertEqual([first,*rest[::-1]],list(driver.jobs(False)))
+
+    def test_fine_extension_allows_new_events_after_160(self):
+        from fracture.fine_reach import compare_event
+        old={'time_ms':87.0,'force_N':15000.}
+        new={'time_ms':92.1,'force_N':15000.}
+        self.assertTrue(compare_event(None,new,91.))
+        self.assertFalse(compare_event(old,old,91.))
+        self.assertFalse(compare_event(None,None,91.))
+        with self.assertRaises(ValueError):compare_event(old,None,91.)
+        with self.assertRaises(ValueError):compare_event(None,old,91.)
+        with self.assertRaises(ValueError):compare_event(old,new,91.)
+
     def test_post_15_comparison_needs_identical_early_histories(self):
         from fracture.paired import compare
         first=np.zeros((4,26))
@@ -147,6 +184,26 @@ class FractureTest(unittest.TestCase):
             x=line.split(',')
             self.assertAlmostEqual(float(x[4]),float(x[5]),places=6)
             self.assertEqual(float(x[6]),0.)
+
+    def test_forty_point_contact_includes_final_eight_nodes(self):
+        from fracture import fourth
+        from fracture.wide_check import fixture,analytical,check
+        from fracture.wide_ring import digest,WideDevice
+        original=fourth.rig.ForceDevice
+        with fourth.registered():
+            self.assertIs(fourth.rig.ForceDevice,WideDevice)
+            self.assertEqual(fourth.NEW['g4'].ring_sha256,digest())
+        self.assertIs(fourth.rig.ForceDevice,original)
+        x,u,_,_,_=fixture(40)
+        frames=analytical(40,x,u)
+        np.testing.assert_allclose(frames[:,:3],u[-3:],rtol=0,atol=2.e-7)
+        np.testing.assert_allclose(np.linalg.norm(frames[:,9:12],axis=1),1.,atol=1.e-12)
+        self.assertGreater(abs(u[160:192].mean(axis=0)-frames[1,:3]).max(),.1)
+        u[199,1]+=.125
+        moved=analytical(40,x,u)
+        self.assertAlmostEqual(moved[1,1]-frames[1,1],.125/40.,places=7)
+        np.testing.assert_array_equal(moved[[0,2]],frames[[0,2]])
+        with self.assertRaises(AssertionError):check([])
 
     def test_fourth_grid_keeps_g2_schedule_and_patch(self):
         from fracture import fourth
