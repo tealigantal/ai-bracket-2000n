@@ -174,16 +174,16 @@ G1 的三条数值中止记录均因接触搜索保护而停止，整个工位�
 
 ### 加力快慢会改变答案吗
 
-**会。** 保持中网格正踩，持续加力速度从每毫秒 200 N 降到 100 N，四套的单侧撕穿力都降低了。豆包与 Qwen 读数的先后也发生了交换。差值用未取整的力计算。
+**会。中网格正踩，把升力速率降到四分之一，四套的孔边单侧撕穿力都降低了，降幅为 593 至 763 N。** 三组的 12 ms 平滑起步、受力斑、材料参数、时间步和 160 mm 行程上限相同。下表前三个数字列是撕穿时的脚力，降幅用原始读数相减。
 
-|[速率减半](results/fracture/ramp/TRIALS.md#速率减半)|首个单元失效|孔边单侧撕穿|比基准降低|撕穿时踏面位移|
-|---|---:|---:|---:|---:|
-|[豆包](results/fracture/ramp/cases/doubao-slow.csv)|15.38 kN|15.52 kN|337 N|77.93 mm|
-|[Qwen](results/fracture/ramp/cases/qwen-slow.csv)|15.37 kN|15.51 kN|348 N|77.97 mm|
-|[DeepSeek](results/fracture/ramp/cases/deepseek-slow.csv)|15.75 kN|15.84 kN|288 N|92.86 mm|
-|[Kimi](results/fracture/ramp/cases/kimi-slow.csv)|15.43 kN|15.53 kN|494 N|66.62 mm|
+|设计|[200 N/ms](results/fracture/ramp/TRIALS.md#基准速率)|[100 N/ms](results/fracture/ramp/TRIALS.md#速率减半)|[50 N/ms](results/fracture/ramp/TRIALS.md#四分之一速率)|200 降至 50 的差值|50 N/ms 组撕穿时位移|
+|---|---:|---:|---:|---:|---:|
+|[豆包](results/fracture/ramp/cases/doubao-slower.csv)|15.85 kN|15.52 kN|15.15 kN|706 N|79.68 mm|
+|[Qwen](results/fracture/ramp/cases/qwen-slower.csv)|15.86 kN|15.51 kN|15.16 kN|697 N|79.62 mm|
+|[DeepSeek](results/fracture/ramp/cases/deepseek-slower.csv)|16.13 kN|15.84 kN|15.54 kN|593 N|93.07 mm|
+|[Kimi](results/fracture/ramp/cases/kimi-slower.csv)|16.02 kN|15.53 kN|15.26 kN|763 N|68.15 mm|
 
-较慢的一组仍属动态加载。撕穿前最后一个完整批次的踏面平均速度约 6.14 至 10.48 m/s。模型没有实测的材料应变率曲线，读数变化包含惯性和载荷历程的影响。
+豆包和 Qwen 的先后随加力速率两次交换。即使在每毫秒只增加 50 N 的一组，撕穿前最后一个完整批次的踏面平均速度仍约为 6.90 至 8.75 m/s。模型没有实测的材料应变率曲线，差异包含惯性和载荷历程的影响，不能外推到静态踩断力。
 
 ### 模拟机能算出彻底断开吗
 
