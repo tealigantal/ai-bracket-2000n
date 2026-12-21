@@ -49,6 +49,9 @@ async function verify(browser){
         assert.ok(details.includes(fmt(row.first_gap_mm))&&details.includes(fmt(row.next_gap_mm)));
         assert.ok(+row.confirm_step>+row.release_step&&+row.next_gap_mm>0)
      }
+     for(const k of ['loss','tear','release','arm']){
+       if(row[k]!=='')assert.ok(+row[k]<=hi&&+row[k]>=lo,id+' '+k+' outside scale')
+     }
      const expected=['end','loss','tear','release'].filter(k=>row[k]!==''&&+row[k]>=lo&&+row[k]<=hi);
      assert.equal(expected.length,markers.length);
      for(const name of expected){
@@ -64,7 +67,7 @@ async function verify(browser){
     await p.evaluate(()=>{document.activeElement.blur();document.querySelectorAll('#rows .group')[2].click()});
     if(value===0||value===14500||value===14250)await shot(value===0?'chart':value===14250?'lower':'hold',true);
     await audit();
-    if(value!==0){
+    if(value!==0&&await p.locator('#scale').isVisible()){
        await p.locator('#scale').press('Enter');await audit();
        await p.locator('#scale').press('Enter')
     }

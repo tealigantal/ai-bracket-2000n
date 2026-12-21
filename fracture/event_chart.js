@@ -53,8 +53,13 @@ function render(){
   if(!grids.includes(view.grid))view.grid=grids.at(-1);
   const times=rows.filter(r=>r.used).flatMap(r=>[r.loss,r.tear,r.release,r.arm,r.end]).filter(x=>x!=='');
   const lo=cap?0:Math.min(15,Math.floor(Math.min(...times)));
-  const hi=cap?(view.long?60:20):Math.max(18,Math.ceil(Math.max(...times)));
-  const step=cap?(view.long?10:5):((hi-lo)>3?1:.5);
+  // Put every observed event inside the initial view. Time-complete records
+  // with no further event may extend past it, and are marked by an arrow.
+  const relevant=rows.filter(r=>r.used).flatMap(r=>[r.loss,r.tear,r.release,r.arm,r.stop==='time'?'':r.end])
+      .filter(v=>v!=='');
+  const focus=Math.min(60,Math.max(20,5*Math.ceil(Math.max(0,...relevant)/5)));
+  const hi=cap?(view.long?60:focus):Math.max(18,Math.ceil(Math.max(...times)));
+  const step=cap?(hi>=40&&hi%10===0?10:5):((hi-lo)>3?1:.5);
   const pct=t=>100*(t-lo)/(hi-lo);
   const ticks=[];
   const axis=$('.axis');axis.replaceChildren();
@@ -66,8 +71,8 @@ function render(){
   for(const b of modes)b.setAttribute('aria-pressed',String(+b.dataset.cap===cap));
   $('#title').textContent=cap?'保持 '+fmt(cap/1000)+' kN，多久会脱开？':'脚力多大，推杆销会脱开？';
   $('#scaleLabel').textContent=cap?'达到目标后计时，单位 ms':'踏面脚力，单位 kN';
-  $('#scale').hidden=!cap;
-  $('#scale').textContent=view.long?'只看前 20 ms':'显示 60 ms';
+  $('#scale').hidden=!cap||focus===60;
+  $('#scale').textContent=view.long?'只看前 '+focus+' ms':'显示 60 ms';
   const host=$('#rows');host.replaceChildren();
   for(const r of rows){
     const first=r.grid===grids[0];
@@ -114,7 +119,7 @@ function render(){
   const good=rows.filter(x=>x.used);
   $('#info').textContent='共 '+good.length+' 条有效记录，'+good.filter(x=>x.release!=='').length+
       ' 条确认销脱开，'+good.filter(x=>x.arm!=='').length+' 条整臂断开。'+
-      (cap&&!view.long&&matchMedia('(min-width:919px)').matches&&good.some(x=>x.end>hi)?'右箭头表示记录超过 20 ms。':'');
+      (cap&&!view.long&&matchMedia('(min-width:919px)').matches&&good.some(x=>x.end>hi)?'右箭头表示记录超过 '+hi+' ms。':'');
   choose(rows.find(x=>x.name===view.name&&x.grid===view.grid))
 }
 for(const b of modes)b.onclick=()=>{view.cap=Number(b.dataset.cap);render()};
