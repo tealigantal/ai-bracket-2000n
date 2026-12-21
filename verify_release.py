@@ -31,6 +31,8 @@ def check():
         raise RuntimeError('Do not use python -O for evidence checks')
     verify()
     check_links()
+    from inventory import build as check_inventory
+    check_inventory()
     from fracture.verify import audit as fracture_audit
     fracture_audit()
     tests = unittest.defaultTestLoader.discover(str(ROOT),'test_*.py')
