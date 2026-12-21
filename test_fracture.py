@@ -10,6 +10,39 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_adjacent_level_preserves_inputs_and_finishes_reference(self):
+        from fracture import anchor_driver as d
+        d.check()
+        full=d.original()
+        self.assertEqual(len(full),4)
+        self.assertTrue(all(r['accepted_until_ms']==137.25 for r in full))
+        programs=d.base.drive.PROFILES.copy()
+        for g in (3,4):
+            p=d.LAWS[d.label(g)]
+            self.assertEqual(p.target(77.25),14250)
+            self.assertEqual(p.target(137.25),14250)
+            self.assertEqual(p.target(77.0),14200)
+            with self.assertRaisesRegex(RuntimeError,'early'):
+                with d.registered(g) as key:
+                    self.assertIs(d.base.drive.PROFILES[key],p)
+                    with d.base.drive.registered(key,{}):raise RuntimeError('early')
+            self.assertEqual(d.base.drive.PROFILES,programs)
+            self.assertIs(d.base.rig.ForceDevice,d.base.WideDevice.__bases__[0])
+
+    def test_adjacent_table_distinguishes_expiry_stop_and_tear(self):
+        from fracture import anchors as a
+        r=a.driver.original()[0]
+        p=a.near.point(dict(case=r['case'],name=r['name'],events=r,eligible=True,
+                            first_sustained=None),a.near.evidence.ROOT/'cases'/(r['case']+'.csv'))
+        self.assertIn('60',a.entry(p))
+        early=dict(p,observed_ms=17.1,stop='crossed_fork')
+        self.assertIn('17.10',a.entry(early))
+        self.assertNotIn('60',a.entry(early))
+        self.assertIn('撕穿',a.entry(dict(early,tear_ms=4.1)))
+        self.assertIn('分离',a.entry(dict(early,tear_ms=4.1,release_ms=9.4)))
+        self.assertIn('整臂',a.entry(dict(early,tear_ms=4.1,release_ms=9.4,arm_break_ms=9.7)))
+        self.assertIn('未判读',a.entry(dict(early,used=0)))
+
     def test_nine_ms_readout_uses_only_active_deepseek_batches(self):
         import csv
         from fracture import plateau as p

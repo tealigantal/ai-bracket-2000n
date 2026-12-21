@@ -57,10 +57,12 @@ async function verify(browser){
      }
    }
  };
- for(const value of [0,14500,14750,15000]){
+ const options=Array.from(new Set(rows.map(r=>Number(r.cap_N))));
+ assert.deepEqual(await p.locator('nav button').evaluateAll(items=>items.map(b=>Number(b.dataset.cap))),options);
+ for(const value of options){
     await p.locator('nav button[data-cap="'+value+'"]').press('Enter');
     await p.evaluate(()=>{document.activeElement.blur();document.querySelectorAll('#rows .group')[2].click()});
-    if(value===0||value===14500)await shot(value===0?'chart':'hold',true);
+    if(value===0||value===14500||value===14250)await shot(value===0?'chart':value===14250?'lower':'hold',true);
     await audit();
     if(value!==0){
        await p.locator('#scale').press('Enter');await audit();
@@ -86,7 +88,7 @@ async function verify(browser){
  }
  assert.deepEqual(errors,[]);
  await ctx.close();
- console.log(seen.size,'source rows with event placement, four programs, two scales and 15 widths verified');
+ console.log(seen.size,'source rows with event placement,',options.length,'programs, two scales and 15 widths verified');
 }
 (async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true,args:['--disable-gpu']});

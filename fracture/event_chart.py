@@ -81,6 +81,13 @@ def assemble():
                 assert g==x['events']['grid']
                 rows.append(station(x,cap))
     assert len(rows)==len(cases)==len({r['case'] for r in rows})
+    lower=ROOT/'lower'/'summary.json'
+    if lower.exists():
+        from fracture import anchors
+        extra=[station(x,anchors.driver.CAP) for x in anchors.lower(load(lower))]
+        k=next(i for i,x in enumerate(rows) if x['cap_N']>0)
+        rows[k:k]=extra
+    assert len(rows)==len({r['case'] for r in rows})
     return rows
 
 
@@ -99,7 +106,8 @@ def page(rows):
     assert html.count('<!--DATA-->')==html.count('<!--CODE-->')==1
     data=json.dumps(obj,separators=(',',':'),ensure_ascii=False,allow_nan=False)
     assert '</' not in data
-    return html.replace('<!--DATA-->',data).replace('<!--CODE-->',code.strip())
+    btn='<button data-cap="14250">14.25 kN</button>' if any(r['cap_N']==14250 for r in rows) else ''
+    return html.replace('<!--LOWER-->',btn).replace('<!--DATA-->',data).replace('<!--CODE-->',code.strip())
 
 
 def build(write=False,folder=OUT):

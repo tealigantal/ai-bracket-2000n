@@ -65,7 +65,7 @@ summary{cursor:pointer;color:#c7dbe9;padding-bottom:6px}
 @media(max-width:1100px){:root{--cols:95px 32px minmax(100px,1fr) 105px 80px 88px 74px 80px}#rows button{font-size:16px}.actions{gap:7px}.key{gap:15px}.head{font-size:12px}.detail{grid-template-columns:1fr 1fr;gap:14px}main{padding-inline:18px}}
 @media(max-width:918px){:root{--cols:100px 40px 1fr 1fr 1fr .85fr .85fr}.track{display:none}.hint{flex-wrap:wrap;gap:5px}.line{min-height:43px}.actions{margin-top:12px}#scale{display:none}.key{display:none}.head>span:nth-child(4){color:var(--sun)}.head>span:nth-child(5){color:var(--heat)}.head>span:nth-child(6){color:var(--mint)}.chart{padding-inline:10px}}
 @media(max-width:689px){:root{--cols:39px 1.28fr 1fr 1fr 1fr 1fr}main{padding:18px 14px}.chart{padding-inline:8px}.line{position:relative}.line>:first-child{display:none}.line.group{padding-top:27px;min-height:70px}.line.group>:first-child{display:block;position:absolute;top:6px;left:0}.head{min-height:33px}#rows button{font-size:14px}#rows .grid{font-size:13px;padding-left:5px}#rows .ending{font-size:14px;padding-right:0}.value small{display:none}nav{gap:6px}nav button{min-width:0;min-height:38px;font-size:13px;padding:8px 10px}nav span{display:none}.detail{grid-template-columns:1fr;gap:10px}.head{font-size:12px}#rows .none{font-size:12px}}
-@media(max-width:470px){:root{--cols:30px 1.1fr 1fr 1fr 1fr 1fr}#rows button{font-size:13px}.head{font-size:11px}.chart{padding-inline:5px}main{padding-inline:9px}nav{display:grid;grid-template-columns:1fr 1fr;width:100%}#rows .none{font-size:11px}#rows .ending{font-size:13px}}
+@media(max-width:470px){:root{--cols:30px 1.1fr 1fr 1fr 1fr 1fr}#rows button{font-size:13px}.head{font-size:11px}.chart{padding-inline:5px}main{padding-inline:9px}nav{display:grid;grid-template-columns:1fr 1fr;width:100%}nav button:first-child:nth-last-child(6){grid-column:1/-1}#rows .none{font-size:11px}#rows .ending{font-size:13px}}
 </style>
 </head>
 <body>
@@ -74,7 +74,7 @@ summary{cursor:pointer;color:#c7dbe9;padding-bottom:6px}
 <div><p class="kicker">虚拟制动踏板　/　正踩　·　200 N/ms</p><h1 id="title">脚力多大，推杆销会脱开？</h1></div>
 <nav aria-label="试验程序">
 <button data-cap="0">持续加力</button><span>升到并保持</span>
-<button data-cap="14500">14.50 kN</button><button data-cap="14750">14.75 kN</button><button data-cap="15000">15.00 kN</button>
+<!--LOWER--><button data-cap="14500">14.50 kN</button><button data-cap="14750">14.75 kN</button><button data-cap="15000">15.00 kN</button>
 </nav>
 </header>
 <div class="actions">
@@ -89,7 +89,7 @@ summary{cursor:pointer;color:#c7dbe9;padding-bottom:6px}
 <section class="detail" aria-live="polite" aria-label="选中工位的记录"></section>
 <footer>
 <details><summary>怎样读这张表</summary>
-<p>每条轨迹从零加力，平滑起步 12 ms 后每毫秒增加 200 N。持续加力页按踏面脚力排列事件。三档保持力页改为从达到目标脚力起计时，最多保持 60 ms。所有工位有相同的几何保护，最大行程为 300 mm。中网格较低保持力的部分记录在 160 mm 以内已算满 60 ms。</p>
+<p>每条轨迹从零加力，平滑起步 12 ms 后每毫秒增加 200 N。持续加力页按踏面脚力排列事件。保持力页改为从达到目标脚力起计时，最多保持 60 ms。所有工位有相同的几何保护，最大行程为 300 mm。中网格较低保持力的部分记录在 160 mm 以内已算满 60 ms。</p>
 <p>首失效是首个单元退出承载。撕穿按剩余单元的连通性判定。踏面达到 100 mm 后，在每个完整批末检查销与踏板能否被平面完全分开。至少连续两帧且此后无反例才标为确认脱开，表中取这段记录的第一帧。失效位置、推杆销脱开和整臂断成两段分别记录。未确认或未见只涵盖有效记录。数值保护中止的轨迹不作判断。</p>
 <p>观察终点取有效时段上限，可落在两个批次之间。终点的指令力按原加载程序求值。末个完整批次的踏面位移另列。数字按展示精度四舍五入，不能用末位差异排名。</p>
 </details>

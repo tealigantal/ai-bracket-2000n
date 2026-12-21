@@ -165,6 +165,9 @@ def audit():
     if (RESULT/'reach'/'levels'/'summary.json').is_file():
         from .near import build as check_levels
         check_levels()
+    if (RESULT/'reach'/'lower'/'summary.json').is_file():
+        from .anchors import build as check_lower
+        check_lower()
     if (RESULT/'supports'/'sides.csv').is_file():
         from .supports import verify as check_supports
         check_supports()
