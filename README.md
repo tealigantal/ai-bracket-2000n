@@ -2,9 +2,18 @@
 
 [**直接看四家脚力与断裂读数**](#多大的脚力能踩断) · [**一共算了多少次**](TESTS.md) · [**到 15 kN 后的两种结果**](#到-15-kn-后保持脚力销也会脱出吗) · [**每家交了什么**](#原稿成本与强度对照) · [**试验依据**](#试验依据及边界)
 
-**四家都在 100 点预算内完成装配，2000 N 筛查全部通过。** 中网格正踩时，四家都出现推杆销孔单侧撕穿，随后销脱出。持续加力时，首次确认脱销的读数为 16.69 至 16.98 kN。改为升至 15 kN 后保持，四根销也能脱出。到 300 mm 行程上限，四条踏板臂都还连着。
+**四家都只交了一套设计，均在 100 点预算内一次装配成功，2000 N 筛查全部通过。** 下面只看一组持续加力试验，每家一条完整记录。使用同一虚拟工装和中网格 G2，从零正踩，平滑起步后每毫秒加力 200 N，踏面行程上限 300 mm。
 
-**加密两次后，豆包、Qwen 和 Kimi 仍会脱销，DeepSeek 先坏在支架。** DeepSeek 在这两档网格的持续加力和 15 kN 保持试验中，都在确认脱销前触发了几何停止条件。[三档网格的同步对照](#加密网格后销还会脱出吗)显示，失效位置会随网格改变。试验没有实物标定，不能用这些数字预测实车断裂力。
+|原稿|销孔一侧撕穿|首次确认推杆销脱出|踏板臂断成两段|
+|---|---:|---:|---|
+|[豆包](results/fracture/reach/cases/doubao-beyondRise.csv)|15.85 kN|16.69 kN|未见|
+|[Qwen](results/fracture/reach/cases/qwen-beyondRise.csv)|15.86 kN|16.69 kN|未见|
+|[DeepSeek](results/fracture/reach/cases/deepseek-beyondRise.csv)|16.13 kN|16.98 kN|未见|
+|[Kimi](results/fracture/reach/cases/kimi-beyondRise.csv)|16.02 kN|16.88 kN|未见|
+
+**销脱出后，原来的传力路径已经断开，踏板臂仍然相连。** 四条记录都没有测到整臂断开力。1 kN 等于 1000 N。[查看这四次的分离证据](results/fracture/reach/PULLOUT.md#持续升力)
+
+**模拟机复核单列。** [网格加密两次](#加密网格后销还会脱出吗)后，豆包、Qwen、Kimi 都仍有脱销记录，DeepSeek 两次都先坏在支架，触发几何停止前未确认脱销。后面的复算沿用原稿，不给模型重做的机会。材料损伤未经实物标定，不能据此给真实车辆判定安全性或预测断裂力。
 
 [**150 秒 4K 一镜到底**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage-4k.mp4) · [**手机看 1080p**](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage-1080p.mp4) · [同步销孔观察台](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage.html) · [字幕时间轴](https://github.com/tealigantal/ai-bracket-2000n/releases/download/passage-1/pedal-passage.srt)
 
@@ -237,16 +246,16 @@ DeepSeek 的四档网格在 **2000 N** 时，踏面位移最大相差不到 **0.
 
 ### 同样是 14.50 kN，多等几毫秒会怎样
 
-**第 16 毫秒还在传力，再过约七毫秒，推杆销已经脱出。** 中网格 G2 在 14.50 kN 下，第 16 毫秒时豆包和 Qwen 已经撕穿销孔一侧。换成 G3，同一时刻这两家都没有单元失效，推杆压缩反力分别还有 56.91 和 56.86 kN。继续保持脚力，两家仍然脱销。
+**豆包和 Qwen 的销在三档网格里都脱开了，但等候时间相差一倍多。** 在中网格 G2 上，同一脚力保持到第 16 毫秒，两套的销孔都已单侧撕穿。换成 G3 和 G4，第 16 毫秒时两套还没有单元退出，推杆反力都在 57 kN 左右，随后才出现破坏。仅截取第 16 毫秒不足以判断还能传力多久。
 
-|原稿|G2 保持 14.50 kN|G3 保持 14.50 kN|G3 保持 14.75 kN|
+|原稿|G2 保持 14.50 kN|G3 保持 14.50 kN|G4 保持 14.50 kN|
 |---|---|---|---|
-|豆包|18.37 ms 脱销|23.39 ms 脱销|13.05 ms 脱销|
-|Qwen|18.61 ms 脱销|23.15 ms 脱销|13.05 ms 脱销|
-|DeepSeek|60 ms 无单元退出|24.80 ms 支架失效|16.42 ms 支架失效|
-|Kimi|60 ms 无单元退出|60 ms 无单元退出|14.73 ms 脱销|
+|豆包|18.37 ms 脱销|23.39 ms 脱销|40.17 ms 脱销|
+|Qwen|18.61 ms 脱销|23.15 ms 脱销|39.50 ms 脱销|
+|DeepSeek|60 ms 无单元退出|24.80 ms 支架局部失效|15.43 ms 支架局部失效|
+|Kimi|60 ms 无单元退出|60 ms 无单元退出|60 ms 无单元退出|
 
-DeepSeek 在 G3 保持 14.50 kN 时，受力区在 28.65 ms 抵达推杆站位，观察到此为止。两侧支架已经局部失效，未确认销脱出。调整网格改变了传力下降的时间，也可能改变最先失效的部位。无单元退出仍可能已经发生软化。
+DeepSeek 的 G3 和 G4 分别在 28.65 和 20.06 ms 触发几何停止，均未确认销分离。Kimi 的三档都保持满 60 ms，没有单元退出。再多 250 N，Kimi 在 G2、G3 分别于 14.01、14.73 ms 确认脱销。14.75 kN 的 G4 没有启动。无单元退出仍可能已经出现材料软化。这些观测不能确定相邻档之间的真实断裂力。
 
 [**逐档读数和停止条件**](results/fracture/reach/levels/LEVELS.md) · [批次与反力明细](results/fracture/reach/levels/comparison.csv) · [保持力复核方法](FRACTURE.md#加密网格复核两个保持力)
 

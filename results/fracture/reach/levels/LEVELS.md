@@ -6,18 +6,24 @@
 
 事件时间单位为毫秒。分离指首次获得持续分离证据。反力取达到目标后第 16 ms 之前的末四个完整批次平均，单位 kN。没有足够记录时留空。点击工位查看原始时间轴。
 
+**本轮只追加了 G4 的 14.50 kN 组。** 14.75 kN 的 G4 没有启动，表中仅列 G2、G3。15.00 kN 的 G4 来自之前已完成的独立对照。
+
 ## 14.50 kN
 
 |原稿与网格|最先失效部件|首个失效|单侧撕穿|确认销分离|16 ms 时推杆反力|整臂断开|停止原因与观察时长|
 |---|---|---:|---:|---:|---:|---|---|
 |[豆包 · G2](../../reach/cases/doubao-beyond14500.csv)|踏板臂|11.24|13.84|18.37|7.46|未见|踏面到行程 · 19.60|
 |[豆包 · G3](../../reach/levels/cases/doubao-level14500G3.csv)|踏板臂|16.53|18.96|23.39|56.91|未见|踏面到行程 · 24.75|
+|[豆包 · G4](../../reach/levels/cases/doubao-level14500G4.csv)|踏板臂|33.67|35.95|40.17|57.47|未见|踏面到行程 · 41.72|
 |[Qwen · G2](../../reach/cases/qwen-beyond14500.csv)|踏板臂|11.43|14.06|18.61|6.87|未见|踏面到行程 · 19.80|
 |[Qwen · G3](../../reach/levels/cases/qwen-level14500G3.csv)|踏板臂|16.13|18.57|23.15|56.86|未见|踏面到行程 · 24.36|
+|[Qwen · G4](../../reach/levels/cases/qwen-level14500G4.csv)|踏板臂|32.88|35.27|39.50|57.45|未见|踏面到行程 · 41.03|
 |[DeepSeek · G2](../../ramp/cases/deepseek-hold14500N.csv)|未见|未见|未见|未确认|57.54|未见|程序到时 · 60.00|
 |[DeepSeek · G3](../../reach/levels/cases/deepseek-level14500G3.csv)|右吊耳|24.80|未见|未确认|53.52|未见|受力斑到达推杆站位 · 28.65|
+|[DeepSeek · G4](../../reach/levels/cases/deepseek-level14500G4.csv)|右吊耳|15.43|未见|未确认|45.75|未见|受力斑到达推杆站位 · 20.06|
 |[Kimi · G2](../../ramp/cases/kimi-hold14500N.csv)|未见|未见|未见|未确认|57.93|未见|程序到时 · 60.00|
 |[Kimi · G3](../../reach/levels/cases/kimi-level14500G3.csv)|未见|未见|未见|未确认|57.89|未见|程序到时 · 60.00|
+|[Kimi · G4](../../reach/levels/cases/kimi-level14500G4.csv)|未见|未见|未见|未确认|58.39|未见|程序到时 · 60.00|
 
 ## 14.75 kN
 
@@ -38,11 +44,15 @@
 |---|---|---:|---:|---:|---:|---|---|
 |[豆包 · G2](../../reach/cases/doubao-beyond15.csv)|踏板臂|3.52|4.83|9.16|—|未见|踏面到行程 · 10.42|
 |[豆包 · G3](../../reach/fine/cases/doubao-waitG3.csv)|踏板臂|5.06|5.99|10.37|—|未见|踏面到行程 · 11.58|
+|[豆包 · G4](../../reach/fourth/cases/doubao-waitG4.csv)|踏板臂|6.24|6.96|11.15|—|未见|踏面到行程 · 12.57|
 |[Qwen · G2](../../reach/cases/qwen-beyond15.csv)|踏板臂|3.46|4.80|9.16|—|未见|踏面到行程 · 10.38|
 |[Qwen · G3](../../reach/fine/cases/qwen-waitG3.csv)|踏板臂|5.03|5.97|10.37|—|未见|踏面到行程 · 11.56|
+|[Qwen · G4](../../reach/fourth/cases/qwen-waitG4.csv)|踏板臂|6.23|6.98|11.15|—|未见|踏面到行程 · 12.59|
 |[DeepSeek · G2](../../reach/cases/deepseek-beyond15.csv)|踏板臂|6.44|7.50|12.04|—|未见|踏面到行程 · 13.36|
 |[DeepSeek · G3](../../reach/fine/cases/deepseek-waitG3.csv)|右吊耳|13.68|未见|未确认|51.76|未见|受力斑到达推杆站位 · 17.30|
+|[DeepSeek · G4](../../reach/fourth/cases/deepseek-waitG4.csv)|右吊耳|10.58|未见|未确认|—|未见|受力斑到达推杆站位 · 14.91|
 |[Kimi · G2](../../reach/cases/kimi-beyond15.csv)|踏板臂|5.06|6.12|10.60|—|未见|踏面到行程 · 11.90|
 |[Kimi · G3](../../reach/fine/cases/kimi-waitG3.csv)|踏板臂|6.31|6.72|11.08|—|未见|踏面到行程 · 12.56|
+|[Kimi · G4](../../reach/fourth/cases/kimi-waitG4.csv)|踏板臂|7.03|7.49|11.59|—|未见|踏面到行程 · 13.25|
 
 未见与未确认只涵盖各自有效观察时间。未达到 100 mm 时没有整销分离检查。† 表示推杆销本身也有单元退出，分离只指剩余销体，见 CSV 对应列。程序到时表示已完成保持段。某档先出现失效不能当作真实车辆的极限，也不保证随力单调变化。

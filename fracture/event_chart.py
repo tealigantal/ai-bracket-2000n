@@ -65,6 +65,9 @@ def assemble():
     extra=load(near.ROOT/'summary.json') if (near.ROOT/'summary.json').exists() else []
     levels={r['events']['grid'] for r in extra}
     assert levels in (set(),{3},{3,4}) and levels<=source.keys()
+    available={(r['events']['grid'],r['events']['cap_N']) for r in extra}
+    short=4 in levels and (4,14750) not in available
+    assert available==set(near.groups(sorted(levels),short))
     cases=[x for group in source.values() for x in group]+extra
     index={(x['name'],x['law']):x for x in cases}
     assert len(index)==len(cases)
@@ -75,7 +78,7 @@ def assemble():
                 if cap in (0,15000):
                     key=PROGRAMS[g][int(cap>0)]
                 elif g==2:key='beyond'+str(cap)
-                elif g in levels:key=near.driver.label(g,cap)
+                elif (g,cap) in available:key=near.driver.label(g,cap)
                 else:continue
                 x=index[n,key]
                 assert g==x['events']['grid']

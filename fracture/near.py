@@ -110,10 +110,21 @@ def point(item,file):
     return result
 
 
-def report(grids,new):
+def groups(grids,g4_at_14500_only=False):
+    """Publish whole four-design groups. Missing individual designs are never optional."""
+    assert list(grids) in ([],[3],[3,4])
+    if g4_at_14500_only:assert 4 in grids
+    return [(g,cap) for g in grids for cap in driver.CAPS
+            if not (g4_at_14500_only and (g,cap)==(4,14750))]
+
+
+def report(grids,new,g4_at_14500_only=False):
     base={g:load((reach.ROOT/part)/'summary.json') for g,part in
           [(2,''),(3,'fine'),(4,'fourth')] if g==2 or g in grids}
     extra={r['case']:r for r in new}
+    active=groups(grids,g4_at_14500_only)
+    assert set(extra)=={name+'-'+driver.label(g,n) for g,n in active for name in NAMES}
+    assert len(extra)==len(new)
     output=[]
     for cap in (*driver.CAPS,15000):
         for name in NAMES:
@@ -123,6 +134,7 @@ def report(grids,new):
                     folder={2:reach.ROOT,3:reach.ROOT/'fine',4:reach.ROOT/'fourth'}[g]
                     if row.get('mode') in ('earlier_stop','previous_full_duration'):folder=evidence.ROOT
                 else:
+                    if (g,cap) not in active:continue
                     row=extra[name+'-'+driver.label(g,cap)]
                     folder=ROOT
                 x=point(row,folder/'cases'/(row['case']+'.csv'))
@@ -139,6 +151,9 @@ def report(grids,new):
            '[相同加载段核对](summary.json) · [方法和适用范围](../../../../FRACTURE.md#加密网格复核两个保持力)','',
            '事件时间单位为毫秒。分离指首次获得持续分离证据。反力取达到目标后第 16 ms 之前的末四个完整批次平均，单位 kN。'
            '没有足够记录时留空。点击工位查看原始时间轴。','']
+    if g4_at_14500_only:
+        lines+=['**本轮只追加了 G4 的 14.50 kN 组。** 14.75 kN 的 G4 没有启动，表中仅列 G2、G3。'
+                '15.00 kN 的 G4 来自之前已完成的独立对照。','']
     for cap in (*driver.CAPS,15000):
         lines+=[f'## {cap/1000:.2f} kN','',
                 '|原稿与网格|最先失效部件|首个失效|单侧撕穿|确认销分离|16 ms 时推杆反力|整臂断开|停止原因与观察时长|',
@@ -167,20 +182,22 @@ def report(grids,new):
     return text.getvalue(),'\n'.join(lines)
 
 
-def build(write=False,grids=None):
+def build(write=False,grids=None,g4_at_14500_only=False):
     driver.check()
     if grids is None:
         grids=[g for g in driver.GRIDS if any(CASES.glob('*G'+str(g)+'.json'))]
     assert list(grids) in ([3],[3,4])
     for g in grids:driver.prerequisites(g)
-    planned=[n+'-'+driver.label(g,cap) for g in grids for cap in driver.CAPS for n in NAMES]
+    if not write and 4 in grids and not any(CASES.glob('*-level14750G4.json')):
+        g4_at_14500_only=True
+    planned=[n+'-'+driver.label(g,cap) for g,cap in groups(grids,g4_at_14500_only) for n in NAMES]
     if write:
         inputs=[reach.WORK/(k+'.npz') for k in planned]
         assert all(p.is_file() for p in inputs)
         for p in inputs:evidence.write(p,CASES,driver.LAWS)
     assert set(planned)=={p.stem for p in CASES.glob('*.json')}=={p.stem for p in CASES.glob('*.csv')}
     items=[study(CASES/(k+'.json')) for k in planned]
-    csv_text,page=report(grids,items)
+    csv_text,page=report(grids,items,g4_at_14500_only)
     if write:dump(ROOT/'summary.json',items)
     assert items==load(ROOT/'summary.json')
     for p,s in [(ROOT/'LEVELS.md',page),(ROOT/'comparison.csv',csv_text),
@@ -196,5 +213,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--write',action='store_true')
     p.add_argument('--grids',type=int,nargs='+',choices=driver.GRIDS)
+    p.add_argument('--g4-at-14500-only',action='store_true')
     a=p.parse_args()
-    build(a.write,a.grids)
+    build(a.write,a.grids,a.g4_at_14500_only)

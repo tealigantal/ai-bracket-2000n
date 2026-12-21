@@ -126,6 +126,9 @@ def report(rows):
     c=Counter(r['group'] for r in rows)
     def number(v):return f'{v:,}'
     text=['# 一共算了多少次','',
+          '**同条件持续加力对比只看四条轨迹，每家一条。** '
+          '[四家读数](results/fracture/reach/PULLOUT.md#持续升力)和[改变网格后的差别](results/fracture/reach/fourth/COMPARISON.md)分开列出。'
+          '以下是整个项目的计算量，包含开发、对照和复算。四家均未因受力结果重新交稿。','',
           f"四份参赛原稿共有 **{n['inputs']} 份不同的求解输入**，其中 **{n['cases']} 个试验算例**。"
           f"另外 {c['render_displacement']} 份为三维显示重算节点位移，{c['contact_iteration']} 份是在同一个接触工况内修正接触状态的中间求解。"
           '这里单列这些工作，不用它们增加试验数。','',

@@ -286,12 +286,16 @@ kimi,explicit,force,1,results/fracture/reach/fourth/cases/kimi-waitG4.json,,654f
 qwen,explicit,force,1,results/fracture/reach/fourth/cases/qwen-throughG4.json,,ab726c383dfbc1534dc81f33e1208eb979ca22051d0fcf9c37202992c58c2928,stroke,47280,3407872,2.697543823160231e-05
 qwen,explicit,force,1,results/fracture/reach/fourth/cases/qwen-waitG4.json,,82ddf34ca7e587c8f4f53afade6b979f789cba4ece7cec908a0e90b452f2894a,stroke,47280,3473408,2.697543823160231e-05
 deepseek,explicit,force,1,results/fracture/reach/levels/cases/deepseek-level14500G3.json,,ace3ff986771afa0bec5ce9ddfde457559bdd95065f63827eb2e79ab59d493cc,crossed_fork,22608,3074752,3.49270885635633e-05
+deepseek,explicit,force,1,results/fracture/reach/levels/cases/deepseek-level14500G4.json,,db78fa4edef4fad17d209815ea398e0fb96d7a994b831af146b186b6bddefa50,crossed_fork,47280,3661824,2.697543823160231e-05
 deepseek,explicit,force,1,results/fracture/reach/levels/cases/deepseek-level14750G3.json,,c295d71f6df2f60597f2c861cc192a90f026b723be33477d017d89cd87aac500,crossed_fork,22608,2869312,3.49270885635633e-05
 doubao,explicit,force,1,results/fracture/reach/levels/cases/doubao-level14500G3.json,,dd6023e78b9cdbcaa3cd316957615f40b416b90d44132340a07a9b7016c0169a,stroke,22608,2958336,3.49270885635633e-05
+doubao,explicit,force,1,results/fracture/reach/levels/cases/doubao-level14500G4.json,,b551033d7298673e3ff0ec016b105e412f2afe28b4027565a99eff33add63eb3,stroke,47280,4464640,2.697543823160231e-05
 doubao,explicit,force,1,results/fracture/reach/levels/cases/doubao-level14750G3.json,,226f5dd1f9481453a8d82c018d627a409e14c102bebe9e7990f31fcac4750f46,stroke,22608,2698112,3.49270885635633e-05
 kimi,explicit,force,1,results/fracture/reach/levels/cases/kimi-level14500G3.json,,c57eb9af68390abd684bd21a0f4e6da051c67bfcbc8f95244f3fe91a367b61a6,time,22608,3971840,3.49270885635633e-05
+kimi,explicit,force,1,results/fracture/reach/levels/cases/kimi-level14500G4.json,,f503747b6594f56e15269920cc4b0948af4b3becfd3061fdc923d5ddc05f1559,time,47280,5136384,2.697543823160231e-05
 kimi,explicit,force,1,results/fracture/reach/levels/cases/kimi-level14750G3.json,,f2abdc027504cd3f37f0b1497a0a8ee15ba5b12829aa3792b756c5a7560a1efe,stroke,22608,2752896,3.49270885635633e-05
 qwen,explicit,force,1,results/fracture/reach/levels/cases/qwen-level14500G3.json,,8961c7fd3b5af69be972f407379ae54ad39ce95d132da10e756de88030e46037,stroke,22608,2951488,3.49270885635633e-05
+qwen,explicit,force,1,results/fracture/reach/levels/cases/qwen-level14500G4.json,,97f01120527fb46ec4f0f29117cad80bdf44dc766661f17354867fc64841602a,stroke,47280,4431872,2.697543823160231e-05
 qwen,explicit,force,1,results/fracture/reach/levels/cases/qwen-level14750G3.json,,972cad718a8c0ce8b7d278f9af98d422682a62a4e11f0bc8062aaada03f09ea0,stroke,22608,2698112,3.49270885635633e-05
 deepseek,explicit,press,1,results/fracture/ring/cases/deepseek-centre-coarse.json,,9fb25731e57546fa4e495358764706173271f1e15e3febce5648d83ef62f2eb8,travel_limit,1848,1048320,8.218696166295558e-05
 deepseek,explicit,press,1,results/fracture/ring/cases/deepseek-centre-fine.json,,c6c2a2116970e08b5d6870e603091f547fd9ff328ce00f6b3394fee24eb01b79,travel_limit,22608,2465280,3.49270885635633e-05

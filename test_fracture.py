@@ -10,6 +10,14 @@ from fracture.topology import geometry, paths, connected
 
 
 class FractureTest(unittest.TestCase):
+    def test_partial_matrix_never_drops_a_single_design(self):
+        from fracture import near as n
+        rows=n.groups([3,4],True)
+        self.assertEqual(rows,[(3,14500),(3,14750),(4,14500)])
+        self.assertEqual(n.groups([3,4]),rows+[(4,14750)])
+        with self.assertRaises(AssertionError):n.groups([3],True)
+        with self.assertRaises(AssertionError):n.report([3,4],[],True)
+
     def test_adjacent_level_preserves_inputs_and_finishes_reference(self):
         from fracture import anchor_driver as d
         d.check()
