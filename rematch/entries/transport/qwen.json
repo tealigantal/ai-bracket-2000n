@@ -1,0 +1,9 @@
+{
+  "requested": "qwen4-max",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "start": "2026-12-22T04:25:25.253222+00:00",
+  "prompt_sha256": "a33cb14fc846cd37110503bb39113036469c75510abb67e64be1243fdd0c08b6",
+  "finish": "URLError",
+  "end": "2026-12-22T04:26:46.663615+00:00",
+  "content": ""
+}
