@@ -1,0 +1,50 @@
+{
+  "name": "poly_pad",
+  "points": 85.25,
+  "net_g": 1502.7554946665334,
+  "status": "eligible",
+  "failures": [],
+  "review": [],
+  "mesh_change": {
+    "reference": 0.0015844110032097885,
+    "edge": 0.013470340691122995
+  },
+  "metrics": [
+    {
+      "longitudinal": 0.02669792,
+      "lateral": 0.5405474,
+      "stiffness": 0.32371228,
+      "proof": 0.01001172,
+      "centre": 0.01001172,
+      "left": 0.0210388,
+      "right": 0.0210388
+    },
+    {
+      "longitudinal": 0.02683176,
+      "lateral": 0.5463774,
+      "stiffness": 0.32533509,
+      "proof": 0.01006191,
+      "centre": 0.01006191,
+      "left": 0.02142023,
+      "right": 0.02142023
+    }
+  ],
+  "loaded_mm": {
+    "centre": 1.33152609,
+    "left": 2.83460977,
+    "right": 2.83460977
+  },
+  "worst_mm": 2.83460977,
+  "proof": {
+    "balance": 2.133333368874446e-07,
+    "peak_mm": 1.006191,
+    "pre_mm": 0.01006191,
+    "loaded_mm": 0.99612909,
+    "unloaded_mm": 3.003215e-22,
+    "from_preload_mm": -0.01006191,
+    "same_force_mm": 0.0,
+    "peak_peeq": 0.0,
+    "output_N": 6000.000060000002
+  },
+  "max_peeq_2000": 0.0
+}

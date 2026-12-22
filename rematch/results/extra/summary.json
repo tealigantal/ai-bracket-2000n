@@ -1,0 +1,337 @@
+{
+  "non_competitive": true,
+  "shared_steel_control": "same_steel",
+  "rows": [
+    {
+      "name": "same_steel",
+      "points": 78.61,
+      "net_g": 1695.5954946665336,
+      "status": "eligible",
+      "failures": [],
+      "review": [],
+      "mesh_change": {
+        "reference": 0.0015229708486792079,
+        "edge": 0.007469298209475864
+      },
+      "metrics": [
+        {
+          "longitudinal": 0.02636122,
+          "lateral": 0.5402518,
+          "stiffness": 0.31962984,
+          "proof": 0.00988546,
+          "centre": 0.00988546,
+          "left": 0.01685248,
+          "right": 0.01685248
+        },
+        {
+          "longitudinal": 0.0264867,
+          "lateral": 0.5460522,
+          "stiffness": 0.32115119,
+          "proof": 0.00993251,
+          "centre": 0.00993251,
+          "left": 0.01716562,
+          "right": 0.01716562
+        }
+      ],
+      "loaded_mm": {
+        "centre": 1.31440249,
+        "left": 2.27158338,
+        "right": 2.27158338
+      },
+      "worst_mm": 2.27158338,
+      "proof": {
+        "balance": 2.133333368874446e-07,
+        "peak_mm": 0.993251,
+        "pre_mm": 0.00993251,
+        "loaded_mm": 0.98331849,
+        "unloaded_mm": 2.472381e-22,
+        "from_preload_mm": -0.00993251,
+        "same_force_mm": 0.0,
+        "peak_peeq": 0.0,
+        "output_N": 6000.000060000002
+      },
+      "max_peeq_2000": 0.0,
+      "low_force_hold_delta_mm": {
+        "longitudinal": 0.0,
+        "lateral": 0.0
+      },
+      "challenge_2500": {
+        "balance": 2.0000000167783583e-07,
+        "peak_mm": 1.655418,
+        "pre_mm": 0.00993251,
+        "loaded_mm": 1.64548549,
+        "unloaded_mm": 4.119279e-22,
+        "from_preload_mm": -0.00993251,
+        "same_force_mm": 0.0,
+        "peak_peeq": 0.0,
+        "output_N": 9999.999979999995
+      },
+      "challenge_flags": [],
+      "only_change": null
+    },
+    {
+      "name": "same_P_arm",
+      "points": 76.51,
+      "net_g": 922.5727989926058,
+      "status": "review",
+      "failures": [
+        "lateral",
+        "stiffness",
+        "centre",
+        "left",
+        "right"
+      ],
+      "review": [
+        "proof-1: outside small-displacement study",
+        "centre-1: outside small-displacement study",
+        "left-1: arm PA6-GF30 beyond tensile proxy",
+        "left-1: outside small-displacement study",
+        "right-1: arm PA6-GF30 beyond tensile proxy",
+        "right-1: outside small-displacement study",
+        "reference-1: outside small-displacement study",
+        "edge-1: outside small-displacement study",
+        "proof-2: outside small-displacement study",
+        "centre-2: outside small-displacement study",
+        "left-2: arm PA6-GF30 beyond tensile proxy",
+        "left-2: outside small-displacement study",
+        "right-2: arm PA6-GF30 beyond tensile proxy",
+        "right-2: outside small-displacement study",
+        "reference-2: outside small-displacement study",
+        "edge-2: outside small-displacement study",
+        "reference-3: outside small-displacement study",
+        "edge-3: outside small-displacement study"
+      ],
+      "mesh_change": {
+        "reference": 0.0011373633012969338,
+        "edge": 0.007170059328057047
+      },
+      "metrics": [
+        {
+          "longitudinal": 0.4234794,
+          "lateral": 10.763328,
+          "stiffness": 5.134688199999999,
+          "proof": 2.3984822,
+          "centre": 13.0267252,
+          "left": 47.1242581,
+          "right": 47.1242581
+        },
+        {
+          "longitudinal": 0.424886,
+          "lateral": 10.808194,
+          "stiffness": 5.1517418,
+          "proof": 2.4891728,
+          "centre": 12.9432078,
+          "left": 49.1245287,
+          "right": 49.1245287
+        }
+      ],
+      "loaded_mm": {
+        "centre": 34.1875078,
+        "left": 88.09935870000001,
+        "right": 88.09935870000001
+      },
+      "worst_mm": 88.09935870000001,
+      "proof": {
+        "balance": 2.1599999778724546e-07,
+        "peak_mm": 18.58173,
+        "pre_mm": 0.1593322,
+        "loaded_mm": 18.4223978,
+        "unloaded_mm": 2.648505,
+        "from_preload_mm": 2.4891728,
+        "same_force_mm": 2.6485048,
+        "peak_peeq": 0.004717934,
+        "output_N": 6000.000055999999
+      },
+      "max_peeq_2000": 0.06919485,
+      "low_force_hold_delta_mm": {
+        "longitudinal": 0.0,
+        "lateral": 0.0
+      },
+      "challenge_2500": {
+        "balance": 2.320000017789428e-07,
+        "peak_mm": 53.5626,
+        "pre_mm": 0.1593322,
+        "loaded_mm": 53.4032678,
+        "unloaded_mm": 27.00723,
+        "from_preload_mm": 26.8478978,
+        "same_force_mm": 27.0072278,
+        "peak_peeq": 0.0223865,
+        "output_N": 10000.000040000004
+      },
+      "challenge_flags": [
+        "outside small-displacement study"
+      ],
+      "only_change": "arm",
+      "P_peak_peeq": {
+        "basic": 0.0,
+        "stiffness": 0.0,
+        "proof": 0.004717934,
+        "centre": 0.01269474,
+        "left": 0.06919485,
+        "right": 0.06919485,
+        "challenge": 0.0223865
+      }
+    },
+    {
+      "name": "same_P_cheeks",
+      "points": 77.7,
+      "net_g": 1365.067575787265,
+      "status": "eligible",
+      "failures": [],
+      "review": [],
+      "mesh_change": {
+        "reference": 0.0012177864885251457,
+        "edge": 0.002794147632880104
+      },
+      "metrics": [
+        {
+          "longitudinal": 0.15924068,
+          "lateral": 1.3307646,
+          "stiffness": 1.9307937400000001,
+          "proof": 0.33741204,
+          "centre": 2.59919274,
+          "left": 2.592338,
+          "right": 2.592338
+        },
+        {
+          "longitudinal": 0.15966914,
+          "lateral": 1.3393244,
+          "stiffness": 1.93598807,
+          "proof": 0.32736717,
+          "centre": 2.59828007,
+          "left": 2.59116985,
+          "right": 2.59116985
+        }
+      ],
+      "loaded_mm": {
+        "centre": 10.58173407,
+        "left": 11.54092685,
+        "right": 11.54092685
+      },
+      "worst_mm": 11.54092685,
+      "proof": {
+        "balance": 1.439999961500386e-07,
+        "peak_mm": 6.374836,
+        "pre_mm": 0.05987593,
+        "loaded_mm": 6.314960070000001,
+        "unloaded_mm": 0.3872431,
+        "from_preload_mm": 0.32736717,
+        "same_force_mm": 0.38724306999999997,
+        "peak_peeq": 0.004198134,
+        "output_N": 6000.000060000002
+      },
+      "max_peeq_2000": 0.01142024,
+      "low_force_hold_delta_mm": {
+        "longitudinal": 0.0,
+        "lateral": 0.0
+      },
+      "challenge_2500": {
+        "balance": 3.9200000119308277e-07,
+        "peak_mm": 16.51531,
+        "pre_mm": 0.05987593,
+        "loaded_mm": 16.45543407,
+        "unloaded_mm": 6.535986,
+        "from_preload_mm": 6.476110070000001,
+        "same_force_mm": 6.535986070000001,
+        "peak_peeq": 0.02060175,
+        "output_N": 9999.999979999995
+      },
+      "challenge_flags": [
+        "outside small-displacement study"
+      ],
+      "only_change": "cheeks",
+      "P_peak_peeq": {
+        "basic": 0.0,
+        "stiffness": 0.0,
+        "proof": 0.004198134,
+        "centre": 0.0113373,
+        "left": 0.01142024,
+        "right": 0.01142024,
+        "challenge": 0.02060175
+      }
+    },
+    {
+      "name": "same_P_pad",
+      "points": 78.04,
+      "net_g": 1481.4254946665337,
+      "status": "review",
+      "failures": [],
+      "review": [
+        "left-1: pad PA6-GF30 beyond tensile proxy",
+        "right-1: pad PA6-GF30 beyond tensile proxy",
+        "left-2: pad PA6-GF30 beyond tensile proxy",
+        "right-2: pad PA6-GF30 beyond tensile proxy",
+        "left threshold changes with mesh",
+        "right threshold changes with mesh"
+      ],
+      "mesh_change": {
+        "reference": 0.0015801736760682153,
+        "edge": 0.015041188352022719
+      },
+      "metrics": [
+        {
+          "longitudinal": 0.02639012,
+          "lateral": 0.5404068,
+          "stiffness": 0.319980107,
+          "proof": 0.009896293,
+          "centre": 0.009896293,
+          "left": 3.18200883,
+          "right": 3.18200883
+        },
+        {
+          "longitudinal": 0.02652472,
+          "lateral": 0.54622,
+          "stiffness": 0.321612328,
+          "proof": 0.009946772,
+          "centre": 0.009946772,
+          "left": 6.43178812,
+          "right": 6.43178812
+        }
+      ],
+      "loaded_mm": {
+        "centre": 1.316289228,
+        "left": 12.34297612,
+        "right": 12.34297612
+      },
+      "worst_mm": 12.34297612,
+      "proof": {
+        "balance": 2.133333368874446e-07,
+        "peak_mm": 0.9946772,
+        "pre_mm": 0.009946772,
+        "loaded_mm": 0.984730428,
+        "unloaded_mm": 5.990436e-23,
+        "from_preload_mm": -0.009946772,
+        "same_force_mm": 0.0,
+        "peak_peeq": 0.0,
+        "output_N": 6000.000060000002
+      },
+      "max_peeq_2000": 0.09437629,
+      "low_force_hold_delta_mm": {
+        "longitudinal": 0.0,
+        "lateral": 0.0
+      },
+      "challenge_2500": {
+        "balance": 2.0000000167783583e-07,
+        "peak_mm": 1.657795,
+        "pre_mm": 0.009946772,
+        "loaded_mm": 1.647848228,
+        "unloaded_mm": 9.983521e-23,
+        "from_preload_mm": -0.009946772,
+        "same_force_mm": 0.0,
+        "peak_peeq": 0.0,
+        "output_N": 9999.999979999995
+      },
+      "challenge_flags": [],
+      "only_change": "pad",
+      "P_peak_peeq": {
+        "basic": 0.0,
+        "stiffness": 0.0,
+        "proof": 0.0,
+        "centre": 0.0,
+        "left": 0.09437629,
+        "right": 0.09437629,
+        "challenge": 0.0
+      }
+    }
+  ]
+}

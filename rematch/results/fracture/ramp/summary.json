@@ -1,0 +1,2418 @@
+{
+  "cases": [
+    {
+      "name": "doubao",
+      "profile": "coarse",
+      "grid": 1,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 214400,
+              "time_ms": 16.057216,
+              "force_N": 2011.443,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 384000,
+              "time_ms": 28.759193,
+              "force_N": 4551.839,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 409600,
+              "time_ms": 30.676472,
+              "force_N": 4935.294,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 412800,
+              "time_ms": 30.916132,
+              "force_N": 4983.226,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 448000,
+              "time_ms": 33.552391,
+              "force_N": 5510.478,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 5
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 214400,
+              "time_ms": 16.057216,
+              "force_N": 2011.443,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 384000,
+              "time_ms": 28.759193,
+              "force_N": 4551.839,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 409600,
+              "time_ms": 30.676472,
+              "force_N": 4935.294,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 412800,
+              "time_ms": 30.916132,
+              "force_N": 4983.226,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 448000,
+              "time_ms": 33.552391,
+              "force_N": 5510.478,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 2
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 25.779,
+      "status": "stroke",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 463098,
+      "end_ms": 34.683062,
+      "observed_N": 5736.612,
+      "first_damage": {
+        "step": 382613,
+        "time_ms": 28.65524,
+        "force_N": 4531.048,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          359
+        ],
+        "xyz_mm": [
+          [
+            72.856,
+            -1.5,
+            -9.122
+          ]
+        ]
+      },
+      "first_loss": {
+        "step": 407207,
+        "time_ms": 30.497177,
+        "force_N": 4899.436,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          359
+        ],
+        "xyz_mm": [
+          [
+            72.856,
+            -1.5,
+            -9.122
+          ]
+        ],
+        "shoe_mm": 36.03799
+      },
+      "losses": 6,
+      "vertex_paths": {
+        "negative_z": {
+          "step": 411312,
+          "time_ms": 30.804615,
+          "force_N": 4960.923,
+          "shoe_mm": 38.97314
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": {
+          "step": 411312,
+          "time_ms": 30.804615,
+          "force_N": 4960.923,
+          "shoe_mm": 38.97314
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 0.0,
+      "plateau": null,
+      "last_full_batch_ms": 34.511031,
+      "last_full_batch_mm": 151.96702,
+      "kinetic_over_input": 0.6739557,
+      "end_energy_error_over_input": 1.19e-05,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.923445,
+      "max_J": 1.110152,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "doubao",
+      "profile": "proof1",
+      "grid": 1,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 214400,
+              "time_ms": 16.057216,
+              "force_N": 2011.443,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 214400,
+              "time_ms": 16.057216,
+              "force_N": 2011.443,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 38.543,
+      "status": "time",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 1048152,
+      "end_ms": 78.5,
+      "observed_N": 2500.0,
+      "first_damage": null,
+      "first_loss": null,
+      "losses": 0,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 60.0,
+      "plateau": {
+        "start_mm": 5.97387,
+        "last_ms": 78.5,
+        "last_mm": 6.0723,
+        "completed": true
+      },
+      "last_full_batch_ms": 78.3688,
+      "last_full_batch_mm": 6.06143,
+      "kinetic_over_input": 0.0001994,
+      "end_energy_error_over_input": -2.1e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.998377,
+      "max_J": 1.001477,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "doubao",
+      "profile": "rise",
+      "grid": 2,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 347328,
+              "time_ms": 16.069354,
+              "force_N": 2013.871,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 632448,
+              "time_ms": 29.260615,
+              "force_N": 4652.123,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 668736,
+              "time_ms": 30.939503,
+              "force_N": 4987.901,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 673920,
+              "time_ms": 31.179344,
+              "force_N": 5035.869,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 725760,
+              "time_ms": 33.577755,
+              "force_N": 5515.551,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 730944,
+              "time_ms": 33.817597,
+              "force_N": 5563.519,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 6
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 347328,
+              "time_ms": 16.069354,
+              "force_N": 2013.871,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 632448,
+              "time_ms": 29.260615,
+              "force_N": 4652.123,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 668736,
+              "time_ms": 30.939503,
+              "force_N": 4987.901,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 673920,
+              "time_ms": 31.179344,
+              "force_N": 5035.869,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 725760,
+              "time_ms": 33.577755,
+              "force_N": 5515.551,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 730944,
+              "time_ms": 33.817597,
+              "force_N": 5563.519,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 2
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 70.68,
+      "status": "stroke",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 749377,
+      "end_ms": 34.670365,
+      "observed_N": 5734.073,
+      "first_damage": {
+        "step": 628979,
+        "time_ms": 29.100074,
+        "force_N": 4620.015,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          796
+        ],
+        "xyz_mm": [
+          [
+            73.734,
+            0.75,
+            -8.483
+          ]
+        ]
+      },
+      "first_loss": {
+        "step": 666589,
+        "time_ms": 30.840125,
+        "force_N": 4968.025,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          1426
+        ],
+        "xyz_mm": [
+          [
+            73.734,
+            -0.75,
+            -8.483
+          ]
+        ],
+        "shoe_mm": 44.10262
+      },
+      "losses": 20,
+      "vertex_paths": {
+        "negative_z": {
+          "step": 672694,
+          "time_ms": 31.122576,
+          "force_N": 5024.515,
+          "shoe_mm": 47.45129
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": {
+          "step": 672694,
+          "time_ms": 31.122576,
+          "force_N": 5024.515,
+          "shoe_mm": 47.45129
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 0.0,
+      "plateau": null,
+      "last_full_batch_ms": 34.53712,
+      "last_full_batch_mm": 153.84531,
+      "kinetic_over_input": 0.6469,
+      "end_energy_error_over_input": -4.9e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.909628,
+      "max_J": 1.124244,
+      "max_inactive_links": 6
+    },
+    {
+      "name": "doubao",
+      "profile": "proof2",
+      "grid": 2,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 347328,
+              "time_ms": 16.069354,
+              "force_N": 2013.871,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 347328,
+              "time_ms": 16.069354,
+              "force_N": 2013.871,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 204.005,
+      "status": "time",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 1696724,
+      "end_ms": 78.5,
+      "observed_N": 2500.0,
+      "first_damage": null,
+      "first_loss": null,
+      "losses": 0,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 60.0,
+      "plateau": {
+        "start_mm": 5.99051,
+        "last_ms": 78.5,
+        "last_mm": 6.09775,
+        "completed": true
+      },
+      "last_full_batch_ms": 78.428043,
+      "last_full_batch_mm": 6.09169,
+      "kinetic_over_input": 0.000202,
+      "end_energy_error_over_input": -1.3e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.998476,
+      "max_J": 1.001488,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "qwen",
+      "profile": "coarse",
+      "grid": 1,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 214400,
+              "time_ms": 16.057216,
+              "force_N": 2011.443,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 515200,
+              "time_ms": 38.58525,
+              "force_N": 6517.05,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 579200,
+              "time_ms": 43.378449,
+              "force_N": 7475.69,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 585600,
+              "time_ms": 43.857769,
+              "force_N": 7571.554,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 4
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 214400,
+              "time_ms": 16.057216,
+              "force_N": 2011.443,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 515200,
+              "time_ms": 38.58525,
+              "force_N": 6517.05,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 579200,
+              "time_ms": 43.378449,
+              "force_N": 7475.69,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 585600,
+              "time_ms": 43.857769,
+              "force_N": 7571.554,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 2
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 33.02,
+      "status": "stroke",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 595265,
+      "end_ms": 44.581542,
+      "observed_N": 7716.308,
+      "first_damage": {
+        "step": 514093,
+        "time_ms": 38.502268,
+        "force_N": 6500.454,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          359
+        ],
+        "xyz_mm": [
+          [
+            72.856,
+            -2.0,
+            -10.122
+          ]
+        ]
+      },
+      "first_loss": {
+        "step": 577583,
+        "time_ms": 43.257271,
+        "force_N": 7451.454,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          359
+        ],
+        "xyz_mm": [
+          [
+            72.856,
+            -2.0,
+            -10.122
+          ]
+        ],
+        "shoe_mm": 131.93687
+      },
+      "losses": 4,
+      "vertex_paths": {
+        "negative_z": {
+          "step": 582860,
+          "time_ms": 43.652485,
+          "force_N": 7530.497,
+          "shoe_mm": 138.82742
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": {
+          "step": 582860,
+          "time_ms": 43.652485,
+          "force_N": 7530.497,
+          "shoe_mm": 138.82742
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 0.0,
+      "plateau": null,
+      "last_full_batch_ms": 44.576749,
+      "last_full_batch_mm": 159.87167,
+      "kinetic_over_input": 0.2124272,
+      "end_energy_error_over_input": 1e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.879762,
+      "max_J": 1.165161,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "qwen",
+      "profile": "proof1",
+      "grid": 1,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 214400,
+              "time_ms": 16.057216,
+              "force_N": 2011.443,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 214400,
+              "time_ms": 16.057216,
+              "force_N": 2011.443,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 60.862,
+      "status": "time",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 1048152,
+      "end_ms": 78.5,
+      "observed_N": 2500.0,
+      "first_damage": null,
+      "first_loss": null,
+      "losses": 0,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 60.0,
+      "plateau": {
+        "start_mm": 3.44162,
+        "last_ms": 78.5,
+        "last_mm": 3.46077,
+        "completed": true
+      },
+      "last_full_batch_ms": 78.3688,
+      "last_full_batch_mm": 3.45305,
+      "kinetic_over_input": 0.0001981,
+      "end_energy_error_over_input": -2.2e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.998959,
+      "max_J": 1.000842,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "qwen",
+      "profile": "rise",
+      "grid": 2,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 347328,
+              "time_ms": 16.069354,
+              "force_N": 2013.871,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 829440,
+              "time_ms": 38.374578,
+              "force_N": 6474.916,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 917568,
+              "time_ms": 42.451876,
+              "force_N": 7290.375,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 922752,
+              "time_ms": 42.691718,
+              "force_N": 7338.344,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 927936,
+              "time_ms": 42.931559,
+              "force_N": 7386.312,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 5
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 347328,
+              "time_ms": 16.069354,
+              "force_N": 2013.871,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 829440,
+              "time_ms": 38.374578,
+              "force_N": 6474.916,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 917568,
+              "time_ms": 42.451876,
+              "force_N": 7290.375,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 922752,
+              "time_ms": 42.691718,
+              "force_N": 7338.344,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 927936,
+              "time_ms": 42.931559,
+              "force_N": 7386.312,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 2
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 211.464,
+      "status": "stroke",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 949480,
+      "end_ms": 43.92826,
+      "observed_N": 7585.652,
+      "first_damage": {
+        "step": 824766,
+        "time_ms": 38.158286,
+        "force_N": 6431.657,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          1426
+        ],
+        "xyz_mm": [
+          [
+            73.734,
+            -1.0,
+            -9.149
+          ]
+        ]
+      },
+      "first_loss": {
+        "step": 914604,
+        "time_ms": 42.314699,
+        "force_N": 7262.94,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          1426
+        ],
+        "xyz_mm": [
+          [
+            73.734,
+            -1.0,
+            -9.149
+          ]
+        ],
+        "shoe_mm": 123.89355
+      },
+      "losses": 12,
+      "vertex_paths": {
+        "negative_z": {
+          "step": 925342,
+          "time_ms": 42.811499,
+          "force_N": 7362.3,
+          "shoe_mm": 132.77318
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": {
+          "step": 925342,
+          "time_ms": 42.811499,
+          "force_N": 7362.3,
+          "shoe_mm": 132.77318
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 0.0,
+      "plateau": null,
+      "last_full_batch_ms": 43.890923,
+      "last_full_batch_mm": 158.92003,
+      "kinetic_over_input": 0.2462215,
+      "end_energy_error_over_input": -2.7e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.879568,
+      "max_J": 1.137627,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "qwen",
+      "profile": "proof2",
+      "grid": 2,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 347328,
+              "time_ms": 16.069354,
+              "force_N": 2013.871,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 347328,
+              "time_ms": 16.069354,
+              "force_N": 2013.871,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 180.807,
+      "status": "time",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 1696724,
+      "end_ms": 78.5,
+      "observed_N": 2500.0,
+      "first_damage": null,
+      "first_loss": null,
+      "losses": 0,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 60.0,
+      "plateau": {
+        "start_mm": 3.44469,
+        "last_ms": 78.5,
+        "last_mm": 3.46553,
+        "completed": true
+      },
+      "last_full_batch_ms": 78.428043,
+      "last_full_batch_mm": 3.46142,
+      "kinetic_over_input": 0.000191,
+      "end_energy_error_over_input": -1.3e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.998915,
+      "max_J": 1.000874,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "deepseek",
+      "profile": "coarse",
+      "grid": 1,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 256768,
+              "time_ms": 16.182162,
+              "force_N": 2036.432,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 475776,
+              "time_ms": 29.984595,
+              "force_N": 4796.919,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 551296,
+              "time_ms": 34.744054,
+              "force_N": 5748.811,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 562624,
+              "time_ms": 35.457973,
+              "force_N": 5891.595,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 589056,
+              "time_ms": 37.123784,
+              "force_N": 6224.757,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 5
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 256768,
+              "time_ms": 16.182162,
+              "force_N": 2036.432,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 475776,
+              "time_ms": 29.984595,
+              "force_N": 4796.919,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 551296,
+              "time_ms": 34.744054,
+              "force_N": 5748.811,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 562624,
+              "time_ms": 35.457973,
+              "force_N": 5891.595,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 589056,
+              "time_ms": 37.123784,
+              "force_N": 6224.757,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 2
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 32.134,
+      "status": "stroke",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 595733,
+      "end_ms": 37.544522,
+      "observed_N": 6308.904,
+      "first_damage": {
+        "step": 474263,
+        "time_ms": 29.889179,
+        "force_N": 4777.836,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          359
+        ],
+        "xyz_mm": [
+          [
+            73.143,
+            -1.5,
+            -8.679
+          ]
+        ]
+      },
+      "first_loss": {
+        "step": 547741,
+        "time_ms": 34.519946,
+        "force_N": 5703.989,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          359
+        ],
+        "xyz_mm": [
+          [
+            73.143,
+            -1.5,
+            -8.679
+          ]
+        ],
+        "shoe_mm": 70.46719
+      },
+      "losses": 6,
+      "vertex_paths": {
+        "negative_z": {
+          "step": 560607,
+          "time_ms": 35.330794,
+          "force_N": 5866.159,
+          "shoe_mm": 84.02721
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": {
+          "step": 560607,
+          "time_ms": 35.330794,
+          "force_N": 5866.159,
+          "shoe_mm": 84.02721
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 0.0,
+      "plateau": null,
+      "last_full_batch_ms": 37.361757,
+      "last_full_batch_mm": 151.82644,
+      "kinetic_over_input": 0.4584929,
+      "end_energy_error_over_input": 6.5e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.89632,
+      "max_J": 1.160446,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "deepseek",
+      "profile": "proof1",
+      "grid": 1,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 256768,
+              "time_ms": 16.182162,
+              "force_N": 2036.432,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 256768,
+              "time_ms": 16.182162,
+              "force_N": 2036.432,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 49.39,
+      "status": "time",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 1245587,
+      "end_ms": 78.5,
+      "observed_N": 2500.0,
+      "first_damage": null,
+      "first_loss": null,
+      "losses": 0,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 60.0,
+      "plateau": {
+        "start_mm": 3.70156,
+        "last_ms": 78.5,
+        "last_mm": 3.69919,
+        "completed": true
+      },
+      "last_full_batch_ms": 78.293109,
+      "last_full_batch_mm": 3.71207,
+      "kinetic_over_input": 0.000131,
+      "end_energy_error_over_input": 2.3e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.997593,
+      "max_J": 1.001372,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "deepseek",
+      "profile": "rise",
+      "grid": 2,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 413440,
+              "time_ms": 16.180152,
+              "force_N": 2036.03,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 753920,
+              "time_ms": 29.504983,
+              "force_N": 4700.997,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 881600,
+              "time_ms": 34.501795,
+              "force_N": 5700.359,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 899840,
+              "time_ms": 35.215625,
+              "force_N": 5843.125,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 905920,
+              "time_ms": 35.453568,
+              "force_N": 5890.714,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 912000,
+              "time_ms": 35.691512,
+              "force_N": 5938.302,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 6
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 413440,
+              "time_ms": 16.180152,
+              "force_N": 2036.03,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 753920,
+              "time_ms": 29.504983,
+              "force_N": 4700.997,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 881600,
+              "time_ms": 34.501795,
+              "force_N": 5700.359,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 899840,
+              "time_ms": 35.215625,
+              "force_N": 5843.125,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 905920,
+              "time_ms": 35.453568,
+              "force_N": 5890.714,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            },
+            {
+              "step": 912000,
+              "time_ms": 35.691512,
+              "force_N": 5938.302,
+              "pin_deleted": 0,
+              "bore_link": null,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 2
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 251.027,
+      "status": "stroke",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 957844,
+      "end_ms": 37.485597,
+      "observed_N": 6297.119,
+      "first_damage": {
+        "step": 751990,
+        "time_ms": 29.429413,
+        "force_N": 4685.883,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          796
+        ],
+        "xyz_mm": [
+          [
+            73.95,
+            0.75,
+            -7.511
+          ]
+        ]
+      },
+      "first_loss": {
+        "step": 880591,
+        "time_ms": 34.462268,
+        "force_N": 5692.454,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          796
+        ],
+        "xyz_mm": [
+          [
+            73.95,
+            0.75,
+            -7.511
+          ]
+        ],
+        "shoe_mm": 73.99551
+      },
+      "losses": 16,
+      "vertex_paths": {
+        "negative_z": {
+          "step": 907641,
+          "time_ms": 35.520881,
+          "force_N": 5904.176,
+          "shoe_mm": 92.88023
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": {
+          "step": 907641,
+          "time_ms": 35.520881,
+          "force_N": 5904.176,
+          "shoe_mm": 92.88023
+        },
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 0.0,
+      "plateau": null,
+      "last_full_batch_ms": 37.357116,
+      "last_full_batch_mm": 154.3497,
+      "kinetic_over_input": 0.4309945,
+      "end_energy_error_over_input": 6.2e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.849677,
+      "max_J": 1.183185,
+      "max_inactive_links": 6
+    },
+    {
+      "name": "deepseek",
+      "profile": "proof2",
+      "grid": 2,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 413440,
+              "time_ms": 16.180152,
+              "force_N": 2036.03,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 413440,
+              "time_ms": 16.180152,
+              "force_N": 2036.03,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 251.427,
+      "status": "time",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 2005856,
+      "end_ms": 78.5,
+      "observed_N": 2500.0,
+      "first_damage": null,
+      "first_loss": null,
+      "losses": 0,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 60.0,
+      "plateau": {
+        "start_mm": 3.71314,
+        "last_ms": 78.5,
+        "last_mm": 3.72401,
+        "completed": true
+      },
+      "last_full_batch_ms": 78.283383,
+      "last_full_batch_mm": 3.73778,
+      "kinetic_over_input": 0.0001177,
+      "end_energy_error_over_input": 1.4e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.997507,
+      "max_J": 1.00138,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "kimi",
+      "profile": "coarse",
+      "grid": 1,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 256768,
+              "time_ms": 16.182162,
+              "force_N": 2036.432,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 517312,
+              "time_ms": 32.602298,
+              "force_N": 5320.46,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 2
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 256768,
+              "time_ms": 16.182162,
+              "force_N": 2036.432,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 517312,
+              "time_ms": 32.602298,
+              "force_N": 5320.46,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 2
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 26.327,
+      "status": "stroke",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 518437,
+      "end_ms": 32.673135,
+      "observed_N": 5334.627,
+      "first_damage": {
+        "step": 515373,
+        "time_ms": 32.480034,
+        "force_N": 5296.007,
+        "parts": [
+          "left"
+        ],
+        "cells": [
+          564
+        ],
+        "xyz_mm": [
+          [
+            -97.75,
+            -14.0,
+            11.925
+          ]
+        ]
+      },
+      "first_loss": null,
+      "losses": 0,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 0.0,
+      "plateau": null,
+      "last_full_batch_ms": 32.602298,
+      "last_full_batch_mm": 158.70317,
+      "kinetic_over_input": 0.1737924,
+      "end_energy_error_over_input": 2.63e-05,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.956432,
+      "max_J": 1.046211,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "kimi",
+      "profile": "proof1",
+      "grid": 1,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 256768,
+              "time_ms": 16.182162,
+              "force_N": 2036.432,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 256768,
+              "time_ms": 16.182162,
+              "force_N": 2036.432,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 60.756,
+      "status": "time",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 1245587,
+      "end_ms": 78.5,
+      "observed_N": 2500.0,
+      "first_damage": null,
+      "first_loss": null,
+      "losses": 0,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 60.0,
+      "plateau": {
+        "start_mm": 7.9064,
+        "last_ms": 78.5,
+        "last_mm": 14.23686,
+        "completed": true
+      },
+      "last_full_batch_ms": 78.293109,
+      "last_full_batch_mm": 14.21988,
+      "kinetic_over_input": 4.7e-05,
+      "end_energy_error_over_input": -4e-07,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.995682,
+      "max_J": 1.004301,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "kimi",
+      "profile": "rise",
+      "grid": 2,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 413440,
+              "time_ms": 16.180152,
+              "force_N": 2036.03,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 808640,
+              "time_ms": 31.646474,
+              "force_N": 5129.295,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 2
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 413440,
+              "time_ms": 16.180152,
+              "force_N": 2036.03,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 808640,
+              "time_ms": 31.646474,
+              "force_N": 5129.295,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 2
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 85.018,
+      "status": "stroke",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 825128,
+      "end_ms": 32.2917,
+      "observed_N": 5258.34,
+      "first_damage": {
+        "step": 804271,
+        "time_ms": 31.475452,
+        "force_N": 5095.09,
+        "parts": [
+          "left"
+        ],
+        "cells": [
+          2760
+        ],
+        "xyz_mm": [
+          [
+            -98.5,
+            -15.0,
+            13.278
+          ]
+        ]
+      },
+      "first_loss": null,
+      "losses": 0,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 0.0,
+      "plateau": null,
+      "last_full_batch_ms": 32.122361,
+      "last_full_batch_mm": 156.70993,
+      "kinetic_over_input": 0.1769451,
+      "end_energy_error_over_input": -5.5e-06,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.951992,
+      "max_J": 1.048705,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "kimi",
+      "profile": "proof2",
+      "grid": 2,
+      "comment": "entry",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 413440,
+              "time_ms": 16.180152,
+              "force_N": 2036.03,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 413440,
+              "time_ms": 16.180152,
+              "force_N": 2036.03,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 1
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 249.05,
+      "status": "time",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 2005856,
+      "end_ms": 78.5,
+      "observed_N": 2500.0,
+      "first_damage": null,
+      "first_loss": null,
+      "losses": 0,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null,
+        "patch_to_output_bore": null,
+        "patch_to_pivot_bore": null,
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": null
+      },
+      "hold_ms": 60.0,
+      "plateau": {
+        "start_mm": 8.03859,
+        "last_ms": 78.5,
+        "last_mm": 15.97385,
+        "completed": true
+      },
+      "last_full_batch_ms": 78.283383,
+      "last_full_batch_mm": 15.97164,
+      "kinetic_over_input": 5e-07,
+      "end_energy_error_over_input": 0.0,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.994058,
+      "max_J": 1.005895,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "poly_combo",
+      "profile": "coarse",
+      "grid": 1,
+      "comment": "control",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 265472,
+              "time_ms": 16.205383,
+              "force_N": 2041.077,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 527040,
+              "time_ms": 32.172452,
+              "force_N": 5234.49,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 538752,
+              "time_ms": 32.887395,
+              "force_N": 5377.479,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 3
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 265472,
+              "time_ms": 16.205383,
+              "force_N": 2041.077,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 527040,
+              "time_ms": 32.172452,
+              "force_N": 5234.49,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 538752,
+              "time_ms": 32.887395,
+              "force_N": 5377.479,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 3
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 22.617,
+      "status": "shoe_free",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 541325,
+      "end_ms": 33.044399,
+      "observed_N": 5408.88,
+      "first_damage": {
+        "step": 526794,
+        "time_ms": 32.157374,
+        "force_N": 5231.475,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          525
+        ],
+        "xyz_mm": [
+          [
+            277.5,
+            -4.0,
+            -15.562
+          ]
+        ]
+      },
+      "first_loss": {
+        "step": 536692,
+        "time_ms": 32.761584,
+        "force_N": 5352.317,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          245,
+          525
+        ],
+        "xyz_mm": [
+          [
+            277.5,
+            4.0,
+            -15.562
+          ],
+          [
+            277.5,
+            -4.0,
+            -15.562
+          ]
+        ],
+        "shoe_mm": 35.50257
+      },
+      "losses": 8,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": {
+          "step": 541325,
+          "time_ms": 33.044399,
+          "force_N": 5408.88,
+          "shoe_mm": 36.57714
+        },
+        "patch_to_output_bore": {
+          "step": 541325,
+          "time_ms": 33.044399,
+          "force_N": 5408.88,
+          "shoe_mm": 36.57714
+        },
+        "patch_to_pivot_bore": {
+          "step": 541325,
+          "time_ms": 33.044399,
+          "force_N": 5408.88,
+          "shoe_mm": 36.57714
+        },
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": {
+          "step": 541325,
+          "time_ms": 33.044399,
+          "force_N": 5408.88,
+          "shoe_mm": 36.57714
+        }
+      },
+      "hold_ms": 0.0,
+      "plateau": null,
+      "last_full_batch_ms": 32.887395,
+      "last_full_batch_mm": 35.84086,
+      "kinetic_over_input": 0.0225585,
+      "end_energy_error_over_input": 7.9e-05,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.978666,
+      "max_J": 1.033852,
+      "max_inactive_links": 0
+    },
+    {
+      "name": "poly_combo",
+      "profile": "rise",
+      "grid": 2,
+      "comment": "control",
+      "pins": {
+        "pivot": {
+          "frames": [
+            {
+              "step": 465664,
+              "time_ms": 16.187924,
+              "force_N": 2037.585,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 856000,
+              "time_ms": 29.757213,
+              "force_N": 4751.443,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 910784,
+              "time_ms": 31.661675,
+              "force_N": 5132.335,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 3
+        },
+        "output": {
+          "frames": [
+            {
+              "step": 465664,
+              "time_ms": 16.187924,
+              "force_N": 2037.585,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 856000,
+              "time_ms": 29.757213,
+              "force_N": 4751.443,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            },
+            {
+              "step": 910784,
+              "time_ms": 31.661675,
+              "force_N": 5132.335,
+              "pin_deleted": 0,
+              "bore_link": 1,
+              "plane": null
+            }
+          ],
+          "sustained_out": null,
+          "complete_ring_link_frames": 3
+        }
+      },
+      "excluded_snapshots": 1,
+      "solve_seconds": 67.615,
+      "status": "shoe_free",
+      "numerical_stop": false,
+      "issue": null,
+      "cutoff_step": 915987,
+      "end_ms": 31.842512,
+      "observed_N": 5168.502,
+      "first_damage": {
+        "step": 853003,
+        "time_ms": 29.652993,
+        "force_N": 4730.599,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          2443
+        ],
+        "xyz_mm": [
+          [
+            278.333,
+            -6.0,
+            -16.403
+          ]
+        ]
+      },
+      "first_loss": {
+        "step": 906509,
+        "time_ms": 31.513028,
+        "force_N": 5102.605,
+        "parts": [
+          "arm"
+        ],
+        "cells": [
+          553,
+          2443
+        ],
+        "xyz_mm": [
+          [
+            278.333,
+            6.0,
+            -16.403
+          ],
+          [
+            278.333,
+            -6.0,
+            -16.403
+          ]
+        ],
+        "shoe_mm": 33.02212
+      },
+      "losses": 24,
+      "vertex_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": {
+          "step": 915987,
+          "time_ms": 31.842512,
+          "force_N": 5168.502,
+          "shoe_mm": 34.4156
+        },
+        "patch_to_output_bore": {
+          "step": 915987,
+          "time_ms": 31.842512,
+          "force_N": 5168.502,
+          "shoe_mm": 34.4156
+        },
+        "patch_to_pivot_bore": {
+          "step": 915987,
+          "time_ms": 31.842512,
+          "force_N": 5168.502,
+          "shoe_mm": 34.4156
+        },
+        "left_base_to_eye": null,
+        "right_base_to_eye": null
+      },
+      "face_paths": {
+        "negative_z": null,
+        "positive_z": null,
+        "arm_span": null,
+        "output_pin": null,
+        "pivot_pin": null,
+        "shoe_free": {
+          "step": 915987,
+          "time_ms": 31.842512,
+          "force_N": 5168.502,
+          "shoe_mm": 34.4156
+        }
+      },
+      "hold_ms": 0.0,
+      "plateau": null,
+      "last_full_batch_ms": 31.661675,
+      "last_full_batch_mm": 33.44615,
+      "kinetic_over_input": 0.0234015,
+      "end_energy_error_over_input": -7e-07,
+      "max_momentum_excess_N_ms": 0.0,
+      "min_J": 0.978472,
+      "max_J": 1.042488,
+      "max_inactive_links": 0
+    }
+  ],
+  "same_command": [
+    {
+      "name": "doubao",
+      "rising": "coarse",
+      "holding": "proof1",
+      "matched_batches": 77,
+      "matched_to_ms": 18.453815,
+      "max_reaction_difference_N": 2.69e-05
+    },
+    {
+      "name": "doubao",
+      "rising": "rise",
+      "holding": "proof2",
+      "matched_batches": 77,
+      "matched_to_ms": 18.467765,
+      "max_reaction_difference_N": 5.43e-05
+    },
+    {
+      "name": "qwen",
+      "rising": "coarse",
+      "holding": "proof1",
+      "matched_batches": 77,
+      "matched_to_ms": 18.453815,
+      "max_reaction_difference_N": 2.72e-05
+    },
+    {
+      "name": "qwen",
+      "rising": "rise",
+      "holding": "proof2",
+      "matched_batches": 77,
+      "matched_to_ms": 18.467765,
+      "max_reaction_difference_N": 5.76e-05
+    },
+    {
+      "name": "deepseek",
+      "rising": "coarse",
+      "holding": "proof1",
+      "matched_batches": 77,
+      "matched_to_ms": 18.323919,
+      "max_reaction_difference_N": 2.48e-05
+    },
+    {
+      "name": "deepseek",
+      "rising": "rise",
+      "holding": "proof2",
+      "matched_batches": 77,
+      "matched_to_ms": 18.321643,
+      "max_reaction_difference_N": 5.64e-05
+    },
+    {
+      "name": "kimi",
+      "rising": "coarse",
+      "holding": "proof1",
+      "matched_batches": 77,
+      "matched_to_ms": 18.323919,
+      "max_reaction_difference_N": 2.19e-05
+    },
+    {
+      "name": "kimi",
+      "rising": "rise",
+      "holding": "proof2",
+      "matched_batches": 77,
+      "matched_to_ms": 18.321643,
+      "max_reaction_difference_N": 4.29e-05
+    }
+  ]
+}

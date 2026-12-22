@@ -1,0 +1,746 @@
+{
+  "jobs": [
+    {
+      "name": "same_steel",
+      "case": "basic",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 11.797,
+      "sha256": "d8c98470145e3d30add20a5ca0d5243844e287ce4a4ea9ba8dabf5b9a004b539"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "basic",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 11.89,
+      "sha256": "8aad42514494d865b2afbe1617af4ebce06e2b21bf49214472543f2c9a3dd962"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "basic",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 11.656,
+      "sha256": "faa3d901fabe43b8863c442eb1cd9550114d1cf89197bbb851c83a0029d5278b"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "basic",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 11.672,
+      "sha256": "7ad3b22cada1249c4dccfd8232b3cd700c2363d4effdd891a23838ffef74688a"
+    },
+    {
+      "name": "same_steel",
+      "case": "stiffness",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 16.11,
+      "sha256": "33fa84094fc2cc51f6a9f835b7d72b34ed7148879b595643c8b0c075f2d50304"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "stiffness",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 16.235,
+      "sha256": "0befe9bef08736dd0ef60e384735a241a250568f969573e594653b4513189432"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "stiffness",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 17.484,
+      "sha256": "f0b51f995c8ec7114d6ac65cad69937a8d545e05433cb74726c278da6d908e6c"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "stiffness",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 17.687,
+      "sha256": "3c5808e3e3c6715121bc30d5163c2400b040ff0ca949bded595ab58eb30ae114"
+    },
+    {
+      "name": "same_steel",
+      "case": "proof",
+      "level": 1,
+      "source": "reference",
+      "elapsed_s": 0.078,
+      "sha256": "d8effdaadb1a1a85fa992362af189e7049de1f83f2a16a70e81b4457c9a4ef4d"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "proof",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 17.594,
+      "sha256": "565178ed0a85d57dcafa45b0a1de48e458274b729ed99d8336179c8c485d8ee7"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "proof",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 16.75,
+      "sha256": "b8a309a4646cbbf7433134aa43662d79bc51d138af376377903b04c19eb92773"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "proof",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 20.672,
+      "sha256": "30d0783fe76c9ea6efd88df4dfbe334dbfa3e319704b44c326ec96202d084f14"
+    },
+    {
+      "name": "same_steel",
+      "case": "centre",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 5.562,
+      "sha256": "b00d3c536215cbbd4bed19a7d3a961a174dc8a68701ecf641ad90bc5f38d044d"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "centre",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 9.0,
+      "sha256": "3d9692f6267b6b24d353c56a01f8878dc7e6c814a648a43e7ed6abb18db98514"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "centre",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 10.719,
+      "sha256": "e6df8f0c350054df479be451ba6ba2238ad14d3fe48d5b12bf1ca53767f2e32d"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "centre",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 8.656,
+      "sha256": "caf7c9acb2f309d3baded1939a565cea3bd07320d00d32180a581fd368349046"
+    },
+    {
+      "name": "same_steel",
+      "case": "left",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 8.453,
+      "sha256": "ea0f3db651e3c8ac13c23bf99a392689bd6a9a17491e267b89b783007f2b1d25"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "left",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 11.953,
+      "sha256": "bd8f36a4fb7f7e71c14e32c727e8e2851368b2561cc6fa32c28600bbad268e83"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "left",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 11.328,
+      "sha256": "725343469e83b86afd6557f7903936e26218d34109f83515bd2f6a26165362d9"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "left",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 12.36,
+      "sha256": "c2464579f59d044148fe01ed28b4b2acc79fd8209f60320f52dabda386da5d05"
+    },
+    {
+      "name": "same_steel",
+      "case": "right",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 10.297,
+      "sha256": "21c77c7aae0db70c6ee14f2a324f1a3ad1b22e4c9254cc24061a960221e452a0"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "right",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 14.328,
+      "sha256": "687c1f7d93e195c56bbb94fe60c1a20153211406ad06208ebe1627bf14783403"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "right",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 12.531,
+      "sha256": "b204a3359875de9503187079f810de8e31270eb0b51a0ab78db8e9e8647c2010"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "right",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 9.891,
+      "sha256": "3aae16fe7a4ee49974124f9ef71be3dcf955a69d0e5a9eaf100304bbb17f3af2"
+    },
+    {
+      "name": "same_steel",
+      "case": "reference",
+      "level": 1,
+      "source": "reference",
+      "elapsed_s": 0.031,
+      "sha256": "636e2caa2179b780fb5ae4fdca61c59c4e622ef4f46c4f6c3110ba3235eeeddc"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "reference",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 0.86,
+      "sha256": "6937f24556e0662f563eb34bdf30cb5ed8762480da8d29031032f66e8efec072"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "reference",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 1.047,
+      "sha256": "cbc492eb353e36690f32dd5e3eda905ea36aa698bc97b44f06928e44af159b70"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "reference",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 0.875,
+      "sha256": "739e224f0e1bdea1bf652a13364b9bdfefd801e610b345aaa87659d7162316e6"
+    },
+    {
+      "name": "same_steel",
+      "case": "edge",
+      "level": 1,
+      "source": "reference",
+      "elapsed_s": 0.046,
+      "sha256": "2109b84d5e7586fc4379cc68e4dae71e9d6920b4c3d44f21eefe09c9cc663fac"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "edge",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 0.719,
+      "sha256": "a85cb4f6df489169cfd04dccc6114fdf080e45f9698d920e94c72a6bbd800955"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "edge",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 0.672,
+      "sha256": "704741ad176286349830477494b07ee1ba51baf38278352e8cb2f121598dc00f"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "edge",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 0.656,
+      "sha256": "e958521010faec81de3eebcc8396b62a133d7572eaeeb51b17757510f8633ac8"
+    },
+    {
+      "name": "same_steel",
+      "case": "challenge",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 9.11,
+      "sha256": "1d795881b5f34b58edec17b3cd290981f75b2f2b0cd3e3b3b1c555a5d51c28ad"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "challenge",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 11.422,
+      "sha256": "a5a0b0d064debf57556808c036ca6fddfca6a8de2e7e32d981fb180d836205fa"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "challenge",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 11.281,
+      "sha256": "edd583b0f3f8a25bc9435dff431fab093100b1c5d4a1721472bfb01aeb5adfde"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "challenge",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 10.75,
+      "sha256": "2ec0b26c023a560faef01067a3b3e06dfbad77fc1a700b440417e64b4b90baa7"
+    },
+    {
+      "name": "same_steel",
+      "case": "basic",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 111.094,
+      "sha256": "7779bc1b79f7492c140f7108871536e08c5535c64956ad6b234f9fdc60cfae8c"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "basic",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 112.109,
+      "sha256": "da2ee77029a7566ec13398e71474f9afc9215e408ce25296131dee132e44c436"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "basic",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 126.39,
+      "sha256": "0adab2830c9a01e992a9f94868397bb41957b2885ed3d0c7877fc899b8fcaab9"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "basic",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 123.375,
+      "sha256": "1c2889c6aab30cc650d90ddffc7ab476cad1a9a6c6c4c95f5f6c1c4d6dc6e8cc"
+    },
+    {
+      "name": "same_steel",
+      "case": "stiffness",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 184.625,
+      "sha256": "8b255974915bbcf347895f3a6bd84815330b6a787e357f5bffce29ea747910f0"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "stiffness",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 191.281,
+      "sha256": "aab667c0bb8512925c9fa1056a32c9aa4c3208702c465e35432eaa166a8f32d5"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "stiffness",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 157.312,
+      "sha256": "f0d82858b54e1e0901513ce6cc82f8c942c80e9fba7c42264af561d5baeb8467"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "stiffness",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 156.547,
+      "sha256": "da85fe95c2eec42efb9cba931546b2220cd972b6634ef253831d31b83f9d3c3e"
+    },
+    {
+      "name": "same_steel",
+      "case": "proof",
+      "level": 2,
+      "source": "reference",
+      "elapsed_s": 0.422,
+      "sha256": "6507ee2b45c4ef58855e874b197c220bb6f636dfd7d216f6d091433d74b841bd"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "proof",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 154.891,
+      "sha256": "95902510944a43aad0c4d9759fc7fcca166c8c56471e593c5d0d632d0ec9bad2"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "proof",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 156.031,
+      "sha256": "6511b0dbfc4a753c3dc4507aa6bfd7941ddb11598693995aa590cf632ab0934a"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "proof",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 145.625,
+      "sha256": "577203c8d0fd8ddb7bdbdcd51f6c14eac0e023842a640f19cb669d024b0b34de"
+    },
+    {
+      "name": "same_steel",
+      "case": "centre",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 49.641,
+      "sha256": "f202bf52c7c7b669a2ee623b91b871a3908d30ef082cf4c439df3680be465d8d"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "centre",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 59.063,
+      "sha256": "f0512d38e61bcfad6c26bd9a7fb08926c9d1a6e2570aa9e500030bd7c4455968"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "centre",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 59.875,
+      "sha256": "1f4ceec4bac893bda1db70021988f36a3c5834cf38fbd05a9583d72112827210"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "centre",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 50.719,
+      "sha256": "66a86fe50b31b9dc2ecf4774567c49e9a7ed240d369e2ee4c92d76bb1319fc8d"
+    },
+    {
+      "name": "same_steel",
+      "case": "left",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 46.359,
+      "sha256": "1a4146ba7f61e3aa5d34b6143b0c3f7c8a09b278f1ffcec41ef5be88d98abb40"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "left",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 97.093,
+      "sha256": "a898de6576a2f3d526300efcb30391785dbcb2f8aea73c0fcaa401b0c54bd037"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "left",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 49.484,
+      "sha256": "9c56d001a7f92c5b8947b17a020a0744625a8b63c4ce8e763eebb2bf50a8f3dd"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "left",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 49.032,
+      "sha256": "eb44fa3b6b0bdd342b763e9b7c37a41e384faed59ba050cc4989f1311ee8bac8"
+    },
+    {
+      "name": "same_steel",
+      "case": "right",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 34.547,
+      "sha256": "ad1ea4c052c8cf3e41e99583fa575399fbd9637bf8a3d0831540e74806d64bbe"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "right",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 73.562,
+      "sha256": "3644cde431fd99a8b30d3fb43569e6f44ebe1c416874628222a4e47d7dac6aca"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "right",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 41.812,
+      "sha256": "4dca2686f2c21633fe67b847d49f0e8d0ef0143d1c0ddf38dff9fc6f73114c98"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "right",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 37.453,
+      "sha256": "2e0b6f463f4f6f8187e8c0f2924aa4570a4063cf61294026b5e27d19c0af1988"
+    },
+    {
+      "name": "same_steel",
+      "case": "reference",
+      "level": 2,
+      "source": "reference",
+      "elapsed_s": 0.078,
+      "sha256": "2ac4c61577a93a795ae74f1d4f2316899ac77d4669b17b32628b2aac05f0500f"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "reference",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 2.781,
+      "sha256": "bb692c630dc5e2e1d35a12cc90c12aca1636edae1171bdaed3ad114c0aeb65fc"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "reference",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 2.859,
+      "sha256": "a5b81ac0a44818c4345f24456f49c535f30f0bbacc5fc97f16c396a39fb47d5d"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "reference",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 3.219,
+      "sha256": "cfaf71c3e06b341310c833b7389fb7c512d36d374a50041ab87dc98a68634cbb"
+    },
+    {
+      "name": "same_steel",
+      "case": "edge",
+      "level": 2,
+      "source": "reference",
+      "elapsed_s": 0.094,
+      "sha256": "c234de523db65f5ed3c0c7b9a563bce5d3e7a044709845b2b073726ab250843d"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "edge",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 2.703,
+      "sha256": "b435227192e693d6f2010c14fcd89faf554cea6bf0c304d94523b4c150e4d843"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "edge",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 2.781,
+      "sha256": "2410b63df4c315e1113cdbd62cf449831e4ae3f1e8b7d3c5b2d682a5ccd3484d"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "edge",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 2.75,
+      "sha256": "a4242eb73c18b1f8b27ba9e76ff0dbcb03c9ff2a9dab5bb6fb21db4ab96258ec"
+    },
+    {
+      "name": "same_steel",
+      "case": "challenge",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 26.547,
+      "sha256": "3416035db01faada20e211ae1f6329bb264454547520372d12b9cd4a2147edb7"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "challenge",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 31.766,
+      "sha256": "1aed6cdb830f5289bbd4399ad11c8d3146054ec97f08fe951b567db1e09b0d34"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "challenge",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 33.813,
+      "sha256": "ea82132f3b04fe49c74797d5d002f339f056c474f94c0bf1e675a152d47a4ee1"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "challenge",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 26.828,
+      "sha256": "8ec362545d9447d4befe83c6b7892f372a8f1cc58869006afbf515db056afc70"
+    },
+    {
+      "name": "same_steel",
+      "case": "reference",
+      "level": 3,
+      "source": "new",
+      "elapsed_s": 8.578,
+      "sha256": "fb255d88fecb42214634fe9e4e01cf0094ad46de2a05d4f7ce77d094bb0910e9"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "reference",
+      "level": 3,
+      "source": "new",
+      "elapsed_s": 8.797,
+      "sha256": "88e860227f2c7b53173716bfba560a1ed6826110251bbd91588afdaaa6fe7edc"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "reference",
+      "level": 3,
+      "source": "new",
+      "elapsed_s": 9.703,
+      "sha256": "f0892f3a070a4f547d6a7ad364a8e1e09125bd0cd0eac392dafac6c6f550e7a0"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "reference",
+      "level": 3,
+      "source": "new",
+      "elapsed_s": 9.812,
+      "sha256": "bc1cf8158e9138e1b89fc98518bc45705c6b7474aa3ee32bba49d0f00cc6a102"
+    },
+    {
+      "name": "same_steel",
+      "case": "edge",
+      "level": 3,
+      "source": "new",
+      "elapsed_s": 9.359,
+      "sha256": "3b6372ae4f53354edb9a87fab767e7a0643403e2b725ec7713b373daeeddac63"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "edge",
+      "level": 3,
+      "source": "new",
+      "elapsed_s": 9.61,
+      "sha256": "dbcc147e4a41aad1d2c2b2a446b3ff6d40a0a47aa055680b1f77717e356b2ea3"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "edge",
+      "level": 3,
+      "source": "new",
+      "elapsed_s": 8.891,
+      "sha256": "5e0dd5041c978d38fbf2d03c3f3d4cd0c0484226d8423e8425e2ec8995cce785"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "edge",
+      "level": 3,
+      "source": "new",
+      "elapsed_s": 8.968,
+      "sha256": "427ae88f77a8174d1eb5c6e61184170af674dfb475fcd837890fb573e9e071a0"
+    },
+    {
+      "name": "same_steel",
+      "case": "contact",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 13.843,
+      "sha256": "31d6e51a889257e6229140a5d7a153491cbbc31d82a67a4c791af46ebc0c6939"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "contact",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 13.657,
+      "sha256": "3f0bb6756a27c1df98d040238d4fb1a1f463e1a04c84342a4820497c14b76d00"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "contact",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 15.891,
+      "sha256": "ea703d6e6d9be701bf5cc391bfc7d50d40ac8a402081fc07c9c760c51a5f5fc3"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "contact",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 15.688,
+      "sha256": "de3e7487419869c531fc9d2539488ea76aa5e68ba5e58e7e6e136a4041039ee4"
+    },
+    {
+      "name": "same_steel",
+      "case": "contact",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 5.265,
+      "sha256": "30c62db3decf9e7a21f8853aab2f6c06910521360855fcc22664c3e3b614aec1"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "contact",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 5.094,
+      "sha256": "db4c74fc3365e163f41fa5dfbe7e041e4743374b72b1eb7dfc72a6ebb5f337d0"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "contact",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 5.093,
+      "sha256": "bd2b7fbdd97ae4049ddfbc1d30d41bf8c4c7316ce509de2843fccaeb59cb83db"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "contact",
+      "level": 1,
+      "source": "new",
+      "elapsed_s": 5.125,
+      "sha256": "f5fe58111d6876e572e4ced41f9d31184772c2f32925b50cb496f71cdacd395e"
+    },
+    {
+      "name": "same_steel",
+      "case": "hold20",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 66.344,
+      "sha256": "b20e04ec2e70c5537adffb5edd92d4d2663a444d8c69a7c2e57d09e210d4eab3"
+    },
+    {
+      "name": "same_P_arm",
+      "case": "hold20",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 66.297,
+      "sha256": "3df360d0f2d772dd64c5f3e63cd8d94f2b64a32eba48c7ac3fa31748cdd2c84f"
+    },
+    {
+      "name": "same_P_cheeks",
+      "case": "hold20",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 57.531,
+      "sha256": "deefaa77dccca5c280e87d41b2ba949689d9a47289a92d45807005707d9e3110"
+    },
+    {
+      "name": "same_P_pad",
+      "case": "hold20",
+      "level": 2,
+      "source": "new",
+      "elapsed_s": 56.969,
+      "sha256": "052cdb15f8529769cb2c4451f6b38184e3f8a257f42205a4fcf92de93706bfe4"
+    }
+  ],
+  "parallelism": 2,
+  "wall_s": 1592.953,
+  "wall_segments_s": [
+    1445.031,
+    147.922
+  ]
+}

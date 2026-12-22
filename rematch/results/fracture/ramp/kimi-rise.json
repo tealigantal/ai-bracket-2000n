@@ -1,0 +1,121 @@
+{
+  "name": "kimi",
+  "profile": "rise",
+  "law": {
+    "rate": 200,
+    "cap": 20000,
+    "hold": 12,
+    "grid": 2,
+    "offset": 0,
+    "cfl": 0.6
+  },
+  "inputs": "8ffdce59d1590331eea55d5418c646c201147ae45177392aa4e1cd8b37cade64",
+  "cells": 8424,
+  "status": "stroke",
+  "issue": null,
+  "solve_seconds": 85.01841360004619,
+  "dt_ms": 3.9135429688030854e-05,
+  "first_limit": 825127,
+  "max_command_error_N": 0.0002441380638629198,
+  "guard": {
+    "revision": "ee82d9642cdc2f923681e90b3cf71f74183dd44b5048500c46efb3cf91a6e3d3",
+    "inputs": "8ffdce59d1590331eea55d5418c646c201147ae45177392aa4e1cd8b37cade64",
+    "statistics": {
+      "failure_mask": 0,
+      "max_candidate_count": 2772,
+      "projected_minimum_or_threshold_mm": 0.04,
+      "largest_single_pair_N_ceiling": 0,
+      "largest_contact_iterations": 0,
+      "first_active_step": null,
+      "last_active_step": null,
+      "pins": {
+        "pivot": {
+          "first_active_step": null,
+          "last_active_step": null,
+          "largest_single_pair_N_ceiling": 0,
+          "projected_minimum_or_threshold_mm": 0.04
+        },
+        "output": {
+          "first_active_step": null,
+          "last_active_step": null,
+          "largest_single_pair_N_ceiling": 0,
+          "projected_minimum_or_threshold_mm": 0.04
+        }
+      }
+    }
+  },
+  "centroid_step_z_mm": [
+    [
+      413440,
+      2.244024508509551
+    ],
+    [
+      808640,
+      51.5106374420486
+    ],
+    [
+      826880,
+      56.482509990033456
+    ]
+  ],
+  "initiation_cell_step": [
+    [
+      166,
+      813191
+    ],
+    [
+      167,
+      815084
+    ],
+    [
+      796,
+      806070
+    ],
+    [
+      797,
+      806930
+    ],
+    [
+      1426,
+      806069
+    ],
+    [
+      1427,
+      806931
+    ],
+    [
+      2056,
+      813191
+    ],
+    [
+      2057,
+      815084
+    ],
+    [
+      2526,
+      805082
+    ],
+    [
+      2760,
+      804271
+    ],
+    [
+      2994,
+      804272
+    ],
+    [
+      3228,
+      805082
+    ]
+  ],
+  "loss_columns": [
+    "cell_1based",
+    "step",
+    "gauss_1based",
+    "ep",
+    "opening_mm",
+    "eta"
+  ],
+  "losses": [],
+  "changes_step_mm_N": []
+}

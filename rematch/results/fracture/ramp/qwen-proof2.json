@@ -1,0 +1,68 @@
+{
+  "name": "qwen",
+  "profile": "proof2",
+  "law": {
+    "rate": 200,
+    "cap": 2500,
+    "hold": 60,
+    "grid": 2,
+    "offset": 0,
+    "cfl": 0.6
+  },
+  "inputs": "f8799d8dc6a831f5a64903eb9f1516dc04e3c6e4846c5c7ef9499e654f5cffe5",
+  "cells": 8424,
+  "status": "time",
+  "issue": null,
+  "solve_seconds": 180.80712480004877,
+  "dt_ms": 4.626564623322338e-05,
+  "first_limit": -1,
+  "max_command_error_N": 0.00012206833343952894,
+  "guard": {
+    "revision": "ee82d9642cdc2f923681e90b3cf71f74183dd44b5048500c46efb3cf91a6e3d3",
+    "inputs": "f8799d8dc6a831f5a64903eb9f1516dc04e3c6e4846c5c7ef9499e654f5cffe5",
+    "statistics": {
+      "failure_mask": 0,
+      "max_candidate_count": 2484,
+      "projected_minimum_or_threshold_mm": 0.04,
+      "largest_single_pair_N_ceiling": 0,
+      "largest_contact_iterations": 0,
+      "first_active_step": null,
+      "last_active_step": null,
+      "pins": {
+        "pivot": {
+          "first_active_step": null,
+          "last_active_step": null,
+          "largest_single_pair_N_ceiling": 0,
+          "projected_minimum_or_threshold_mm": 0.04
+        },
+        "output": {
+          "first_active_step": null,
+          "last_active_step": null,
+          "largest_single_pair_N_ceiling": 0,
+          "projected_minimum_or_threshold_mm": 0.04
+        }
+      }
+    }
+  },
+  "centroid_step_z_mm": [
+    [
+      347328,
+      1.0664082212063115
+    ],
+    [
+      1700352,
+      1.3384291504049433
+    ]
+  ],
+  "initiation_cell_step": [],
+  "loss_columns": [
+    "cell_1based",
+    "step",
+    "gauss_1based",
+    "ep",
+    "opening_mm",
+    "eta"
+  ],
+  "losses": [],
+  "changes_step_mm_N": []
+}
