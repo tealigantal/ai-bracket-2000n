@@ -1,0 +1,4 @@
+{
+  "seconds": 60.5,
+  "label": "wall time, including queue for exclusive memory if applicable"
+}
