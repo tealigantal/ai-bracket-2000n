@@ -1,0 +1,68 @@
+{
+  "name": "kimi",
+  "profile": "proof1",
+  "law": {
+    "rate": 200,
+    "cap": 2500,
+    "hold": 60,
+    "grid": 1,
+    "offset": 0,
+    "cfl": 0.6
+  },
+  "inputs": "135dec77491eb69a4c5bde29c32a253d99fd27c540ab52b35dce3f6c9ad77e4a",
+  "cells": 1848,
+  "status": "time",
+  "issue": null,
+  "solve_seconds": 60.75563670002157,
+  "dt_ms": 6.302250403678045e-05,
+  "first_limit": -1,
+  "max_command_error_N": 0.00012205005623400211,
+  "guard": {
+    "revision": "ee82d9642cdc2f923681e90b3cf71f74183dd44b5048500c46efb3cf91a6e3d3",
+    "inputs": "135dec77491eb69a4c5bde29c32a253d99fd27c540ab52b35dce3f6c9ad77e4a",
+    "statistics": {
+      "failure_mask": 0,
+      "max_candidate_count": 768,
+      "projected_minimum_or_threshold_mm": 0.04,
+      "largest_single_pair_N_ceiling": 0,
+      "largest_contact_iterations": 0,
+      "first_active_step": null,
+      "last_active_step": null,
+      "pins": {
+        "pivot": {
+          "first_active_step": null,
+          "last_active_step": null,
+          "largest_single_pair_N_ceiling": 0,
+          "projected_minimum_or_threshold_mm": 0.04
+        },
+        "output": {
+          "first_active_step": null,
+          "last_active_step": null,
+          "largest_single_pair_N_ceiling": 0,
+          "projected_minimum_or_threshold_mm": 0.04
+        }
+      }
+    }
+  },
+  "centroid_step_z_mm": [
+    [
+      256768,
+      2.2378115251735697
+    ],
+    [
+      1246080,
+      5.108393728636648
+    ]
+  ],
+  "initiation_cell_step": [],
+  "loss_columns": [
+    "cell_1based",
+    "step",
+    "gauss_1based",
+    "ep",
+    "opening_mm",
+    "eta"
+  ],
+  "losses": [],
+  "changes_step_mm_N": []
+}

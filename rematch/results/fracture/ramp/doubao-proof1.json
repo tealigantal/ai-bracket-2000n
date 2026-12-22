@@ -1,0 +1,68 @@
+{
+  "name": "doubao",
+  "profile": "proof1",
+  "law": {
+    "rate": 200,
+    "cap": 2500,
+    "hold": 60,
+    "grid": 1,
+    "offset": 0,
+    "cfl": 0.6
+  },
+  "inputs": "516b117b4375669ae91b7cfa25d561626dfe6b92d058d7a8818aaa322a3d686a",
+  "cells": 1848,
+  "status": "time",
+  "issue": null,
+  "solve_seconds": 38.5429658999783,
+  "dt_ms": 7.489373092539608e-05,
+  "first_limit": -1,
+  "max_command_error_N": 0.0001220672857016325,
+  "guard": {
+    "revision": "ee82d9642cdc2f923681e90b3cf71f74183dd44b5048500c46efb3cf91a6e3d3",
+    "inputs": "516b117b4375669ae91b7cfa25d561626dfe6b92d058d7a8818aaa322a3d686a",
+    "statistics": {
+      "failure_mask": 0,
+      "max_candidate_count": 744,
+      "projected_minimum_or_threshold_mm": 0.04,
+      "largest_single_pair_N_ceiling": 0,
+      "largest_contact_iterations": 0,
+      "first_active_step": null,
+      "last_active_step": null,
+      "pins": {
+        "pivot": {
+          "first_active_step": null,
+          "last_active_step": null,
+          "largest_single_pair_N_ceiling": 0,
+          "projected_minimum_or_threshold_mm": 0.04
+        },
+        "output": {
+          "first_active_step": null,
+          "last_active_step": null,
+          "largest_single_pair_N_ceiling": 0,
+          "projected_minimum_or_threshold_mm": 0.04
+        }
+      }
+    }
+  },
+  "centroid_step_z_mm": [
+    [
+      214400,
+      1.9064245996915485
+    ],
+    [
+      1049600,
+      2.431856217223637
+    ]
+  ],
+  "initiation_cell_step": [],
+  "loss_columns": [
+    "cell_1based",
+    "step",
+    "gauss_1based",
+    "ep",
+    "opening_mm",
+    "eta"
+  ],
+  "losses": [],
+  "changes_step_mm_N": []
+}

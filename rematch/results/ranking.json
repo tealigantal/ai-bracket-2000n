@@ -1,0 +1,210 @@
+{
+  "winners": [
+    "deepseek"
+  ],
+  "stiffness_winners": [
+    "qwen"
+  ],
+  "rows": [
+    {
+      "name": "doubao",
+      "points": 58.43,
+      "net_g": 979.6472124378816,
+      "status": "eligible",
+      "failures": [],
+      "review": [],
+      "mesh_change": {
+        "reference": 0.0015624448702029128,
+        "edge": 0.0072842011789486585
+      },
+      "metrics": [
+        {
+          "longitudinal": 0.09352148,
+          "lateral": 3.097268,
+          "stiffness": 1.13394844,
+          "proof": 0.03507056,
+          "centre": 0.03507056,
+          "left": 0.0635677,
+          "right": 0.0635677
+        },
+        {
+          "longitudinal": 0.0939491,
+          "lateral": 3.13514,
+          "stiffness": 1.13913309,
+          "proof": 0.03523091,
+          "centre": 0.03523091,
+          "left": 0.06462927147000001,
+          "right": 0.06462927147000001
+        }
+      ],
+      "loaded_mm": {
+        "centre": 4.66222409,
+        "left": 8.55679631,
+        "right": 8.55679631
+      },
+      "worst_mm": 8.55679631,
+      "proof": {
+        "balance": 3.2000000207214425e-07,
+        "peak_mm": 3.523091,
+        "pre_mm": 0.03523091,
+        "loaded_mm": 3.48786009,
+        "unloaded_mm": 2.772133e-20,
+        "from_preload_mm": -0.03523091,
+        "same_force_mm": 0.0,
+        "peak_peeq": 0.0,
+        "output_N": 5999.999928
+      },
+      "max_peeq_2000": 0.0001124466
+    },
+    {
+      "name": "qwen",
+      "points": 61.77,
+      "net_g": 1243.7798307694532,
+      "status": "eligible",
+      "failures": [],
+      "review": [],
+      "mesh_change": {
+        "reference": 0.0012342530163236267,
+        "edge": 0.006537040007080174
+      },
+      "metrics": [
+        {
+          "longitudinal": 0.05383858,
+          "lateral": 1.3001324,
+          "stiffness": 0.65279283,
+          "proof": 0.02018947,
+          "centre": 0.02018947,
+          "left": 0.03263136,
+          "right": 0.03263136
+        },
+        {
+          "longitudinal": 0.05403882,
+          "lateral": 1.3162246,
+          "stiffness": 0.65522084,
+          "proof": 0.02026456,
+          "centre": 0.02026456,
+          "left": 0.0330598499,
+          "right": 0.0330598499
+        }
+      ],
+      "loaded_mm": {
+        "centre": 2.68167644,
+        "left": 4.389699299999999,
+        "right": 4.389699299999999
+      },
+      "worst_mm": 4.389699299999999,
+      "proof": {
+        "balance": 1.9866667040939017e-07,
+        "peak_mm": 2.026456,
+        "pre_mm": 0.02026456,
+        "loaded_mm": 2.00619144,
+        "unloaded_mm": 1.623376e-20,
+        "from_preload_mm": -0.02026456,
+        "same_force_mm": 0.0,
+        "peak_peeq": 0.0,
+        "output_N": 5999.9999439999965
+      },
+      "max_peeq_2000": 9.150097e-05
+    },
+    {
+      "name": "deepseek",
+      "points": 54.78,
+      "net_g": 1013.9564223677746,
+      "status": "eligible",
+      "failures": [],
+      "review": [],
+      "mesh_change": {
+        "reference": 0.0013095009659632266,
+        "edge": 0.00827378512233878
+      },
+      "metrics": [
+        {
+          "longitudinal": 0.0578436,
+          "lateral": 2.655778,
+          "stiffness": 0.70135355,
+          "proof": 0.02169135,
+          "centre": 0.02169135,
+          "left": 0.08921164999999999,
+          "right": 0.08921164999999999
+        },
+        {
+          "longitudinal": 0.0580834,
+          "lateral": 2.691306,
+          "stiffness": 0.70426113,
+          "proof": 0.02178127,
+          "centre": 0.02178127,
+          "left": 1.20265911,
+          "right": 1.20265911
+        }
+      ],
+      "loaded_mm": {
+        "centre": 2.88238873,
+        "left": 8.04891111,
+        "right": 8.04891111
+      },
+      "worst_mm": 8.04891111,
+      "proof": {
+        "balance": 2.63999999636629e-07,
+        "peak_mm": 2.178127,
+        "pre_mm": 0.02178127,
+        "loaded_mm": 2.15634573,
+        "unloaded_mm": 2.721647e-20,
+        "from_preload_mm": -0.02178127,
+        "same_force_mm": 0.0,
+        "peak_peeq": 0.0,
+        "output_N": 5999.999947999999
+      },
+      "max_peeq_2000": 0.01107287
+    },
+    {
+      "name": "kimi",
+      "points": 56.54,
+      "net_g": 1081.0217556183536,
+      "status": "eligible",
+      "failures": [],
+      "review": [],
+      "mesh_change": {
+        "reference": 0.0013247844959601608,
+        "edge": 0.005301158072695583
+      },
+      "metrics": [
+        {
+          "longitudinal": 0.1185602,
+          "lateral": 1.4986244,
+          "stiffness": 1.43754292,
+          "proof": 0.04446008,
+          "centre": 0.07503562,
+          "left": 0.33611318,
+          "right": 0.33611318
+        },
+        {
+          "longitudinal": 0.11901622,
+          "lateral": 1.5149932,
+          "stiffness": 1.44307192,
+          "proof": 0.04463108,
+          "centre": 0.07227942000000001,
+          "left": 0.34439531,
+          "right": 0.34439531
+        }
+      ],
+      "loaded_mm": {
+        "centre": 6.023089919999999,
+        "left": 8.732753310000001,
+        "right": 8.732753310000001
+      },
+      "worst_mm": 8.732753310000001,
+      "proof": {
+        "balance": 1.866666669532909e-07,
+        "peak_mm": 4.463108,
+        "pre_mm": 0.04463108,
+        "loaded_mm": 4.41847692,
+        "unloaded_mm": 4.88477e-20,
+        "from_preload_mm": -0.04463108,
+        "same_force_mm": 0.0,
+        "peak_peeq": 0.0,
+        "output_N": 6000.000060000005
+      },
+      "max_peeq_2000": 0.001105093
+    }
+  ]
+}
